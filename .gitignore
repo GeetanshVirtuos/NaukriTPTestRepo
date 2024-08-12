@@ -1,0 +1,7 @@
+/target/
+/src/test/resources/Videos/
+/test-output/
+/.metadata/
+/.classpath
+.idea
+

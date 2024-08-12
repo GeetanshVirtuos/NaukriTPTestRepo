@@ -1,0 +1,1496 @@
+{
+  "live": {
+    "rlogin": {
+      "normalUser": {
+        "username": "sumant.choudhary@naukri.com",
+        "password": "Test@1234",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "erUser": {
+        "username": "sumant.choudhary@naukri.com",
+        "password": "Test@1234",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "subUser": {
+        "username": "sumant.choudhary@infoedge.com",
+        "password": "Test@123",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerification": {
+        "username": "alternateotpuser1@yopmail.com",
+        "password": "Test@123",
+        "companyId": "124308134",
+        "userId": "124432518",
+        "phoneNumber": "6865745742",
+        "resetPassword": true
+      },
+      "mobileVerificationAlternateUser": {
+        "username": "otpUser10@yopmail.com",
+        "password": "Test@123",
+        "companyId": "124292694",
+        "userId": "124411916",
+        "phoneNumber": "6865745742",
+        "resetPassword": true
+      },
+      "mobileVerificationResendLimit": {
+        "username": "otpUser11@yopmail.com",
+        "password": "Test@123",
+        "companyId": "124292694",
+        "userId": "124432038",
+        "phoneNumber": "6865745743",
+        "resetPassword": true
+      },
+      "mobileVerificationVerificationLimit": {
+        "username": "otpuser12@yopmail.com",
+        "password": "Test@123",
+        "companyId": "124292694",
+        "userId": "124432568",
+        "phoneNumber": "6865745744",
+        "resetPassword": true
+      },
+      "otpLogin": {
+        "username": "otpUser6@yopmail.com",
+        "password": "Test@123",
+        "companyId": "124292694",
+        "userId": "124411904",
+        "phoneNumber": "6865745738",
+        "resetPassword": true
+      },
+      "mobileOnlyOtp": {
+        "username": "otpUser7@yopmail.com",
+        "password": "Test@123",
+        "companyId": "124292694",
+        "userId": "124411906",
+        "phoneNumber": "6865745739",
+        "resetPassword": true
+      },
+      "otpLoginResendLimitBreach": {
+        "username": "otpUser8@yopmail.com",
+        "password": "Test@123",
+        "companyId": "124292694",
+        "userId": "124411908",
+        "phoneNumber": "6865745740",
+        "resetPassword": true
+      },
+      "otpLoginVerificationLimitBreach": {
+        "username": "otpUser9@yopmail.com",
+        "password": "Test@123",
+        "companyId": "124292694",
+        "userId": "124411914",
+        "phoneNumber": "6865745741",
+        "resetPassword": true
+      },
+      "launcherMandatoryUser": {
+        "username": "kumar.akash@naukri.com",
+        "password": "P@ssw0rd",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherOptionalUser": {
+        "username": "optionalRolloutUser1@yopmail.com",
+        "password": "Test@123",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "passwordExpiredUser": {
+        "username": "kycautomation40@yopmail.com",
+        "password": "Test@1234",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "userLevelBlocked": {
+        "username": "otpUser5@yopmail.com",
+        "password": "Test@123",
+        "companyId": "",
+        "userId": "124411902",
+        "phoneNumber": "",
+        "resetPassword": true
+      },
+      "companyLevelBlocked": {
+        "username": "rlogin4@yopmail.com",
+        "password": "P@ssw0rd",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "incorrectPasswordUser": {
+        "username": "rlogin12@yopmail.com",
+        "password": "P@ssw0rd1111",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      }
+    },
+    "rloginPWA": {
+      "normalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "erUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "subUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerification": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationResendLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationVerificationLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLogin": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileOnlyOtp": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginResendLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginVerificationLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherMandatoryUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherOptionalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "passwordExpiredUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "userLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "companyLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      }
+    },
+    "rCommerce": {
+      "normalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "erUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "subUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerification": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationResendLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationVerificationLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLogin": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileOnlyOtp": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginResendLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginVerificationLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherMandatoryUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherOptionalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "passwordExpiredUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "userLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "companyLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      }
+    },
+    "atsLogin": {
+      "normalUser": {
+        "username": "sumant.choudhary@naukri.com",
+        "password": "Test@1234",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "erUser": {
+        "username": "sumant.choudhary@naukri.com",
+        "password": "Test@1234",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "subUser": {
+        "username": "sumant.choudhary@infoedge.com",
+        "password": "Test@123",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerification": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationResendLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationVerificationLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileOnlyOtp": {
+        "username": "otpUser1@yopmail.com",
+        "password": "Test@123",
+        "companyId": "124292694",
+        "userId": "124411892",
+        "phoneNumber": "6865745737",
+        "resetPassword": true
+      },
+      "otpLogin": {
+        "username": "otpUser2@yopmail.com",
+        "password": "Test@123",
+        "companyId": "124292694",
+        "userId": "124411894",
+        "phoneNumber": "",
+        "resetPassword": true
+      },
+      "otpLoginResendLimitBreach": {
+        "username": "otpUser3@yopmail.com",
+        "password": "Test@123",
+        "companyId": "",
+        "userId": "124411898",
+        "phoneNumber": "",
+        "resetPassword": true
+      },
+      "otpLoginVerificationLimitBreach": {
+        "username": "otpUser4@yopmail.com",
+        "password": "Test@123",
+        "companyId": "",
+        "userId": "124411900",
+        "phoneNumber": "",
+        "resetPassword": true
+      },
+      "launcherMandatoryUser": {
+        "username": "secureloginsubuser@yopmail.com",
+        "password": "P@ssw0rd",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherOptionalUser": {
+        "username": "optionalRolloutUser1@yopmail.com",
+        "password": "Test@123",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "passwordExpiredUser": {
+        "username": "kycautomation40@yopmail.com",
+        "password": "Test@1234",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "userLevelBlocked": {
+        "username": "otpUser5@yopmail.com",
+        "password": "Test@123",
+        "companyId": "",
+        "userId": "124411902",
+        "phoneNumber": "",
+        "resetPassword": true
+      },
+      "companyLevelBlocked": {
+        "username": "rlogin4@yopmail.com",
+        "password": "P@ssw0rd",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "incorrectPasswordUser": {
+        "username": "rlogin1@yopmail.com",
+        "password": "P@ssw0rd1111",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      }
+    }
+  },
+  "staging": {
+    "rlogin": {
+      "normalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "erUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "subUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerification": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationResendLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationVerificationLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLogin": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileOnlyOtp": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginResendLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginVerificationLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherMandatoryUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherOptionalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "passwordExpiredUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "userLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "companyLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      }
+    },
+    "rloginPWA": {
+      "normalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "erUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "subUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerification": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationResendLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationVerificationLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLogin": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileOnlyOtp": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginResendLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginVerificationLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherMandatoryUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherOptionalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "passwordExpiredUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "userLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "companyLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      }
+    },
+    "rCommerce": {
+      "normalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "erUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "subUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerification": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationResendLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationVerificationLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLogin": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileOnlyOtp": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginResendLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginVerificationLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherMandatoryUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherOptionalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "passwordExpiredUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "userLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "companyLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      }
+    },
+    "atsLogin": {
+      "normalUser": {
+        "username": "sumant.choudhary@naukri.com",
+        "password": "Test@1234",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "erUser": {
+        "username": "sumant.choudhary@naukri.com",
+        "password": "Test@123",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "subUser": {
+        "username": "sumant.choudhary@infoedge.com",
+        "password": "Test@123",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerification": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": true
+      },
+      "mobileVerificationResendLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationVerificationLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLogin": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileOnlyOtp": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginResendLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginVerificationLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherMandatoryUser": {
+        "username": "kumar.akash@naukri.com",
+        "password": "P@ssw0rd",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherOptionalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "passwordExpiredUser": {
+        "username": "kycautomation40@yopmail.com",
+        "password": "Test@1234",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "userLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "companyLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      }
+    }
+  },
+  "test": {
+    "rlogin": {
+      "normalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "erUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "subUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerification": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationResendLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationVerificationLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLogin": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileOnlyOtp": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginResendLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginVerificationLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherMandatoryUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherOptionalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "passwordExpiredUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "userLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "companyLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      }
+    },
+    "rloginPWA": {
+      "normalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "erUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "subUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerification": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationResendLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationVerificationLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLogin": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileOnlyOtp": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginResendLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginVerificationLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherMandatoryUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherOptionalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "passwordExpiredUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "userLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "companyLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      }
+    },
+    "rCommerce": {
+      "normalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "erUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "subUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerification": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationResendLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationVerificationLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLogin": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileOnlyOtp": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginResendLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginVerificationLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherMandatoryUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherOptionalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "passwordExpiredUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "userLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "companyLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      }
+    },
+    "atsLogin": {
+      "normalUser": {
+        "username": "sumant.choudhary@naukri.com",
+        "password": "Test@1234",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "erUser": {
+        "username": "sumant.choudhary@naukri.com",
+        "password": "Test@123",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "subUser": {
+        "username": "sumant.choudhary@infoedge.com",
+        "password": "Test@123",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerification": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": true
+      },
+      "mobileVerificationResendLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileVerificationVerificationLimit": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLogin": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "mobileOnlyOtp": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginResendLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "otpLoginVerificationLimitBreach": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherMandatoryUser": {
+        "username": "kumar.akash@naukri.com",
+        "password": "P@ssw0rd",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "launcherOptionalUser": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "passwordExpiredUser": {
+        "username": "kycautomation40@yopmail.com",
+        "password": "Test@1234",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "userLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      },
+      "companyLevelBlocked": {
+        "username": "",
+        "password": "",
+        "companyId": "",
+        "userId": "",
+        "phoneNumber": "",
+        "resetPassword": false
+      }
+    }
+  }
+}

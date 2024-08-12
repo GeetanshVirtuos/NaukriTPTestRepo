@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Jobposting Regression suite" thread-count="8" parallel="tests" verbose="4">
+<listeners>
+<listener
+  class-name="com.qa.naukri.listeners.ExtentReportListener"/>
+</listeners>
+
+    <test name ="Post ajob">
+      <classes>
+             <class name ="com.qa.naukri.tests.PostHotVacancyTest">
+
+             </class>
+      </classes>
+    </test>
+  <test name ="Preview Job">
+      <classes>
+	  <class name ="com.qa.naukri.tests.PreviewJobsTest"/>
+      </classes>
+    </test>
+    <test name ="Questionnaire">
+      <classes>
+	  <class name ="com.qa.naukri.tests.Questionnaire"/>
+      </classes>
+    </test>
+     <test name ="Post a classified job and Manage jobs and responses" preserve-order="true"> 
+      <classes>
+             <class name ="com.qa.naukri.tests.PostAClassifiedJobTest"/>
+                          <class name ="com.qa.naukri.tests.ManageJobsAndResponsesTest"/>
+      </classes>
+    </test>
+   
+    <test name ="Resdex_POC">
+      <classes>
+	  <class name ="com.qa.naukri.tests.Resdex_POC"/>
+      </classes>
+    </test>
+    <test name ="RM_POC">
+      <classes>
+	  <class name ="com.qa.naukri.tests.RM_POC"/>
+      </classes>
+    </test>
+    
+</suite>	

@@ -1,0 +1,1329 @@
+package com.qa.naukri.tests;
+
+import com.microsoft.playwright.Page;
+import com.qa.naukri.base.Base;
+import com.qa.naukri.pages.*;
+import com.qa.naukri.xray.Xray;
+import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Properties;
+
+import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
+
+
+public class Testsuite_TalentView extends Base{
+    GenericFunctionsLibrary generic = new GenericFunctionsLibrary();
+
+
+    TalentViewPage tpp;
+    Properties prop;
+    Page page;
+    String MNRLoginUrl;
+    String MNRLogoutUrl;
+    String username;
+    String password;
+    LoginPage login;
+    String expectedTalentViewButton, expectedTalentViewPopUpTitle, expectedTalentViewPopUpSubTitle, expectedTalentViewPopUpBooleanOption, expectedTalentViewPopUpClearAll, expectedTalentViewButtonOption1, expectedTalentViewButtonOption2, expectedTalentViewButtonPopUpSubmitButton;
+    String tpSkill1, tpSkill2, tpSkill2Wrong;
+    String booleanAND, booleanOR, booleanBracketStart, booleanBracketEnd, booleanOptionTitle, booleanNOT;
+    String expectedTalentViewHomePageTitle;
+    String expectedLocationFilter, expectedExperienceFilter, expectedIndustryFilter, expectedCTCFilter, expectedInstituteFilter;
+    String expectedLocation, expectedCTC, expectedIndustry, expectedInstitute, expectedExperience, expectedMoreFilter, expectedCompanyFilter;
+    String locations, location2;
+    String industry;
+    String institutes, companies, role;
+    String designationSearch, companySearch, departmentSearch;
+    String expectedDesignationFilter, expectedDepartmentFilter;
+    String departments;
+    String infoCardList;
+    String companyHomePageTitle;
+    String noticePeriodList, expWidgetList;
+    String expWidgetTitle, expectedCourseTitleWidget;
+    String expectedInstituteWidgetTitle, expectedDepartmentWidgetTitle,expectedCompanyWidgetTitle,expectedLocationWidgetTitle,  expectedDesignationWidgetTitle, expectedExperienceWidgetTitle;
+    String tppExperienceMinYear, tppExperienceMaxYear;
+    String tppAbsoluteMinCTC, tppAbsoluteMaxCTC;
+    String tppPercentileMin, tppPercentileMax, skillsList;
+    String locationViewDetailsURL, companyViewDetailsURL, designationViewDetailsURL, skillViewDetailsURL, experienceViewDetailsURL, talentMatrixViewDetailsURL, departmentViewDetailsURL, industryViewDetailsURL, courseViewDetailsURL, instituteViewDetailsURL;
+    String expectedDepartmentName;
+    ThreadLocal<Page> pageLocal = new ThreadLocal<>();
+
+
+    @BeforeClass
+    public void startClass(){
+
+    }
+    @BeforeMethod
+    public void startMethod() {
+        try {
+            prop = UrlProviderPage.loadPropertiesFile();
+            pageLocal.set(playwrightFactory.initBrowser(prop, null));
+            page = pageLocal.get();
+            page.setDefaultTimeout(Double.valueOf(prop.getProperty("setDefaultTimeOut")));
+
+            tpp = new TalentViewPage(generic, page);
+
+            login = new LoginPage(generic, page);
+
+            MNRLoginUrl = prop.getProperty("MNRLoginURL");
+            MNRLogoutUrl = prop.getProperty("MNRLogoutURL");
+            username = prop.getProperty("talentPulseUsername");
+            password = prop.getProperty("talentPulsePassword");
+
+            login.login(RloginWeb, username,password);
+            generic.navigateToURL(page, "https://recruit.naukri.com/pulse");
+            tpp.clickOnTalentViewButton();
+
+            expectedTalentViewPopUpTitle = prop.getProperty("expectedTalentViewPopUpTitle");
+            expectedTalentViewPopUpSubTitle = prop.getProperty("expectedTalentViewPopUpSubTitle");
+            expectedTalentViewPopUpBooleanOption = prop.getProperty("expectedTalentViewPopUpBooleanOption");
+            expectedTalentViewPopUpClearAll = prop.getProperty("expectedTalentViewPopUpClearAll");
+            expectedTalentViewButtonOption1 = prop.getProperty("expectedTalentViewButtonOption1");
+            expectedTalentViewButtonOption2 = prop.getProperty("expectedTalentViewButtonOption2");
+            expectedTalentViewButtonPopUpSubmitButton = prop.getProperty("expectedTalentViewButtonPopUpSubmitButton");
+
+            tpSkill1 = prop.getProperty("tpSkill1");
+            tpSkill2 = prop.getProperty("tpSkill2");
+            tpSkill2Wrong = prop.getProperty("tpSkill2Wrong");
+
+
+            booleanAND = prop.getProperty("booleanAND");
+            booleanOR = prop.getProperty("booleanOR");
+            booleanBracketStart = prop.getProperty("booleanBracketStart");
+            booleanBracketEnd = prop.getProperty("booleanBracketEnd");
+            booleanOptionTitle = prop.getProperty("booleanOptionTitle");
+            booleanNOT = prop.getProperty("booleanNOT");
+
+            expectedTalentViewHomePageTitle = prop.getProperty("expectedTalentViewHomePageTitle");
+            expectedLocationFilter = prop.getProperty("expectedLocationFilter");
+            expectedExperienceFilter = prop.getProperty("expectedExperienceFilter");
+            expectedIndustryFilter = prop.getProperty("expectedIndustryFilter");
+            expectedCTCFilter = prop.getProperty("expectedCTCFilter");
+            expectedInstituteFilter = prop.getProperty("expectedInstituteFilter");
+
+            expectedLocation = prop.getProperty("expectedLocation");
+            expectedCTC = prop.getProperty("expectedCTC");
+            expectedExperience = prop.getProperty("expectedExperience");
+            expectedIndustry = prop.getProperty("expectedIndustry");
+            expectedInstitute = prop.getProperty("expectedInstitute");
+            expectedMoreFilter= prop.getProperty("expectedMoreFilter");
+
+            locations = prop.getProperty("locations");
+            location2 = prop.getProperty("location2");
+
+            industry = prop.getProperty("industry");
+
+            institutes = prop.getProperty("institutes");
+            companies = prop.getProperty("companies");
+            expectedCompanyFilter = prop.getProperty("expectedCompanyFilter");
+            role = prop.getProperty("role");
+            departmentSearch = prop.getProperty("departmentSearch");
+            companySearch= prop.getProperty("companySearch");
+            designationSearch = prop.getProperty("designationSearch");
+
+            expectedDepartmentFilter  = prop.getProperty("expectedDepartmentFilter");
+            expectedDesignationFilter = prop.getProperty("expectedDesignationFilter");
+            departments = prop.getProperty("departments");
+
+            infoCardList = prop.getProperty("infoCardList");
+            companyHomePageTitle = prop.getProperty("companyHomePageTitle");
+
+            noticePeriodList = prop.getProperty("noticePeriodList");
+
+            expWidgetList = prop.getProperty("expWidgetList");
+            expWidgetTitle = prop.getProperty("expWidgetTitle");
+
+            expectedCourseTitleWidget = prop.getProperty("expectedCourseTitleWidget");
+            expectedInstituteWidgetTitle = prop.getProperty("expectedInstituteWidgetTitle");
+
+            expectedDepartmentWidgetTitle = prop.getProperty("expectedDepartmentWidgetTitle");
+            expectedExperienceWidgetTitle = prop.getProperty("expectedExperienceWidgetTitle");
+            expectedDesignationWidgetTitle = prop.getProperty("expectedDesignationWidgetTitle");
+            expectedExperienceWidgetTitle = prop.getProperty("expectedExperienceWidgetTitle");
+            expectedCompanyWidgetTitle = prop.getProperty("expectedCompanyWidgetTitle");
+
+            tppExperienceMinYear = prop.getProperty("tppExperienceMinYear");
+            tppExperienceMaxYear = prop.getProperty("tppExperienceMaxYear");
+
+            tppAbsoluteMinCTC = prop.getProperty("tppAbsoluteMinCTC");
+            tppAbsoluteMaxCTC = prop.getProperty("tppAbsoluteMaxCTC");
+
+            tppPercentileMin = prop.getProperty("tppPercentileMin");
+            tppPercentileMax = prop.getProperty("tppPercentileMax");
+
+            expectedLocationWidgetTitle = prop.getProperty("expectedLocationWidgetTitle");
+            skillsList = prop.getProperty("skillsList");
+
+            locationViewDetailsURL = prop.getProperty("locationViewDetailsURL");
+            companyViewDetailsURL = prop.getProperty("companyViewDetailsURL");
+            designationViewDetailsURL = prop.getProperty("designationViewDetailsURL");
+            skillViewDetailsURL = prop.getProperty("skillViewDetailsURL");
+            experienceViewDetailsURL = prop.getProperty("experienceViewDetailsURL");
+            talentMatrixViewDetailsURL = prop.getProperty("talentMatrixViewDetailsURL");
+            departmentViewDetailsURL = prop.getProperty("departmentViewDetailsURL");
+            industryViewDetailsURL = prop.getProperty("industryViewDetailsURL");
+            courseViewDetailsURL = prop.getProperty("courseViewDetailsURL");
+            instituteViewDetailsURL = prop.getProperty("instituteViewDetailsURL");
+
+            expectedDepartmentName = prop.getProperty("expectedDepartmentName");
+
+
+
+
+
+        }
+        catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @AfterMethod
+    public void stopDriver(){
+        login.logout();
+        page.close();
+    }
+
+    @Xray (test= "NITM-49765")
+    @Test (description = "Talent Pulse --> Talent View Default view Option Test")
+    public void Testsuite_TalentPulse_001TalentViewTest(){
+        try
+        {
+            String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
+            String actualTalentViewPopUpSubTitle = tpp.getTalentViewPopUpSubTitle();
+            String actualTalentViewPopUpBooleanOption = tpp.getTalentViewPopUpBooleanOption();
+            String actualTalentViewPopUpClearAll = tpp.getTalentViewPopUpClearAll();
+            String actualTalentViewButtonOption1 = tpp.getTalentViewButtonOption1();
+            String actualTalentViewButtonOption2 = tpp.getTalentViewButtonOption2();
+            String actualTalentViewButtonPopUpSubmitButton = tpp.getTalentViewButtonPopUpSubmitButton();
+
+            Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
+            Assert.assertEquals(actualTalentViewPopUpSubTitle, expectedTalentViewPopUpSubTitle, "Talent View Button PopUp Subtitle doesn't match");
+            Assert.assertEquals(actualTalentViewPopUpBooleanOption, expectedTalentViewPopUpBooleanOption, "Talent View Button PopUp Boolean Option not match");
+            Assert.assertEquals(actualTalentViewPopUpClearAll, expectedTalentViewPopUpClearAll, "Talent View Button PopUp Clear All button doesn't found");
+            Assert.assertEquals(actualTalentViewButtonOption1, expectedTalentViewButtonOption1, "Talent View Button PopUp Option 1 doesn't found");
+            Assert.assertEquals(actualTalentViewButtonOption2, expectedTalentViewButtonOption2, "Talent View Button PopUp Option 2 doesn't found");
+            Assert.assertEquals(actualTalentViewButtonPopUpSubmitButton, expectedTalentViewButtonPopUpSubmitButton, "Talent View Button PopUp Submit button not found");
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+
+    }
+    @Xray(test= "NITM-49766")
+    @Test(description = "It will test all the options are in the default state or not in the Talent View Pop Up window")
+    public void Testsuite_TalentPulse_002TalentViewDefaultButtonTest(){
+        try{
+            boolean booleanDefaultButtonCheck = tpp.TalentViewbooleanCheckOff();
+            Assert.assertTrue(booleanDefaultButtonCheck, "Boolean Button is not in the default state");
+            boolean defaultMandatoryCheck2 = tpp.TalentViewDefaultMandatoryCheck2();
+            Assert.assertTrue(defaultMandatoryCheck2, "Default Check button is not checked");
+            boolean defaultSubmitButton = tpp.talentViewSubmitButtonDisable();
+            Assert.assertTrue(defaultSubmitButton, "Submit Option is showing");
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test= "NITM-49767")
+    @Test(description = "Here It will add the Skills and check if they are visible or not")
+    public void Testsuite_TalentPulse_003TalentViewAddSkills(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+
+            boolean isVisibleSkillName1 = tpp.isVisibleSkillPopUp(tpSkill1);
+            Assert.assertTrue(isVisibleSkillName1, "Skill 1 name not visible");
+            boolean isVisibleSkillName2 = tpp.isVisibleSkillPopUp(tpSkill2);
+            Assert.assertTrue(isVisibleSkillName2, "Skill 2 name not visible");
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+
+    }
+
+    @Xray(test= "NITM-49768")
+    @Test (description = "It will check clear All button")
+    public void Testsuite_TalentPulse_004TalentViewClearAllButton(){
+        try
+        {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnClearAll();
+            boolean checkSkill1Available = tpp.isVisibleSkillPopUp(tpSkill1);
+            boolean checkSkill2Available = tpp.isVisibleSkillPopUp(tpSkill2);
+            Assert.assertFalse(checkSkill1Available, "Skill 1 is visible");
+            Assert.assertFalse(checkSkill2Available, "Skill 2 is visible");
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+
+
+    }
+
+    @Xray(test= "NITM-49769")
+    @Test (description = "Now testing with boolean button on")
+    public void Testsuite_TalentPulse_005TalentViewBooleanOn(){
+        try
+        {
+            tpp.clickOnBooleanButton();
+            boolean isKeySkillMandatoryOff = tpp.isKeySkillsMandataryVisible();
+            Assert.assertTrue(isKeySkillMandatoryOff, "KeySkills Mandatory button is clickable");
+            boolean checkSubmitButton = tpp.talentViewSubmitButtonDisable();
+            Assert.assertTrue(checkSubmitButton, "Submit button is showing");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test= "NITM-49770")
+    @Test (description = "It will check if boolean operators are visible or not")
+    public void Testsuite_TalentPulse_006TalentViewCheckBooleanOperators(){
+        try
+        {
+            tpp.clickOnBooleanButton();
+            tpp.talentViewWriteSkills(tpSkill1);
+            //This function type python in the search bar, now all the boolean options will appear
+            tpp.checkBooleanBeforeState();
+
+
+            boolean checkBooleanOptionsSearchAND = tpp.checkBooleanOperators(booleanAND);
+            boolean checkBooleanOptionsSearchOR = tpp.checkBooleanOperators(booleanOR);
+            boolean checkBooleanOptionsSearchStartBracket = tpp.checkBooleanOperators(booleanBracketStart);
+            boolean checkBooleanOptionsSearchEndBracket = tpp.checkBooleanOperators(booleanBracketEnd);
+            boolean checkBooleanTitleCheck = tpp.checkBooleanSearchOptionTitle();
+
+            Assert.assertTrue(checkBooleanTitleCheck, "Search title doesn't match");
+
+            Assert.assertTrue(checkBooleanOptionsSearchAND, "AND not visible");
+            Assert.assertTrue(checkBooleanOptionsSearchOR, "OR not visible");
+            Assert.assertTrue(checkBooleanOptionsSearchStartBracket, "Bracket Start not visible");
+            Assert.assertTrue(checkBooleanOptionsSearchEndBracket, "Bracket End not visible");
+        }
+
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+
+    }
+
+    @Xray(test= "NITM-49771")
+    @Test (description = "It will check after writing various skills OR option visible or not after turing on Boolean button")
+    public void Testsuite_TalentPulse_007TalentViewBooleanOptionsCheckingInSearchBar(){
+        try
+        {
+            tpp.clickOnBooleanButton();
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            boolean isORVisibleInSearchBar = tpp.checkBooleanOptionAvailble(booleanOR);
+            Assert.assertTrue(isORVisibleInSearchBar, "Or Option is not visible");
+            boolean submitButtonCheck = tpp.isSubmitButtonVisible();
+            Assert.assertTrue(submitButtonCheck, "Submit is disabled");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+
+    }
+
+    @Xray(test= "NITM-49772")
+    @Test(description = "It will write a skill that doesn't exist and check if it is showing error")
+    public void Testsuite_TalentPulse_008TalentViewNotFoundSkill(){
+        try
+        {
+            boolean result = tpp.checkNotFoundButton(tpSkill2Wrong);
+            Assert.assertTrue(result, "SKill found but it shouldn't be found");
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test= "NITM-49773")
+    @Test(description = "It will check AND Operators btw two skills")
+    public void Testsuite_TalentPulse_009TalentViewAddANDBooleanInSearch(){
+        try
+        {
+            tpp.clickOnBooleanButton();
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnBooleanOperators(booleanAND);
+            tpp.talentViewWriteSkills(tpSkill2);
+            boolean checkBooleanShowing = tpp.checkBooleanOperatorInSearch(booleanAND);
+            boolean checkSkill1 = tpp.isVisibleSkillPopUp(tpSkill1);
+            boolean checkSkill2 = tpp.isVisibleSkillPopUp(tpSkill2);
+            Assert.assertTrue(checkBooleanShowing, "Boolean Operator not visible");
+            Assert.assertTrue(checkSkill2, "Skill 2 not visible");
+            Assert.assertTrue(checkSkill1, "Skill 1 not visible");
+            boolean submitButton = tpp.isSubmitButtonVisible();
+            Assert.assertTrue(submitButton, "Submit button not showing");
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+
+    }
+
+    @Xray(test= "NITM-49774")
+    @Test(description = "It will check OR Operators btw two skills")
+    public void Testsuite_TalentPulse_010TalentViewAddORBooleanInSearch(){
+        try
+        {
+            tpp.clickOnBooleanButton();
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnBooleanOperators(booleanOR);
+            tpp.talentViewWriteSkills(tpSkill2);
+            boolean checkBooleanShowing = tpp.checkBooleanOperatorInSearch(booleanOR);
+            boolean checkSkill1 = tpp.isVisibleSkillPopUp(tpSkill1);
+            boolean checkSkill2 = tpp.isVisibleSkillPopUp(tpSkill2);
+            Assert.assertTrue(checkBooleanShowing, "Boolean Operator not visible");
+            Assert.assertTrue(checkSkill2, "Skill 2 not visible");
+            Assert.assertTrue(checkSkill1, "Skill 1 not visible");
+            boolean submitButton = tpp.isSubmitButtonVisible();
+            Assert.assertTrue(submitButton, "Submit button not showing");
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+
+    }
+    @Xray(test= "NITM-49775")
+    @Test(description = "It will check NOT Operators btw two skills")
+    public void Testsuite_TalentPulse_011TalentViewAddNOTBooleanInSearch(){
+        try
+        {
+            tpp.clickOnBooleanButton();
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnBooleanOperators(booleanNOT);
+            tpp.talentViewWriteSkills(tpSkill2);
+            boolean checkBooleanShowing = tpp.checkBooleanOperatorInSearch(booleanNOT);
+            boolean checkSkill1 = tpp.isVisibleSkillPopUp(tpSkill1);
+            boolean checkSkill2 = tpp.isVisibleSkillPopUp(tpSkill2);
+            Assert.assertTrue(checkBooleanShowing, "Boolean Operator not visible");
+            Assert.assertTrue(checkSkill2, "Skill 2 not visible");
+            Assert.assertTrue(checkSkill1, "Skill 1 not visible");
+            boolean submitButton = tpp.isSubmitButtonVisible();
+            Assert.assertTrue(submitButton, "Submit button not showing");
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+
+    }
+
+    @Xray(test= "NITM-49776")
+    @Test(description = "It will checked all the field like entire resume check and mandatory keySkills buttons")
+    public void Testsuite_TalentPulse_012TalentViewAddSkillsWithALLChecks() throws InterruptedException {
+        try
+        {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+
+            boolean isVisibleSkillName1 = tpp.isVisibleSkillPopUp(tpSkill1);
+            Assert.assertTrue(isVisibleSkillName1, "Skill 1 name not visible");
+            boolean isVisibleSkillName2 = tpp.isVisibleSkillPopUp(tpSkill2);
+            Assert.assertTrue(isVisibleSkillName2, "Skill 2 name not visible");
+
+            tpp.clickOnEntireResumeSearch();
+            boolean result = tpp.entireResumeCheckedVerify();
+            Assert.assertTrue(result, "Entire Resume is not checked");
+            boolean submitButton = tpp.isSubmitButtonVisible();
+            Assert.assertTrue(submitButton, "Submit button not showing");
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+
+    }
+
+    @Xray(test= "NITM-49777")
+    @Test(description = "It will checked all the field like entire resume check and mandatory keySkills buttons and will not input any skills")
+    public void Testsuite_TalentPulse_013TalentViewAllChecksButNoSKills(){
+        try
+        {
+            tpp.clickOnEntireResumeSearch();
+            boolean result = tpp.entireResumeCheckedVerify();
+            Assert.assertTrue(result, "Entire Resume is not checked");
+            boolean submitButton = tpp.talentViewSubmitButtonDisable();
+            Assert.assertTrue(submitButton, "Submit button is showing");
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+    @Xray(test= "NITM-49778")
+    @Test(description = "It will check skills are visible or not in the Talent View Home Page")
+    public void Testsuite_TalentPulse_014TalentViewHomePageTest(){
+        try
+        {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            boolean res = tpp.verifyKeySkillsInHomePage(skillsList);
+            Assert.assertTrue(res, "Skills doesn't match");
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test= "NITM-49780")
+    @Test(description = "It will check HomePage title of Talent View")
+    public void Testsuite_TalentPulse_015TalentViewHomePageTitleCheck(){
+        try
+        {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+    @Xray(test= "NITM-49781")
+    @Test(description = "It will check Filters of HomePage of Talent View")
+    public void Testsuite_TalentPulse_016TalentViewFilterCheck(){
+        try
+        {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualLocationFilter = tpp.talentViewHomePageFilterCheck(expectedLocationFilter);
+            String actualIndustryFilter = tpp.talentViewHomePageFilterCheck(expectedIndustryFilter);
+            String actualCTCFilter = tpp.talentViewHomePageFilterCheck(expectedCTCFilter);
+            String actualInstituteFilter = tpp.talentViewHomePageFilterCheck(expectedInstituteFilter);
+            String actualExperienceFilter = tpp.talentViewHomePageFilterCheck(expectedExperienceFilter);
+            String actualMoreFilter = tpp.checkMoreFilterButton();
+
+            Assert.assertEquals(actualLocationFilter, expectedLocation, "Location Filter is not showing");
+            Assert.assertEquals(actualCTCFilter, expectedCTC, "CTC Filter is not showing");
+            Assert.assertEquals(actualIndustryFilter, expectedIndustry, "Industry Filter is not showing");
+            Assert.assertEquals(actualInstituteFilter, expectedInstitute, "Institute Filter is not showing");
+            Assert.assertEquals(actualExperienceFilter, expectedExperience, "Experience Filter is not showing");
+            Assert.assertEquals(actualMoreFilter, expectedMoreFilter, "More Filter is not showing");
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+
+    }
+
+    @Xray(test= "NITM-19507")
+    @Test(description = "It will check Location Filter of Talent View")
+    public void Testsuite_TalentPulse_17TalentViewLocationFilterCheck() throws InterruptedException {
+        try
+        {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+            tpp.clickOnFilter(expectedLocationFilter);
+            tpp.searchLocation(locations);
+            tpp.clickOnFilterSubmitButton();
+            boolean res = tpp.checkLocationFilter(locations);
+            generic.waitForLoadstate(page);
+            Assert.assertTrue(res, "Location doesn't match");
+            List<List<String>> listOfLocationHome = tpp.getListOfLocation();
+            generic.waitForLoadstate(page);
+
+            List<List<String>> listOfLocationSubSection = tpp.getListOfSubSectionInfo("Location");
+            boolean res1 = tpp.checkListEqual(listOfLocationHome, listOfLocationSubSection);
+            Assert.assertTrue(res1);
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+
+
+
+    }
+
+
+    @Xray(test= "NITM-49788")
+    @Test(description = "It will check Institute Filter of Talent View")
+    public void Testsuite_TalentPulse_018TalentViewInstituteFilterCheck() {
+        try
+        {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+            tpp.clickOnFilter(expectedInstituteFilter);
+            tpp.searchForInstitutes(institutes);
+            tpp.clickOnFilterSubmitButton();
+
+
+            boolean res1 = tpp.checkInstituteFilter(institutes);
+            Assert.assertTrue(res1, "Institute does not match doesn't match");
+
+            List<String> homePageInstituteName = tpp.getListOfInstituteHomePage();
+            List<List<String>> subSectionInstituteName = tpp.getListOfSubSectionInfo(expectedInstitute);
+
+            boolean res2 = tpp.compareInstituteLists(homePageInstituteName, subSectionInstituteName);
+            Assert.assertTrue(res2,"SubSection List and HomePage Institute list are not equal");
+
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test = "NITM-19510")
+    @Test(description = "It will check Absolute CTC Filter of Talent View")
+    public void Testsuite_TalentPulse_019TalentViewAbsoluteCTCFilterCheck() {
+        try
+        {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+            tpp.clickOnFilter(expectedCTCFilter);
+            tpp.searchOnAbsoluteCTCFilter(tppAbsoluteMinCTC,tppAbsoluteMaxCTC);
+
+            tpp.clickOnRangeSubmitButton();
+            boolean res = tpp.checkNormalFlowOfPage();
+            Assert.assertTrue(res, "No issue in the homepage");
+
+
+            boolean result = tpp.checkInfoCardLength();
+            Assert.assertTrue(result, "InfoCard is not available");
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test = "NITM-20663")
+    @Test(description = "It will check Percentile CTC Filter of Talent View")
+    public void Testsuite_TalentPulse_020TalentViewPercentileCTCFilterCheck() {
+        try
+        {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+            tpp.clickOnFilter(expectedCTCFilter);
+            tpp.clickOnPercentileCTCButton();
+            tpp.searchOnPercentileCTCFilter(tppPercentileMin, tppPercentileMax);
+
+
+            tpp.clickOnRangeSubmitButton();
+            boolean res = tpp.checkNormalFlowOfPage();
+            Assert.assertTrue(res, "No issue in the homepage");
+
+
+            boolean result = tpp.checkInfoCardLength();
+            Assert.assertTrue(result, "InfoCard is not available");
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test= "NITM-19509")
+    @Test(description = "It will check Experience Filter of Talent View")
+    public void Testsuite_TalentPulse_021TalentViewExperienceFilterCheck() {
+        try
+        {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+            tpp.clickOnFilter(expectedExperienceFilter);
+            //search  button
+//            huhuhui;
+            tpp.searchOnExperienceFilter(tppExperienceMinYear,tppExperienceMaxYear);
+
+            tpp.clickOnRangeSubmitButton();
+
+            boolean res = tpp.checkNormalFlowOfPage();
+            Assert.assertTrue(res, "No issue in the homepage");
+
+
+            boolean result = tpp.checkInfoCardLength();
+            Assert.assertTrue(result, "InfoCard is not available");
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+
+
+    @Xray(test= "NITM-19512")
+    @Test(description = "It will check Company Filter of Talent View")
+    public void Testsuite_TalentPulse_022TalentViewCompanyFilterCheck() {
+        try
+        {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+            tpp.clickOnMoreFilterButton();
+
+            tpp.searchInTheListMoreFilter(companies, companySearch);
+            tpp.clickOnMoreFilterSubmitButton();
+
+            boolean result = tpp.checkCompanyFilter(companies);
+            Assert.assertTrue(result, "Applied Company are not showing in the home Page");
+
+            List<List<String>> homePageList = tpp.getCompaniesInfoHomePage();
+            List<List<String>> SubSectionList = tpp.getListOfSubSectionInfo(expectedCompanyFilter);
+            boolean res = tpp.checkListEqual(homePageList, SubSectionList);
+            Assert.assertTrue(res, "Value doesn't match");
+
+
+
+
+
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+    @Xray(test= "NITM-19511")
+    @Test(description = "It will check Designation Filter of Talent View")
+    public void Testsuite_TalentPulse_023TalentViewDesignationFilterCheck() {
+        try
+        {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+            tpp.clickOnMoreFilterButton();
+
+            tpp.searchInTheListMoreFilter(role, designationSearch);
+            tpp.clickOnMoreFilterSubmitButton();
+
+            //checkDesignationFilter
+            boolean result = tpp.checkDesignationFilter(role);
+            Assert.assertTrue(result, "Applied Roles are not showing in the home Page");
+
+            List<List<String>> homePageList = tpp.getDesignationInfoHomePage();
+            List<List<String>> SubSectionList = tpp.getListOfSubSectionInfo(expectedDesignationFilter);
+            boolean res = tpp.checkListEqual(homePageList, SubSectionList);
+            Assert.assertTrue(res, "Value doesn't match");
+
+
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test= "NITM-49789")
+    @Test(description = "It will check Department Filter of Talent View")
+    public void Testsuite_TalentPulse_024TalentViewDepartmentFilterCheck() {
+        try
+        {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+            tpp.clickOnMoreFilterButton();
+
+            tpp.searchInTheListMoreFilter(departments, departmentSearch);
+            tpp.clickOnMoreFilterSubmitButton();
+
+
+            boolean result = tpp.checkDepartmentFilter(departments);
+            Assert.assertTrue(result, "Applied Department are not showing in the home Page");
+
+
+
+            List<List<String>> homePageList = tpp.getDepartmentInfoHomePage();
+            List<List<String>> SubSectionList = tpp.getListOfSubSectionInfo(expectedDepartmentFilter);
+            boolean res = tpp.checkListEqual(homePageList, SubSectionList);
+            Assert.assertTrue(res, "Value doesn't match");
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+
+    @Xray(test= "NITM-49790")
+    @Test(description = "It will check InfoCard Section of Talent View")
+    public void Testsuite_TalentPulse_025TalentViewInfoCardCheck(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+            boolean checkInfoCardLength = tpp.checkInfoCardLength();
+            Assert.assertTrue(checkInfoCardLength, "Info Card Length doesn't match");
+
+            boolean checkInfoCardContent = tpp.checkInfoCardContent(infoCardList);
+            Assert.assertTrue(checkInfoCardContent, "InfoCard Content/Titles doesn't content match");
+
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test= "NITM-49791")
+    @Test(description = "It will check Location Widget Section of Talent View")
+    public void Testsuite_TalentPulse_026TalentViewLocationWidgetCheck(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+            //checkLengthOfDesignationWidget
+
+            String actualTitle = tpp.widgetTitleCheck("Location");
+            Assert.assertEquals(actualTitle,expectedLocationWidgetTitle, "Title doesn't match");
+
+
+            boolean res = tpp.checkCompanyLength();
+            Assert.assertTrue(res, "Length doesn't match");
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+
+
+    @Xray(test= "NITM-49792")
+    @Test(description = "It will check Company Widget Section of Talent View")
+    public void Testsuite_TalentPulse_027TalentViewCompanyWidgetCheck(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+            String actualTitle = tpp.widgetTitleCheck("Company");
+            Assert.assertEquals(actualTitle,expectedCompanyWidgetTitle, "Title doesn't match");
+
+            boolean res = tpp.checkLengthOfCompanyWidget();
+            Assert.assertTrue(res, "Length doesn't match");
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test= "NITM-49793")
+    @Test(description = "It will check Designation Widget Section of Talent View")
+    public void Testsuite_TalentPulse_028TalentViewDesignationWidgetCheck(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+            //checkLengthOfDesignationWidget
+
+            String actualTitle = tpp.widgetTitleCheck("Designation");
+            Assert.assertEquals(actualTitle,expectedDesignationWidgetTitle, "Title doesn't match");
+
+
+            boolean res = tpp.checkLengthOfDesignationWidget();
+            Assert.assertTrue(res, "Length doesn't match");
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+
+    @Xray(test= "NITM-49794")
+    @Test(description = "It will check Notice Period Widget Section of Talent View")
+    public void Testsuite_TalentPulse_029TalentViewNoticePeriodWidgetCheck(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+            //checkLengthOfDesignationWidget
+
+
+
+            boolean res = tpp.noticePeriodContentCheck(noticePeriodList);
+            Assert.assertTrue(res, "Content doesn't match");
+
+            boolean res2 = tpp.noticePeriodLengthCheck();
+            Assert.assertTrue(res2, "Length doesn't match");
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test= "NITM-49795")
+    @Test(description = "It will check Experience Widget Section of Talent View")
+    public void Testsuite_TalentPulse_030TalentViewExperienceWidgetCheck(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+            //checkLengthOfDesignationWidget
+
+            String actualTitle = tpp.widgetTitleCheck("Experience");
+            Assert.assertEquals(actualTitle,expectedExperienceWidgetTitle, "Title doesn't match");
+
+
+            boolean res = tpp.widgetContentCheck(expWidgetList);
+            Assert.assertTrue(res, "Content doesn't match");
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+
+
+    @Xray(test= "NITM-49796")
+    @Test(description = "It will check Department Widget Section of Talent View")
+    public void Testsuite_TalentPulse_031TalentViewDepartmentWidgetCheck(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+            String actualTitle = tpp.widgetTitleCheck("Department");
+            Assert.assertEquals(actualTitle,expectedDepartmentWidgetTitle, "Title doesn't match");
+
+            boolean res = tpp.departmentWidgetLengthCheck();
+            Assert.assertTrue(res, "Length doesn't match");
+
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test= "NITM-49797")
+    @Test(description = "It will check Industry Widget Section of Talent View")
+    public void Testsuite_TalentPulse_032TalentViewIndustryWidgetCheck(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+
+            String actualTitle = tpp.widgetTitleCheck("Industry");
+            String expectedTitle = expWidgetTitle;
+            Assert.assertEquals(actualTitle,expectedTitle, "Title doesn't match");
+            boolean res = tpp.industryWidgetLengthCheck();
+            Assert.assertTrue(res, "Length doesn't match");
+            //Arrays.asList(generic.locateByXpath(page, "//h2[text()='Industry Distribution']").innerText().split("\n")).get(0)
+
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test= "NITM-49798")
+    @Test(description = "It will check Course Widget Section of Talent View")
+    public void Testsuite_TalentPulse_033TalentViewCourseWidgetCheck(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+
+            String actualTitle = tpp.widgetTitleCheck("Course");
+            Assert.assertEquals(actualTitle,expectedCourseTitleWidget, "Title doesn't match");
+            generic.waitForLoadstate(page);
+            //crosscheck with sumant
+            boolean subtitleCheck = tpp.checkCourseSubtitleWidget(expWidgetList);
+            Assert.assertTrue(subtitleCheck, "SubTitle doesn't match");
+
+            boolean res = tpp.courseLengthCheck();
+            Assert.assertTrue(res, "Length doesn't match");
+
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test= "NITM-49799")
+    @Test(description = "It will check Institute Widget Section of Talent View")
+    public void Testsuite_TalentPulse_034TalentViewInstituteWidgetCheck(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+            String actualTitle = tpp.widgetTitleCheck("Institute");
+            Assert.assertEquals(actualTitle,expectedInstituteWidgetTitle, "Title doesn't match");
+
+            boolean res = tpp.instituteLengthCheck();
+            Assert.assertTrue(res, "Length doesn't match");
+
+
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test= "NITM-49800")
+    @Test(description = "It will check Home Section of Talent View after applying multiple filter i.e industry and location filter")
+    public void Testsuite_TalentPulse_035TalentViewMultipleFilterCheck1(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+            tpp.clickOnFilter(expectedLocationFilter);
+            tpp.searchLocation(locations);
+            tpp.clickOnFilterSubmitButton();
+
+            tpp.clickOnFilter(expectedIndustryFilter);
+            tpp.searchIndustry(industry);
+            tpp.clickOnFilterSubmitButton();
+
+            boolean res1 = tpp.checkIndustryFilter(industry);
+            Assert.assertTrue(res1, "Industry doesn't match in the homePage");
+
+
+            boolean res2 = tpp.checkLocationFilter(locations);
+            generic.waitForLoadstate(page);
+            Assert.assertTrue(res2, "Location doesn't match in the homePage");
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+    @Xray(test= "NITM-20379")
+    @Test(description = "It will check view details button of location widget")
+    public void Testsuite_TalentPulse_035TalentViewLocationViewDetailsButton(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            tpp.clickOnViewDetailsButton(expectedLocation);
+
+            generic.assertHasURL(page, locationViewDetailsURL);
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+    @Xray(test= "NITM-19484")
+    @Test(description = "It will check view details button of Company widget")
+    public void Testsuite_TalentPulse_035TalentViewCompanyViewDetailsButton(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            tpp.clickOnViewDetailsButtonNormal(expectedCompanyFilter);
+
+            generic.assertHasURL(page, companyViewDetailsURL);
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+    @Xray(test= "NITM-19469")
+    @Test(description = "It will check view details button of Designation widget")
+    public void Testsuite_TalentPulse_035TalentViewDesignationViewDetailsButton(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            tpp.clickOnViewDetailsButtonNormal(expectedDesignationFilter);
+
+            generic.assertHasURL(page, designationViewDetailsURL);
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+    @Xray(test= "NITM-19658")
+    @Test(description = "It will check view details button of Experience widget")
+    public void Testsuite_TalentPulse_035TalentViewExperienceViewDetailsButton(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            tpp.clickOnViewDetailsButtonNormal(expectedExperience);
+
+            generic.assertHasURL(page, experienceViewDetailsURL);
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test= "NITM-19477")
+    @Test(description = "It will check view details button of Department widget")
+    public void Testsuite_TalentPulse_035TalentViewDepartmentViewDetailsButton(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            tpp.clickOnViewDetailsButtonNormal(expectedDepartmentName);
+
+            generic.assertHasURL(page, departmentViewDetailsURL);
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test= "NITM-19461")
+    @Test(description = "It will check view details button of Industry widget")
+    public void Testsuite_TalentPulse_035TalentViewIndustryViewDetailsButton(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            tpp.clickOnViewDetailsButtonNormal(expectedIndustry);
+
+            generic.assertHasURL(page, industryViewDetailsURL);
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+    @Xray(test= "NITM-20058")
+    @Test(description = "It will check view details button of Institute widget")
+    public void Testsuite_TalentPulse_035TalentViewInstituteViewDetailsButton(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            tpp.clickOnViewDetailsButtonNormal(expectedInstitute);
+
+            generic.assertHasURL(page, instituteViewDetailsURL);
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+
+
+    @Xray(test= "NITM-49801")
+    @Test(description = "It will check Home Section of Talent View after applying multiple filter i.e location, industry and company filter")
+    public void Testsuite_TalentPulse_036TalentViewMultipleFilterCheck2(){
+        try{
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+            tpp.clickOnFilter(expectedLocationFilter);
+            tpp.searchLocation(locations);
+            tpp.clickOnFilterSubmitButton();
+
+            tpp.clickOnFilter(expectedIndustryFilter);
+            tpp.searchIndustry(industry);
+            tpp.clickOnFilterSubmitButton();
+
+            tpp.clickOnMoreFilterButton();
+            tpp.searchInTheListMoreFilter(companies, companySearch);
+            tpp.clickOnMoreFilterSubmitButton();
+
+            boolean result = tpp.checkCompanyFilter(companies);
+            Assert.assertTrue(result, "Applied Company are not showing in the home Page");
+
+            boolean res1 = tpp.checkIndustryFilter(industry);
+            Assert.assertTrue(res1, "Industry doesn't match in the homePage");
+
+            boolean res2 = tpp.checkLocationFilter(locations);
+            generic.waitForLoadstate(page);
+            Assert.assertTrue(res2, "Location doesn't match in the homePage");
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+
+
+
+
+    @Xray(test= "NITM-19508")
+    @Test(description = "It will check Industry Filter of Talent View")
+    public void Testsuite_TalentPulse_37TalentViewIndustryFilterCheck() {
+        try
+        {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+            generic.waitForLoadstate(page);
+
+            tpp.clickOnFilter(expectedIndustryFilter);
+
+            tpp.searchIndustry(industry);
+            tpp.clickOnFilterSubmitButton();
+            //It will check if the given filters are present or not.
+            boolean res = tpp.checkIndustryFilter(industry);
+
+            Assert.assertTrue(res, "Industry doesn't match");
+
+//            List<List<String>> listOfIndustries = tpp.getIndustriesInfoHomePage();
+//            List<List<String>> listFfIndustriesSubSection = tpp.getListOfSubSectionInfo("Industry");
+//            boolean areTheyEqual = tpp.checkListEqual(listOfIndustries,listFfIndustriesSubSection);
+//            Assert.assertTrue(areTheyEqual, "SubSection List and HomePage Industry list are not equal");
+            List<List<String>> listOfIndustries = tpp.getIndustriesInfoHomePage();
+            List<List<String>> listFfIndustriesSubSection = tpp.getListOfIndustrySubSectionInfo("Industry");
+            boolean areTheyEqual = tpp.checkListEqualOfIndustry(listOfIndustries,listFfIndustriesSubSection);
+            Assert.assertTrue(areTheyEqual, "SubSection List and HomePage Industry list are not equal");
+
+
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+
+
+
+
+
+
+}
+
+

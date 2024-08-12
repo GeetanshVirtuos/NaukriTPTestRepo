@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>groupId</groupId>
+    <artifactId>NaukriMNRPW</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+    </properties>
+
+
+    <repositories>
+        <repository>
+            <id>infoEdgeRepository</id>
+            <name>InfoEdge Internal Repository</name>
+            <url>http://mavenrepo.infoedge.com:8081/artifactory</url>
+        </repository>
+    </repositories>
+    <dependencies>
+        <dependency>
+            <groupId>javax</groupId>
+            <artifactId>javaee-web-api</artifactId>
+            <version>7.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/com.microsoft.playwright/playwright -->
+        <dependency>
+            <groupId>com.microsoft.playwright</groupId>
+            <artifactId>playwright</artifactId>
+            <version>1.36.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>7.5.1</version>
+            <scope>compile</scope>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/org.apache.poi/poi -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi</artifactId>
+            <version>3.8-beta5</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/org.apache.poi/poi-ooxml -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>3.8-beta5</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/org.apache.poi/poi-excelant -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-excelant</artifactId>
+            <version>3.8-beta5</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/org.apache.poi/poi-scratchpad -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-scratchpad</artifactId>
+            <version>3.2-FINAL</version>
+        </dependency>
+        <dependency>
+            <groupId>libs-release.PlayWright</groupId>
+            <artifactId>CorePW</artifactId>
+            <version>2.9</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/commons-io/commons-io -->
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>2.6</version>
+        </dependency>
+        <dependency>
+            <groupId>com.googlecode.json-simple</groupId>
+            <artifactId>json-simple</artifactId>
+            <version>1.1.1</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/com.aventstack/extentreports -->
+        <dependency>
+            <groupId>com.aventstack</groupId>
+            <artifactId>extentreports</artifactId>
+            <version>5.0.9</version>
+        </dependency>
+        <dependency>
+            <groupId>org.json</groupId>
+            <artifactId>json</artifactId>
+            <version>20140107</version>
+        </dependency>
+                <dependency>
+                    <groupId>com.naukri</groupId>
+                    <artifactId>NaukriReadOTP</artifactId>
+                    <version>1.2</version>
+                </dependency>
+        <dependency>
+            <groupId>com.sun.jersey</groupId>
+            <artifactId>jersey-client</artifactId>
+            <version>1.19.4</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jersey.core</groupId>
+            <artifactId>jersey-client</artifactId>
+            <version>2.34</version>
+        </dependency>
+
+        <dependency>
+            <groupId>jakarta.xml.bind</groupId>
+            <artifactId>jakarta.xml.bind-api</artifactId>
+            <version>2.3.3</version>
+        </dependency>
+
+        <!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-core -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+            <version>2.17.1</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.9.8</version>
+        </dependency>
+
+        <!-- https://mvnrepository.com/artifact/io.rest-assured/rest-assured -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+            <version>5.4.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.32</version>
+            <scope>provided</scope>
+        </dependency>
+
+    </dependencies>
+    <build>
+        <sourceDirectory>src/test/java</sourceDirectory>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>2.3</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.10.1</version>
+                <configuration>
+                    <source>11</source>
+                    <target>11</target>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>1.1.1</version>
+                <executions>
+                    <execution>
+                        <id>generate-resources-2</id>
+                        <phase>generate-test-resources</phase>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
+                        <configuration>
+                            <mainClass>com.qa.naukri.factory.WriteTestNGXML</mainClass>
+                            <classpathScope>test</classpathScope>
+                            <arguments>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${projectname}</argument>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${planname}</argument>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${environment}</argument>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${urlstr}</argument>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${executiontype}</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>2.22.0</version>
+                <configuration>
+                    <testFailureIgnore>true</testFailureIgnore>
+                    <suiteXmlFiles>
+                        <suiteXmlFile>testng.xml</suiteXmlFile>
+                    </suiteXmlFiles>
+                    <argLine>
+                        --illegal-access=permit
+                    </argLine>
+                    <forkMode>never</forkMode>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <version>2.22.0</version>
+                <configuration>
+                    <argLine>
+                        --illegal-access=permit
+                    </argLine>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>1.7</version>
+                <executions>
+                    <execution>
+                        <id>process-resources</id>
+                        <phase>process-resources</phase>
+                        <configuration>
+                            <target>
+                                <echo message="Clean Task Execution" />
+                                <!-- Clean scrap task -->
+                                <mkdir dir="./finalReport" />
+                                <delete includeemptydirs="true">
+                                    <fileset dir="finalReport" includes="**/*" />
+                                </delete>
+                                <mkdir dir="./finalReport/screenshots" />
+                                <!--suppress UnresolvedMavenProperty -->
+                                <mkdir dir="./finalReport/${logs.dir}" />
+                                <!-- Configset Task -->
+                                <touch file="Config.properties" />
+                                <!--suppress UnresolvedMavenProperty -->
+                                <copy overwrite="true"
+                                      file="Config_${environment}.properties"
+                                      tofile="Config.properties" />
+                            </target>
+                        </configuration>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>1.7</version>
+                <executions>
+                    <execution>
+                        <phase>test</phase>
+                        <configuration>
+                            <target>
+                                Take Backup for the present Project executed
+                                <!--suppress UnresolvedMavenProperty -->
+                                <mkdir
+                                        dir="../${artifactId}_Old_Reports/Execution_${timestamp}/finalReport" />
+                                <!--suppress UnresolvedMavenProperty -->
+                                <mkdir
+                                        dir="../${artifactId}_Old_Reports/Execution_${timestamp}/TestDataSheets" />
+                                <!--suppress UnresolvedMavenProperty -->
+                                <copy
+                                        todir="../${artifactId}_Old_Reports/Execution_${timestamp}/finalReport">
+                                    <fileset dir="finalReport" includes="**" />
+                                </copy>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <delete dir="${classes.dir}" />
+                            </target>
+                        </configuration>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>1.1.1</version>
+                <executions>
+                    <execution>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
+                        <configuration>
+                            <mainClass>com.qa.naukri.factory.ModifyTestNGResultsXML</mainClass>
+                            <classpathScope>test</classpathScope>
+                            <arguments>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${projectname}</argument>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${planname}</argument>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${environment}</argument>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${urlstr}</argument>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${executiontype}</argument>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${drivertype}</argument>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${DockerPrefix}</argument>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${gitBranch}</argument>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${gitRepo}</argument>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${hostfile}</argument>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${jenkinsJob}</argument>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <argument>${toRetry}</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
