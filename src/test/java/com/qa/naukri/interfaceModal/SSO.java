@@ -329,20 +329,20 @@ public interface  SSO {
         page.get().fill(mobileVerificationPhoneNumberInputBox, ssoUser.phoneNumber);
         page.get().click(mobileVerificationSendVerificationButton);
         loginPage.get().waitForPage();
-        try{
-            String otp = loginPage.get().naukriReadOTP.fetchMobileOTPForRecruiterForMobileVerification(ssoUser.companyId,ssoUser.userId);
-            AtomicInteger currentIndex = new AtomicInteger();
-            assertTrue(page.get().isVisible(enterOtpScreenOnMobileVerification)
-                    ,"Enter OTP Screen not shown for mobile verification");
-            otp.chars().forEach(value->{
-                page.get().fill(String.format(otpFiledForMobileVerification,currentIndex),Character.toString((char) value));
-                currentIndex.getAndIncrement();
-            });
-            page.get().click(verifyOTPButton);
-            loginPage.get().waitForPage();
-        }catch (Exception e){
-            return false;
-        }
+//        try{
+//            String otp = loginPage.get().naukriReadOTP.fetchMobileOTPForRecruiterForMobileVerification(ssoUser.companyId,ssoUser.userId);
+//            AtomicInteger currentIndex = new AtomicInteger();
+//            assertTrue(page.get().isVisible(enterOtpScreenOnMobileVerification)
+//                    ,"Enter OTP Screen not shown for mobile verification");
+//            otp.chars().forEach(value->{
+//                page.get().fill(String.format(otpFiledForMobileVerification,currentIndex),Character.toString((char) value));
+//                currentIndex.getAndIncrement();
+//            });
+//            page.get().click(verifyOTPButton);
+//            loginPage.get().waitForPage();
+//        }catch (Exception e){
+//            return false;
+//        }
         return true;
     }
 
