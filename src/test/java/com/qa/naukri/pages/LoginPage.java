@@ -1,30 +1,16 @@
 package com.qa.naukri.pages;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qa.naukri.Errors.AssertErrorMessages;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.Cookie;
 import com.microsoft.playwright.options.LoadState;
-import com.qa.naukri.Errors.UIErrors;
-import com.qa.naukri.modals.LoginUser;
-import io.restassured.RestAssured;
-import io.restassured.response.Response;
 import lombok.Getter;
 import lombok.Setter;
-import org.json.JSONObject;
-import org.json.simple.parser.JSONParser;
-import org.json.simple.parser.ParseException;
 import org.testng.Assert;
 import javax.ws.rs.NotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-
-import static org.testng.Assert.assertFalse;
-import static org.testng.Assert.assertTrue;
 
 @SuppressWarnings("unused")
 @Getter
