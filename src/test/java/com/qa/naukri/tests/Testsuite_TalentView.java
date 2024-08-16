@@ -54,10 +54,6 @@ public class Testsuite_TalentView extends Base{
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
 
 
-    @BeforeClass
-    public void startClass(){
-
-    }
     @BeforeMethod
     public void startMethod() {
         try {
@@ -211,6 +207,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
+            System.out.println("Exception occurred");
             e.printStackTrace();
             Assert.assertTrue(false, e.getMessage());
         }
@@ -1102,7 +1099,7 @@ public class Testsuite_TalentView extends Base{
     }
     @Xray(test= "NITM-20379")
     @Test(description = "It will check view details button of location widget")
-    public void Testsuite_TalentPulse_035TalentViewLocationViewDetailsButton(){
+    public void Testsuite_TalentPulse_036TalentViewLocationViewDetailsButton(){
         try{
 
             tpp.talentViewWriteSkills(tpSkill1);
@@ -1121,7 +1118,7 @@ public class Testsuite_TalentView extends Base{
     }
     @Xray(test= "NITM-19484")
     @Test(description = "It will check view details button of Company widget")
-    public void Testsuite_TalentPulse_035TalentViewCompanyViewDetailsButton(){
+    public void Testsuite_TalentPulse_037TalentViewCompanyViewDetailsButton(){
         try{
 
             tpp.talentViewWriteSkills(tpSkill1);
@@ -1140,7 +1137,7 @@ public class Testsuite_TalentView extends Base{
     }
     @Xray(test= "NITM-19469")
     @Test(description = "It will check view details button of Designation widget")
-    public void Testsuite_TalentPulse_035TalentViewDesignationViewDetailsButton(){
+    public void Testsuite_TalentPulse_038TalentViewDesignationViewDetailsButton(){
         try{
 
             tpp.talentViewWriteSkills(tpSkill1);
@@ -1159,7 +1156,7 @@ public class Testsuite_TalentView extends Base{
     }
     @Xray(test= "NITM-19658")
     @Test(description = "It will check view details button of Experience widget")
-    public void Testsuite_TalentPulse_035TalentViewExperienceViewDetailsButton(){
+    public void Testsuite_TalentPulse_039TalentViewExperienceViewDetailsButton(){
         try{
 
             tpp.talentViewWriteSkills(tpSkill1);
@@ -1179,7 +1176,7 @@ public class Testsuite_TalentView extends Base{
 
     @Xray(test= "NITM-19477")
     @Test(description = "It will check view details button of Department widget")
-    public void Testsuite_TalentPulse_035TalentViewDepartmentViewDetailsButton(){
+    public void Testsuite_TalentPulse_040TalentViewDepartmentViewDetailsButton(){
         try{
 
             tpp.talentViewWriteSkills(tpSkill1);
@@ -1199,7 +1196,7 @@ public class Testsuite_TalentView extends Base{
 
     @Xray(test= "NITM-19461")
     @Test(description = "It will check view details button of Industry widget")
-    public void Testsuite_TalentPulse_035TalentViewIndustryViewDetailsButton(){
+    public void Testsuite_TalentPulse_041TalentViewIndustryViewDetailsButton(){
         try{
 
             tpp.talentViewWriteSkills(tpSkill1);
@@ -1218,7 +1215,7 @@ public class Testsuite_TalentView extends Base{
     }
     @Xray(test= "NITM-20058")
     @Test(description = "It will check view details button of Institute widget")
-    public void Testsuite_TalentPulse_035TalentViewInstituteViewDetailsButton(){
+    public void Testsuite_TalentPulse_042TalentViewInstituteViewDetailsButton(){
         try{
 
             tpp.talentViewWriteSkills(tpSkill1);
@@ -1240,7 +1237,7 @@ public class Testsuite_TalentView extends Base{
 
     @Xray(test= "NITM-49801")
     @Test(description = "It will check Home Section of Talent View after applying multiple filter i.e location, industry and company filter")
-    public void Testsuite_TalentPulse_036TalentViewMultipleFilterCheck2(){
+    public void Testsuite_TalentPulse_043TalentViewMultipleFilterCheck2(){
         try{
 
             tpp.talentViewWriteSkills(tpSkill1);
@@ -1284,7 +1281,7 @@ public class Testsuite_TalentView extends Base{
 
     @Xray(test= "NITM-19508")
     @Test(description = "It will check Industry Filter of Talent View")
-    public void Testsuite_TalentPulse_37TalentViewIndustryFilterCheck() {
+    public void Testsuite_TalentPulse_44TalentViewIndustryFilterCheck() {
         try
         {
             tpp.talentViewWriteSkills(tpSkill1);
@@ -1301,14 +1298,16 @@ public class Testsuite_TalentView extends Base{
 
             Assert.assertTrue(res, "Industry doesn't match");
 
-//            List<List<String>> listOfIndustries = tpp.getIndustriesInfoHomePage();
-//            List<List<String>> listFfIndustriesSubSection = tpp.getListOfSubSectionInfo("Industry");
-//            boolean areTheyEqual = tpp.checkListEqual(listOfIndustries,listFfIndustriesSubSection);
-//            Assert.assertTrue(areTheyEqual, "SubSection List and HomePage Industry list are not equal");
             List<List<String>> listOfIndustries = tpp.getIndustriesInfoHomePage();
-            List<List<String>> listFfIndustriesSubSection = tpp.getListOfIndustrySubSectionInfo("Industry");
-            boolean areTheyEqual = tpp.checkListEqualOfIndustry(listOfIndustries,listFfIndustriesSubSection);
+            List<List<String>> listFfIndustriesSubSection = tpp.getListOfSubSectionInfo("Industry");
+            boolean areTheyEqual = tpp.checkListEqual(listOfIndustries,listFfIndustriesSubSection);
             Assert.assertTrue(areTheyEqual, "SubSection List and HomePage Industry list are not equal");
+
+
+//            List<List<String>> listOfIndustries = tpp.getIndustriesInfoHomePage();
+//            List<List<String>> listFfIndustriesSubSection = tpp.getListOfIndustrySubSectionInfo("Industry");
+//            boolean areTheyEqual = tpp.checkListEqualOfIndustry(listOfIndustries,listFfIndustriesSubSection);
+//            Assert.assertTrue(areTheyEqual, "SubSection List and HomePage Industry list are not equal");
 
 
         }catch (Exception e)

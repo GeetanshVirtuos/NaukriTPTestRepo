@@ -461,6 +461,7 @@ public class TalentViewPage {
             boolean percentageTrue = homePageCandidate.get(2).equals(subSectionCandidate.get(2));
             boolean medianTrue = homePageCandidate.get(3).equals(subSectionCandidate.get(3));
 
+
             for (int i = 0; i < homePageCandidate.get(1).size(); i++) {
 
                 String number = subSectionCandidate.get(1).get(i).replaceAll(",", "");

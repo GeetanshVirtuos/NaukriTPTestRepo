@@ -174,7 +174,7 @@
                                 <!--suppress UnresolvedMavenProperty -->
                                 <argument>${projectname}</argument>
                                 <!--suppress UnresolvedMavenProperty -->
-                                <argument>${planname}</argument>
+                                f<argument>${planname}</argument>
                                 <!--suppress UnresolvedMavenProperty -->
                                 <argument>${environment}</argument>
                                 <!--suppress UnresolvedMavenProperty -->
