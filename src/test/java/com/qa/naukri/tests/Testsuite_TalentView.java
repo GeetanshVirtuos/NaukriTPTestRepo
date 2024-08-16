@@ -2,6 +2,7 @@ package com.qa.naukri.tests;
 
 import com.microsoft.playwright.Page;
 import com.qa.naukri.base.Base;
+import com.qa.naukri.factory.PlaywrightFactory;
 import com.qa.naukri.pages.*;
 import com.qa.naukri.xray.Xray;
 import org.testng.Assert;
@@ -181,7 +182,8 @@ public class Testsuite_TalentView extends Base{
     @AfterMethod
     public void stopDriver(){
         login.logout();
-        page.close();
+        PlaywrightFactory.getPage().close();
+        PlaywrightFactory.getBrowser().close();
     }
 
     @Xray (test= "NITM-49765")
