@@ -497,11 +497,12 @@ public class TalentViewPage {
 
     public void searchIndustry(String industry){
         String[] industries = industry.split(" ");
-
+        page.waitForCondition(()-> page.isVisible(talentViewIndustrySearch));
         generic.click(page, talentViewIndustrySearch);
         for(String indus : industries) {
 
             generic.fill(page, talentViewIndustrySearch, indus);
+            page.waitForCondition(()-> page.isVisible(String.format(talentViewLocationSelect, indus)));
             generic.click(page, String.format(talentViewLocationSelect, indus));
         }
     }

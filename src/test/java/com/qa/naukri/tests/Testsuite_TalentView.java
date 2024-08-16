@@ -811,6 +811,8 @@ public class Testsuite_TalentView extends Base{
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
 
+
+
             boolean checkInfoCardLength = tpp.checkInfoCardLength();
             Assert.assertTrue(checkInfoCardLength, "Info Card Length doesn't match");
 
