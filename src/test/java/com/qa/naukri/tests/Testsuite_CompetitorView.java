@@ -3,6 +3,7 @@ package com.qa.naukri.tests;
 import com.qa.naukri.base.Base;
 import com.microsoft.playwright.Page;
 import com.qa.naukri.base.Base;
+import com.qa.naukri.factory.PlaywrightFactory;
 import com.qa.naukri.pages.*;
 import com.qa.naukri.xray.Xray;
 import org.testng.Assert;
@@ -35,6 +36,10 @@ public class Testsuite_CompetitorView extends Base {
     String expectedTitleCVPopUP, expectedSubtitleCVPopUp;
     String competitorListCV, departmentCV, cvWrongCompany;
 
+    String infoCardContent;
+    String cvTalentFlowURL, cvCourseDistributionURL;
+    String listOfContent;
+
 
 
 
@@ -58,12 +63,20 @@ public class Testsuite_CompetitorView extends Base {
             login.login(RloginWeb, username,password);
             generic.navigateToURL(page, "https://recruit.naukri.com/pulse");
             tpp.clickOnCompetitorViewButton();
+
+
             expectedTitleCVPopUP = prop.getProperty("expectedTitleCVPopUP");
             expectedSubtitleCVPopUp = prop.getProperty("expectedSubtitleCVPopUp");
             competitorListCV = prop.getProperty("competitorListCV");
             departmentCV= prop.getProperty("departmentCV");
 
             cvWrongCompany = prop.getProperty("cvWrongCompany");
+
+            infoCardContent = prop.getProperty("infoCardContent");
+            cvTalentFlowURL = prop.getProperty("cvTalentFlowURL");
+            cvCourseDistributionURL = prop.getProperty("cvCourseDistributionURL");
+
+            listOfContent = prop.getProperty("listOfContent");
 
 
 
@@ -76,10 +89,11 @@ public class Testsuite_CompetitorView extends Base {
     @AfterMethod
     public void stopDriver(){
         login.logout();
-        page.close();
+        PlaywrightFactory.getPage().close();
+        PlaywrightFactory.getBrowser().close();
     }
 
-    @Xray
+    @Xray(test = "NITM-19727")
     @Test(description = "It will test the default view Competitor View")
     public void Testsuite_TalentPulse_CompetitorViewPopUpWindowTest(){
         try{
@@ -96,8 +110,8 @@ public class Testsuite_CompetitorView extends Base {
 
     }
 
-    @Xray
-    @Test(description = "It will add the department and the companies if not present in the Choose Competitors list")
+    @Xray(test = "NITM-19729")
+    @Test(description = "It will add the department and the companies if not present in the Choose in theCompetitors list")
     public void Testsuite_TalentPulse_CompetitorViewAddCompetitorsTest(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
@@ -116,9 +130,10 @@ public class Testsuite_CompetitorView extends Base {
     }
 
 
-    @Xray
-    @Test(description = "It will check and type the wrong skill if it is showing not found or not")
-    public void Testsuite_TalentPulse_CompetitorViewWrongSkillTest(){
+
+    @Xray(test = "NITM-49869")
+    @Test(description = "It will check and type the wrong company if it is showing not found or not")
+    public void Testsuite_TalentPulse_CompetitorViewWrongCompanyTest(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             boolean res = tpp.checkWrongSkill(cvWrongCompany);
@@ -130,7 +145,151 @@ public class Testsuite_CompetitorView extends Base {
         }
 
     }
+    @Xray(test = "NITM-19730")
+    @Test(description = "It will check modify button of Competitor View")
+    public void Testsuite_TalentPulse_CompetitorViewModifyButtonFunctionality(){
+        try{
+            tpp.selectIndustryInPopUp(departmentCV);
+            tpp.addCompetitorsInTheList(competitorListCV);
+            boolean res1 = tpp.checkCompetitorsInTheList(competitorListCV);
+            Assert.assertTrue(res1, "Competitor are not visible");
 
+            tpp.clickOnSubmitButtonPopUp();
+
+            boolean res = tpp.checkModifyButton();
+
+            Assert.assertTrue(res, "Modify button is not working properly");
+
+        }catch (Exception e) {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test = "NITM-49870")
+    @Test(description = "It will check InfoCard of CV")
+    public void Testsuite_TalentPulse_CompetitorViewInfoCardCheck(){
+        try{
+            tpp.selectIndustryInPopUp(departmentCV);
+            tpp.addCompetitorsInTheList(competitorListCV);
+            tpp.clickOnSubmitButtonPopUp();
+
+            boolean res1 = tpp.infoCardLengthCheck();
+            Assert.assertTrue(res1, "Info Card Length doesn't match");
+
+            boolean res2 = tpp.infoCardContentCheck(infoCardContent);
+            Assert.assertTrue(res2, "Content doesn't match");
+
+
+
+        }catch (Exception e) {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+    @Xray(test = "NITM-20044")
+    @Test(description = "It will check Talent Flow Widget View Details test")
+    public void Testsuite_TalentPulse_CompetitorViewTalentFlowViewDetailsTest(){
+        try{
+            tpp.selectIndustryInPopUp(departmentCV);
+            tpp.addCompetitorsInTheList(competitorListCV);
+            tpp.clickOnSubmitButtonPopUp();
+
+            tpp.clickOnViewDetailButtonTF();
+
+            generic.assertHasURL(page, cvTalentFlowURL);
+
+        }catch (Exception e) {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test = "NITM-20033")
+    @Test(description = "It will check Course Distribution View Details button")
+    public void Testsuite_TalentPulse_CompetitorViewCourseDistributionViewDetailsButton(){
+        try{
+            tpp.selectIndustryInPopUp(departmentCV);
+            tpp.addCompetitorsInTheList(competitorListCV);
+            tpp.clickOnSubmitButtonPopUp();
+
+            tpp.clickOnViewDetailButtonCD();
+            generic.assertHasURL(page, cvCourseDistributionURL);
+        }catch (Exception e) {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test = "NITM-49871")
+    @Test(description = "It will check Talent Flow Widget")
+    public void Testsuite_TalentPulse_CompetitorViewTalentFlowWidget(){
+        try{
+            tpp.selectIndustryInPopUp(departmentCV);
+            tpp.addCompetitorsInTheList(competitorListCV);
+            tpp.clickOnSubmitButtonPopUp();
+
+            boolean res = tpp.talentFlowContentCheck();
+            Assert.assertTrue(res, "Contents doesn't matched of Talent Flow");
+
+            boolean res2 = tpp.checkContentOfCTC(listOfContent);
+            Assert.assertTrue(res2, "Subtitles doesn't matched of Talent Flow");
+
+
+        }catch (Exception e) {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test = "NITM-49872")
+    @Test(description = "It will check Course distribution Widget")
+    public void Testsuite_TalentPulse_CompetitorViewCourseDistributionWidget(){
+        try{
+            tpp.selectIndustryInPopUp(departmentCV);
+            tpp.addCompetitorsInTheList(competitorListCV);
+            tpp.clickOnSubmitButtonPopUp();
+
+            boolean res = tpp.checkCourseDistributionLength();
+            Assert.assertTrue(res, "Length doesn't match");
+
+        }catch (Exception e) {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test = "NITM-20680")
+    @Test(description = "It will check left pane button of Talent FLow")
+    public void Testsuite_TalentPulse_CompetitorViewLeftPaneButtonTF(){
+        try{
+            tpp.selectIndustryInPopUp(departmentCV);
+            tpp.addCompetitorsInTheList(competitorListCV);
+            tpp.clickOnSubmitButtonPopUp();
+
+            tpp.clickOnLeftPaneOption("1");
+            generic.assertHasURL(page, cvTalentFlowURL);
+        }catch (Exception e) {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
+
+    @Xray(test = "NITM-20681")
+    @Test(description = "It will check left pane button of farea")
+    public void Testsuite_TalentPulse_CompetitorViewLeftPaneButtonFarea(){
+        try{
+            tpp.selectIndustryInPopUp(departmentCV);
+            tpp.addCompetitorsInTheList(competitorListCV);
+            tpp.clickOnSubmitButtonPopUp();
+
+            tpp.clickOnLeftPaneOption("2");
+            generic.assertHasURL(page, cvCourseDistributionURL);
+        }catch (Exception e) {
+            e.printStackTrace();
+            Assert.assertTrue(false, e.getMessage());
+        }
+    }
 
 
 

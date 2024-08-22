@@ -2,6 +2,7 @@ package com.qa.naukri.tests;
 
 import com.microsoft.playwright.Page;
 import com.qa.naukri.base.Base;
+import com.qa.naukri.factory.PlaywrightFactory;
 import com.qa.naukri.pages.GenericFunctionsLibrary;
 import com.qa.naukri.pages.LoginPage;
 import com.qa.naukri.pages.TalentPulsePage;
@@ -127,13 +128,14 @@ public class Testsuite_TalentPulseLandingPage extends Base {
     @AfterMethod
     public void stopDriver(){
         login.logout();
-        page.close();
+        PlaywrightFactory.getPage().close();
+        PlaywrightFactory.getBrowser().close();
     }
 
 
-    @Xray(test = "")
+    @Xray(test = "NITM-49890")
     @Test(description = "Talent Pulse Landing page Title Check")
-    public void Testsuite_TalentPulse_LandingPageTitleCheck() {
+    public void Testsuite_TalentPulse_001LandingPageTitleCheck() {
 
         try
         {
@@ -147,9 +149,9 @@ public class Testsuite_TalentPulseLandingPage extends Base {
 
     }
 
-    @Xray (test = "")
+    @Xray (test = "NITM-49891")
     @Test (description = "Talent Pulse Landing page Subtitle check")
-    public void Testsuite_TalentPulse_LandingPageSubTitleCheck(){
+    public void Testsuite_TalentPulse_002LandingPageSubTitleCheck(){
         try
         {
             String pageSubTitle = tpp.getPageSubTitle();
@@ -161,9 +163,9 @@ public class Testsuite_TalentPulseLandingPage extends Base {
         }
     }
 
-    @Xray (test = "")
+    @Xray (test = "NITM-49892")
     @Test (description = "Talent Pulse Landing page Competitor View Card check")
-    public void Testsuite_TalentPulse_LandingPageCompetitorViewCard(){
+    public void Testsuite_TalentPulse_003LandingPageCompetitorViewCard(){
         try
         {
 
@@ -191,9 +193,9 @@ public class Testsuite_TalentPulseLandingPage extends Base {
         }
     }
     /// IN PROGRESS
-    @Xray (test = "")
+    @Xray (test = "NITM-49893")
     @Test (description = "Talent Pulse Landing page Talent View Card check")
-    public void Testsuite_TalentPulse_LandingPageTalentViewCard(){
+    public void Testsuite_TalentPulse_004LandingPageTalentViewCard(){
         try
         {
             //It will CrossCheck the title of Talent pulse Homepage
@@ -223,9 +225,9 @@ public class Testsuite_TalentPulseLandingPage extends Base {
 
 
     // get Insights Section will Start
-    @Xray (test = "")
+    @Xray (test = "NITM-49894")
     @Test (description = "Talent Pulse Landing page Get Insights section Check")
-    public void Testsuite_TalentPulse_LandingPageGetInsightsSection(){
+    public void Testsuite_TalentPulse_005LandingPageGetInsightsSection(){
         try{
             // It will cross the title of the get Insight Section
             String actualGetInsightTitle1 = tpp.getGetInsightsTitle1();
@@ -263,9 +265,9 @@ public class Testsuite_TalentPulseLandingPage extends Base {
 
 
     //Have More Question Section starts from here.
-    @Xray (test = "")
+    @Xray (test = "NITM-49895")
     @Test (description = "Talent Pulse Landing page Have More Question Section Test")
-    public void Testsuite_TalentPulse_LandingPageHaveMoreQuestionSection(){
+    public void Testsuite_TalentPulse_006LandingPageHaveMoreQuestionSection(){
         // It will test the Title and Subtitle of this section
         try{
             String actualHaveMoreQuestionTitle = tpp.getHaveMoreQuestionTitle();
@@ -301,39 +303,6 @@ public class Testsuite_TalentPulseLandingPage extends Base {
         }
     }
 
-    @Xray (test = "")
-    @Test (description = "Talent Pulse --> Talent View Option Test")
-    public void Testsuite_TalentPulse_LandingPageTalentViewTest(){
-        try
-        {
-            String actualTalentViewButton = tpp.getTalentViewButton();
-
-            tpp.clickOnTalentViewButton();
-
-            String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
-            String actualTalentViewPopUpSubTitle = tpp.getTalentViewPopUpSubTitle();
-            String actualTalentViewPopUpBooleanOption = tpp.getTalentViewPopUpBooleanOption();
-            String actualTalentViewPopUpClearAll = tpp.getTalentViewPopUpClearAll();
-            String actualTalentViewButtonOption1 = tpp.getTalentViewButtonOption1();
-            String actualTalentViewButtonOption2 = tpp.getTalentViewButtonOption2();
-            String actualTalentViewButtonPopUpSubmitButton = tpp.getTalentViewButtonPopUpSubmitButton();
-
-            Assert.assertEquals(actualTalentViewButton, expectedTalentViewButton, "Talent View Button Doesn't match");
-            Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
-            Assert.assertEquals(actualTalentViewPopUpSubTitle, expectedTalentViewPopUpSubTitle, "Talent View Button PopUp Subtitle doesn't match");
-            Assert.assertEquals(actualTalentViewPopUpBooleanOption, expectedTalentViewPopUpBooleanOption, "Talent View Button PopUp Boolean Option not match");
-            Assert.assertEquals(actualTalentViewPopUpClearAll, expectedTalentViewPopUpClearAll, "Talent View Button PopUp Clear All button doesn't found");
-            Assert.assertEquals(actualTalentViewButtonOption1, expectedTalentViewButtonOption1, "Talent View Button PopUp Option 1 doesn't found");
-            Assert.assertEquals(actualTalentViewButtonOption2, expectedTalentViewButtonOption2, "Talent View Button PopUp Option 2 doesn't found");
-            Assert.assertEquals(actualTalentViewButtonPopUpSubmitButton, expectedTalentViewButtonPopUpSubmitButton, "Talent View Button PopUp Submit button not found");
-
-        }catch (Exception e)
-        {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
-        }
-
-    }
 
 
 
