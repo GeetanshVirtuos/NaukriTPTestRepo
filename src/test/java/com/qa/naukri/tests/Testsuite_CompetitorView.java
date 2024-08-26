@@ -2,17 +2,14 @@ package com.qa.naukri.tests;
 
 import com.qa.naukri.base.Base;
 import com.microsoft.playwright.Page;
-import com.qa.naukri.base.Base;
 import com.qa.naukri.factory.PlaywrightFactory;
 import com.qa.naukri.pages.*;
 import com.qa.naukri.xray.Xray;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
@@ -38,7 +35,7 @@ public class Testsuite_CompetitorView extends Base {
 
     String infoCardContent;
     String cvTalentFlowURL, cvCourseDistributionURL;
-    String listOfContent;
+    String listOfContent, listOfDepartment, listOfContent2;
 
 
 
@@ -49,7 +46,7 @@ public class Testsuite_CompetitorView extends Base {
             prop = UrlProviderPage.loadPropertiesFile();
             pageLocal.set(playwrightFactory.initBrowser(prop, null));
             page = pageLocal.get();
-            page.setDefaultTimeout(Double.valueOf(prop.getProperty("setDefaultTimeOut")));
+            page.setDefaultTimeout(Double.parseDouble(prop.getProperty("setDefaultTimeOut")));
 
             tpp = new CompetitorView(generic, page);
 
@@ -77,6 +74,8 @@ public class Testsuite_CompetitorView extends Base {
             cvCourseDistributionURL = prop.getProperty("cvCourseDistributionURL");
 
             listOfContent = prop.getProperty("listOfContent");
+            listOfDepartment = prop.getProperty("listOfDepartment");
+            listOfContent2 = prop.getProperty("listOfContent2");
 
 
 
@@ -104,14 +103,69 @@ public class Testsuite_CompetitorView extends Base {
             Assert.assertEquals(actualSubTitle, expectedSubtitleCVPopUp, "Subtitle doesn't match");
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
+    @Xray(test = "NITM-49904")
+    @Test(description = "It will check if the all department are present or not")
+    public void Testsuite_TalentPulse_CompetitorViewDepartmentCheck(){
+        try{
+            boolean res1 = tpp.checkDepartmentLengthLP();
+            Assert.assertTrue(res1, "Length doesn't match");
+
+            boolean res2 = tpp.checkDepartmentName(listOfDepartment);
+            Assert.assertTrue(res2, "Department doesn't match doesn't match");
+
+
+       }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-49905")
+    @Test(description = "It will check if the typed company all the initials are present or not")
+    public void Testsuite_TalentPulse_CompetitorViewCheckValidCompanyInTheDropDown(){
+        try{
+            tpp.selectIndustryInPopUp(departmentCV);
+
+            boolean res1 = tpp.checkAllTheCompanyInitialsLetterPresent();
+            Assert.assertTrue(res1, "InValid company are showing up");
+
+
+       }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "")
+    @Test(description = "It will check all the companies are present in the homepage as well as in the subsection of TalentFLow")
+    public void Testsuite_TalentPulse_CompetitorViewTalentFlowListCheckToFrom(){
+        try{
+            //done
+            tpp.selectIndustryInPopUp(departmentCV);
+            tpp.addCompetitorsInTheList(competitorListCV);
+            tpp.clickOnSubmitButtonPopUp();
+
+            List<List<String>> list1 = tpp.getHomePageCompanyToFrom();
+
+            tpp.clickOnViewDetailButtonTF();
+            List<List<String>> list2 = tpp.getSubsectionCompanyToFrom();
+
+            boolean res = tpp.checkListEquals(list2,list1);
+            Assert.assertTrue(res, "List are not equal");
+
+
+
+       }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+
 
     @Xray(test = "NITM-19729")
-    @Test(description = "It will add the department and the companies if not present in the Choose in theCompetitors list")
+    @Test(description = "It will add the department and the companies and check if not present in the Competitors list")
     public void Testsuite_TalentPulse_CompetitorViewAddCompetitorsTest(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
@@ -123,8 +177,7 @@ public class Testsuite_CompetitorView extends Base {
             tpp.clickOnSubmitButtonPopUp();
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
@@ -140,8 +193,7 @@ public class Testsuite_CompetitorView extends Base {
             Assert.assertTrue(res, "Wrong skill is selectable");
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
@@ -161,8 +213,7 @@ public class Testsuite_CompetitorView extends Base {
             Assert.assertTrue(res, "Modify button is not working properly");
 
         }catch (Exception e) {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -183,8 +234,7 @@ public class Testsuite_CompetitorView extends Base {
 
 
         }catch (Exception e) {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
     @Xray(test = "NITM-20044")
@@ -195,13 +245,13 @@ public class Testsuite_CompetitorView extends Base {
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
 
+
             tpp.clickOnViewDetailButtonTF();
 
             generic.assertHasURL(page, cvTalentFlowURL);
 
         }catch (Exception e) {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -216,8 +266,7 @@ public class Testsuite_CompetitorView extends Base {
             tpp.clickOnViewDetailButtonCD();
             generic.assertHasURL(page, cvCourseDistributionURL);
         }catch (Exception e) {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -229,18 +278,45 @@ public class Testsuite_CompetitorView extends Base {
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
 
-            boolean res = tpp.talentFlowContentCheck();
-            Assert.assertTrue(res, "Contents doesn't matched of Talent Flow");
 
-            boolean res2 = tpp.checkContentOfCTC(listOfContent);
-            Assert.assertTrue(res2, "Subtitles doesn't matched of Talent Flow");
+            boolean res1 = tpp.talentFlowContentCheck();
+            Assert.assertTrue(res1, "Contents doesn't matched of Talent Flow");
+
+            boolean res3 = tpp.talentFlowTitle();
+            Assert.assertTrue(res3, "Title doesn't matched of Talent Flow");
 
 
         }catch (Exception e) {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
+
+
+    @Xray(test = "NITM-49906")
+    @Test(description = "It will check Median CTC Widget check")
+    public void Testsuite_TalentPulse_CompetitorViewMedianCTCWidgetCheck(){
+        try{
+            tpp.selectIndustryInPopUp(departmentCV);
+            tpp.addCompetitorsInTheList(competitorListCV);
+            tpp.clickOnSubmitButtonPopUp();
+
+            boolean res1 = tpp.isMedianCTCTitleVisible();
+            Assert.assertTrue(res1, "Median CTC widget is not visible");
+
+            boolean res2 = tpp.checkContentOfCTC(listOfContent);
+            Assert.assertTrue(res2, "Subtitles doesn't matched of Median CTC widget");
+
+
+
+
+       }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+
+
+
 
     @Xray(test = "NITM-49872")
     @Test(description = "It will check Course distribution Widget")
@@ -254,10 +330,10 @@ public class Testsuite_CompetitorView extends Base {
             Assert.assertTrue(res, "Length doesn't match");
 
         }catch (Exception e) {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
+
 
     @Xray(test = "NITM-20680")
     @Test(description = "It will check left pane button of Talent FLow")
@@ -270,8 +346,7 @@ public class Testsuite_CompetitorView extends Base {
             tpp.clickOnLeftPaneOption("1");
             generic.assertHasURL(page, cvTalentFlowURL);
         }catch (Exception e) {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -286,18 +361,46 @@ public class Testsuite_CompetitorView extends Base {
             tpp.clickOnLeftPaneOption("2");
             generic.assertHasURL(page, cvCourseDistributionURL);
         }catch (Exception e) {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+    @Xray(test = "NITM-49907")
+    @Test(description = "It will check Experience Distribution widget")
+    public void Testsuite_TalentPulse_CompetitorViewCheckExperienceDistributionWidget(){
+        try{
+            tpp.selectIndustryInPopUp(departmentCV);
+            tpp.addCompetitorsInTheList(competitorListCV);
+            tpp.clickOnSubmitButtonPopUp();
+
+            boolean res1 = tpp.checkExpDistributionCheck();
+            Assert.assertTrue(res1, "Exp. Distribution title is not visible");
+
+            boolean res2 = tpp.expDistributionSubtitleCheck(listOfContent2);
+            Assert.assertTrue(res2, "Subtitle do not match");
+       }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
 
+    @Xray(test = "NITM-49908")
+    @Test(description = "It will check Premier Institute Widget")
+    public void Testsuite_TalentPulse_CompetitorViewPremierInstituteWidget(){
+        try{
+            tpp.selectIndustryInPopUp(departmentCV);
+            tpp.addCompetitorsInTheList(competitorListCV);
+            tpp.clickOnSubmitButtonPopUp();
 
+            boolean res1 = tpp.checkPremierInstituteTitleVisible();
+            Assert.assertTrue(res1, "PremierInstitute title is not visible");
 
+            boolean res2 = tpp.checkPremierInstituteSubtitleVisible();
+            Assert.assertTrue(res2, "PremierInstitute Subtitle is not visible");
 
-
-
-
+       }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
 
 
 }

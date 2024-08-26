@@ -7,11 +7,10 @@ import com.qa.naukri.pages.*;
 import com.qa.naukri.xray.Xray;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeClass;
+
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
@@ -30,7 +29,9 @@ public class Testsuite_TalentView extends Base{
     String username;
     String password;
     LoginPage login;
-    String expectedTalentViewButton, expectedTalentViewPopUpTitle, expectedTalentViewPopUpSubTitle, expectedTalentViewPopUpBooleanOption, expectedTalentViewPopUpClearAll, expectedTalentViewButtonOption1, expectedTalentViewButtonOption2, expectedTalentViewButtonPopUpSubmitButton;
+
+
+    String expectedTalentViewPopUpTitle, expectedTalentViewPopUpSubTitle, expectedTalentViewPopUpBooleanOption, expectedTalentViewPopUpClearAll, expectedTalentViewButtonOption1, expectedTalentViewButtonOption2, expectedTalentViewButtonPopUpSubmitButton;
     String tpSkill1, tpSkill2, tpSkill2Wrong;
     String booleanAND, booleanOR, booleanBracketStart, booleanBracketEnd, booleanOptionTitle, booleanNOT;
     String expectedTalentViewHomePageTitle;
@@ -52,6 +53,7 @@ public class Testsuite_TalentView extends Base{
     String tppPercentileMin, tppPercentileMax, skillsList;
     String locationViewDetailsURL, companyViewDetailsURL, designationViewDetailsURL, skillViewDetailsURL, experienceViewDetailsURL, talentMatrixViewDetailsURL, departmentViewDetailsURL, industryViewDetailsURL, courseViewDetailsURL, instituteViewDetailsURL;
     String expectedDepartmentName;
+
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
 
 
@@ -61,7 +63,7 @@ public class Testsuite_TalentView extends Base{
             prop = UrlProviderPage.loadPropertiesFile();
             pageLocal.set(playwrightFactory.initBrowser(prop, null));
             page = pageLocal.get();
-            page.setDefaultTimeout(Double.valueOf(prop.getProperty("setDefaultTimeOut")));
+            page.setDefaultTimeout(Double.parseDouble(prop.getProperty("setDefaultTimeOut")));
 
             tpp = new TalentViewPage(generic, page);
 
@@ -206,12 +208,12 @@ public class Testsuite_TalentView extends Base{
             Assert.assertEquals(actualTalentViewButtonOption1, expectedTalentViewButtonOption1, "Talent View Button PopUp Option 1 doesn't found");
             Assert.assertEquals(actualTalentViewButtonOption2, expectedTalentViewButtonOption2, "Talent View Button PopUp Option 2 doesn't found");
             Assert.assertEquals(actualTalentViewButtonPopUpSubmitButton, expectedTalentViewButtonPopUpSubmitButton, "Talent View Button PopUp Submit button not found");
+//String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
+//Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
 
         }catch (Exception e)
         {
-            System.out.println("Exception occurred");
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
@@ -219,6 +221,8 @@ public class Testsuite_TalentView extends Base{
     @Test(description = "It will test all the options are in the default state or not in the Talent View Pop Up window")
     public void Testsuite_TalentPulse_002TalentViewDefaultButtonTest(){
         try{
+            String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
+            Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
             boolean booleanDefaultButtonCheck = tpp.TalentViewbooleanCheckOff();
             Assert.assertTrue(booleanDefaultButtonCheck, "Boolean Button is not in the default state");
             boolean defaultMandatoryCheck2 = tpp.TalentViewDefaultMandatoryCheck2();
@@ -227,8 +231,7 @@ public class Testsuite_TalentView extends Base{
             Assert.assertTrue(defaultSubmitButton, "Submit Option is showing");
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -236,6 +239,9 @@ public class Testsuite_TalentView extends Base{
     @Test(description = "Here It will add the Skills and check if they are visible or not")
     public void Testsuite_TalentPulse_003TalentViewAddSkills(){
         try{
+            String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
+            Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
+
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
 
@@ -245,8 +251,7 @@ public class Testsuite_TalentView extends Base{
             Assert.assertTrue(isVisibleSkillName2, "Skill 2 name not visible");
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
@@ -256,6 +261,9 @@ public class Testsuite_TalentView extends Base{
     public void Testsuite_TalentPulse_004TalentViewClearAllButton(){
         try
         {
+            String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
+            Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
+
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnClearAll();
@@ -265,8 +273,7 @@ public class Testsuite_TalentView extends Base{
             Assert.assertFalse(checkSkill2Available, "Skill 2 is visible");
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
 
@@ -277,6 +284,9 @@ public class Testsuite_TalentView extends Base{
     public void Testsuite_TalentPulse_005TalentViewBooleanOn(){
         try
         {
+            String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
+            Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
+
             tpp.clickOnBooleanButton();
             boolean isKeySkillMandatoryOff = tpp.isKeySkillsMandataryVisible();
             Assert.assertTrue(isKeySkillMandatoryOff, "KeySkills Mandatory button is clickable");
@@ -285,8 +295,7 @@ public class Testsuite_TalentView extends Base{
         }
         catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -295,6 +304,9 @@ public class Testsuite_TalentView extends Base{
     public void Testsuite_TalentPulse_006TalentViewCheckBooleanOperators(){
         try
         {
+            String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
+            Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
+
             tpp.clickOnBooleanButton();
             tpp.talentViewWriteSkills(tpSkill1);
             //This function type python in the search bar, now all the boolean options will appear
@@ -317,8 +329,7 @@ public class Testsuite_TalentView extends Base{
 
         catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
@@ -328,6 +339,9 @@ public class Testsuite_TalentView extends Base{
     public void Testsuite_TalentPulse_007TalentViewBooleanOptionsCheckingInSearchBar(){
         try
         {
+            String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
+            Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
+
             tpp.clickOnBooleanButton();
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -338,8 +352,7 @@ public class Testsuite_TalentView extends Base{
         }
         catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
@@ -349,12 +362,14 @@ public class Testsuite_TalentView extends Base{
     public void Testsuite_TalentPulse_008TalentViewNotFoundSkill(){
         try
         {
+            String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
+            Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
+
             boolean result = tpp.checkNotFoundButton(tpSkill2Wrong);
             Assert.assertTrue(result, "SKill found but it shouldn't be found");
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -363,6 +378,9 @@ public class Testsuite_TalentView extends Base{
     public void Testsuite_TalentPulse_009TalentViewAddANDBooleanInSearch(){
         try
         {
+            String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
+            Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
+
             tpp.clickOnBooleanButton();
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.clickOnBooleanOperators(booleanAND);
@@ -377,8 +395,7 @@ public class Testsuite_TalentView extends Base{
             Assert.assertTrue(submitButton, "Submit button not showing");
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
@@ -388,6 +405,9 @@ public class Testsuite_TalentView extends Base{
     public void Testsuite_TalentPulse_010TalentViewAddORBooleanInSearch(){
         try
         {
+            String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
+            Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
+
             tpp.clickOnBooleanButton();
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.clickOnBooleanOperators(booleanOR);
@@ -402,8 +422,7 @@ public class Testsuite_TalentView extends Base{
             Assert.assertTrue(submitButton, "Submit button not showing");
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
@@ -412,6 +431,9 @@ public class Testsuite_TalentView extends Base{
     public void Testsuite_TalentPulse_011TalentViewAddNOTBooleanInSearch(){
         try
         {
+            String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
+            Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
+
             tpp.clickOnBooleanButton();
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.clickOnBooleanOperators(booleanNOT);
@@ -426,17 +448,19 @@ public class Testsuite_TalentView extends Base{
             Assert.assertTrue(submitButton, "Submit button not showing");
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
 
     @Xray(test= "NITM-49776")
     @Test(description = "It will checked all the field like entire resume check and mandatory keySkills buttons")
-    public void Testsuite_TalentPulse_012TalentViewAddSkillsWithALLChecks() throws InterruptedException {
+    public void Testsuite_TalentPulse_012TalentViewAddSkillsWithALLChecks()  {
         try
         {
+            String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
+            Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
+
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
 
@@ -452,8 +476,7 @@ public class Testsuite_TalentView extends Base{
             Assert.assertTrue(submitButton, "Submit button not showing");
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
@@ -463,6 +486,9 @@ public class Testsuite_TalentView extends Base{
     public void Testsuite_TalentPulse_013TalentViewAllChecksButNoSKills(){
         try
         {
+            String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
+            Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
+
             tpp.clickOnEntireResumeSearch();
             boolean result = tpp.entireResumeCheckedVerify();
             Assert.assertTrue(result, "Entire Resume is not checked");
@@ -470,8 +496,7 @@ public class Testsuite_TalentView extends Base{
             Assert.assertTrue(submitButton, "Submit button is showing");
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
     @Xray(test= "NITM-49778")
@@ -487,8 +512,7 @@ public class Testsuite_TalentView extends Base{
             Assert.assertTrue(res, "Skills doesn't match");
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -505,8 +529,7 @@ public class Testsuite_TalentView extends Base{
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
     @Xray(test= "NITM-49781")
@@ -517,6 +540,9 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             String actualLocationFilter = tpp.talentViewHomePageFilterCheck(expectedLocationFilter);
             String actualIndustryFilter = tpp.talentViewHomePageFilterCheck(expectedIndustryFilter);
@@ -533,20 +559,22 @@ public class Testsuite_TalentView extends Base{
             Assert.assertEquals(actualMoreFilter, expectedMoreFilter, "More Filter is not showing");
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
 
     @Xray(test= "NITM-19507")
     @Test(description = "It will check Location Filter of Talent View")
-    public void Testsuite_TalentPulse_17TalentViewLocationFilterCheck() throws InterruptedException {
+    public void Testsuite_TalentPulse_17TalentViewLocationFilterCheck(){
         try
         {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
             generic.waitForLoadstate(page);
 
             tpp.clickOnFilter(expectedLocationFilter);
@@ -563,8 +591,7 @@ public class Testsuite_TalentView extends Base{
             Assert.assertTrue(res1);
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
 
@@ -581,6 +608,9 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             tpp.clickOnFilter(expectedInstituteFilter);
             tpp.searchForInstitutes(institutes);
@@ -600,8 +630,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -614,6 +643,9 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             tpp.clickOnFilter(expectedCTCFilter);
             tpp.searchOnAbsoluteCTCFilter(tppAbsoluteMinCTC,tppAbsoluteMaxCTC);
@@ -629,8 +661,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -643,6 +674,9 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             tpp.clickOnFilter(expectedCTCFilter);
             tpp.clickOnPercentileCTCButton();
@@ -660,8 +694,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -674,6 +707,9 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             tpp.clickOnFilter(expectedExperienceFilter);
             //search  button
@@ -691,8 +727,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -707,6 +742,9 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             tpp.clickOnMoreFilterButton();
 
@@ -729,8 +767,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
     @Xray(test= "NITM-19511")
@@ -742,6 +779,9 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             tpp.clickOnMoreFilterButton();
 
@@ -762,8 +802,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -776,6 +815,9 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             tpp.clickOnMoreFilterButton();
 
@@ -795,8 +837,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -811,6 +852,9 @@ public class Testsuite_TalentView extends Base{
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
 
 
             boolean checkInfoCardLength = tpp.checkInfoCardLength();
@@ -823,8 +867,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -839,6 +882,9 @@ public class Testsuite_TalentView extends Base{
             generic.waitForLoadstate(page);
             //checkLengthOfDesignationWidget
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
             String actualTitle = tpp.widgetTitleCheck("Location");
             Assert.assertEquals(actualTitle,expectedLocationWidgetTitle, "Title doesn't match");
 
@@ -849,8 +895,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -866,6 +911,9 @@ public class Testsuite_TalentView extends Base{
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
             String actualTitle = tpp.widgetTitleCheck("Company");
             Assert.assertEquals(actualTitle,expectedCompanyWidgetTitle, "Title doesn't match");
 
@@ -874,8 +922,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -890,6 +937,9 @@ public class Testsuite_TalentView extends Base{
             generic.waitForLoadstate(page);
             //checkLengthOfDesignationWidget
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
             String actualTitle = tpp.widgetTitleCheck("Designation");
             Assert.assertEquals(actualTitle,expectedDesignationWidgetTitle, "Title doesn't match");
 
@@ -900,8 +950,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -917,6 +966,9 @@ public class Testsuite_TalentView extends Base{
             generic.waitForLoadstate(page);
             //checkLengthOfDesignationWidget
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
 
 
             boolean res = tpp.noticePeriodContentCheck(noticePeriodList);
@@ -927,8 +979,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -943,6 +994,9 @@ public class Testsuite_TalentView extends Base{
             generic.waitForLoadstate(page);
             //checkLengthOfDesignationWidget
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
             String actualTitle = tpp.widgetTitleCheck("Experience");
             Assert.assertEquals(actualTitle,expectedExperienceWidgetTitle, "Title doesn't match");
 
@@ -953,8 +1007,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -970,6 +1023,9 @@ public class Testsuite_TalentView extends Base{
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
             String actualTitle = tpp.widgetTitleCheck("Department");
             Assert.assertEquals(actualTitle,expectedDepartmentWidgetTitle, "Title doesn't match");
 
@@ -980,8 +1036,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -995,6 +1050,9 @@ public class Testsuite_TalentView extends Base{
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
 
             String actualTitle = tpp.widgetTitleCheck("Industry");
             String expectedTitle = expWidgetTitle;
@@ -1007,8 +1065,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -1021,6 +1078,9 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
 
             String actualTitle = tpp.widgetTitleCheck("Course");
@@ -1037,8 +1097,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -1052,6 +1111,9 @@ public class Testsuite_TalentView extends Base{
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
             String actualTitle = tpp.widgetTitleCheck("Institute");
             Assert.assertEquals(actualTitle,expectedInstituteWidgetTitle, "Title doesn't match");
 
@@ -1063,8 +1125,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -1077,6 +1138,9 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             tpp.clickOnFilter(expectedLocationFilter);
             tpp.searchLocation(locations);
@@ -1097,8 +1161,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
     @Xray(test= "NITM-20379")
@@ -1110,14 +1173,16 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
             tpp.clickOnViewDetailsButton(expectedLocation);
 
             generic.assertHasURL(page, locationViewDetailsURL);
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
     @Xray(test= "NITM-19484")
@@ -1129,14 +1194,16 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
             tpp.clickOnViewDetailsButtonNormal(expectedCompanyFilter);
 
             generic.assertHasURL(page, companyViewDetailsURL);
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
     @Xray(test= "NITM-19469")
@@ -1148,14 +1215,16 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
             tpp.clickOnViewDetailsButtonNormal(expectedDesignationFilter);
 
             generic.assertHasURL(page, designationViewDetailsURL);
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
     @Xray(test= "NITM-19658")
@@ -1167,14 +1236,16 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
             tpp.clickOnViewDetailsButtonNormal(expectedExperience);
 
             generic.assertHasURL(page, experienceViewDetailsURL);
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -1187,14 +1258,16 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
             tpp.clickOnViewDetailsButtonNormal(expectedDepartmentName);
 
             generic.assertHasURL(page, departmentViewDetailsURL);
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -1207,14 +1280,16 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
             tpp.clickOnViewDetailsButtonNormal(expectedIndustry);
 
             generic.assertHasURL(page, industryViewDetailsURL);
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
     @Xray(test= "NITM-20058")
@@ -1226,14 +1301,16 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
 
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
             tpp.clickOnViewDetailsButtonNormal(expectedInstitute);
 
             generic.assertHasURL(page, instituteViewDetailsURL);
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -1248,6 +1325,9 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             tpp.clickOnFilter(expectedLocationFilter);
             tpp.searchLocation(locations);
@@ -1274,8 +1354,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -1292,6 +1371,9 @@ public class Testsuite_TalentView extends Base{
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
             generic.waitForLoadstate(page);
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             tpp.clickOnFilter(expectedIndustryFilter);
 
@@ -1316,8 +1398,7 @@ public class Testsuite_TalentView extends Base{
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 

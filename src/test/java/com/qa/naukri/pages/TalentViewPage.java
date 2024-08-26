@@ -1,13 +1,9 @@
 package com.qa.naukri.pages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
-import com.microsoft.playwright.options.LoadState;
-import org.apache.commons.lang3.StringUtils;
 import org.testng.Assert;
 
-import java.nio.charset.Charset;
 import java.util.*;
-import java.util.concurrent.TimeoutException;
 import java.util.stream.Collectors;
 
 
@@ -21,53 +17,50 @@ public class TalentViewPage {
         this.page = page;
         generic.page = page;
     }
-    private String talentViewButton = "//button[@class='button-filter-modal-0 naukri-btn-primary naukri-btn-regular']";
+    private final String talentViewButton = "//button[text()='View Talent View']";
 
-    private String talentViewPopUpTitle = "//h1[text()='Find insights on candidates with below skills']";
-    private String talentViewPopUpSubTitle = "//div[@class='skills-title-text']";
-    private String talentViewPopUpBooleanOption = "//span[@class ='toggle-switch-label']";
-    private String talentViewPopUpClearAll = "//button[@class ='cl-b in-modal ']";
-    private String talentViewButtonOption1 = "(//div[@class ='__inner'])[1]";
-    private String talentViewButtonOption2 = "(//div[@class ='__inner'])[2]";
-    private String talentViewButtonPopUpSubmitButton = "//button[@class='keyskills-modify-button naukri-btn-primary naukri-btn-regular']";
+    private final String talentViewPopUpTitle = "//h1[text()='Find insights on candidates with below skills']";
+    private final String talentViewPopUpSubTitle = "//div[@class='skills-title-text']";
+    private final String talentViewPopUpBooleanOption = "//span[@class ='toggle-switch-label']";
+    private final String talentViewPopUpClearAll = "//button[text()='Clear all']";
+    private final String talentViewButtonOption1 = "//div[@class='row-3']//label[text()='Search in entire resume']";
+    private final String talentViewButtonOption2 = "//div[@class='row-3']//label[text()='Make all Keyskills mandatory']";//
+    private final String talentViewButtonPopUpSubmitButton = "//button[text()='Submit']";
 
     private String booleanButtonOff = "//label[@class ='ts-switch boolean-toggle off']";
     private String booleanButtonOn = "//label[@class ='ts-switch boolean-toggle on']";
 
     private String talentViewKeySkillsMandatoryChecked = "//label[@class = '__left_label undefined checked']";
-    private String talentViewKeySkillsMandatoryUnchecked = "(//label[@class = '__left_label undefined '])[2]";
-    private String talentViewSubmitButtonDisable = "//button[@class = 'keyskills-modify-button naukri-btn-primary naukri-btn-regular naukri-btn-disabled']";
+    private String talentViewSubmitButtonDisable = "//button[@disabled and text()='Submit']";
     private String talentViewAddKeySkills = "//input[@class = 'suggestor-input ']";
-    private String keyskillSelect = "//div[contains(@class,'drop-layer suggestor-drop-layer  direction-bottom ')]//ul/li/div[@title='%s']";//"//div[contains(@class,'suggestor-drop-layer')]//*[contains(text(),'%s')]";
+    private String keyskillSelect = "//li/div[@title='%s']";//"//div[contains(@class,'suggestor-drop-layer')]//*[contains(text(),'%s')]";
     //focusable suggestor-tag
-    private String typedSkillVisible = "//div[contains(@class,'focusable suggestor-tag  ')]//span[@title='%s']";
+    private String typedSkillVisible = "//div//span[@title='%s']";
 
     private String booleanButton = "//span[@class = 'ts-slider__button highlighter']";
     private String keySkillsOffBoolean = "//div[@class = 'disabled-checkbox naukri-input naukri-input-normal naukri-input-normal naukri-input-checkbox']";
-    private String booleanSearchOption = "//div[contains(@class,'operators-wrap')]//span[text()='%s']";
-    private String booleanSearchOptionTitle = "//div[contains(@class, 'operators-wrap')]//span[1]";
-    private String booleanOptionVisibleSearch = "//div[contains(@class,'focusable suggestor-tag operator')]//span[text()='%s']";
+    private String booleanSearchOption = "//div[@class = 'operators-wrap']//span[text()='%s']";
+    private String booleanSearchOptionTitle = "//div[@class = 'operators-wrap']//span[1]";
+    private String booleanOptionVisibleSearch = "//div[@class='focusable suggestor-tag operator']//span[text()='%s']";
     private String notFoundResult = "//div[@class='custom-drop-layer-wrap no-suggestions direction-bottom']";//custom-drop-layer-wrap no-suggestions direction-bottom
-    private String booleanOperatorCheckSearch = "//div[contains(@class, 'focusable suggestor-tag operator')]//span[@title='%s']";
+    private String booleanOperatorCheckSearch = "//div[@class='focusable suggestor-tag operator']//span[@title='%s']";
 
     private String entireResumeUnCheck = "(//label[@class='__left_label undefined '])[1]";
     private String entireResumeChecked="(//label[@class='__left_label undefined checked'])[1]";
-    private String homePageSkillsName = "//p[@class = 'skills-selected-text']/text()";
 
     //Here Tags for Talent View Home Page Starts
 
-    private String talentViewHomePageTitle = "//div[contains(@class, 'toggle-bar')]//a[@class='heading']";
+    private String talentViewHomePageTitle = "//div[@class= 'toggle-bar']//a[@class='heading']";
     private String talentViewHomePageFilter = "//div[@id='%s']//span";
     private String talentViewHomePageMoreFIlter ="//div[@class ='more-filters-badge ']";
     private String talentViewLocationSearch = "//input[@placeholder= 'Search for Locations']";
 
 
     private String talentViewLocationSelect = "//li[@title= '%s']";
-    private String talentViewLocationSubmitButton = "//button[@class = 'filter-badge-apply-button naukri-btn-primary naukri-btn-regular']";
-    private String talentViewSubmitButtonRange = "//button[@class = 'range-filter-apply-button naukri-btn-primary naukri-btn-regular']";//range-filter-apply-button naukri-btn-primary naukri-btn-regular
-    private String talentViewLocationList = "//div[contains(@class, 'loc-distri-table')]//li//span[@class='%s']";
+    private String talentViewLocationSubmitButton = "//button[text()='Apply filter']";
+    private String talentViewSubmitButtonRange = "//button[text()='Apply filter']";//range-filter-apply-button naukri-btn-primary naukri-btn-regular
+    private String talentViewLocationList = "//div[@class= 'loc-distri-table']//li//span[@class='%s']";
     private String talentViewIndustrySearch = "//input[@placeholder= 'Search for Industries']";
-    private String filterSearchBox = "//input[@placeholder= 'Search for &s']";
     ////div[contains(@class, 'loc-distri-table')]//li//span[@class='%s']
     private String getListSubSectionInfo = "//li[@class='table-data-row list ']//div[@class='table-row-item'][%s]";
 
@@ -90,7 +83,7 @@ public class TalentViewPage {
 
     private String moreFilterButton = "//div[@class='more-filters-badge ']";
     private String companySearchButton = "//input[@placeholder= 'Search for %s']";
-    private String moreFilterSubmitButton = "//button[@class='apply-but naukri-btn-primary naukri-btn-regular']";
+    private String moreFilterSubmitButton = "//button[text()='Apply Filters']";
     private String companyHomePageList = "//div[@id='company-widget']//div[@class='%s']";
 
     private String roleSearchButton = "//input[@placeholder= 'Search for Designations']";
@@ -196,9 +189,6 @@ public class TalentViewPage {
         return generic.isVisible(page,booleanButtonOff);
     }
 
-    public boolean TalentViewbooleanCheckOn(){
-        return generic.isVisible(page,booleanButtonOn);
-    }
 
     public boolean TalentViewDefaultMandatoryCheck2(){
         return generic.isVisible(page, talentViewKeySkillsMandatoryChecked);
@@ -352,11 +342,9 @@ public class TalentViewPage {
             Collections.sort(location);
             return list.equals(location);
         } catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return false;
+            throw new NullPointerException(e.getMessage());
         } catch (IllegalArgumentException e) {
-            System.err.println("Invalid argument provided: " + e.getMessage());
-            return false;
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
     //page.waitForCondition(()->generic.isVisible(page, String.format(keyskillSelect,skills)));
@@ -384,11 +372,9 @@ public class TalentViewPage {
 
             return finalList;
         }catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return new ArrayList<>();
+            throw new NullPointerException(e.getMessage());
         } catch (IllegalArgumentException e) {
-            System.err.println("Invalid argument passed: " + e.getMessage());
-            return new ArrayList<>();
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
 
@@ -419,11 +405,9 @@ public class TalentViewPage {
 
             return finalList;
         } catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return new ArrayList<>();
+            throw new NullPointerException(e.getMessage());
         } catch (IllegalArgumentException e) {
-            System.err.println("Invalid argument passed: " + e.getMessage());
-            return new ArrayList<>();
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
 
@@ -443,14 +427,11 @@ public class TalentViewPage {
             }
             return locationTrue && candidateTrue && percentageTrue;
         } catch (IndexOutOfBoundsException e) {
-            System.err.println("Index out of bounds: " + e.getMessage());
-            return false;
+            throw new IndexOutOfBoundsException(e.getMessage());
         } catch (NumberFormatException e) {
-            System.err.println("Invalid number format: " + e.getMessage());
-            return false;
+            throw new NumberFormatException(e.getMessage());
         } catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return false;
+            throw new NullPointerException(e.getMessage());
         }
     }
     public boolean checkListEqualOfIndustry(List<List<String>> homePageCandidate, List<List<String>> subSectionCandidate){
@@ -473,14 +454,11 @@ public class TalentViewPage {
 
             return locationTrue && percentageTrue && medianTrue;
         } catch (IndexOutOfBoundsException e) {
-            System.err.println("Index out of bounds: " + e.getMessage());
-            return false;
+            throw new IndexOutOfBoundsException(e.getMessage());
         } catch (NumberFormatException e) {
-            System.err.println("Invalid number format: " + e.getMessage());
-            return false;
+            throw new NumberFormatException(e.getMessage());
         } catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return false;
+            throw new NullPointerException(e.getMessage());
         }
     }
 
@@ -520,11 +498,9 @@ public class TalentViewPage {
             Collections.sort(list);
             return industries.equals(list);
         } catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return false;
+            throw new NullPointerException(e.getMessage());
         } catch (IllegalArgumentException e) {
-            System.err.println("Invalid argument provided: " + e.getMessage());
-            return false;
+            throw new IllegalArgumentException(e.getMessage());
         }
 
     }
@@ -553,11 +529,9 @@ public class TalentViewPage {
             finalList.add(IndustryMedian);
             return finalList;
         }catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return new ArrayList<>();
+            throw new NullPointerException(e.getMessage());
         } catch (IllegalArgumentException e) {
-            System.err.println("Invalid argument passed: " + e.getMessage());
-            return new ArrayList<>();
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
 
@@ -594,11 +568,9 @@ public class TalentViewPage {
 
             return finalList;
         }catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return new ArrayList<>();
+            throw new NullPointerException(e.getMessage());
         } catch (IllegalArgumentException e) {
-            System.err.println("Invalid argument passed: " + e.getMessage());
-            return new ArrayList<>();
+            throw new IllegalArgumentException(e.getMessage());
         }
 
     }
@@ -630,11 +602,9 @@ public class TalentViewPage {
             Collections.sort(list);
             return institute.equals(list);
         } catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return false;
+            throw new NullPointerException(e.getMessage());
         } catch (IllegalArgumentException e) {
-            System.err.println("Invalid argument provided: " + e.getMessage());
-            return false;
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
 
@@ -649,8 +619,7 @@ public class TalentViewPage {
 
             return instituteName;
         }catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return new ArrayList<>();
+            throw new NullPointerException(e.getMessage());
         }
     }
 
@@ -702,11 +671,9 @@ public class TalentViewPage {
             finalList.add(IndustryPercentage);
             return finalList;
         }catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return new ArrayList<>();
+            throw new NullPointerException(e.getMessage());
         } catch (IllegalArgumentException e) {
-            System.err.println("Invalid argument passed: " + e.getMessage());
-            return new ArrayList<>();
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
     public boolean checkCompanyFilter(String companies){
@@ -722,11 +689,9 @@ public class TalentViewPage {
             Collections.sort(list);
             return company.equals(list);
         }catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return false;
+            throw new NullPointerException(e.getMessage());
         } catch (IllegalArgumentException e) {
-            System.err.println("Invalid argument provided: " + e.getMessage());
-            return false;
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
     public List<List<String>> getDesignationInfoHomePage() throws InterruptedException{
@@ -751,11 +716,9 @@ public class TalentViewPage {
             finalList.add(IndustryPercentage);
             return finalList;
         }catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return new ArrayList<>();
+            throw new NullPointerException(e.getMessage());
         } catch (IllegalArgumentException e) {
-            System.err.println("Invalid argument passed: " + e.getMessage());
-            return new ArrayList<>();
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
     public boolean checkDesignationFilter(String role){
@@ -771,11 +734,9 @@ public class TalentViewPage {
             Collections.sort(list);
             return company.equals(list);
         }catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return false;
+throw new NullPointerException(e.getMessage());
         } catch (IllegalArgumentException e) {
-            System.err.println("Invalid argument provided: " + e.getMessage());
-            return false;
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
 
@@ -802,11 +763,9 @@ public class TalentViewPage {
             finalList.add(IndustryPercentage);
             return finalList;
         }catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return new ArrayList<>();
+            throw new NullPointerException(e.getMessage());
         } catch (IllegalArgumentException e) {
-            System.err.println("Invalid argument passed: " + e.getMessage());
-            return new ArrayList<>();
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
     public boolean checkDepartmentFilter(String Department){
@@ -822,8 +781,7 @@ public class TalentViewPage {
             Collections.sort(list);
             return depart.equals(list);
         }catch(NullPointerException npe){
-            System.out.println(npe.getMessage());
-            return false;
+            throw new NullPointerException(npe.getMessage());
         }
     }
 
@@ -837,8 +795,7 @@ public class TalentViewPage {
 
             return list.size() == 4 ? true : false;
         }catch(NullPointerException npe){
-            System.out.println(npe.getMessage());
-            return false;
+            throw new NullPointerException(npe.getMessage());
         }
     }
 
@@ -853,8 +810,7 @@ public class TalentViewPage {
                     .collect(Collectors.toCollection(ArrayList::new));
             return list.equals(listOfExpectedContent);
         }catch(NullPointerException npe){
-            System.out.println(npe.getMessage());
-            return false;
+            throw new NullPointerException(npe.getMessage());
         }
     }
 
@@ -868,8 +824,7 @@ public class TalentViewPage {
                     .collect(Collectors.toCollection(ArrayList::new));
             return list.size() == 5 ? true : false;
         }catch(NullPointerException npe){
-            System.out.println(npe.getMessage());
-            return false;
+            throw new NullPointerException(npe.getMessage());
         }
     }
 
@@ -885,8 +840,7 @@ public class TalentViewPage {
                     .collect(Collectors.toCollection(ArrayList::new));
             return list.size() == 7 ? true : false;
         }catch(NullPointerException npe){
-            System.out.println(npe.getMessage());
-            return false;
+            throw new NullPointerException(npe.getMessage());
         }
     }
 
@@ -901,8 +855,7 @@ public class TalentViewPage {
                     .collect(Collectors.toCollection(ArrayList::new));
             return list.equals(arr);
         }catch(NullPointerException npe){
-            System.out.println(npe.getMessage());
-            return false;
+            throw new NullPointerException(npe.getMessage());
         }
 
     }
@@ -916,8 +869,7 @@ public class TalentViewPage {
                     .collect(Collectors.toCollection(ArrayList::new));
             return list.size() == 7 ? true : false;
         }catch(NullPointerException npe){
-            System.out.println(npe.getMessage());
-            return false;
+            throw new NullPointerException(npe.getMessage());
         }
     }
 
@@ -932,8 +884,7 @@ public class TalentViewPage {
                     .collect(Collectors.toCollection(ArrayList::new));
             return list.equals(arr);
         }catch(NullPointerException npe){
-            System.out.println(npe.getMessage());
-            return false;
+            throw new NullPointerException(npe.getMessage());
         }
     }
 
@@ -946,8 +897,7 @@ public class TalentViewPage {
                     .collect(Collectors.toCollection(ArrayList::new));
             return list.size() == 7 ? true : false;
         }catch(NullPointerException npe){
-            System.out.println(npe.getMessage());
-            return false;
+            throw new NullPointerException(npe.getMessage());
         }
     }
 
@@ -960,8 +910,7 @@ public class TalentViewPage {
                     .collect(Collectors.toCollection(ArrayList::new));
             return list.size() == 7 ? true : false;
         }catch(NullPointerException npe){
-            System.out.println(npe.getMessage());
-            return false;
+            throw new NullPointerException(npe.getMessage());
         }
     }
 
@@ -978,8 +927,7 @@ public class TalentViewPage {
                     .collect(Collectors.toCollection(ArrayList::new));
             return list.size() == 5 ? true : false;
         }catch(NullPointerException npe){
-            System.out.println(npe.getMessage());
-            return false;
+            throw new NullPointerException(npe.getMessage());
         }
     }
     public boolean checkCompanyLength(){
@@ -991,11 +939,9 @@ public class TalentViewPage {
                     .collect(Collectors.toCollection(ArrayList::new));
             return list.size() == 5 ? true : false;
         }catch (NullPointerException e) {
-            System.err.println("Null value encountered: " + e.getMessage());
-            return false;
+            throw new NullPointerException(e.getMessage());
         } catch (IllegalArgumentException e) {
-            System.err.println("Invalid argument provided: " + e.getMessage());
-            return false;
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
 
@@ -1014,12 +960,12 @@ public class TalentViewPage {
                     .collect(Collectors.toCollection(ArrayList::new));
             return list.equals(arr);
         }catch(NullPointerException npe){
-            System.out.println(npe.getMessage());
-            return false;
+            throw new NullPointerException(npe.getMessage());
         }
     }
 
     public boolean instituteLengthCheck(){
+
         page.waitForCondition(()-> page.isVisible(insituteNameHomePage));
         try{
             ArrayList<String> list = page.locator(insituteNameHomePage)
@@ -1028,8 +974,7 @@ public class TalentViewPage {
                     .collect(Collectors.toCollection(ArrayList::new));
             return list.size() == 5 ? true : false;
         }catch(NullPointerException npe){
-            System.out.println(npe.getMessage());
-            return false;
+            throw new NullPointerException(npe.getMessage());
         }
     }
 

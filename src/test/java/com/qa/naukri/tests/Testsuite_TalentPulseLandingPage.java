@@ -55,7 +55,7 @@ public class Testsuite_TalentPulseLandingPage extends Base {
             prop = UrlProviderPage.loadPropertiesFile();
             pageLocal.set(playwrightFactory.initBrowser(prop, null));
             page = pageLocal.get();
-            page.setDefaultTimeout(40000);
+            page.setDefaultTimeout(Double.parseDouble(prop.getProperty("setDefaultTimeOut")));
 
             tpp = new TalentPulsePage(generic, page);
 
@@ -143,8 +143,9 @@ public class Testsuite_TalentPulseLandingPage extends Base {
             Assert.assertEquals(pageTitle,pageTitleTalentPulse,"Title does not matched");
         } catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+            //Assert.assertTrue(false, e.getMessage());//assert.fail
         }
 
     }
@@ -158,8 +159,8 @@ public class Testsuite_TalentPulseLandingPage extends Base {
             Assert.assertEquals(pageSubTitle,pageSubTitleTalentPulse,"SubTitle does not matched");
         } catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
@@ -188,8 +189,8 @@ public class Testsuite_TalentPulseLandingPage extends Base {
 
         } catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
     /// IN PROGRESS
@@ -218,8 +219,8 @@ public class Testsuite_TalentPulseLandingPage extends Base {
 
         } catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
@@ -258,8 +259,8 @@ public class Testsuite_TalentPulseLandingPage extends Base {
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
@@ -298,18 +299,10 @@ public class Testsuite_TalentPulseLandingPage extends Base {
 
         }catch (Exception e)
         {
-            e.printStackTrace();
-            Assert.assertTrue(false, e.getMessage());
+
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
-
-
-
-
-
-
-
-
 }
 
 
