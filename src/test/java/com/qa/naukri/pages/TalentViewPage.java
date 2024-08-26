@@ -42,7 +42,7 @@ public class TalentViewPage {
     private String booleanSearchOption = "//div[@class = 'operators-wrap']//span[text()='%s']";
     private String booleanSearchOptionTitle = "//div[@class = 'operators-wrap']//span[1]";
     private String booleanOptionVisibleSearch = "//div[@class='focusable suggestor-tag operator']//span[text()='%s']";
-    private String notFoundResult = "//div[@class='custom-drop-layer-wrap no-suggestions direction-bottom']";//custom-drop-layer-wrap no-suggestions direction-bottom
+    private String notFoundResult = "//div[@class='row-2 ']//div[@class='message']";//custom-drop-layer-wrap no-suggestions direction-bottom
     private String booleanOperatorCheckSearch = "//div[@class='focusable suggestor-tag operator']//span[@title='%s']";
 
     private String entireResumeUnCheck = "(//label[@class='__left_label undefined '])[1]";

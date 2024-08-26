@@ -27,7 +27,7 @@ public class CompetitorView {
     private String checkIfCompetitorVisible = "//div[@class='col2']//span[text()='%s']";
     private String selectCompetitorFromDropDown = "//ul//div[@title='%s']";
     private String clickOnSubmitButtonPopUp = "//button[text()='Submit']";
-    private String wrongSkillCheck = "//div[@class='col2']//div[text()=' not found']";
+    private String wrongSkillCheck = "//div[@class='col2']//div[@class='message']";
     private String infoCardTitle = "//div[@class='info-card-1']//p[@class='label']";
 
     private String modifyButton = "//p[@class='selected-farea']//span[@class='modify']";
@@ -220,6 +220,8 @@ public class CompetitorView {
         List<String> depart = page.locator(departmentList).all()
                 .stream().map(Locator::innerText)
                 .collect(Collectors.toCollection(ArrayList::new));
+        Collections.sort(depart);
+        Collections.sort(arr);
         return arr.equals(depart);
     }
 
