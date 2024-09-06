@@ -29,6 +29,7 @@ public class CompetitorView {
     private String clickOnSubmitButtonPopUp = "//button[text()='Submit']";
     private String wrongSkillCheck = "//div[@class='col2']//div[@class='message']";
     private String infoCardTitle = "//div[@class='info-card-1']//p[@class='label']";
+    private final String getCompetitorListDD= "(//div[@class='filter-row'])[2]//span[@class='txt ellipsis']";
 
     private String modifyButton = "//p[@class='selected-farea']//span[@class='modify']";
 
@@ -94,10 +95,24 @@ public class CompetitorView {
         return generic.isVisible(page, disabledSubmitButton);
     }
 
+//    public void addCompetitorsInTheList(String list){
+//        String[] arr = list.split(",");
+//        //get the list of company and check if it is present or not.
+//        for(String company: arr){
+//            if(!page.isVisible(String.format(checkIfCompetitorVisible, company))){
+//                generic.fill(page, searchBoxCVPopUp, company);
+//                generic.click(page, String.format(selectCompetitorFromDropDown, company));
+//            }
+//        }
+//    }
+
     public void addCompetitorsInTheList(String list){
         String[] arr = list.split(",");
-        for(String company: arr){
-            if(!page.isVisible(String.format(checkIfCompetitorVisible, company))){
+        //get the list of company and check if it is present or not.
+        generic.waitForSelector(page, searchBoxCVPopUp);
+        List<String> l2 = page.locator(getCompetitorListDD).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
+        for(String company : arr){
+            if(!l2.contains(company)){
                 generic.fill(page, searchBoxCVPopUp, company);
                 generic.click(page, String.format(selectCompetitorFromDropDown, company));
             }
@@ -119,7 +134,7 @@ public class CompetitorView {
     }
 
     public boolean checkExpDistributionCheck(){
-        return page.isVisible(expDistributionWidgetTitle);
+        /*return page.isVisible(expDistributionWidgetTitle);*/return generic.waitUntilVisible(page, expDistributionWidgetTitle);
     }
 
     public boolean checkWrongSkill(String wrongSkill){
