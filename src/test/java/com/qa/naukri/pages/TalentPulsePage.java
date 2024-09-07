@@ -25,41 +25,41 @@ public class TalentPulsePage {
 
 
     //Locator for Naukri Talent Pulse landing page.
-    private String pageTitle = "//div[@class='page-title']";
-    private String pageSubTitle = "//div[@class='page-subtitle']";
-    private String talentViewCardTitle = "(//div[@class='product-card-title'])[1]";
-    private String competitorViewCardTitle = "(//div[@class='product-card-title'])[2]";
-    private String talentViewCardText1 = "(//div[@class='product-card-feature'])[1]";
-    private String talentViewCardText2 = "(//div[@class='product-card-feature'])[2]";
-    private String talentViewCardText3 = "(//div[@class='product-card-feature'])[3]";
-    private String competitorViewCardText1 = "(//div[@class='product-card-feature'])[4]";
-    private String competitorViewCardText2 = "(//div[@class='product-card-feature'])[5]";
-    private String competitorViewCardText3 = "(//div[@class='product-card-feature'])[6]";
+    private final String pageTitle = "//div[@class='page-title']";
+    private final String pageSubTitle = "//div[@class='page-subtitle']";
+    private final String talentViewCardTitle = "(//div[@class='product-card-title'])[1]";
+    private final String competitorViewCardTitle = "(//div[@class='product-card-title'])[2]";
+    private final String talentViewCardText1 = "(//div[@class='product-card-feature'])[1]";
+    private final String talentViewCardText2 = "(//div[@class='product-card-feature'])[2]";
+    private final String talentViewCardText3 = "(//div[@class='product-card-feature'])[3]";
+    private final String competitorViewCardText1 = "(//div[@class='product-card-feature'])[4]";
+    private final String competitorViewCardText2 = "(//div[@class='product-card-feature'])[5]";
+    private final String competitorViewCardText3 = "(//div[@class='product-card-feature'])[6]";
 
-    private String talentViewCardSubtitle = "(//div[@class='product-card-subtitle'])[1]";
-    private String getInsightsTitle1 = "//div[@class='sales-pitch-section-title']";
-    private String getInsightsTitle2 = "//div[@class='sales-pitch-section-subtitle']";
+    private final String talentViewCardSubtitle = "(//div[@class='product-card-subtitle'])[1]";
+    private final String getInsightsTitle1 = "//div[@class='sales-pitch-section-title']";
+    private final String getInsightsTitle2 = "//div[@class='sales-pitch-section-subtitle']";
 
 
-    private String insightsSubSection1Title = "(//div[@class='sales-pitch-title'])[1]";
-    private String insightsSubSection1Content = "(//div[@class='sales-pitch-content'])[1]";
+    private final String insightsSubSection1Title = "(//div[@class='sales-pitch-title'])[1]";
+    private final String insightsSubSection1Content = "(//div[@class='sales-pitch-content'])[1]";
 
-    private String insightsSubSection2Title = "(//div[@class='sales-pitch-title'])[2]";
-    private String insightsSubSection2Content = "(//div[@class='sales-pitch-content'])[2]";
+    private final String insightsSubSection2Title = "(//div[@class='sales-pitch-title'])[2]";
+    private final String insightsSubSection2Content = "(//div[@class='sales-pitch-content'])[2]";
 
-    private String insightsSubSection3Title = "(//div[@class='sales-pitch-title'])[3]";
-    private String insightsSubSection3Content = "(//div[@class='sales-pitch-content'])[3]";
+    private final String insightsSubSection3Title = "(//div[@class='sales-pitch-title'])[3]";
+    private final String insightsSubSection3Content = "(//div[@class='sales-pitch-content'])[3]";
 
-    private String haveMoreQuestionTitle = "//div[@class='about-card-title']";
-    private String haveMoreQuestionSubTitle = "//div[@class='about-card-subtitle']";
+    private final String haveMoreQuestionTitle = "//div[@class='about-card-title']";
+    private final String haveMoreQuestionSubTitle = "//div[@class='about-card-subtitle']";
 
-    private String haveMoreQuesSubSectionTitle1 = "(//div[@class='about-text-title'])[1]";
-    private String haveMoreQuesSubSectionTitle2 = "(//div[@class='about-text-title'])[2]";
-    private String haveMoreQuesSubSectionTitle3 = "(//div[@class='about-text-title'])[3]";
+    private final String haveMoreQuesSubSectionTitle1 = "(//div[@class='about-text-title'])[1]";
+    private final String haveMoreQuesSubSectionTitle2 = "(//div[@class='about-text-title'])[2]";
+    private final String haveMoreQuesSubSectionTitle3 = "(//div[@class='about-text-title'])[3]";
 
-    private String haveMoreQuesSubSection1Content = "(//div[@class='about-text-content'])[1]"; //
-    private String haveMoreQuesSubSection2Content = "(//div[@class='about-text-content'])[2]"; //
-    private String haveMoreQuesSubSection3Content = "(//div[@class='about-text-content'])[3]"; //
+    private final String haveMoreQuesSubSection1Content = "(//div[@class='about-text-content'])[1]"; //
+    private final String haveMoreQuesSubSection2Content = "(//div[@class='about-text-content'])[2]"; //
+    private final String haveMoreQuesSubSection3Content = "(//div[@class='about-text-content'])[3]"; //
 
 
 

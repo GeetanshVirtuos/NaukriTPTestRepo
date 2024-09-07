@@ -16,54 +16,54 @@ public class CompetitorView {
         this.page = page;
         generic.page = page;
     }
-    private String competitorViewButton = "//button[text()='View Competitor View']";
-    private String clickOnSelectIndustry = "//input[@placeholder = 'Select department']";
-    private String CVTitleCheck = "//div//h1[text()='Know your competitors in each department']";
-    private String CVSubtitleCheck = "//div//span[text()='Choose Department']";
-    private String disabledSubmitButton = "//button[@disabled and text()='Submit']";
-    private String clickOnDepartmentDropDown ="//input[@placeholder='Select department']";
-    private String selectDepartmentFromList = "//div[@class='col2']//span[text()='%s']";
-    private String searchBoxCVPopUp = "//input[@placeholder='Add competitor companies']";
-    private String checkIfCompetitorVisible = "//div[@class='col2']//span[text()='%s']";
-    private String selectCompetitorFromDropDown = "//ul//div[@title='%s']";
-    private String clickOnSubmitButtonPopUp = "//button[text()='Submit']";
-    private String wrongSkillCheck = "//div[@class='col2']//div[@class='message']";
-    private String infoCardTitle = "//div[@class='info-card-1']//p[@class='label']";
+    private final String competitorViewButton = "//button[text()='View Competitor View']";
+    private final String clickOnSelectIndustry = "//input[@placeholder = 'Select department']";
+    private final String CVTitleCheck = "//div//h1[text()='Know your competitors in each department']";
+    private final String CVSubtitleCheck = "//div//span[text()='Choose Department']";
+    private final String disabledSubmitButton = "//button[@disabled and text()='Submit']";
+    private final String clickOnDepartmentDropDown ="//input[@placeholder='Select department']";
+    private final String selectDepartmentFromList = "//div[@class='col2']//span[text()='%s']";
+    private final String searchBoxCVPopUp = "//input[@placeholder='Add competitor companies']";
+    private final String checkIfCompetitorVisible = "//div[@class='col2']//span[text()='%s']";
+    private final String selectCompetitorFromDropDown = "//ul//div[@title='%s']";
+    private final String clickOnSubmitButtonPopUp = "//button[text()='Submit']";
+    private final String wrongSkillCheck = "//div[@class='col2']//div[@class='message']";
+    private final String infoCardTitle = "//div[@class='info-card-1']//p[@class='label']";
     private final String getCompetitorListDD= "(//div[@class='filter-row'])[2]//span[@class='txt ellipsis']";
 
-    private String modifyButton = "//p[@class='selected-farea']//span[@class='modify']";
+    private final String modifyButton = "//p[@class='selected-farea']//span[@class='modify']";
 
-    private String modifyFilterOptions = "//div[@class='ci-filter-body']//span[text()='Choose %s']";
-    private String viewDetailsButtonTF = "//div[@id='sankeyCI-widget']//a";
+    private final String modifyFilterOptions = "//div[@class='ci-filter-body']//span[text()='Choose %s']";
+    private final String viewDetailsButtonTF = "//div[@id='sankeyCI-widget']//a";
 
-    private String viewDetailsButtonCD = "//div[@id='courseCI-widget']//a";
-    private String tfYourCompanyButton = "//div[@id='sankeyCI-widget']//div[@class='tab tab0 on']";
-    private String tfYourCompetitorButton = "//div[@id='sankeyCI-widget']//div[@class='tab tab1 ']";
-    private String CTCContents = "//div[@class='salary-dist widget']//p";
-    private String listOfCourse = "//div[@id='courseCI-widget']//div[@class='label']";
+    private final String viewDetailsButtonCD = "//div[@id='courseCI-widget']//a";
+    private final String tfYourCompanyButton = "//div[@id='sankeyCI-widget']//div[@class='tab tab0 on']";
+    private final String tfYourCompetitorButton = "//div[@id='sankeyCI-widget']//div[@class='tab tab1 ']";
+    private final String CTCContents = "//div[@class='salary-dist widget']//p";
+    private final String listOfCourse = "//div[@id='courseCI-widget']//div[@class='label']";
 
-    private String leftPaneOptions = "//a[@class='side-bar-click-option-%s option ']";
-    private String tfTitle = "//div[@id='sankeyCI-widget']//h2[text()='Talent Flow']";
+    private final String leftPaneOptions = "//a[@class='side-bar-click-option-%s option ']";
+    private final String tfTitle = "//div[@id='sankeyCI-widget']//h2[text()='Talent Flow']";
 
-    private String departmentList = "//div[@class='dropdownPrimary']//li";
-    private String companyList = "//div[@class='drop-layer suggestor-drop-layer  direction-bottom ']//li";
+    private final String departmentList = "//div[@class='dropdownPrimary']//li";
+    private final String companyList = "//div[@class='drop-layer suggestor-drop-layer  direction-bottom ']//li";
 
-    private String fromCompainesListTFContent = "//*[@class='nodeName' and @x='-12']//*";
-    private String fromCompainesListTF = "//*[@class='nodeName' and @x='-12']";
-    private String toCompainesListTF = "//*[@class='nodeName' and @x='15']";
-    private String toCompainesListTFContent = "//*[@class='nodeName' and @x='15']//*";
+    private final String fromCompainesListTFContent = "//*[@class='nodeName' and @x='-12']//*";
+    private final String fromCompainesListTF = "//*[@class='nodeName' and @x='-12']";
+    private final String toCompainesListTF = "//*[@class='nodeName' and @x='15']";
+    private final String toCompainesListTFContent = "//*[@class='nodeName' and @x='15']//*";
 
-    private String getListFromSubSectionTF = "//li[@class='table-data-row list ']//div[@class='table-row-item'][%s]";
-    private String tfYCHeading1 = "//*[@class='node']//*[@class='mainNodeHeader' and @x='10']";
-    private String medianCTCTitle = "//div[@class='salary-dist widget']//h2[text()='Median CTC by Experience']";
+    private final String getListFromSubSectionTF = "//li[@class='table-data-row list ']//div[@class='table-row-item'][%s]";
+    private final String tfYCHeading1 = "//*[@class='node']//*[@class='mainNodeHeader' and @x='10']";
+    private final String medianCTCTitle = "//div[@class='salary-dist widget']//h2[text()='Median CTC by Experience']";
 
-    private String expDistributionWidgetTitle= "//div[@class='ci-experience-dist widget']//h2[text()='Experience Distribution']";
+    private final String expDistributionWidgetTitle= "//div[@class='ci-experience-dist widget']//h2[text()='Experience Distribution']";
 
-    private String expDistrubutionSubtitle = "//div[@class='ci-experience-dist widget']//p";
+    private final String expDistrubutionSubtitle = "//div[@class='ci-experience-dist widget']//p";
 
-    private String premierInsTitle = "//div[@class='premium-college-dist widget']//h2[text()='Premium Institute Graduates']";
-    private String PISubtitle1 = "//div[@class='data-container standard-view']//p[text()='Employees in your Company']";
-    private String PISubtitle2 = "//div[@class='data-container standard-view']//p[text()='Employees in your Competition']";
+    private final String premierInsTitle = "//div[@class='premium-college-dist widget']//h2[text()='Premium Institute Graduates']";
+    private final String PISubtitle1 = "//div[@class='data-container standard-view']//p[text()='Employees in your Company']";
+    private final String PISubtitle2 = "//div[@class='data-container standard-view']//p[text()='Employees in your Competition']";
 
 
 
@@ -134,7 +134,10 @@ public class CompetitorView {
     }
 
     public boolean checkExpDistributionCheck(){
-        /*return page.isVisible(expDistributionWidgetTitle);*/return generic.waitUntilVisible(page, expDistributionWidgetTitle);
+        /*return page.isVisible(expDistributionWidgetTitle);*/
+        //this return statement is not working
+        generic.waitForSelector(page, expDistributionWidgetTitle);
+        return generic.isVisible(page, expDistributionWidgetTitle);
     }
 
     public boolean checkWrongSkill(String wrongSkill){

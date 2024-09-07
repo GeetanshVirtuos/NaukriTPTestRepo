@@ -27,109 +27,108 @@ public class TalentViewPage {
     private final String talentViewButtonOption2 = "//div[@class='row-3']//label[text()='Make all Keyskills mandatory']";//
     private final String talentViewButtonPopUpSubmitButton = "//button[text()='Submit']";
 
-    private String booleanButtonOff = "//label[@class ='ts-switch boolean-toggle off']";
-    private String booleanButtonOn = "//label[@class ='ts-switch boolean-toggle on']";
+    private final String booleanButtonOff = "//label[@class ='ts-switch boolean-toggle off']";
 
-    private String talentViewKeySkillsMandatoryChecked = "//label[@class = '__left_label undefined checked']";
-    private String talentViewSubmitButtonDisable = "//button[@disabled and text()='Submit']";
-    private String talentViewAddKeySkills = "//input[@class = 'suggestor-input ']";
-    private String keyskillSelect = "//li/div[@title='%s']";//"//div[contains(@class,'suggestor-drop-layer')]//*[contains(text(),'%s')]";
+    private final String talentViewKeySkillsMandatoryChecked = "//label[@class = '__left_label undefined checked']";
+    private final String talentViewSubmitButtonDisable = "//button[@disabled and text()='Submit']";
+    private final String talentViewAddKeySkills = "//input[@class = 'suggestor-input ']";
+    private final String keyskillSelect = "//li/div[@title='%s']";//"//div[contains(@class,'suggestor-drop-layer')]//*[contains(text(),'%s')]";
     //focusable suggestor-tag
-    private String typedSkillVisible = "//div//span[@title='%s']";
+    private final String typedSkillVisible = "//div//span[@title='%s']";
 
-    private String booleanButton = "//span[@class = 'ts-slider__button highlighter']";
-    private String keySkillsOffBoolean = "//div[@class = 'disabled-checkbox naukri-input naukri-input-normal naukri-input-normal naukri-input-checkbox']";
-    private String booleanSearchOption = "//div[@class = 'operators-wrap']//span[text()='%s']";
-    private String booleanSearchOptionTitle = "//div[@class = 'operators-wrap']//span[1]";
-    private String booleanOptionVisibleSearch = "//div[@class='focusable suggestor-tag operator']//span[text()='%s']";
-    private String notFoundResult = "//div[@class='row-2 ']//div[@class='message']";//custom-drop-layer-wrap no-suggestions direction-bottom
-    private String booleanOperatorCheckSearch = "//div[@class='focusable suggestor-tag operator']//span[@title='%s']";
+    private final String booleanButton = "//span[@class = 'ts-slider__button highlighter']";
+    private final String keySkillsOffBoolean = "//div[@class = 'disabled-checkbox naukri-input naukri-input-normal naukri-input-normal naukri-input-checkbox']";
+    private final String booleanSearchOption = "//div[@class = 'operators-wrap']//span[text()='%s']";
+    private final String booleanSearchOptionTitle = "//div[@class = 'operators-wrap']//span[1]";
+    private final String booleanOptionVisibleSearch = "//div[@class='focusable suggestor-tag operator']//span[text()='%s']";
+    private final String notFoundResult = "//div[@class='row-2 ']//div[@class='message']";//custom-drop-layer-wrap no-suggestions direction-bottom
+    private final String booleanOperatorCheckSearch = "//div[@class='focusable suggestor-tag operator']//span[@title='%s']";
 
-    private String entireResumeUnCheck = "(//label[@class='__left_label undefined '])[1]";
-    private String entireResumeChecked="(//label[@class='__left_label undefined checked'])[1]";
+    private final String entireResumeUnCheck = "(//label[@class='__left_label undefined '])[1]";
+    private final String entireResumeChecked="(//label[@class='__left_label undefined checked'])[1]";
 
     //Here Tags for Talent View Home Page Starts
 
-    private String talentViewHomePageTitle = "//div[@class= 'toggle-bar']//a[@class='heading']";
-    private String talentViewHomePageFilter = "//div[@id='%s']//span";
-    private String talentViewHomePageMoreFIlter ="//div[@class ='more-filters-badge ']";
-    private String talentViewLocationSearch = "//input[@placeholder= 'Search for Locations']";
+    private final String talentViewHomePageTitle = "//div[@class= 'toggle-bar']//a[@class='heading']";
+    private final String talentViewHomePageFilter = "//div[@id='%s']//span";
+    private final String talentViewHomePageMoreFIlter ="//div[@class ='more-filters-badge ']";
+    private final String talentViewLocationSearch = "//input[@placeholder= 'Search for Locations']";
 
 
-    private String talentViewLocationSelect = "//li[@title= '%s']";
-    private String talentViewLocationSubmitButton = "//button[text()='Apply filter']";
-    private String talentViewSubmitButtonRange = "//button[text()='Apply filter']";//range-filter-apply-button naukri-btn-primary naukri-btn-regular
-    private String talentViewLocationList = "//div[@class= 'loc-distri-table']//li//span[@class='%s']";
-    private String talentViewIndustrySearch = "//input[@placeholder= 'Search for Industries']";
+    private final String talentViewLocationSelect = "//li[@title= '%s']";
+    private final String talentViewLocationSubmitButton = "//button[text()='Apply filter']";
+    private final String talentViewSubmitButtonRange = "//button[text()='Apply filter']";//range-filter-apply-button naukri-btn-primary naukri-btn-regular
+    private final String talentViewLocationList = "//div[@class= 'loc-distri-table']//li//span[@class='%s']";
+    private final String talentViewIndustrySearch = "//input[@placeholder= 'Search for Industries']";
     ////div[contains(@class, 'loc-distri-table')]//li//span[@class='%s']
-    private String getListSubSectionInfo = "//li[@class='table-data-row list ']//div[@class='table-row-item'][%s]";
+    private final String getListSubSectionInfo = "//li[@class='table-data-row list ']//div[@class='table-row-item'][%s]";
 
-    private String clickOnSubSection = "//div[@id='sideBar']//span[text()='%s']";
-    private String selectFromListInMoreFilter = "//ul//li[@title= '%s']";
+    private final String clickOnSubSection = "//div[@id='sideBar']//span[text()='%s']";
+    private final String selectFromListInMoreFilter = "//ul//li[@title= '%s']";
 
 
 
-    private String industryHomePage = "//ul//div//span[@class = 'd-industry-small']";
-    private String industryHomePageCandidate = "//div/span[@class = 'd-candidates']";
-//    private String industryHomePageCandidate2 = "//li[@id = 'industrywidget_112']//div/span[@class = 'd-candidates']";
-    private String industryHomePagePercentage = "//div/span[@class='d-candidates-dim']";
-//    private String industryHomePagePercentage2 = "//li[@id = 'industrywidget_112']//div/span[@class='d-candidates-dim']";
-    private String industryHomePageCTC = "//div[@class='ctc has-exp-ctc']";
-    private String industryMedianSalary = "//div[@id='industry-widget']//div[@class='ctc has-exp-ctc']";
+    private final String industryHomePage = "//ul//div//span[@class = 'd-industry-small']";
+    private final String industryHomePageCandidate = "//div/span[@class = 'd-candidates']";
+//    private final String industryHomePageCandidate2 = "//li[@id = 'industrywidget_112']//div/span[@class = 'd-candidates']";
+    private final String industryHomePagePercentage = "//div/span[@class='d-candidates-dim']";
+//    private final String industryHomePagePercentage2 = "//li[@id = 'industrywidget_112']//div/span[@class='d-candidates-dim']";
+    private final String industryHomePageCTC = "//div[@class='ctc has-exp-ctc']";
+    private final String industryMedianSalary = "//div[@id='industry-widget']//div[@class='ctc has-exp-ctc']";
 
-    private String instituteSearchOption = "//input[@placeholder= 'Search for Institutes']";
-    private String instituteSearchList= "//ul[@class= 'rec-list list']//li[@title='%s']";
-    private String insituteNameHomePage = "//div[@id='institute-widget']//div[@class='name']";
+    private final String instituteSearchOption = "//input[@placeholder= 'Search for Institutes']";
+    private final String instituteSearchList= "//ul[@class= 'rec-list list']//li[@title='%s']";
+    private final String insituteNameHomePage = "//div[@id='institute-widget']//div[@class='name']";
 
-    private String moreFilterButton = "//div[@class='more-filters-badge ']";
-    private String companySearchButton = "//input[@placeholder= 'Search for %s']";
-    private String moreFilterSubmitButton = "//button[text()='Apply Filters']";
-    private String companyHomePageList = "//div[@id='company-widget']//div[@class='%s']";
+    private final String moreFilterButton = "//div[@class='more-filters-badge ']";
+    private final String companySearchButton = "//input[@placeholder= 'Search for %s']";
+    private final String moreFilterSubmitButton = "//button[text()='Apply Filters']";
+    private final String companyHomePageList = "//div[@id='company-widget']//div[@class='%s']";
 
-    private String roleSearchButton = "//input[@placeholder= 'Search for Designations']";
+    private final String roleSearchButton = "//input[@placeholder= 'Search for Designations']";
 
-    private String designationHomePageList = "//div[@id= 'designation-widget']//span[@class='%s']";
+    private final String designationHomePageList = "//div[@id= 'designation-widget']//span[@class='%s']";
 
     //div[@id='farea-widget']//span[@class='%s']
-    private String departmentHomePageList = "//div[@id='farea-widget']//span[@class='%s']";
+    private final String departmentHomePageList = "//div[@id='farea-widget']//span[@class='%s']";
 
-    private String infoCard = "//div[@class='info-cards-talent']//div[@class='col-md-3']";
+    private final String infoCard = "//div[@class='info-cards-talent']//div[@class='col-md-3']";
 
-    private String infoCardContent = "//div[@class='info-cards-talent']//h3";
+    private final String infoCardContent = "//div[@class='info-cards-talent']//h3";
 
-    private String companyNameWidget = "//div[@id='company-widget']//div[@class='row-1']";
+    private final String companyNameWidget = "//div[@id='company-widget']//div[@class='row-1']";
 
-    private String designationNameWidget = "//div[@id='designation-widget']//span[@class='name']";
+    private final String designationNameWidget = "//div[@id='designation-widget']//span[@class='name']";
 
-    private String noticePeriodWidget = "//div[@class='chart-container widget']//span[@class='label']";
+    private final String noticePeriodWidget = "//div[@class='chart-container widget']//span[@class='label']";
 
-    private String widgetContent = "//div[@id='experience-widget']//p[@class='text']";
+    private final String widgetContent = "//div[@id='experience-widget']//p[@class='text']";
 
-    private String courseWidgetSubtitle = "//div[@id='course-widget']//span[@class='marker-text']";
-    private String courseWidgetSubtitletest = "(//div[@id='course-widget']//span[@class='marker-text'])[3]";
+    private final String courseWidgetSubtitle = "//div[@id='course-widget']//span[@class='marker-text']";
+    private final String courseWidgetSubtitletest = "(//div[@id='course-widget']//span[@class='marker-text'])[3]";
 
 
 
-    private String widgetTitle = "//h2[text()='%s Distribution']";
+    private final String widgetTitle = "//h2[text()='%s Distribution']";
 
-    private String courseHomePage = "//div[@id='course-widget']//div[@class='row-1']";
+    private final String courseHomePage = "//div[@id='course-widget']//div[@class='row-1']";
 
-    private String experienceMinSearchDropDown = "//div[@class='range-filter-min-input-field']//li[text()='%s']";
-    private String experienceMaxSearchDropDown = "//div[@class='range-filter-max-input-field ']//div[text()='%s']";
+    private final String experienceMinSearchDropDown = "//div[@class='range-filter-min-input-field']//li[text()='%s']";
+    private final String experienceMaxSearchDropDown = "//div[@class='range-filter-max-input-field ']//div[text()='%s']";
 
-    private String absoluteMinCTC = "//div[@class='range-filter-min-input-field']//li[text()='%s']";
-    private String absoluteMaxCTC = "//div[@class='range-filter-max-input-field ']//div[text()='%s']";
+    private final String absoluteMinCTC = "//div[@class='range-filter-min-input-field']//li[text()='%s']";
+    private final String absoluteMaxCTC = "//div[@class='range-filter-max-input-field ']//div[text()='%s']";
 
-    private String percentileCTCButton = "//div[@class='filter-list-panel']//div[text()='CTC percentile']";
+    private final String percentileCTCButton = "//div[@class='filter-list-panel']//div[text()='CTC percentile']";
 
-    private String percentileFrom = "//input[@id='fromPerc']";
-    private String percentileTo = "//input[@id='toPerc']";
+    private final String percentileFrom = "//input[@id='fromPerc']";
+    private final String percentileTo = "//input[@id='toPerc']";
 
-    private String skillCheckInSkillWidget = "//div[@id='skills-widget']//span[text()='%s']";
+    private final String skillCheckInSkillWidget = "//div[@id='skills-widget']//span[text()='%s']";
 
-    private String viewDetailsButton = "//div[@class='%s-distribution widget']//a[@class='view-details']";
+    private final String viewDetailsButton = "//div[@class='%s-distribution widget']//a[@class='view-details']";
     ////div[@id='designation-widget']//a[@class='view-details']
-    private String viewDetailsButton2 = "//div[@id='%s-widget']//a[@class='view-details']";
+    private final String viewDetailsButton2 = "//div[@id='%s-widget']//a[@class='view-details']";
 
 
 
@@ -972,7 +971,7 @@ throw new NullPointerException(e.getMessage());
                     .all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
-            return list.size() == 5 ? true : false;
+            return list.size() == 5;
         }catch(NullPointerException npe){
             throw new NullPointerException(npe.getMessage());
         }
