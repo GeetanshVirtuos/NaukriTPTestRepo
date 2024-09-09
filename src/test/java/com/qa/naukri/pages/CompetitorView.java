@@ -2,6 +2,7 @@ package com.qa.naukri.pages;
 
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Locator;
+import org.testng.Assert;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -30,6 +31,8 @@ public class CompetitorView {
     private final String wrongSkillCheck = "//div[@class='col2']//div[@class='message']";
     private final String infoCardTitle = "//div[@class='info-card-1']//p[@class='label']";
     private final String getCompetitorListDD= "(//div[@class='filter-row'])[2]//span[@class='txt ellipsis']";
+
+
 
     private final String modifyButton = "//p[@class='selected-farea']//span[@class='modify']";
 
@@ -216,9 +219,10 @@ public class CompetitorView {
     }
 
     public boolean talentFlowTitle(){
-        page.waitForCondition(()-> page.isVisible(tfTitle));
-        return page.isVisible(tfTitle);
+        generic.waitForSelector(page,tfTitle );
+        return generic.isVisible(page, tfTitle);
     }
+
 
     public boolean checkDepartmentLengthLP(){
         page.waitForCondition(()-> page.isVisible(clickOnDepartmentDropDown));

@@ -97,7 +97,7 @@ public class Testsuite_CompetitorView extends Base {
     public void Testsuite_TalentPulse_CompetitorViewPopUpWindowTest(){
         try{
             String actualTitle = tpp.getTitleCVPopUp();
-            Assert.assertEquals(actualTitle, expectedTitleCVPopUP, "Titles doesn't match");
+            Assert.assertEquals(actualTitle, expectedTitleCVPopUP, "Competitor view pop up title doesn't match");
 
             String actualSubTitle = tpp.getCVSubtitlePopUp();
             Assert.assertEquals(actualSubTitle, expectedSubtitleCVPopUp, "Subtitle doesn't match");
@@ -146,6 +146,9 @@ public class Testsuite_CompetitorView extends Base {
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
+            boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
+            Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+
 
             List<List<String>> list1 = tpp.getHomePageCompanyToFrom();
 
@@ -175,6 +178,9 @@ public class Testsuite_CompetitorView extends Base {
             Assert.assertTrue(res, "Competitor are not visible");
 
             tpp.clickOnSubmitButtonPopUp();
+                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
+    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+
         }catch (Exception e)
         {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -207,6 +213,9 @@ public class Testsuite_CompetitorView extends Base {
             Assert.assertTrue(res1, "Competitor are not visible");
 
             tpp.clickOnSubmitButtonPopUp();
+                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
+    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+
 
             boolean res = tpp.checkModifyButton();
 
@@ -224,6 +233,9 @@ public class Testsuite_CompetitorView extends Base {
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
+                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
+    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+
 
             boolean res1 = tpp.infoCardLengthCheck();
             Assert.assertTrue(res1, "Info Card Length doesn't match");
@@ -244,6 +256,9 @@ public class Testsuite_CompetitorView extends Base {
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
+                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
+    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+
 
 
             tpp.clickOnViewDetailButtonTF();
@@ -262,6 +277,9 @@ public class Testsuite_CompetitorView extends Base {
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
+                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
+    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+
 
             tpp.clickOnViewDetailButtonCD();
             generic.assertHasURL(page, cvCourseDistributionURL);
@@ -277,13 +295,20 @@ public class Testsuite_CompetitorView extends Base {
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
+                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
+    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+
+
+
+
+            boolean res3 = tpp.talentFlowTitle();
+            Assert.assertTrue(res3, "Title doesn't matched of Talent Flow");
 
 
             boolean res1 = tpp.talentFlowContentCheck();
             Assert.assertTrue(res1, "Contents doesn't matched of Talent Flow");
 
-            boolean res3 = tpp.talentFlowTitle();
-            Assert.assertTrue(res3, "Title doesn't matched of Talent Flow");
+
 
 
         }catch (Exception e) {
@@ -299,6 +324,9 @@ public class Testsuite_CompetitorView extends Base {
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
+                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
+    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+
 
             boolean res1 = tpp.isMedianCTCTitleVisible();
             Assert.assertTrue(res1, "Median CTC widget is not visible");
@@ -325,6 +353,9 @@ public class Testsuite_CompetitorView extends Base {
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
+                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
+    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+
 
             boolean res = tpp.checkCourseDistributionLength();
             Assert.assertTrue(res, "Length doesn't match");
@@ -342,6 +373,9 @@ public class Testsuite_CompetitorView extends Base {
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
+                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
+    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+
 
             tpp.clickOnLeftPaneOption("1");
             generic.assertHasURL(page, cvTalentFlowURL);
@@ -357,6 +391,9 @@ public class Testsuite_CompetitorView extends Base {
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
+                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
+    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+
 
             tpp.clickOnLeftPaneOption("2");
             generic.assertHasURL(page, cvCourseDistributionURL);
@@ -371,6 +408,11 @@ public class Testsuite_CompetitorView extends Base {
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
+                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
+    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+
+
+
 
             boolean res1 = tpp.checkExpDistributionCheck();
             Assert.assertTrue(res1, "Exp. Distribution title is not visible");
@@ -390,6 +432,9 @@ public class Testsuite_CompetitorView extends Base {
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
+                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
+    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+
 
             boolean res1 = tpp.checkPremierInstituteTitleVisible();
             Assert.assertTrue(res1, "PremierInstitute title is not visible");
