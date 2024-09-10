@@ -71,12 +71,13 @@ public class CompetitorView {
 
 
     public boolean isMedianCTCTitleVisible(){
-        return page.isVisible(medianCTCTitle);
+
+        return generic.isVisible(page, medianCTCTitle);
     }
 
 
     public void clickOnCompetitorViewButton(){
-        page.waitForLoadState();
+        generic.waitForSelector(page, competitorViewButton);
         generic.click(page, competitorViewButton);
     }
 
@@ -129,7 +130,7 @@ public class CompetitorView {
     public boolean checkCompetitorsInTheList(String list){
         String[] arr = list.split(",");
         for(String company: arr){
-            if(!page.isVisible(String.format(checkIfCompetitorVisible, company))){
+            if(!generic.isVisible(page, String.format(checkIfCompetitorVisible, company))){
                 return false;
             }
         }
@@ -148,17 +149,17 @@ public class CompetitorView {
         return generic.isVisible(page, wrongSkillCheck);
     }
     public boolean checkModifyButton(){
-        page.waitForCondition(()-> page.isVisible(modifyButton));
-        page.click(modifyButton);
-        boolean res1 = page.isVisible(String.format(modifyFilterOptions, "Department"));
-        boolean res2 = page.isVisible(String.format(modifyFilterOptions, "Competitors"));
+        generic.waitForSelector(page, modifyButton);
+        generic.click(page, modifyButton);
+        boolean res1 = generic.isVisible(page,String.format(modifyFilterOptions, "Department"));
+        boolean res2 = generic.isVisible(page,String.format(modifyFilterOptions, "Competitors"));
 
 
         return res1 && res2;
     }
 
     public boolean infoCardLengthCheck(){
-        page.waitForCondition(()-> page.isVisible(infoCardTitle));
+        generic.waitForSelector(page,infoCardTitle );
         List<String> arr = page.locator(infoCardTitle).all().stream()
                 .map(Locator::innerText)
                 .collect(Collectors.toCollection(ArrayList::new));
@@ -168,7 +169,7 @@ public class CompetitorView {
     public boolean infoCardContentCheck(String list){
         List<String> contentList = new ArrayList<>(List.of(list.split(",")));
 
-        page.waitForCondition(()-> page.isVisible(infoCardTitle));
+        generic.waitForSelector(page,infoCardTitle );
         List<String> arr = page.locator(infoCardTitle).all().stream()
                 .map(Locator::innerText)
                 .collect(Collectors.toCollection(ArrayList::new));
@@ -178,19 +179,19 @@ public class CompetitorView {
     }
 
     public void clickOnViewDetailButtonTF(){
-        page.click(viewDetailsButtonTF);
+        generic.click(page,viewDetailsButtonTF);
     }
 
     public void clickOnViewDetailButtonCD(){
-        page.click(viewDetailsButtonCD);
+        generic.click(page,viewDetailsButtonCD);
     }
 
 
     public boolean talentFlowContentCheck(){
-        page.waitForCondition(()-> page.isVisible(tfYourCompanyButton));
+        generic.waitForSelector(page,tfYourCompanyButton );
         boolean res1 = page.isVisible(tfYourCompanyButton);
 
-        page.waitForCondition(()-> page.isVisible(tfYourCompetitorButton));
+        generic.waitForSelector(page,tfYourCompetitorButton );
         boolean res2 = page.isVisible(tfYourCompetitorButton);
 
         return res1 && res2;
@@ -200,7 +201,7 @@ public class CompetitorView {
     public boolean checkContentOfCTC(String list){
         ArrayList<String> items = new ArrayList<>(List.of(list.split(",")));
 
-        page.waitForCondition(()-> page.isVisible(CTCContents));
+        generic.waitForSelector(page, CTCContents);
         List<String> arr = page.locator(CTCContents).all().stream()
                 .map(Locator::innerText)
                 .collect(Collectors.toCollection(ArrayList::new));
@@ -208,14 +209,14 @@ public class CompetitorView {
     }
 
     public boolean checkCourseDistributionLength(){
-        page.waitForCondition(()-> page.isVisible(listOfCourse));
+        generic.waitForSelector(page, listOfCourse);
         List<String> list = page.locator(listOfCourse).all().stream()
                 .map(Locator::innerText)
                 .collect(Collectors.toCollection(ArrayList::new));
         return list.size()==5;
     }
     public void clickOnLeftPaneOption(String options){
-        page.click(String.format(leftPaneOptions,options));
+        generic.click(page, String.format(leftPaneOptions,options));
     }
 
     public boolean talentFlowTitle(){
@@ -225,8 +226,8 @@ public class CompetitorView {
 
 
     public boolean checkDepartmentLengthLP(){
-        page.waitForCondition(()-> page.isVisible(clickOnDepartmentDropDown));
-        page.click(clickOnDepartmentDropDown);
+        generic.waitForSelector(page, clickOnDepartmentDropDown);
+        generic.click(page,clickOnDepartmentDropDown);
         List<String> list = page.locator(departmentList).all()
                 .stream().map(Locator::innerText)
                 .collect(Collectors.toCollection(ArrayList::new));
@@ -236,9 +237,9 @@ public class CompetitorView {
 
     public boolean checkDepartmentName(String list){
         List<String> arr = new ArrayList<>(List.of(list.split("\\|")));
-        page.waitForCondition(()-> page.isVisible(clickOnDepartmentDropDown));
-        page.click(clickOnDepartmentDropDown);
-        page.waitForCondition(()-> page.isVisible(departmentList));
+        generic.waitForSelector(page,clickOnDepartmentDropDown );
+        generic.click(page, clickOnDepartmentDropDown);
+        generic.waitForSelector(page,departmentList);
         List<String> depart = page.locator(departmentList).all()
                 .stream().map(Locator::innerText)
                 .collect(Collectors.toCollection(ArrayList::new));
@@ -282,10 +283,11 @@ public class CompetitorView {
 
     public List<List<String>> getSubsectionCompanyToFrom(){
         List<List<String>> finalList = new ArrayList<>();
-        page.waitForCondition(()-> page.isVisible(String.format(getListFromSubSectionTF,"1")));
+
+        generic.waitForSelector(page,String.format(getListFromSubSectionTF,"1") );
         List<String> l1 = page.locator(String.format(getListFromSubSectionTF,"1")).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
 
-        page.waitForCondition(()-> page.isVisible(String.format(getListFromSubSectionTF,"3")));
+        generic.waitForSelector(page,String.format(getListFromSubSectionTF,"3") );
         List<String> l2 = page.locator(String.format(getListFromSubSectionTF,"3")).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
 
         finalList.add(l1);
@@ -304,7 +306,7 @@ public class CompetitorView {
 
     public boolean expDistributionSubtitleCheck(String list){
         List<String> arr = new ArrayList<>(List.of(list.split(",")));
-        page.waitForCondition(()-> page.isVisible(expDistrubutionSubtitle));
+        generic.waitForSelector(page,expDistrubutionSubtitle );
         List<String> l1 = page.locator(expDistrubutionSubtitle).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
         return l1.equals(arr);
 
@@ -314,8 +316,8 @@ public class CompetitorView {
     }
 
     public boolean checkPremierInstituteSubtitleVisible(){
-        page.waitForCondition(()-> page.isVisible(PISubtitle1));
-        page.waitForCondition(()-> page.isVisible(PISubtitle2));
+        generic.waitForSelector(page,PISubtitle1 );
+        generic.waitForSelector(page, PISubtitle2);
 
         return page.isVisible(PISubtitle1) && page.isVisible(PISubtitle2);
     }

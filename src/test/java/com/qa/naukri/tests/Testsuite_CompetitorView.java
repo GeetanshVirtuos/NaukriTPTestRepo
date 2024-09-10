@@ -408,11 +408,8 @@ public class Testsuite_CompetitorView extends Base {
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
-                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
+            boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
     Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
-
-
-
 
             boolean res1 = tpp.checkExpDistributionCheck();
             Assert.assertTrue(res1, "Exp. Distribution title is not visible");
