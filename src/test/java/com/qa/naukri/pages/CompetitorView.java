@@ -115,10 +115,15 @@ public class CompetitorView {
         //get the list of company and check if it is present or not.
         generic.waitForSelector(page, searchBoxCVPopUp);
         List<String> l2 = page.locator(getCompetitorListDD).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
+
         for(String company : arr){
             if(!l2.contains(company)){
                 generic.fill(page, searchBoxCVPopUp, company);
-                generic.click(page, String.format(selectCompetitorFromDropDown, company));
+                if(!generic.isVisible(page, String.format(checkIfCompetitorVisible, company))) {
+                    generic.click(page, String.format(selectCompetitorFromDropDown, company));
+                }else{
+                    generic.clear(page,searchBoxCVPopUp);
+                }
             }
         }
     }

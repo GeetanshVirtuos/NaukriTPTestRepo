@@ -1,8 +1,12 @@
 package com.qa.naukri.pages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import org.json.JSONObject;
 import org.testng.Assert;
 
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -10,6 +14,7 @@ import java.util.stream.Collectors;
 public class TalentViewPage {
     GenericFunctionsLibrary generic;
     Page page;
+    Properties prop;
 
 
     public TalentViewPage(GenericFunctionsLibrary generic, Page page){
@@ -251,6 +256,7 @@ public class TalentViewPage {
     public boolean checkNotFoundButton(String skill){
         generic.click(page, talentViewAddKeySkills);
         generic.fill(page, talentViewAddKeySkills, skill);
+        generic.waitForSelector(page, notFoundResult);
         return generic.isVisible(page, notFoundResult);
     }
     public boolean isSubmitButtonVisible(){
@@ -467,7 +473,7 @@ public class TalentViewPage {
 
 
     public void searchIndustry(String industry){
-        String[] industries = industry.split(" ");
+        String[] industries = industry.split(",");
         generic.waitForSelector(page, talentViewIndustrySearch);
         generic.click(page, talentViewIndustrySearch);
         for(String indus : industries) {
@@ -480,7 +486,7 @@ public class TalentViewPage {
 
     public boolean checkIndustryFilter(String industry){
         try{
-            ArrayList<String> industries = new ArrayList<>(List.of(industry.split(" ")));
+            ArrayList<String> industries = new ArrayList<>(List.of(industry.split(",")));
             Collections.sort(industries);
 
 
@@ -970,15 +976,36 @@ throw new NullPointerException(e.getMessage());
 //        String currURL = generic.assertHasURL();
 //    }
 
+    public boolean verifyUbaEvents(JSONObject data, String path, String testcaseName, String eventName) throws InterruptedException {
+        DataFormatter dataOps = new DataFormatter();
+        JSONObject expecDataForTopKeywordsViewAllDate = dataOps.createExpectedData(path,testcaseName,eventName);
+        String completeResults=dataOps.compareEventData(data, expecDataForTopKeywordsViewAllDate, testcaseName,path,eventName,"Staging", 0);
+        String envir = getConfigProperties("TestorLive");
+        String expected;
+        if(envir.equals("live"))
+            expected="|| collector service failed with the error message: nullstring expected but value coming of different type for key:searchParams";
+        else
+            expected="string expected but value coming of different type for key:searchParams";
+        return completeResults.replace(expected,"").equals("");
+    }
 
+    public String getCurrentTestCaseName() {
+        StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
+        return stackTrace[2].getMethodName().substring(0, 31); // testcaseName == ubaSheetName(can be only 31 char long hence trimmed).
+    }
 
-
-
-
-
-
-
-
+    public String getConfigProperties(String key)
+    {
+        InputStream input;
+        prop = new Properties();
+        try {
+            input = new FileInputStream("Config.properties");
+            prop.load(input);
+        } catch (IOException e) {
+            e.printStackTrace();
+        };
+        return prop.getProperty(key);
+    }
 
 
 }

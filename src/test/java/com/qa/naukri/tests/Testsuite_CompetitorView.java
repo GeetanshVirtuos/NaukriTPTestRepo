@@ -425,6 +425,7 @@ public class Testsuite_CompetitorView extends Base {
     @Xray(test = "NITM-49908")
     @Test(description = "It will check Premier Institute Widget")
     public void Testsuite_TalentPulse_CompetitorViewPremierInstituteWidget(){
+
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -438,6 +439,7 @@ public class Testsuite_CompetitorView extends Base {
 
             boolean res2 = tpp.checkPremierInstituteSubtitleVisible();
             Assert.assertTrue(res2, "PremierInstitute Subtitle is not visible");
+
 
        }catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
