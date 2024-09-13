@@ -5,6 +5,8 @@ import com.qa.naukri.base.Base;
 import com.qa.naukri.factory.PlaywrightFactory;
 import com.qa.naukri.pages.*;
 import com.qa.naukri.xray.Xray;
+import netscape.javascript.JSObject;
+import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 
@@ -29,6 +31,7 @@ public class Testsuite_TalentView extends Base{
     String username;
     String password;
     LoginPage login;
+    NetworkListener network;
 
 
     String expectedTalentViewPopUpTitle, expectedTalentViewPopUpSubTitle, expectedTalentViewPopUpBooleanOption, expectedTalentViewPopUpClearAll, expectedTalentViewButtonOption1, expectedTalentViewButtonOption2, expectedTalentViewButtonPopUpSubmitButton;
@@ -273,7 +276,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertFalse(checkSkill2Available, "Skill 2 is visible");
         }catch (Exception e)
         {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
 
@@ -295,7 +298,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
         catch (Exception e)
         {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
@@ -527,6 +530,8 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+            System.out.println(tpp.getCurrentTestCaseName());
         }catch (Exception e)
         {
 Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -615,7 +620,6 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnFilter(expectedInstituteFilter);
             tpp.searchForInstitutes(institutes);
             tpp.clickOnFilterSubmitButton();
-
 
             boolean res1 = tpp.checkInstituteFilter(institutes);
             Assert.assertTrue(res1, "Institute does not match doesn't match");
@@ -1176,6 +1180,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+
             tpp.clickOnViewDetailsButton(expectedLocation);
 
             generic.assertHasURL(page, locationViewDetailsURL);
@@ -1401,9 +1406,6 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
-
-
-
 
 
 

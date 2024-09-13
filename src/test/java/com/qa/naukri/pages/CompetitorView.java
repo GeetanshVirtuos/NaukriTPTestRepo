@@ -2,6 +2,7 @@ package com.qa.naukri.pages;
 
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Locator;
+import org.testng.Assert;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -16,63 +17,67 @@ public class CompetitorView {
         this.page = page;
         generic.page = page;
     }
-    private String competitorViewButton = "//button[text()='View Competitor View']";
-    private String clickOnSelectIndustry = "//input[@placeholder = 'Select department']";
-    private String CVTitleCheck = "//div//h1[text()='Know your competitors in each department']";
-    private String CVSubtitleCheck = "//div//span[text()='Choose Department']";
-    private String disabledSubmitButton = "//button[@disabled and text()='Submit']";
-    private String clickOnDepartmentDropDown ="//input[@placeholder='Select department']";
-    private String selectDepartmentFromList = "//div[@class='col2']//span[text()='%s']";
-    private String searchBoxCVPopUp = "//input[@placeholder='Add competitor companies']";
-    private String checkIfCompetitorVisible = "//div[@class='col2']//span[text()='%s']";
-    private String selectCompetitorFromDropDown = "//ul//div[@title='%s']";
-    private String clickOnSubmitButtonPopUp = "//button[text()='Submit']";
-    private String wrongSkillCheck = "//div[@class='col2']//div[@class='message']";
-    private String infoCardTitle = "//div[@class='info-card-1']//p[@class='label']";
+    private final String competitorViewButton = "//button[text()='View Competitor View']";
+    private final String clickOnSelectIndustry = "//input[@placeholder = 'Select department']";
+    private final String CVTitleCheck = "//div//h1[text()='Know your competitors in each department']";
+    private final String CVSubtitleCheck = "//div//span[text()='Choose Department']";
+    private final String disabledSubmitButton = "//button[@disabled and text()='Submit']";
+    private final String clickOnDepartmentDropDown ="//input[@placeholder='Select department']";
+    private final String selectDepartmentFromList = "//div[@class='col2']//span[text()='%s']";
+    private final String searchBoxCVPopUp = "//input[@placeholder='Add competitor companies']";
+    private final String checkIfCompetitorVisible = "//div[@class='col2']//span[text()='%s']";
+    private final String selectCompetitorFromDropDown = "//ul//div[@title='%s']";
+    private final String clickOnSubmitButtonPopUp = "//button[text()='Submit']";
+    private final String wrongSkillCheck = "//div[@class='col2']//div[@class='message']";
+    private final String infoCardTitle = "//div[@class='info-card-1']//p[@class='label']";
+    private final String getCompetitorListDD= "(//div[@class='filter-row'])[2]//span[@class='txt ellipsis']";
 
-    private String modifyButton = "//p[@class='selected-farea']//span[@class='modify']";
 
-    private String modifyFilterOptions = "//div[@class='ci-filter-body']//span[text()='Choose %s']";
-    private String viewDetailsButtonTF = "//div[@id='sankeyCI-widget']//a";
 
-    private String viewDetailsButtonCD = "//div[@id='courseCI-widget']//a";
-    private String tfYourCompanyButton = "//div[@id='sankeyCI-widget']//div[@class='tab tab0 on']";
-    private String tfYourCompetitorButton = "//div[@id='sankeyCI-widget']//div[@class='tab tab1 ']";
-    private String CTCContents = "//div[@class='salary-dist widget']//p";
-    private String listOfCourse = "//div[@id='courseCI-widget']//div[@class='label']";
+    private final String modifyButton = "//p[@class='selected-farea']//span[@class='modify']";
 
-    private String leftPaneOptions = "//a[@class='side-bar-click-option-%s option ']";
-    private String tfTitle = "//div[@id='sankeyCI-widget']//h2[text()='Talent Flow']";
+    private final String modifyFilterOptions = "//div[@class='ci-filter-body']//span[text()='Choose %s']";
+    private final String viewDetailsButtonTF = "//div[@id='sankeyCI-widget']//a";
 
-    private String departmentList = "//div[@class='dropdownPrimary']//li";
-    private String companyList = "//div[@class='drop-layer suggestor-drop-layer  direction-bottom ']//li";
+    private final String viewDetailsButtonCD = "//div[@id='courseCI-widget']//a";
+    private final String tfYourCompanyButton = "//div[@id='sankeyCI-widget']//div[@class='tab tab0 on']";
+    private final String tfYourCompetitorButton = "//div[@id='sankeyCI-widget']//div[@class='tab tab1 ']";
+    private final String CTCContents = "//div[@class='salary-dist widget']//p";
+    private final String listOfCourse = "//div[@id='courseCI-widget']//div[@class='label']";
 
-    private String fromCompainesListTFContent = "//*[@class='nodeName' and @x='-12']//*";
-    private String fromCompainesListTF = "//*[@class='nodeName' and @x='-12']";
-    private String toCompainesListTF = "//*[@class='nodeName' and @x='15']";
-    private String toCompainesListTFContent = "//*[@class='nodeName' and @x='15']//*";
+    private final String leftPaneOptions = "//a[@class='side-bar-click-option-%s option ']";
+    private final String tfTitle = "//div[@id='sankeyCI-widget']//h2[text()='Talent Flow']";
 
-    private String getListFromSubSectionTF = "//li[@class='table-data-row list ']//div[@class='table-row-item'][%s]";
-    private String tfYCHeading1 = "//*[@class='node']//*[@class='mainNodeHeader' and @x='10']";
-    private String medianCTCTitle = "//div[@class='salary-dist widget']//h2[text()='Median CTC by Experience']";
+    private final String departmentList = "//div[@class='dropdownPrimary']//li";
+    private final String companyList = "//div[@class='drop-layer suggestor-drop-layer  direction-bottom ']//li";
 
-    private String expDistributionWidgetTitle= "//div[@class='ci-experience-dist widget']//h2[text()='Experience Distribution']";
+    private final String fromCompainesListTFContent = "//*[@class='nodeName' and @x='-12']//*";
+    private final String fromCompainesListTF = "//*[@class='nodeName' and @x='-12']";
+    private final String toCompainesListTF = "//*[@class='nodeName' and @x='15']";
+    private final String toCompainesListTFContent = "//*[@class='nodeName' and @x='15']//*";
 
-    private String expDistrubutionSubtitle = "//div[@class='ci-experience-dist widget']//p";
+    private final String getListFromSubSectionTF = "//li[@class='table-data-row list ']//div[@class='table-row-item'][%s]";
+    private final String tfYCHeading1 = "//*[@class='node']//*[@class='mainNodeHeader' and @x='10']";
+    private final String medianCTCTitle = "//div[@class='salary-dist widget']//h2[text()='Median CTC by Experience']";
 
-    private String premierInsTitle = "//div[@class='premium-college-dist widget']//h2[text()='Premium Institute Graduates']";
-    private String PISubtitle1 = "//div[@class='data-container standard-view']//p[text()='Employees in your Company']";
-    private String PISubtitle2 = "//div[@class='data-container standard-view']//p[text()='Employees in your Competition']";
+    private final String expDistributionWidgetTitle= "//div[@class='ci-experience-dist widget']//h2[text()='Experience Distribution']";
+
+    private final String expDistrubutionSubtitle = "//div[@class='ci-experience-dist widget']//p";
+
+    private final String premierInsTitle = "//div[@class='premium-college-dist widget']//h2[text()='Premium Institute Graduates']";
+    private final String PISubtitle1 = "//div[@class='data-container standard-view']//p[text()='Employees in your Company']";
+    private final String PISubtitle2 = "//div[@class='data-container standard-view']//p[text()='Employees in your Competition']";
 
 
 
     public boolean isMedianCTCTitleVisible(){
-        return page.isVisible(medianCTCTitle);
+
+        return generic.isVisible(page, medianCTCTitle);
     }
 
 
     public void clickOnCompetitorViewButton(){
-        page.waitForLoadState();
+        generic.waitForSelector(page, competitorViewButton);
         generic.click(page, competitorViewButton);
     }
 
@@ -94,12 +99,31 @@ public class CompetitorView {
         return generic.isVisible(page, disabledSubmitButton);
     }
 
+//    public void addCompetitorsInTheList(String list){
+//        String[] arr = list.split(",");
+//        //get the list of company and check if it is present or not.
+//        for(String company: arr){
+//            if(!page.isVisible(String.format(checkIfCompetitorVisible, company))){
+//                generic.fill(page, searchBoxCVPopUp, company);
+//                generic.click(page, String.format(selectCompetitorFromDropDown, company));
+//            }
+//        }
+//    }
+
     public void addCompetitorsInTheList(String list){
         String[] arr = list.split(",");
-        for(String company: arr){
-            if(!page.isVisible(String.format(checkIfCompetitorVisible, company))){
+        //get the list of company and check if it is present or not.
+        generic.waitForSelector(page, searchBoxCVPopUp);
+        List<String> l2 = page.locator(getCompetitorListDD).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
+
+        for(String company : arr){
+            if(!l2.contains(company)){
                 generic.fill(page, searchBoxCVPopUp, company);
-                generic.click(page, String.format(selectCompetitorFromDropDown, company));
+                if(!generic.isVisible(page, String.format(checkIfCompetitorVisible, company))) {
+                    generic.click(page, String.format(selectCompetitorFromDropDown, company));
+                }else{
+                    generic.clear(page,searchBoxCVPopUp);
+                }
             }
         }
     }
@@ -111,7 +135,7 @@ public class CompetitorView {
     public boolean checkCompetitorsInTheList(String list){
         String[] arr = list.split(",");
         for(String company: arr){
-            if(!page.isVisible(String.format(checkIfCompetitorVisible, company))){
+            if(!generic.isVisible(page, String.format(checkIfCompetitorVisible, company))){
                 return false;
             }
         }
@@ -119,7 +143,10 @@ public class CompetitorView {
     }
 
     public boolean checkExpDistributionCheck(){
-        return page.isVisible(expDistributionWidgetTitle);
+        /*return page.isVisible(expDistributionWidgetTitle);*/
+        //this return statement is not working
+        generic.waitForSelector(page, expDistributionWidgetTitle);
+        return generic.isVisible(page, expDistributionWidgetTitle);
     }
 
     public boolean checkWrongSkill(String wrongSkill){
@@ -127,17 +154,17 @@ public class CompetitorView {
         return generic.isVisible(page, wrongSkillCheck);
     }
     public boolean checkModifyButton(){
-        page.waitForCondition(()-> page.isVisible(modifyButton));
-        page.click(modifyButton);
-        boolean res1 = page.isVisible(String.format(modifyFilterOptions, "Department"));
-        boolean res2 = page.isVisible(String.format(modifyFilterOptions, "Competitors"));
+        generic.waitForSelector(page, modifyButton);
+        generic.click(page, modifyButton);
+        boolean res1 = generic.isVisible(page,String.format(modifyFilterOptions, "Department"));
+        boolean res2 = generic.isVisible(page,String.format(modifyFilterOptions, "Competitors"));
 
 
         return res1 && res2;
     }
 
     public boolean infoCardLengthCheck(){
-        page.waitForCondition(()-> page.isVisible(infoCardTitle));
+        generic.waitForSelector(page,infoCardTitle );
         List<String> arr = page.locator(infoCardTitle).all().stream()
                 .map(Locator::innerText)
                 .collect(Collectors.toCollection(ArrayList::new));
@@ -147,7 +174,7 @@ public class CompetitorView {
     public boolean infoCardContentCheck(String list){
         List<String> contentList = new ArrayList<>(List.of(list.split(",")));
 
-        page.waitForCondition(()-> page.isVisible(infoCardTitle));
+        generic.waitForSelector(page,infoCardTitle );
         List<String> arr = page.locator(infoCardTitle).all().stream()
                 .map(Locator::innerText)
                 .collect(Collectors.toCollection(ArrayList::new));
@@ -157,19 +184,19 @@ public class CompetitorView {
     }
 
     public void clickOnViewDetailButtonTF(){
-        page.click(viewDetailsButtonTF);
+        generic.click(page,viewDetailsButtonTF);
     }
 
     public void clickOnViewDetailButtonCD(){
-        page.click(viewDetailsButtonCD);
+        generic.click(page,viewDetailsButtonCD);
     }
 
 
     public boolean talentFlowContentCheck(){
-        page.waitForCondition(()-> page.isVisible(tfYourCompanyButton));
+        generic.waitForSelector(page,tfYourCompanyButton );
         boolean res1 = page.isVisible(tfYourCompanyButton);
 
-        page.waitForCondition(()-> page.isVisible(tfYourCompetitorButton));
+        generic.waitForSelector(page,tfYourCompetitorButton );
         boolean res2 = page.isVisible(tfYourCompetitorButton);
 
         return res1 && res2;
@@ -179,7 +206,7 @@ public class CompetitorView {
     public boolean checkContentOfCTC(String list){
         ArrayList<String> items = new ArrayList<>(List.of(list.split(",")));
 
-        page.waitForCondition(()-> page.isVisible(CTCContents));
+        generic.waitForSelector(page, CTCContents);
         List<String> arr = page.locator(CTCContents).all().stream()
                 .map(Locator::innerText)
                 .collect(Collectors.toCollection(ArrayList::new));
@@ -187,24 +214,25 @@ public class CompetitorView {
     }
 
     public boolean checkCourseDistributionLength(){
-        page.waitForCondition(()-> page.isVisible(listOfCourse));
+        generic.waitForSelector(page, listOfCourse);
         List<String> list = page.locator(listOfCourse).all().stream()
                 .map(Locator::innerText)
                 .collect(Collectors.toCollection(ArrayList::new));
         return list.size()==5;
     }
     public void clickOnLeftPaneOption(String options){
-        page.click(String.format(leftPaneOptions,options));
+        generic.click(page, String.format(leftPaneOptions,options));
     }
 
     public boolean talentFlowTitle(){
-        page.waitForCondition(()-> page.isVisible(tfTitle));
-        return page.isVisible(tfTitle);
+        generic.waitForSelector(page,tfTitle );
+        return generic.isVisible(page, tfTitle);
     }
 
+
     public boolean checkDepartmentLengthLP(){
-        page.waitForCondition(()-> page.isVisible(clickOnDepartmentDropDown));
-        page.click(clickOnDepartmentDropDown);
+        generic.waitForSelector(page, clickOnDepartmentDropDown);
+        generic.click(page,clickOnDepartmentDropDown);
         List<String> list = page.locator(departmentList).all()
                 .stream().map(Locator::innerText)
                 .collect(Collectors.toCollection(ArrayList::new));
@@ -214,9 +242,9 @@ public class CompetitorView {
 
     public boolean checkDepartmentName(String list){
         List<String> arr = new ArrayList<>(List.of(list.split("\\|")));
-        page.waitForCondition(()-> page.isVisible(clickOnDepartmentDropDown));
-        page.click(clickOnDepartmentDropDown);
-        page.waitForCondition(()-> page.isVisible(departmentList));
+        generic.waitForSelector(page,clickOnDepartmentDropDown );
+        generic.click(page, clickOnDepartmentDropDown);
+        generic.waitForSelector(page,departmentList);
         List<String> depart = page.locator(departmentList).all()
                 .stream().map(Locator::innerText)
                 .collect(Collectors.toCollection(ArrayList::new));
@@ -260,10 +288,11 @@ public class CompetitorView {
 
     public List<List<String>> getSubsectionCompanyToFrom(){
         List<List<String>> finalList = new ArrayList<>();
-        page.waitForCondition(()-> page.isVisible(String.format(getListFromSubSectionTF,"1")));
+
+        generic.waitForSelector(page,String.format(getListFromSubSectionTF,"1") );
         List<String> l1 = page.locator(String.format(getListFromSubSectionTF,"1")).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
 
-        page.waitForCondition(()-> page.isVisible(String.format(getListFromSubSectionTF,"3")));
+        generic.waitForSelector(page,String.format(getListFromSubSectionTF,"3") );
         List<String> l2 = page.locator(String.format(getListFromSubSectionTF,"3")).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
 
         finalList.add(l1);
@@ -282,7 +311,7 @@ public class CompetitorView {
 
     public boolean expDistributionSubtitleCheck(String list){
         List<String> arr = new ArrayList<>(List.of(list.split(",")));
-        page.waitForCondition(()-> page.isVisible(expDistrubutionSubtitle));
+        generic.waitForSelector(page,expDistrubutionSubtitle );
         List<String> l1 = page.locator(expDistrubutionSubtitle).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
         return l1.equals(arr);
 
@@ -292,8 +321,8 @@ public class CompetitorView {
     }
 
     public boolean checkPremierInstituteSubtitleVisible(){
-        page.waitForCondition(()-> page.isVisible(PISubtitle1));
-        page.waitForCondition(()-> page.isVisible(PISubtitle2));
+        generic.waitForSelector(page,PISubtitle1 );
+        generic.waitForSelector(page, PISubtitle2);
 
         return page.isVisible(PISubtitle1) && page.isVisible(PISubtitle2);
     }

@@ -1,8 +1,12 @@
 package com.qa.naukri.pages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import org.json.JSONObject;
 import org.testng.Assert;
 
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -10,6 +14,7 @@ import java.util.stream.Collectors;
 public class TalentViewPage {
     GenericFunctionsLibrary generic;
     Page page;
+    Properties prop;
 
 
     public TalentViewPage(GenericFunctionsLibrary generic, Page page){
@@ -27,109 +32,108 @@ public class TalentViewPage {
     private final String talentViewButtonOption2 = "//div[@class='row-3']//label[text()='Make all Keyskills mandatory']";//
     private final String talentViewButtonPopUpSubmitButton = "//button[text()='Submit']";
 
-    private String booleanButtonOff = "//label[@class ='ts-switch boolean-toggle off']";
-    private String booleanButtonOn = "//label[@class ='ts-switch boolean-toggle on']";
+    private final String booleanButtonOff = "//label[@class ='ts-switch boolean-toggle off']";
 
-    private String talentViewKeySkillsMandatoryChecked = "//label[@class = '__left_label undefined checked']";
-    private String talentViewSubmitButtonDisable = "//button[@disabled and text()='Submit']";
-    private String talentViewAddKeySkills = "//input[@class = 'suggestor-input ']";
-    private String keyskillSelect = "//li/div[@title='%s']";//"//div[contains(@class,'suggestor-drop-layer')]//*[contains(text(),'%s')]";
+    private final String talentViewKeySkillsMandatoryChecked = "//label[@class = '__left_label undefined checked']";
+    private final String talentViewSubmitButtonDisable = "//button[@disabled and text()='Submit']";
+    private final String talentViewAddKeySkills = "//input[@class = 'suggestor-input ']";
+    private final String keyskillSelect = "//li/div[@title='%s']";//"//div[contains(@class,'suggestor-drop-layer')]//*[contains(text(),'%s')]";
     //focusable suggestor-tag
-    private String typedSkillVisible = "//div//span[@title='%s']";
+    private final String typedSkillVisible = "//div//span[@title='%s']";
 
-    private String booleanButton = "//span[@class = 'ts-slider__button highlighter']";
-    private String keySkillsOffBoolean = "//div[@class = 'disabled-checkbox naukri-input naukri-input-normal naukri-input-normal naukri-input-checkbox']";
-    private String booleanSearchOption = "//div[@class = 'operators-wrap']//span[text()='%s']";
-    private String booleanSearchOptionTitle = "//div[@class = 'operators-wrap']//span[1]";
-    private String booleanOptionVisibleSearch = "//div[@class='focusable suggestor-tag operator']//span[text()='%s']";
-    private String notFoundResult = "//div[@class='row-2 ']//div[@class='message']";//custom-drop-layer-wrap no-suggestions direction-bottom
-    private String booleanOperatorCheckSearch = "//div[@class='focusable suggestor-tag operator']//span[@title='%s']";
+    private final String booleanButton = "//span[@class = 'ts-slider__button highlighter']";
+    private final String keySkillsOffBoolean = "//div[@class = 'disabled-checkbox naukri-input naukri-input-normal naukri-input-normal naukri-input-checkbox']";
+    private final String booleanSearchOption = "//div[@class = 'operators-wrap']//span[text()='%s']";
+    private final String booleanSearchOptionTitle = "//div[@class = 'operators-wrap']//span[1]";
+    private final String booleanOptionVisibleSearch = "//div[@class='focusable suggestor-tag operator']//span[text()='%s']";
+    private final String notFoundResult = "//div[@class='row-2 ']//div[@class='message']";//custom-drop-layer-wrap no-suggestions direction-bottom
+    private final String booleanOperatorCheckSearch = "//div[@class='focusable suggestor-tag operator']//span[@title='%s']";
 
-    private String entireResumeUnCheck = "(//label[@class='__left_label undefined '])[1]";
-    private String entireResumeChecked="(//label[@class='__left_label undefined checked'])[1]";
+    private final String entireResumeUnCheck = "(//label[@class='__left_label undefined '])[1]";
+    private final String entireResumeChecked="(//label[@class='__left_label undefined checked'])[1]";
 
     //Here Tags for Talent View Home Page Starts
 
-    private String talentViewHomePageTitle = "//div[@class= 'toggle-bar']//a[@class='heading']";
-    private String talentViewHomePageFilter = "//div[@id='%s']//span";
-    private String talentViewHomePageMoreFIlter ="//div[@class ='more-filters-badge ']";
-    private String talentViewLocationSearch = "//input[@placeholder= 'Search for Locations']";
+    private final String talentViewHomePageTitle = "//div[@class= 'toggle-bar']//a[@class='heading']";
+    private final String talentViewHomePageFilter = "//div[@id='%s']//span";
+    private final String talentViewHomePageMoreFIlter ="//div[@class ='more-filters-badge ']";
+    private final String talentViewLocationSearch = "//input[@placeholder= 'Search for Locations']";
 
 
-    private String talentViewLocationSelect = "//li[@title= '%s']";
-    private String talentViewLocationSubmitButton = "//button[text()='Apply filter']";
-    private String talentViewSubmitButtonRange = "//button[text()='Apply filter']";//range-filter-apply-button naukri-btn-primary naukri-btn-regular
-    private String talentViewLocationList = "//div[@class= 'loc-distri-table']//li//span[@class='%s']";
-    private String talentViewIndustrySearch = "//input[@placeholder= 'Search for Industries']";
+    private final String talentViewLocationSelect = "//li[@title= '%s']";
+    private final String talentViewLocationSubmitButton = "//button[text()='Apply filter']";
+    private final String talentViewSubmitButtonRange = "//button[text()='Apply filter']";//range-filter-apply-button naukri-btn-primary naukri-btn-regular
+    private final String talentViewLocationList = "//div[@class= 'loc-distri-table']//li//span[@class='%s']";
+    private final String talentViewIndustrySearch = "//input[@placeholder= 'Search for Industries']";
     ////div[contains(@class, 'loc-distri-table')]//li//span[@class='%s']
-    private String getListSubSectionInfo = "//li[@class='table-data-row list ']//div[@class='table-row-item'][%s]";
+    private final String getListSubSectionInfo = "//li[@class='table-data-row list ']//div[@class='table-row-item'][%s]";
 
-    private String clickOnSubSection = "//div[@id='sideBar']//span[text()='%s']";
-    private String selectFromListInMoreFilter = "//ul//li[@title= '%s']";
+    private final String clickOnSubSection = "//div[@id='sideBar']//span[text()='%s']";
+    private final String selectFromListInMoreFilter = "//ul//li[@title= '%s']";
 
 
 
-    private String industryHomePage = "//ul//div//span[@class = 'd-industry-small']";
-    private String industryHomePageCandidate = "//div/span[@class = 'd-candidates']";
-//    private String industryHomePageCandidate2 = "//li[@id = 'industrywidget_112']//div/span[@class = 'd-candidates']";
-    private String industryHomePagePercentage = "//div/span[@class='d-candidates-dim']";
-//    private String industryHomePagePercentage2 = "//li[@id = 'industrywidget_112']//div/span[@class='d-candidates-dim']";
-    private String industryHomePageCTC = "//div[@class='ctc has-exp-ctc']";
-    private String industryMedianSalary = "//div[@id='industry-widget']//div[@class='ctc has-exp-ctc']";
+    private final String industryHomePage = "//ul//div//span[@class = 'd-industry-small']";
+    private final String industryHomePageCandidate = "//div/span[@class = 'd-candidates']";
+//    private final String industryHomePageCandidate2 = "//li[@id = 'industrywidget_112']//div/span[@class = 'd-candidates']";
+    private final String industryHomePagePercentage = "//div/span[@class='d-candidates-dim']";
+//    private final String industryHomePagePercentage2 = "//li[@id = 'industrywidget_112']//div/span[@class='d-candidates-dim']";
+    private final String industryHomePageCTC = "//div[@class='ctc has-exp-ctc']";
+    private final String industryMedianSalary = "//div[@id='industry-widget']//div[@class='ctc has-exp-ctc']";
 
-    private String instituteSearchOption = "//input[@placeholder= 'Search for Institutes']";
-    private String instituteSearchList= "//ul[@class= 'rec-list list']//li[@title='%s']";
-    private String insituteNameHomePage = "//div[@id='institute-widget']//div[@class='name']";
+    private final String instituteSearchOption = "//input[@placeholder= 'Search for Institutes']";
+    private final String instituteSearchList= "//ul[@class= 'rec-list list']//li[@title='%s']";
+    private final String insituteNameHomePage = "//div[@id='institute-widget']//div[@class='name']";
 
-    private String moreFilterButton = "//div[@class='more-filters-badge ']";
-    private String companySearchButton = "//input[@placeholder= 'Search for %s']";
-    private String moreFilterSubmitButton = "//button[text()='Apply Filters']";
-    private String companyHomePageList = "//div[@id='company-widget']//div[@class='%s']";
+    private final String moreFilterButton = "//div[@class='more-filters-badge ']";
+    private final String companySearchButton = "//input[@placeholder= 'Search for %s']";
+    private final String moreFilterSubmitButton = "//button[text()='Apply Filters']";
+    private final String companyHomePageList = "//div[@id='company-widget']//div[@class='%s']";
 
-    private String roleSearchButton = "//input[@placeholder= 'Search for Designations']";
+    private final String roleSearchButton = "//input[@placeholder= 'Search for Designations']";
 
-    private String designationHomePageList = "//div[@id= 'designation-widget']//span[@class='%s']";
+    private final String designationHomePageList = "//div[@id= 'designation-widget']//span[@class='%s']";
 
     //div[@id='farea-widget']//span[@class='%s']
-    private String departmentHomePageList = "//div[@id='farea-widget']//span[@class='%s']";
+    private final String departmentHomePageList = "//div[@id='farea-widget']//span[@class='%s']";
 
-    private String infoCard = "//div[@class='info-cards-talent']//div[@class='col-md-3']";
+    private final String infoCard = "//div[@class='info-cards-talent']//div[@class='col-md-3']";
 
-    private String infoCardContent = "//div[@class='info-cards-talent']//h3";
+    private final String infoCardContent = "//div[@class='info-cards-talent']//h3";
 
-    private String companyNameWidget = "//div[@id='company-widget']//div[@class='row-1']";
+    private final String companyNameWidget = "//div[@id='company-widget']//div[@class='row-1']";
 
-    private String designationNameWidget = "//div[@id='designation-widget']//span[@class='name']";
+    private final String designationNameWidget = "//div[@id='designation-widget']//span[@class='name']";
 
-    private String noticePeriodWidget = "//div[@class='chart-container widget']//span[@class='label']";
+    private final String noticePeriodWidget = "//div[@class='chart-container widget']//span[@class='label']";
 
-    private String widgetContent = "//div[@id='experience-widget']//p[@class='text']";
+    private final String widgetContent = "//div[@id='experience-widget']//p[@class='text']";
 
-    private String courseWidgetSubtitle = "//div[@id='course-widget']//span[@class='marker-text']";
-    private String courseWidgetSubtitletest = "(//div[@id='course-widget']//span[@class='marker-text'])[3]";
+    private final String courseWidgetSubtitle = "//div[@id='course-widget']//span[@class='marker-text']";
+    private final String courseWidgetSubtitletest = "(//div[@id='course-widget']//span[@class='marker-text'])[3]";
 
 
 
-    private String widgetTitle = "//h2[text()='%s Distribution']";
+    private final String widgetTitle = "//h2[text()='%s Distribution']";
 
-    private String courseHomePage = "//div[@id='course-widget']//div[@class='row-1']";
+    private final String courseHomePage = "//div[@id='course-widget']//div[@class='row-1']";
 
-    private String experienceMinSearchDropDown = "//div[@class='range-filter-min-input-field']//li[text()='%s']";
-    private String experienceMaxSearchDropDown = "//div[@class='range-filter-max-input-field ']//div[text()='%s']";
+    private final String experienceMinSearchDropDown = "//div[@class='range-filter-min-input-field']//li[text()='%s']";
+    private final String experienceMaxSearchDropDown = "//div[@class='range-filter-max-input-field ']//div[text()='%s']";
 
-    private String absoluteMinCTC = "//div[@class='range-filter-min-input-field']//li[text()='%s']";
-    private String absoluteMaxCTC = "//div[@class='range-filter-max-input-field ']//div[text()='%s']";
+    private final String absoluteMinCTC = "//div[@class='range-filter-min-input-field']//li[text()='%s']";
+    private final String absoluteMaxCTC = "//div[@class='range-filter-max-input-field ']//div[text()='%s']";
 
-    private String percentileCTCButton = "//div[@class='filter-list-panel']//div[text()='CTC percentile']";
+    private final String percentileCTCButton = "//div[@class='filter-list-panel']//div[text()='CTC percentile']";
 
-    private String percentileFrom = "//input[@id='fromPerc']";
-    private String percentileTo = "//input[@id='toPerc']";
+    private final String percentileFrom = "//input[@id='fromPerc']";
+    private final String percentileTo = "//input[@id='toPerc']";
 
-    private String skillCheckInSkillWidget = "//div[@id='skills-widget']//span[text()='%s']";
+    private final String skillCheckInSkillWidget = "//div[@id='skills-widget']//span[text()='%s']";
 
-    private String viewDetailsButton = "//div[@class='%s-distribution widget']//a[@class='view-details']";
+    private final String viewDetailsButton = "//div[@class='%s-distribution widget']//a[@class='view-details']";
     ////div[@id='designation-widget']//a[@class='view-details']
-    private String viewDetailsButton2 = "//div[@id='%s-widget']//a[@class='view-details']";
+    private final String viewDetailsButton2 = "//div[@id='%s-widget']//a[@class='view-details']";
 
 
 
@@ -202,7 +206,7 @@ public class TalentViewPage {
         generic.click(page, talentViewAddKeySkills);
         generic.fill(page, talentViewAddKeySkills, skills);
         try{
-            page.waitForCondition(()->generic.isVisible(page, String.format(keyskillSelect,skills)));
+            generic.waitForSelector(page, String.format(keyskillSelect,skills));
             //generic.isVisible(page, String.format(keyskillSelect,skills));
         }catch(Exception e){
             generic.clear(page,talentViewAddKeySkills);
@@ -238,7 +242,6 @@ public class TalentViewPage {
     public void checkBooleanBeforeState(){
         generic.click(page, talentViewAddKeySkills);
         generic.fill(page, talentViewAddKeySkills, "Python");
-        page.waitForLoadState();
     }
     public boolean checkBooleanOperators(String operators){
 //        generic.click(page, talentViewAddKeySkills);
@@ -253,6 +256,7 @@ public class TalentViewPage {
     public boolean checkNotFoundButton(String skill){
         generic.click(page, talentViewAddKeySkills);
         generic.fill(page, talentViewAddKeySkills, skill);
+        generic.waitForSelector(page, notFoundResult);
         return generic.isVisible(page, notFoundResult);
     }
     public boolean isSubmitButtonVisible(){
@@ -269,7 +273,6 @@ public class TalentViewPage {
     public void clickOnBooleanOperators(String operator){
         generic.click(page, talentViewAddKeySkills);
         generic.fill(page, talentViewAddKeySkills, operator);
-        page.waitForLoadState();
         generic.pressEnter(page);
     }
 
@@ -287,10 +290,9 @@ public class TalentViewPage {
 
     public boolean verifyKeySkillsInHomePage(String arr){
         String[] words = arr.split(",");
-        page.waitForCondition(()-> page.isVisible(String.format(skillCheckInSkillWidget,words[0])));
-        page.waitForCondition(()-> page.isVisible(String.format(skillCheckInSkillWidget,words[0])));
+        generic.waitForSelector(page,String.format(skillCheckInSkillWidget,words[0]) );
         for(int i = 0; i < words.length; i++){
-            if(!page.isVisible(String.format(skillCheckInSkillWidget,words[i]))){
+            if(!generic.isVisible(page, String.format(skillCheckInSkillWidget,words[i]))){
                 return false;
             }
 
@@ -325,15 +327,13 @@ public class TalentViewPage {
     }
     public void clickOnFilterSubmitButton(){
         generic.click(page, talentViewLocationSubmitButton);
-        page.waitForLoadState();
     }
 
     public boolean checkLocationFilter(String locations){
         try{
             ArrayList<String> location = new ArrayList<>(List.of(locations.split(" ")));
 
-            page.waitForLoadState();
-            page.waitForCondition(() -> page.isVisible(String.format(talentViewLocationList, "city")));
+            generic.waitForSelector(page, String.format(talentViewLocationList, "city"));
             ArrayList<String> list = page.locator(String.format(talentViewLocationList, "city"))
                     .all().stream()
                     .map(Locator::innerText)
@@ -350,18 +350,17 @@ public class TalentViewPage {
     //page.waitForCondition(()->generic.isVisible(page, String.format(keyskillSelect,skills)));
     public List<List<String>> getListOfLocation(){
         try{
-            page.waitForCondition(() -> page.isVisible(String.format(talentViewLocationList, "city")));
-
+            generic.waitForSelector(page, String.format(talentViewLocationList, "city"));
             ArrayList<String> locatorLocation = page.locator(String.format(talentViewLocationList, "city")).all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
 
-            page.waitForCondition(() -> page.isVisible(String.format(talentViewLocationList, "cands")));
+            generic.waitForSelector(page, String.format(talentViewLocationList, "cands"));
             ArrayList<String> locatorCandidate = page.locator(String.format(talentViewLocationList, "cands")).all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
 
-            page.waitForCondition(() -> page.isVisible(String.format(talentViewLocationList, "perc")));
+            generic.waitForSelector(page, String.format(talentViewLocationList, "perc"));
             ArrayList<String> locatorPercentage = page.locator(String.format(talentViewLocationList, "perc")).all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
@@ -383,17 +382,17 @@ public class TalentViewPage {
         try{
             generic.click(page, String.format(clickOnSubSection, typeOfFilter));
 
-            page.waitForCondition(() -> page.isVisible(String.format(getListSubSectionInfo, "1")));
+            generic.waitForSelector(page, String.format(getListSubSectionInfo, "1"));
             ArrayList<String> locatorLocation = page.locator(String.format(getListSubSectionInfo, "1")).all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
 
-            page.waitForCondition(() -> page.isVisible(String.format(getListSubSectionInfo, "2")));
+            generic.waitForSelector(page, String.format(getListSubSectionInfo, "2"));
             ArrayList<String> locatorCandidate = page.locator(String.format(getListSubSectionInfo, "2")).all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
 
-            page.waitForCondition(() -> page.isVisible(String.format(getListSubSectionInfo, "3")));
+            generic.waitForSelector(page, String.format(getListSubSectionInfo, "3"));
             ArrayList<String> locatorPercentage = page.locator(String.format(getListSubSectionInfo, "3")).all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
@@ -474,23 +473,24 @@ public class TalentViewPage {
 
 
     public void searchIndustry(String industry){
-        String[] industries = industry.split(" ");
-        page.waitForCondition(()-> page.isVisible(talentViewIndustrySearch));
+        String[] industries = industry.split(",");
+        generic.waitForSelector(page, talentViewIndustrySearch);
         generic.click(page, talentViewIndustrySearch);
         for(String indus : industries) {
 
             generic.fill(page, talentViewIndustrySearch, indus);
-            page.waitForCondition(()-> page.isVisible(String.format(talentViewLocationSelect, indus)));
+            generic.waitForSelector(page,String.format(talentViewLocationSelect, indus) );
             generic.click(page, String.format(talentViewLocationSelect, indus));
         }
     }
 
     public boolean checkIndustryFilter(String industry){
         try{
-            ArrayList<String> industries = new ArrayList<>(List.of(industry.split(" ")));
+            ArrayList<String> industries = new ArrayList<>(List.of(industry.split(",")));
             Collections.sort(industries);
 
-            page.waitForCondition(() -> page.isVisible(industryHomePage));
+
+            generic.waitForSelector(page, industryHomePage);
             ArrayList<String> list = page.locator(industryHomePage)
                     .all().stream()
                     .map(Locator::innerText)
@@ -507,17 +507,23 @@ public class TalentViewPage {
     public List<List<String>> getIndustriesInfoHomePage() throws InterruptedException{
         try{
             List<List<String>> finalList = new ArrayList<>();
-            page.waitForCondition(() -> page.isVisible(industryHomePage));
 
+            generic.waitForSelector(page, industryHomePage);
             ArrayList<String> IndustryType = page.locator(industryHomePage).all().stream()
                     .map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
-            page.waitForCondition(() -> page.isVisible(industryHomePageCandidate));
+
+
+            generic.waitForSelector(page, industryHomePageCandidate);
             ArrayList<String> IndustryCandidate = page.locator(industryHomePageCandidate).all().stream()
                     .map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
-            page.waitForCondition(() -> page.isVisible(industryHomePagePercentage));
+
+
+            generic.waitForSelector(page, industryHomePagePercentage);
             ArrayList<String> IndustryPercentage = page.locator(industryHomePagePercentage).all().stream()
                     .map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
-            page.waitForCondition(() -> page.isVisible(industryMedianSalary));
+
+
+            generic.waitForSelector(page, industryMedianSalary);
             ArrayList<String> IndustryMedian = page.locator(industryMedianSalary).all().stream()
                     .map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
             IndustryMedian.remove(0);
@@ -535,45 +541,7 @@ public class TalentViewPage {
         }
     }
 
-    public List<List<String>> getListOfIndustrySubSectionInfo(String typeOfFilter){
 
-        try{
-            generic.click(page, String.format(clickOnSubSection, typeOfFilter));
-
-            page.waitForCondition(() -> page.isVisible(String.format(getListSubSectionInfo, "1")));
-            ArrayList<String> locatorLocation = page.locator(String.format(getListSubSectionInfo, "1")).all().stream()
-                    .map(Locator::innerText)
-                    .collect(Collectors.toCollection(ArrayList::new));
-
-            page.waitForCondition(() -> page.isVisible(String.format(getListSubSectionInfo, "2")));
-            ArrayList<String> locatorCandidate = page.locator(String.format(getListSubSectionInfo, "2")).all().stream()
-                    .map(Locator::innerText)
-                    .collect(Collectors.toCollection(ArrayList::new));
-
-            page.waitForCondition(() -> page.isVisible(String.format(getListSubSectionInfo, "3")));
-            ArrayList<String> locatorPercentage = page.locator(String.format(getListSubSectionInfo, "3")).all().stream()
-                    .map(Locator::innerText)
-                    .collect(Collectors.toCollection(ArrayList::new));
-
-            page.waitForCondition(() -> page.isVisible(String.format(getListSubSectionInfo, "5")));
-            ArrayList<String> locatorMedian = page.locator(String.format(getListSubSectionInfo, "5")).all().stream()
-                    .map(Locator::innerText)
-                    .collect(Collectors.toCollection(ArrayList::new));
-            //page.waitForLoadState();
-            List<List<String>> finalList = new ArrayList<>();
-            finalList.add(locatorLocation);
-            finalList.add(locatorCandidate);
-            finalList.add(locatorPercentage);
-            finalList.add(locatorMedian);
-
-            return finalList;
-        }catch (NullPointerException e) {
-            throw new NullPointerException(e.getMessage());
-        } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException(e.getMessage());
-        }
-
-    }
 
 
 
@@ -594,7 +562,8 @@ public class TalentViewPage {
             ArrayList<String> institute = new ArrayList<>(List.of(institutes.split(",")));
             Collections.sort(institute);
 
-            page.waitForCondition(() -> page.isVisible(insituteNameHomePage));
+
+            generic.waitForSelector(page,insituteNameHomePage );
             ArrayList<String> list = page.locator(insituteNameHomePage)
                     .all().stream()
                     .map(Locator::innerText)
@@ -611,7 +580,7 @@ public class TalentViewPage {
     public List<String> getListOfInstituteHomePage(){
         //insituteNameHomePage
         try{
-            page.waitForCondition(() -> page.isVisible(insituteNameHomePage));
+            generic.waitForSelector(page, insituteNameHomePage);
 
             List<String> instituteName = page.locator(insituteNameHomePage).all().stream()
                     .map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
@@ -654,15 +623,15 @@ public class TalentViewPage {
             List<List<String>> finalList = new ArrayList<>();
 
 
-            page.waitForCondition(() -> page.isVisible(String.format(companyHomePageList, "row-1")));
+            generic.waitForSelector(page, String.format(companyHomePageList, "row-1"));
             ArrayList<String> IndustryType = page.locator(String.format(companyHomePageList, "row-1")).all().stream()
                     .map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
 
-            page.waitForCondition(() -> page.isVisible(String.format(companyHomePageList, "value")));
+            generic.waitForSelector(page, String.format(companyHomePageList, "value"));
             ArrayList<String> IndustryCandidate = page.locator(String.format(companyHomePageList, "value")).all().stream()
                     .map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
 
-            page.waitForCondition(() -> page.isVisible(String.format(companyHomePageList, "percentage")));
+            generic.waitForSelector(page, String.format(companyHomePageList, "percentage"));
             ArrayList<String> IndustryPercentage = page.locator(String.format(companyHomePageList, "percentage")).all().stream()
                     .map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
 
@@ -681,7 +650,7 @@ public class TalentViewPage {
             ArrayList<String> company = new ArrayList<>(List.of(companies.split(",")));
             Collections.sort(company);
 
-            page.waitForCondition(() -> page.isVisible(String.format(companyHomePageList, "row-1")));
+            generic.waitForSelector(page, String.format(companyHomePageList, "row-1"));
             ArrayList<String> list = page.locator(String.format(companyHomePageList, "row-1"))
                     .all().stream()
                     .map(Locator::innerText)
@@ -694,20 +663,21 @@ public class TalentViewPage {
             throw new IllegalArgumentException(e.getMessage());
         }
     }
-    public List<List<String>> getDesignationInfoHomePage() throws InterruptedException{
+    public List<List<String>> getDesignationInfoHomePage(){
         try{
             List<List<String>> finalList = new ArrayList<>();
 
 
-            page.waitForCondition(() -> page.isVisible(String.format(designationHomePageList, "name")));
+
+            generic.waitForSelector(page, String.format(designationHomePageList, "name"));
             ArrayList<String> IndustryType = page.locator(String.format(designationHomePageList, "name")).all().stream()
                     .map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
 
-            page.waitForCondition(() -> page.isVisible(String.format(designationHomePageList, "cands")));
+            generic.waitForSelector(page, String.format(designationHomePageList, "cands"));
             ArrayList<String> IndustryCandidate = page.locator(String.format(designationHomePageList, "cands")).all().stream()
                     .map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
 
-            page.waitForCondition(() -> page.isVisible(String.format(designationHomePageList, "perc")));
+            generic.waitForSelector(page, String.format(designationHomePageList, "perc"));
             ArrayList<String> IndustryPercentage = page.locator(String.format(designationHomePageList, "perc")).all().stream()
                     .map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
 
@@ -726,7 +696,7 @@ public class TalentViewPage {
             ArrayList<String> company = new ArrayList<>(List.of(role.split(",")));
             Collections.sort(company);
 
-            page.waitForCondition(() -> page.isVisible(String.format(designationHomePageList, "name")));
+            generic.waitForSelector(page, String.format(designationHomePageList, "name"));
             ArrayList<String> list = page.locator(String.format(designationHomePageList, "name"))
                     .all().stream()
                     .map(Locator::innerText)
@@ -746,15 +716,16 @@ throw new NullPointerException(e.getMessage());
             List<List<String>> finalList = new ArrayList<>();
 
 
-            page.waitForCondition(() -> page.isVisible(String.format(departmentHomePageList, "name")));
+
+            generic.waitForSelector(page, String.format(departmentHomePageList, "name"));
             ArrayList<String> IndustryType = page.locator(String.format(departmentHomePageList, "name")).all().stream()
                     .map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
 
-            page.waitForCondition(() -> page.isVisible(String.format(departmentHomePageList, "cands")));
+            generic.waitForSelector(page, String.format(departmentHomePageList, "cands"));
             ArrayList<String> IndustryCandidate = page.locator(String.format(departmentHomePageList, "cands")).all().stream()
                     .map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
 
-            page.waitForCondition(() -> page.isVisible(String.format(departmentHomePageList, "perc")));
+            generic.waitForSelector(page, String.format(departmentHomePageList, "perc"));
             ArrayList<String> IndustryPercentage = page.locator(String.format(departmentHomePageList, "perc")).all().stream()
                     .map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
 
@@ -773,7 +744,8 @@ throw new NullPointerException(e.getMessage());
         Collections.sort(depart);
 
         try{
-            page.waitForCondition(() -> page.isVisible(String.format(departmentHomePageList, "name")));
+
+            generic.waitForSelector(page, String.format(departmentHomePageList, "name"));
             ArrayList<String> list = page.locator(String.format(departmentHomePageList, "name"))
                     .all().stream()
                     .map(Locator::innerText)
@@ -786,24 +758,25 @@ throw new NullPointerException(e.getMessage());
     }
 
     public boolean checkInfoCardLength(){
-        page.waitForCondition(()-> page.isVisible(infoCard));
         try{
+            generic.waitForSelector(page,infoCard );
             ArrayList<String> list = page.locator(infoCard)
                     .all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
 
-            return list.size() == 4 ? true : false;
+            return list.size() == 4;
         }catch(NullPointerException npe){
             throw new NullPointerException(npe.getMessage());
         }
     }
 
     public boolean checkInfoCardContent(String listOfContent){
-        ArrayList<String> listOfExpectedContent = new ArrayList<>(List.of(listOfContent.split(",")));
+
 
         try{
-            page.waitForCondition(() -> page.isVisible(infoCardContent));
+            ArrayList<String> listOfExpectedContent = new ArrayList<>(List.of(listOfContent.split(",")));
+            generic.waitForSelector(page, infoCardContent);
             ArrayList<String> list = page.locator(infoCardContent)
                     .all().stream()
                     .map(Locator::innerText)
@@ -816,13 +789,13 @@ throw new NullPointerException(e.getMessage());
 
     public boolean checkLengthOfCompanyWidget(){
 
-        page.waitForCondition(()-> page.isVisible(companyNameWidget));
         try{
+            generic.waitForSelector(page, companyNameWidget);
             ArrayList<String> list = page.locator(companyNameWidget)
                     .all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
-            return list.size() == 5 ? true : false;
+            return list.size() == 5;
         }catch(NullPointerException npe){
             throw new NullPointerException(npe.getMessage());
         }
@@ -833,12 +806,12 @@ throw new NullPointerException(e.getMessage());
     public boolean checkLengthOfDesignationWidget(){
 
         try{
-            page.waitForCondition(() -> page.isVisible(designationNameWidget));
+            generic.waitForSelector(page, designationNameWidget);
             ArrayList<String> list = page.locator(designationNameWidget)
                     .all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
-            return list.size() == 7 ? true : false;
+            return list.size() == 7;
         }catch(NullPointerException npe){
             throw new NullPointerException(npe.getMessage());
         }
@@ -848,7 +821,7 @@ throw new NullPointerException(e.getMessage());
         ArrayList<String> arr = new ArrayList<>(List.of(noticePeriodContent.split(",")));
 
         try{
-            page.waitForCondition(() -> page.isVisible(noticePeriodWidget));
+            generic.waitForSelector(page, noticePeriodWidget);
             ArrayList<String> list = page.locator(noticePeriodWidget)
                     .all().stream()
                     .map(Locator::innerText)
@@ -861,13 +834,13 @@ throw new NullPointerException(e.getMessage());
     }
 
     public boolean noticePeriodLengthCheck(){
-        page.waitForCondition(()-> page.isVisible(noticePeriodWidget));
         try{
+            generic.waitForSelector(page,noticePeriodWidget );
             ArrayList<String> list = page.locator(noticePeriodWidget)
                     .all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
-            return list.size() == 7 ? true : false;
+            return list.size() == 7;
         }catch(NullPointerException npe){
             throw new NullPointerException(npe.getMessage());
         }
@@ -877,7 +850,7 @@ throw new NullPointerException(e.getMessage());
         ArrayList<String> arr = new ArrayList<>(List.of(listOfContent.split(",")));
 
         try{
-            page.waitForCondition(() -> page.isVisible(widgetContent));
+            generic.waitForSelector(page, widgetContent);
             ArrayList<String> list = page.locator(widgetContent)
                     .all().stream()
                     .map(Locator::innerText)
@@ -889,26 +862,27 @@ throw new NullPointerException(e.getMessage());
     }
 
     public boolean departmentWidgetLengthCheck(){
-        page.waitForCondition(()-> page.isVisible(String.format(departmentHomePageList, "name")));
         try{
+            generic.waitForSelector(page, String.format(departmentHomePageList, "name"));
             ArrayList<String> list = page.locator(String.format(departmentHomePageList, "name"))
                     .all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
-            return list.size() == 7 ? true : false;
+            return list.size() == 7;
         }catch(NullPointerException npe){
             throw new NullPointerException(npe.getMessage());
         }
     }
 
     public boolean industryWidgetLengthCheck(){
-        page.waitForCondition(()-> page.isVisible(industryHomePage));
+
         try{
+            generic.waitForSelector(page,industryHomePage );
             ArrayList<String> list = page.locator(industryHomePage)
                     .all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
-            return list.size() == 7 ? true : false;
+            return list.size() == 7;
         }catch(NullPointerException npe){
             throw new NullPointerException(npe.getMessage());
         }
@@ -919,25 +893,25 @@ throw new NullPointerException(e.getMessage());
     }
 
     public boolean courseLengthCheck(){
-        page.waitForCondition(()-> page.isVisible(courseHomePage));
         try{
+            generic.waitForSelector(page, courseHomePage);
             ArrayList<String> list = page.locator(courseHomePage)
                     .all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
-            return list.size() == 5 ? true : false;
+            return list.size() == 5;
         }catch(NullPointerException npe){
             throw new NullPointerException(npe.getMessage());
         }
     }
     public boolean checkCompanyLength(){
         try{
-            page.waitForCondition(() -> page.isVisible(String.format(talentViewLocationList, "city")));
+            generic.waitForSelector(page, String.format(talentViewLocationList, "city"));
             ArrayList<String> list = page.locator(String.format(talentViewLocationList, "city"))
                     .all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
-            return list.size() == 5 ? true : false;
+            return list.size() == 5;
         }catch (NullPointerException e) {
             throw new NullPointerException(e.getMessage());
         } catch (IllegalArgumentException e) {
@@ -951,9 +925,9 @@ throw new NullPointerException(e.getMessage());
 
         ArrayList<String> arr = new ArrayList<>(List.of(listOfContent.split(",")));
 
-        page.waitForCondition(()-> page.isVisible(courseWidgetSubtitletest));
         try
         {
+            generic.waitForSelector(page, courseWidgetSubtitletest);
             ArrayList<String> list = page.locator(courseWidgetSubtitle)
                     .all().stream()
                     .map(Locator::innerText)
@@ -968,11 +942,12 @@ throw new NullPointerException(e.getMessage());
 
         page.waitForCondition(()-> page.isVisible(insituteNameHomePage));
         try{
+            generic.waitForSelector(page, insituteNameHomePage);
             ArrayList<String> list = page.locator(insituteNameHomePage)
                     .all().stream()
                     .map(Locator::innerText)
                     .collect(Collectors.toCollection(ArrayList::new));
-            return list.size() == 5 ? true : false;
+            return list.size() == 5;
         }catch(NullPointerException npe){
             throw new NullPointerException(npe.getMessage());
         }
@@ -1001,15 +976,36 @@ throw new NullPointerException(e.getMessage());
 //        String currURL = generic.assertHasURL();
 //    }
 
+    public boolean verifyUbaEvents(JSONObject data, String path, String testcaseName, String eventName) throws InterruptedException {
+        DataFormatter dataOps = new DataFormatter();
+        JSONObject expecDataForTopKeywordsViewAllDate = dataOps.createExpectedData(path,testcaseName,eventName);
+        String completeResults=dataOps.compareEventData(data, expecDataForTopKeywordsViewAllDate, testcaseName,path,eventName,"Staging", 0);
+        String envir = getConfigProperties("TestorLive");
+        String expected;
+        if(envir.equals("live"))
+            expected="|| collector service failed with the error message: nullstring expected but value coming of different type for key:searchParams";
+        else
+            expected="string expected but value coming of different type for key:searchParams";
+        return completeResults.replace(expected,"").equals("");
+    }
 
+    public String getCurrentTestCaseName() {
+        StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
+        return stackTrace[2].getMethodName().substring(0, 31); // testcaseName == ubaSheetName(can be only 31 char long hence trimmed).
+    }
 
-
-
-
-
-
-
-
+    public String getConfigProperties(String key)
+    {
+        InputStream input;
+        prop = new Properties();
+        try {
+            input = new FileInputStream("Config.properties");
+            prop.load(input);
+        } catch (IOException e) {
+            e.printStackTrace();
+        };
+        return prop.getProperty(key);
+    }
 
 
 }
