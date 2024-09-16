@@ -97,6 +97,8 @@ public class TalentViewPage {
     //div[@id='farea-widget']//span[@class='%s']
     private final String departmentHomePageList = "//div[@id='farea-widget']//span[@class='%s']";
 
+    private final String dropDownListTalentView = "//div[@class='row-2 ']//ul[@class='layer-wrap']";
+
     private final String infoCard = "//div[@class='info-cards-talent']//div[@class='col-md-3']";
 
     private final String infoCardContent = "//div[@class='info-cards-talent']//h3";
@@ -205,6 +207,7 @@ public class TalentViewPage {
     public void talentViewWriteSkills(String skills){
         generic.click(page, talentViewAddKeySkills);
         generic.fill(page, talentViewAddKeySkills, skills);
+        generic.waitForSelector(page, dropDownListTalentView);
         try{
             generic.waitForSelector(page, String.format(keyskillSelect,skills));
             //generic.isVisible(page, String.format(keyskillSelect,skills));
