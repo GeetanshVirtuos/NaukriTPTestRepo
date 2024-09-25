@@ -94,7 +94,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-19727")
     @Test(description = "It will test the default view Competitor View")
-    public void Testsuite_TalentPulse_CompetitorViewPopUpWindowTest(){
+    public void TP_CompetitorViewPopUpWindowTest(){
         try{
             String actualTitle = tpp.getTitleCVPopUp();
             Assert.assertEquals(actualTitle, expectedTitleCVPopUP, "Competitor view pop up title doesn't match");
@@ -109,7 +109,7 @@ public class Testsuite_CompetitorView extends Base {
     }
     @Xray(test = "NITM-49904")
     @Test(description = "It will check if the all department are present or not")
-    public void Testsuite_TalentPulse_CompetitorViewDepartmentCheck(){
+    public void TP_CompetitorViewDepartmentCheck(){
         try{
             boolean res1 = tpp.checkDepartmentLengthLP();
             Assert.assertTrue(res1, "Length doesn't match");
@@ -125,7 +125,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-49905")
     @Test(description = "It will check if the typed company all the initials are present or not")
-    public void Testsuite_TalentPulse_CompetitorViewCheckValidCompanyInTheDropDown(){
+    public void TP_CompetitorViewCheckValidCompanyInTheDropDown(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
 
@@ -140,7 +140,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "")
     @Test(description = "It will check all the companies are present in the homepage as well as in the subsection of TalentFLow")
-    public void Testsuite_TalentPulse_CompetitorViewTalentFlowListCheckToFrom(){
+    public void TP_CompetitorViewTalentFlowListCheckToFrom(){
         try{
             //done
             tpp.selectIndustryInPopUp(departmentCV);
@@ -169,7 +169,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-19729")
     @Test(description = "It will add the department and the companies and check if not present in the Competitors list")
-    public void Testsuite_TalentPulse_CompetitorViewAddCompetitorsTest(){
+    public void TP_CompetitorViewAddCompetitorsTest(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -190,9 +190,10 @@ public class Testsuite_CompetitorView extends Base {
 
 
 
+
     @Xray(test = "NITM-49869")
     @Test(description = "It will check and type the wrong company if it is showing not found or not")
-    public void Testsuite_TalentPulse_CompetitorViewWrongCompanyTest(){
+    public void TP_CompetitorViewWrongCompanyTest(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             boolean res = tpp.checkWrongSkill(cvWrongCompany);
@@ -205,7 +206,7 @@ public class Testsuite_CompetitorView extends Base {
     }
     @Xray(test = "NITM-19730")
     @Test(description = "It will check modify button of Competitor View")
-    public void Testsuite_TalentPulse_CompetitorViewModifyButtonFunctionality(){
+    public void TP_CompetitorViewModifyButtonFunctionality(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -228,7 +229,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-49870")
     @Test(description = "It will check InfoCard of CV")
-    public void Testsuite_TalentPulse_CompetitorViewInfoCardCheck(){
+    public void TP_CompetitorViewInfoCardCheck(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -251,7 +252,7 @@ public class Testsuite_CompetitorView extends Base {
     }
     @Xray(test = "NITM-20044")
     @Test(description = "It will check Talent Flow Widget View Details test")
-    public void Testsuite_TalentPulse_CompetitorViewTalentFlowViewDetailsTest(){
+    public void TP_CompetitorViewTalentFlowViewDetailsTest(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -272,7 +273,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-20033")
     @Test(description = "It will check Course Distribution View Details button")
-    public void Testsuite_TalentPulse_CompetitorViewCourseDistributionViewDetailsButton(){
+    public void TP_CompetitorViewCourseDistributionViewDetailsButton(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -290,7 +291,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-49871")
     @Test(description = "It will check Talent Flow Widget")
-    public void Testsuite_TalentPulse_CompetitorViewTalentFlowWidget(){
+    public void TP_CompetitorViewTalentFlowWidget(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -319,7 +320,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-49906")
     @Test(description = "It will check Median CTC Widget check")
-    public void Testsuite_TalentPulse_CompetitorViewMedianCTCWidgetCheck(){
+    public void TP_CompetitorViewMedianCTCWidgetCheck(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -348,7 +349,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-49872")
     @Test(description = "It will check Course distribution Widget")
-    public void Testsuite_TalentPulse_CompetitorViewCourseDistributionWidget(){
+    public void TP_CompetitorViewCourseDistributionWidget(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -368,7 +369,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-20680")
     @Test(description = "It will check left pane button of Talent FLow")
-    public void Testsuite_TalentPulse_CompetitorViewLeftPaneButtonTF(){
+    public void TP_CompetitorViewLeftPaneButtonTF(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -386,13 +387,13 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-20681")
     @Test(description = "It will check left pane button of farea")
-    public void Testsuite_TalentPulse_CompetitorViewLeftPaneButtonFarea(){
+    public void TP_CompetitorViewLeftPaneButtonFarea(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
                 boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+            Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
 
 
             tpp.clickOnLeftPaneOption("2");
@@ -403,13 +404,13 @@ public class Testsuite_CompetitorView extends Base {
     }
     @Xray(test = "NITM-49907")
     @Test(description = "It will check Experience Distribution widget")
-    public void Testsuite_TalentPulse_CompetitorViewCheckExperienceDistributionWidget(){
+    public void TP_CompetitorViewCheckExperienceDistributionWidget(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
             boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+            Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
 
             boolean res1 = tpp.checkExpDistributionCheck();
             Assert.assertTrue(res1, "Exp. Distribution title is not visible");
@@ -424,14 +425,14 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-49908")
     @Test(description = "It will check Premier Institute Widget")
-    public void Testsuite_TalentPulse_CompetitorViewPremierInstituteWidget(){
+    public void TP_CompetitorViewPremierInstituteWidget(){
 
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
-                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
+            boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
+            Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
 
 
             boolean res1 = tpp.checkPremierInstituteTitleVisible();

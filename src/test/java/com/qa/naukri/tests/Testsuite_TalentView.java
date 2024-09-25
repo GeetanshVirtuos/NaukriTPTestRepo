@@ -4,19 +4,23 @@ import com.microsoft.playwright.Page;
 import com.qa.naukri.base.Base;
 import com.qa.naukri.factory.PlaywrightFactory;
 import com.qa.naukri.pages.*;
+import com.qa.naukri.util.UbaEventWriter;
 import com.qa.naukri.xray.Xray;
-import netscape.javascript.JSObject;
+
 import org.json.JSONObject;
 import org.testng.Assert;
+import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+
 import java.util.List;
 import java.util.Properties;
 
 import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
+
 
 
 public class Testsuite_TalentView extends Base{
@@ -56,6 +60,8 @@ public class Testsuite_TalentView extends Base{
     String tppPercentileMin, tppPercentileMax, skillsList;
     String locationViewDetailsURL, companyViewDetailsURL, designationViewDetailsURL, skillViewDetailsURL, experienceViewDetailsURL, talentMatrixViewDetailsURL, departmentViewDetailsURL, industryViewDetailsURL, courseViewDetailsURL, instituteViewDetailsURL;
     String expectedDepartmentName;
+    String environment;
+    String expectedCourse, expectedSkill, expectedTalentMatrix;
 
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
 
@@ -63,15 +69,13 @@ public class Testsuite_TalentView extends Base{
     @BeforeMethod
     public void startMethod() {
         try {
+            System.out.println("Is this getting triggered");
             prop = UrlProviderPage.loadPropertiesFile();
             pageLocal.set(playwrightFactory.initBrowser(prop, null));
             page = pageLocal.get();
             page.setDefaultTimeout(Double.parseDouble(prop.getProperty("setDefaultTimeOut")));
-
             tpp = new TalentViewPage(generic, page);
-
             login = new LoginPage(generic, page);
-
             MNRLoginUrl = prop.getProperty("MNRLoginURL");
             MNRLogoutUrl = prop.getProperty("MNRLogoutURL");
             username = prop.getProperty("talentPulseUsername");
@@ -173,7 +177,14 @@ public class Testsuite_TalentView extends Base{
             instituteViewDetailsURL = prop.getProperty("instituteViewDetailsURL");
 
             expectedDepartmentName = prop.getProperty("expectedDepartmentName");
+            environment = prop.getProperty("TestorLive");
 
+            expectedTalentMatrix = prop.getProperty("expectedTalentMatrix");
+            expectedSkill = prop.getProperty("expectedSkill");
+            expectedCourse = prop.getProperty("expectedCourse");
+
+
+            //network.startUBARecorder();
 
 
 
@@ -185,10 +196,14 @@ public class Testsuite_TalentView extends Base{
     }
 
     @AfterMethod
-    public void stopDriver(){
+    public void stopDriver(ITestResult result) throws Exception {
         login.logout();
-        PlaywrightFactory.getPage().close();
-        PlaywrightFactory.getBrowser().close();
+        playwrightFactory.getPage().close();
+        playwrightFactory.getBrowser().close();
+
+
+
+
     }
 
     @Xray (test= "NITM-49765")
@@ -1403,12 +1418,408 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
         }catch (Exception e)
         {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
+    @Xray(test = "")
+    @Test(description = "It will check sorting of location detailed page")
+    public void TP_UP_045_LocationFilterSortingCheck(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
 
+            tpp.clickOnViewDetailsButton(expectedLocation);
+
+            generic.assertHasURL(page, locationViewDetailsURL);
+
+            Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the location detailed page");
+
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "")
+    @Test(description = "It will check sorting of Company detailed page")
+    public void TP_UP_046_CompanyFilterSortingCheck(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnViewDetailsButtonNormal(expectedCompanyFilter);
+
+            generic.assertHasURL(page, companyViewDetailsURL);
+
+            Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the location detailed page");
+
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "")
+    @Test(description = "It will check sorting of Designation detailed page")
+    public void TP_UP_047_DesignationFilterSortingCheck(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnViewDetailsButtonNormal(expectedDesignationFilter);
+
+            generic.assertHasURL(page, designationViewDetailsURL);
+
+            Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the location detailed page");
+
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "")
+    @Test(description = "It will check sorting of Department detailed page")
+    public void TP_UP_048_DepartmentFilterSortingCheck(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnViewDetailsButtonNormal(expectedDepartmentName);
+
+            generic.assertHasURL(page, departmentViewDetailsURL);
+
+            Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the location detailed page");
+
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "")
+    @Test(description = "It will check sorting of Industry detailed page")
+    public void TP_UP_049_IndustryFilterSortingCheck(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnViewDetailsButtonNormal(expectedIndustry);
+
+            generic.assertHasURL(page, industryViewDetailsURL);
+
+            Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the location detailed page");
+
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "")
+    @Test(description = "It will check sorting of Institute detailed page")
+    public void TP_UP_050_InstituteFilterSortingCheck(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnViewDetailsButtonNormal(expectedInstitute);
+
+            generic.assertHasURL(page, instituteViewDetailsURL);
+
+            Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the location detailed page");
+
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "")
+    @Test(description = "It will check sorting of Course detailed page")
+    public void TP_UP_051_CourseFilterSortingCheck(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnViewDetailsButtonNormal(expectedCourse);
+
+            generic.assertHasURL(page, courseViewDetailsURL);
+
+            Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the location detailed page");
+
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "")
+    @Test(description = "It will check sorting of Skills detailed page")
+    public void TP_UP_062_SkillsFilterSortingCheck(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnLeftPaneButton(expectedSkill);
+
+            Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the Skills detailed page");
+
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "NITM-20670")
+    @Test(description = "It will check left pane button of location")
+    public void TP_UP_052_LocationLeftPaneButton(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnLeftPaneButton(expectedLocation);
+
+            generic.assertHasURL(page, locationViewDetailsURL);
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "NITM-20671")
+    @Test(description = "It will check left pane button of Company")
+    public void TP_UP_053_CompanyLeftPaneButton(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnLeftPaneButton(expectedCompanyFilter);
+
+            generic.assertHasURL(page, companyViewDetailsURL);
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "NITM-20672")
+    @Test(description = "It will check left pane button of Designation")
+    public void TP_UP_054_DesignationLeftPaneButton(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnLeftPaneButton(expectedDesignationFilter);
+
+            generic.assertHasURL(page, designationViewDetailsURL);
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "NITM-20674")
+    @Test(description = "It will check left pane button of Experience")
+    public void TP_UP_055_ExperienceLeftPaneButton(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnLeftPaneButton(expectedExperience);
+
+            generic.assertHasURL(page, experienceViewDetailsURL);
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "NITM-20675")
+    @Test(description = "It will check left pane button of Department")
+    public void TP_UP_056_DepartmentLeftPaneButton(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnLeftPaneButton(expectedDepartmentFilter);
+
+            generic.assertHasURL(page, departmentViewDetailsURL);
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "NITM-20676")
+    @Test(description = "It will check left pane button of Industry")
+    public void TP_UP_057_IndustryLeftPaneButton(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnLeftPaneButton(expectedIndustry);
+
+            generic.assertHasURL(page, industryViewDetailsURL);
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "NITM-20677")
+    @Test(description = "It will check left pane button of Institute")
+    public void TP_UP_058_InstituteLeftPaneButton(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnLeftPaneButton(expectedInstitute);
+
+            generic.assertHasURL(page, instituteViewDetailsURL);
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+    @Xray(test = "NITM-20678")
+    @Test(description = "It will check left pane button of Course")
+    public void TP_UP_059_CourseLeftPaneButton(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnLeftPaneButton(expectedCourse);
+
+            generic.assertHasURL(page, courseViewDetailsURL);
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "NITM-20673")
+    @Test(description = "It will check left pane button of Skills")
+    public void TP_UP_060_SkillsLeftPaneButton(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnLeftPaneButton(expectedSkill);
+
+            generic.assertHasURL(page, skillViewDetailsURL);
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "")
+    @Test(description = "It will check left pane button of Talent Matrix")
+    public void TP_UP_061_TalentMatrixLeftPaneButton(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnLeftPaneButton(expectedTalentMatrix);
+
+            generic.assertHasURL(page, talentMatrixViewDetailsURL);
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
 
 
 }

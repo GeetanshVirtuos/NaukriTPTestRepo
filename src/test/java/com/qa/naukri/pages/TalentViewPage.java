@@ -137,6 +137,10 @@ public class TalentViewPage {
     ////div[@id='designation-widget']//a[@class='view-details']
     private final String viewDetailsButton2 = "//div[@id='%s-widget']//a[@class='view-details']";
 
+    private final String candidateSortingCheck = "//ul[@class='TableComponent']//div[@class='table-row-item'][2]";
+
+    private final String leftPaneButton = "//div[@id='sideBar']//span[text()='%s']";
+
 
 
 
@@ -943,7 +947,7 @@ throw new NullPointerException(e.getMessage());
 
     public boolean instituteLengthCheck(){
 
-        page.waitForCondition(()-> page.isVisible(insituteNameHomePage));
+//        page.waitForCondition(()-> page.isVisible(insituteNameHomePage));
         try{
             generic.waitForSelector(page, insituteNameHomePage);
             ArrayList<String> list = page.locator(insituteNameHomePage)
@@ -1010,5 +1014,34 @@ throw new NullPointerException(e.getMessage());
         return prop.getProperty(key);
     }
 
+    public boolean checkSortingInDetailedPage(){
+        generic.waitForSelector(page, candidateSortingCheck);
+
+        List<Integer> originalList = removeComma(page.locator(candidateSortingCheck).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new)));
+        List<Integer> expectedList = removeComma(page.locator(candidateSortingCheck).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new)));
+
+        expectedList.sort(Collections.reverseOrder());
+        return originalList.equals(expectedList);
+    }
+
+    public List<Integer> removeComma(List<String> arr){
+        List<Integer> newArray = new ArrayList<>();
+        for(String str : arr){
+            StringBuilder sb = new StringBuilder();
+            for(char ch : str.toCharArray()){
+                if(ch!=','){
+                    sb.append(ch);
+                }
+            }
+            int number = Integer.parseInt(sb.toString());
+            newArray.add(number);
+        }
+        return newArray;
+    }
+
+    public void clickOnLeftPaneButton(String filter){
+        generic.waitForSelector(page, String.format(leftPaneButton, filter));
+        generic.click(page, String.format(leftPaneButton, filter));
+    }
 
 }

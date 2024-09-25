@@ -66,6 +66,7 @@ public class UrlProviderPage {
 
 
 
+
    public static void logMessage(String message){
        logger.info(message);
     }
