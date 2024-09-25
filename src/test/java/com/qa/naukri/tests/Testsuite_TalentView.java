@@ -29,7 +29,6 @@ public class Testsuite_TalentView extends Base{
 
     TalentViewPage tpp;
     Properties prop;
-    Page page;
     String MNRLoginUrl;
     String MNRLogoutUrl;
     String username;
@@ -182,13 +181,7 @@ public class Testsuite_TalentView extends Base{
             expectedTalentMatrix = prop.getProperty("expectedTalentMatrix");
             expectedSkill = prop.getProperty("expectedSkill");
             expectedCourse = prop.getProperty("expectedCourse");
-
-
             //network.startUBARecorder();
-
-
-
-
         }
         catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
