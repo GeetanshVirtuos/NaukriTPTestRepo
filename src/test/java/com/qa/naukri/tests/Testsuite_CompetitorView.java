@@ -4,8 +4,11 @@ import com.qa.naukri.base.Base;
 import com.microsoft.playwright.Page;
 import com.qa.naukri.factory.PlaywrightFactory;
 import com.qa.naukri.pages.*;
+import com.qa.naukri.util.UbaEventWriter;
 import com.qa.naukri.xray.Xray;
+import org.json.JSONObject;
 import org.testng.Assert;
+import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -14,6 +17,7 @@ import java.util.List;
 import java.util.Properties;
 
 import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
+import static com.qa.naukri.pages.NetworkListener.payloadList;
 
 public class Testsuite_CompetitorView extends Base {
     GenericFunctionsLibrary generic = new GenericFunctionsLibrary();
@@ -28,6 +32,7 @@ public class Testsuite_CompetitorView extends Base {
     String password;
     LoginPage login;
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
+    NetworkListener network;
 
 
     String expectedTitleCVPopUP, expectedSubtitleCVPopUp;
@@ -51,6 +56,8 @@ public class Testsuite_CompetitorView extends Base {
             tpp = new CompetitorView(generic, page);
 
             login = new LoginPage(generic, page);
+            network = new NetworkListener();
+            network.setPage(page);
 
             MNRLoginUrl = prop.getProperty("MNRLoginURL");
             MNRLogoutUrl = prop.getProperty("MNRLogoutURL");
@@ -78,6 +85,8 @@ public class Testsuite_CompetitorView extends Base {
             listOfContent2 = prop.getProperty("listOfContent2");
 
 
+            network.startUBARecorder();
+
 
         }
         catch (Exception e) {
@@ -86,7 +95,31 @@ public class Testsuite_CompetitorView extends Base {
     }
 
     @AfterMethod
-    public void stopDriver(){
+    public void stopDriver(ITestResult result) throws Exception{
+        try{
+            UbaEventWriter ubaEventWriter = new UbaEventWriter();
+//        write UBA events (if sheet with testcase name not present.)
+            network.stopUBARecorder();
+//        Uncomment this if you want to update the xls file
+//        if(payloadList.get() != null){
+//            ubaEventWriter.writeUbaEvents("UBA\\CVPulse.xls", NetworkListener.getEventData(), result.getMethod().getMethodName());
+//        }
+
+
+
+            if (NetworkListener.payloadList.get() != null) {
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("uba data -: " + data);
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", result.getMethod().getMethodName(), false).assertAll();
+            }
+
+//        urlProviderPage.takeScreenShotOnFailure(result);
+
+        }catch (NullPointerException npe){
+            Assert.fail(UrlProviderPage.printReasonForFailure(npe));
+        }
+
+
         login.logout();
         PlaywrightFactory.getPage().close();
         PlaywrightFactory.getBrowser().close();
@@ -94,7 +127,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-19727")
     @Test(description = "It will test the default view Competitor View")
-    public void TP_CompetitorViewPopUpWindowTest(){
+    public void TP_CV_PopUpWindowTest(){
         try{
             String actualTitle = tpp.getTitleCVPopUp();
             Assert.assertEquals(actualTitle, expectedTitleCVPopUP, "Competitor view pop up title doesn't match");
@@ -109,7 +142,7 @@ public class Testsuite_CompetitorView extends Base {
     }
     @Xray(test = "NITM-49904")
     @Test(description = "It will check if the all department are present or not")
-    public void TP_CompetitorViewDepartmentCheck(){
+    public void TP_CV_DepartmentCheck(){
         try{
             boolean res1 = tpp.checkDepartmentLengthLP();
             Assert.assertTrue(res1, "Length doesn't match");
@@ -125,7 +158,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-49905")
     @Test(description = "It will check if the typed company all the initials are present or not")
-    public void TP_CompetitorViewCheckValidCompanyInTheDropDown(){
+    public void TP_CV_CheckValidCompanyInTheDropDown(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
 
@@ -140,7 +173,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "")
     @Test(description = "It will check all the companies are present in the homepage as well as in the subsection of TalentFLow")
-    public void TP_CompetitorViewTalentFlowListCheckToFrom(){
+    public void TP_CV_TalentFlowListCheckToFrom(){
         try{
             //done
             tpp.selectIndustryInPopUp(departmentCV);
@@ -169,7 +202,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-19729")
     @Test(description = "It will add the department and the companies and check if not present in the Competitors list")
-    public void TP_CompetitorViewAddCompetitorsTest(){
+    public void TP_CV_AddCompetitorsTest(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -193,7 +226,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-49869")
     @Test(description = "It will check and type the wrong company if it is showing not found or not")
-    public void TP_CompetitorViewWrongCompanyTest(){
+    public void TP_CV_WrongCompanyTest(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             boolean res = tpp.checkWrongSkill(cvWrongCompany);
@@ -206,7 +239,7 @@ public class Testsuite_CompetitorView extends Base {
     }
     @Xray(test = "NITM-19730")
     @Test(description = "It will check modify button of Competitor View")
-    public void TP_CompetitorViewModifyButtonFunctionality(){
+    public void TP_CV_ModifyButtonFunctionality(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -229,7 +262,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-49870")
     @Test(description = "It will check InfoCard of CV")
-    public void TP_CompetitorViewInfoCardCheck(){
+    public void TP_CV_InfoCardCheck(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -252,7 +285,7 @@ public class Testsuite_CompetitorView extends Base {
     }
     @Xray(test = "NITM-20044")
     @Test(description = "It will check Talent Flow Widget View Details test")
-    public void TP_CompetitorViewTalentFlowViewDetailsTest(){
+    public void TP_CV_TalentFlowViewDetailsTest(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -273,7 +306,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-20033")
     @Test(description = "It will check Course Distribution View Details button")
-    public void TP_CompetitorViewCourseDistributionViewDetailsButton(){
+    public void TP_CV_CourseDistributionViewDetailsButton(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -291,7 +324,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-49871")
     @Test(description = "It will check Talent Flow Widget")
-    public void TP_CompetitorViewTalentFlowWidget(){
+    public void TP_CV_TalentFlowWidget(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -320,7 +353,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-49906")
     @Test(description = "It will check Median CTC Widget check")
-    public void TP_CompetitorViewMedianCTCWidgetCheck(){
+    public void TP_CV_MedianCTCWidgetCheck(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -349,7 +382,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-49872")
     @Test(description = "It will check Course distribution Widget")
-    public void TP_CompetitorViewCourseDistributionWidget(){
+    public void TP_CV_CourseDistributionWidget(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -369,7 +402,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-20680")
     @Test(description = "It will check left pane button of Talent FLow")
-    public void TP_CompetitorViewLeftPaneButtonTF(){
+    public void TP_CV_LeftPaneButtonTF(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -387,7 +420,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-20681")
     @Test(description = "It will check left pane button of farea")
-    public void TP_CompetitorViewLeftPaneButtonFarea(){
+    public void TP_CV_LeftPaneButtonFarea(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -404,7 +437,7 @@ public class Testsuite_CompetitorView extends Base {
     }
     @Xray(test = "NITM-49907")
     @Test(description = "It will check Experience Distribution widget")
-    public void TP_CompetitorViewCheckExperienceDistributionWidget(){
+    public void TP_CV_CheckExperienceDistributionWidget(){
         try{
             tpp.selectIndustryInPopUp(departmentCV);
             tpp.addCompetitorsInTheList(competitorListCV);
@@ -425,7 +458,7 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-49908")
     @Test(description = "It will check Premier Institute Widget")
-    public void TP_CompetitorViewPremierInstituteWidget(){
+    public void TP_CV_PremierInstituteWidget(){
 
         try{
             tpp.selectIndustryInPopUp(departmentCV);

@@ -138,8 +138,14 @@ public class TalentViewPage {
     private final String viewDetailsButton2 = "//div[@id='%s-widget']//a[@class='view-details']";
 
     private final String candidateSortingCheck = "//ul[@class='TableComponent']//div[@class='table-row-item'][2]";
+    private final String candidateSortingCheckIndex = "(//ul[@class='TableComponent']//div[@class='table-row-item'][2])[%s]";
 
     private final String leftPaneButton = "//div[@id='sideBar']//span[text()='%s']";
+
+    private final String expListOfContent = "//ul[@class='TableComponent']//div[@class='table-row-item'][1]";
+
+    private final String expListInRow= "//div[@class='cell']";
+    private final String removeCallThisCandidateWidget= "//div[@id='gnb_reminders_parent']//a[2]";
 
 
 
@@ -608,6 +614,7 @@ public class TalentViewPage {
     }
 
     public void clickOnMoreFilterButton(){
+        if(generic.isVisible(page, removeCallThisCandidateWidget)) generic.click(page,removeCallThisCandidateWidget);
         generic.click(page, moreFilterButton);
     }
 
@@ -1021,7 +1028,19 @@ throw new NullPointerException(e.getMessage());
         List<Integer> expectedList = removeComma(page.locator(candidateSortingCheck).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new)));
 
         expectedList.sort(Collections.reverseOrder());
-        return originalList.equals(expectedList);
+
+        List<Integer> wrongSortingIndex = new ArrayList<>();
+
+        for(int i = 0; i < originalList.size(); i++){
+            if(!expectedList.get(i).equals(originalList.get(i))){
+                wrongSortingIndex.add(i);
+            }
+        }
+        if(!wrongSortingIndex.isEmpty()){
+            System.out.println("Sorting is wrong in the following index --> " + wrongSortingIndex);
+        }
+
+        return wrongSortingIndex.isEmpty();
     }
 
     public List<Integer> removeComma(List<String> arr){
@@ -1042,6 +1061,24 @@ throw new NullPointerException(e.getMessage());
     public void clickOnLeftPaneButton(String filter){
         generic.waitForSelector(page, String.format(leftPaneButton, filter));
         generic.click(page, String.format(leftPaneButton, filter));
+    }
+
+    public boolean checkExpSorting(String listOfContent){
+        generic.waitForSelector(page, expListOfContent);
+        List<String> actualList = page.locator(expListOfContent).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
+
+        List<String> expectedList = List.of(listOfContent.split(","));
+
+        return Objects.equals(actualList,expectedList);
+    }
+
+    public boolean checkExpSortingRow(String list){
+        generic.waitForSelector(page, expListInRow);
+        List<String> actualList = page.locator(expListInRow).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
+        actualList = actualList.subList(0,9);
+        List<String> expectedList = List.of(list.split(","));
+
+        return Objects.equals(actualList,expectedList);
     }
 
 }
