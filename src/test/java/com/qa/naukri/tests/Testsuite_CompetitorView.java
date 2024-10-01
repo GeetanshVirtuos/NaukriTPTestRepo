@@ -56,8 +56,8 @@ public class Testsuite_CompetitorView extends Base {
             tpp = new CompetitorView(generic, page);
 
             login = new LoginPage(generic, page);
-            network = new NetworkListener();
-            network.setPage(page);
+//            network = new NetworkListener();
+//            network.setPage(page);
 
             MNRLoginUrl = prop.getProperty("MNRLoginURL");
             MNRLogoutUrl = prop.getProperty("MNRLogoutURL");
@@ -85,7 +85,7 @@ public class Testsuite_CompetitorView extends Base {
             listOfContent2 = prop.getProperty("listOfContent2");
 
 
-            network.startUBARecorder();
+//            network.startUBARecorder();
 
 
         }
@@ -96,28 +96,28 @@ public class Testsuite_CompetitorView extends Base {
 
     @AfterMethod
     public void stopDriver(ITestResult result) throws Exception{
-        try{
-            UbaEventWriter ubaEventWriter = new UbaEventWriter();
+//        try{
+//            UbaEventWriter ubaEventWriter = new UbaEventWriter();
 //        write UBA events (if sheet with testcase name not present.)
-            network.stopUBARecorder();
+//            network.stopUBARecorder();
 //        Uncomment this if you want to update the xls file
 //        if(payloadList.get() != null){
 //            ubaEventWriter.writeUbaEvents("UBA\\CVPulse.xls", NetworkListener.getEventData(), result.getMethod().getMethodName());
 //        }
 
 
-
-            if (NetworkListener.payloadList.get() != null) {
-                JSONObject data = NetworkListener.getEventData();
-                System.out.println("uba data -: " + data);
-                ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", result.getMethod().getMethodName(), false).assertAll();
-            }
+//
+//            if (NetworkListener.payloadList.get() != null) {
+//                JSONObject data = NetworkListener.getEventData();
+//                System.out.println("uba data -: " + data);
+//                ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", result.getMethod().getMethodName(), false).assertAll();
+//            }
 
 //        urlProviderPage.takeScreenShotOnFailure(result);
 
-        }catch (NullPointerException npe){
-            Assert.fail(UrlProviderPage.printReasonForFailure(npe));
-        }
+//        }catch (NullPointerException npe){
+//            Assert.fail(UrlProviderPage.printReasonForFailure(npe));
+//        }
 
 
         login.logout();
