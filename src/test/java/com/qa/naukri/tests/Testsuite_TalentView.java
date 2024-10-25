@@ -71,6 +71,7 @@ public class Testsuite_TalentView extends Base{
             System.out.println("Is this getting triggered");
             prop = UrlProviderPage.loadPropertiesFile();
             pageLocal.set(playwrightFactory.initBrowser(prop, null));
+            pageLocal.remove();
             page = pageLocal.get();
             page.setDefaultTimeout(Double.parseDouble(prop.getProperty("setDefaultTimeOut")));
             tpp = new TalentViewPage(generic, page);
@@ -190,7 +191,9 @@ public class Testsuite_TalentView extends Base{
 
     @AfterMethod
     public void stopDriver(ITestResult result) throws Exception {
+
         login.logout();
+        pageLocal.remove();
         playwrightFactory.getPage().close();
         playwrightFactory.getBrowser().close();
 
