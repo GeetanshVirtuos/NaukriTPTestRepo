@@ -1,16 +1,15 @@
 package com.qa.naukri.util;
 
 
-import com.qa.naukri.pages.*;
-import org.apache.poi.hssf.usermodel.HSSFSheet;
-import org.apache.poi.hssf.usermodel.HSSFWorkbook;
-import org.apache.poi.ss.usermodel.Row;
-import org.apache.poi.ss.usermodel.Sheet;
-import org.apache.poi.ss.usermodel.Workbook;
+import com.qa.naukri.pages.DataFormatter;
+
+import org.apache.poi.hssf.usermodel.*;
+import org.apache.poi.ss.usermodel.*;
 import org.json.JSONObject;
 import org.testng.asserts.SoftAssert;
 
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.*;
@@ -44,7 +43,7 @@ public class UbaEventWriter {
 
     private Sheet initilizeFirstRow(Sheet sheet) {
         Row firstRow = sheet.createRow(0);
-        List<String> columnNames = List.of("Page Name", "Event Name", "Computed", "KeyNames", "Mandatory", "Channel", "Description", "Data Type", "Possible Values");
+        List<String> columnNames = List.of("Page Name", "Event Name", "Computed", "KeyNames", "Mandatory", "Channel", "Description", "Data Type", "Variable", "Values");
         for (int i = 0; i < columnNames.size(); i++) {
             firstRow.createCell(i).setCellValue(columnNames.get(i));
         }
@@ -66,8 +65,9 @@ public class UbaEventWriter {
 //        }
     }
 
-    private Sheet writeSubsequentRows(JSONObject events, List<String> eventNames, Sheet sheet) {
+    private Sheet writeSubsequentRows(JSONObject events, List<String> eventNames, Sheet sheet) throws IOException {
         int rowNo = 1;
+        Set<String> staticKeys = staticKeyNames();
         for (int i = 1; i <= eventNames.size() - 1; i++) {
             String eventName = eventNames.get(i);
             String pageName = events.getJSONArray(eventName).getJSONObject(0).get("pageName").toString();
@@ -83,14 +83,24 @@ public class UbaEventWriter {
                 row.createCell(1).setCellValue(eventName);
                 row.createCell(2).setCellValue(""); // computed
                 row.createCell(3).setCellValue(key);
-                row.createCell(4).setCellValue("mandatory"); // mandatory
+                row.createCell(4).setCellValue("true"); // isMandatory
                 row.createCell(5).setCellValue("WEB");
                 row.createCell(6).setCellValue(""); // Description
-                row.createCell(7).setCellValue(actualEvent.get(key).getClass().getSimpleName());
-                row.createCell(8).setCellValue(actualEvent.get(key).toString());
+                row.createCell(7).setCellValue(actualEvent.get(key).getClass().getSimpleName()); // Data type
+                row.createCell(8).setCellValue(staticKeys.contains(key) ? "no" : "yes"); // variable?
+                row.createCell(9).setCellValue(actualEvent.get(key).toString()); // possible value
             }
         }
         return sheet;
+    }
+
+    private Set<String> staticKeyNames() throws IOException {
+        Properties properties = new Properties();
+        FileInputStream inputStream = new FileInputStream("src/test/resources/staticContent/UbaStaticKeys.properties");
+        properties.load(inputStream);
+        inputStream.close();
+        Set<String> keyNameSet = new HashSet<>(properties.stringPropertyNames());
+        return keyNameSet;
     }
 
     public Set<String> readUbaEventNames(String UBAFilePath, String testcaseName) {
@@ -107,7 +117,7 @@ public class UbaEventWriter {
                 String eventName = String.valueOf(sheet.getRow(i).getCell(eventNameIndexInSheets));
                 eventNames.add(eventName);
             }
-            workbook.close();
+            //workbook.close();
             fis.close();
         } catch (Exception e) {
             e.printStackTrace();
@@ -119,24 +129,25 @@ public class UbaEventWriter {
     public SoftAssert verifyUBAEvents(JSONObject data, String path, String testcaseName, boolean isStaging) throws Exception {
         SoftAssert softAssert = new SoftAssert();
         UbaEventWriter ubaEventWriter = new UbaEventWriter();
-        if (testcaseName.length() > 31) testcaseName = testcaseName.substring(0,31);// testcaseName == ubaSheetName(can be only 31 char long hence trimmed).
+        if (testcaseName.length() > 31)
+            testcaseName = testcaseName.substring(0, 31);// testcaseName == ubaSheetName(can be only 31 char long hence trimmed).
         Set<String> eventList = ubaEventWriter.readUbaEventNames(path, testcaseName);
         String message = "";
         for (String event : eventList) {
-            if(!verifyUbaEvent(data, path, testcaseName, event, isStaging)){
-                message+= event +" uba event for testcase: "+testcaseName +" failing.";
+            if (!verifyUbaEvent(data, path, testcaseName, event, isStaging)) {
+                message += event + " uba event for testcase: " + testcaseName + " failing.";
             }
         }
-        if(!message.isEmpty()){
-            throw  new IllegalStateException(message);
+        if (!message.isEmpty()) {
+            throw new IllegalStateException(message);
         }
         return softAssert;
     }
 
-    public boolean verifyUbaEvent(JSONObject data, String path, String testcaseName, String eventName, boolean isStaging) throws InterruptedException {
+    public boolean verifyUbaEvent(JSONObject data, String path, String testcaseName, String eventName, boolean isStaging) throws InterruptedException, IOException {
         DataFormatter dataOps = new DataFormatter();
         JSONObject expectedData = dataOps.createExpectedData(path, testcaseName, eventName);
-        String completeResults = dataOps.compareEventData(data, expectedData, testcaseName, path, eventName, "Stage", 0);
+        String completeResults = dataOps.compareEventData(data, expectedData, testcaseName, path, eventName, "Stage", 0, "MNR_MNR");
         String expected;
         if (isStaging)
             expected = "|| collector service failed with the error message: null";
@@ -144,11 +155,9 @@ public class UbaEventWriter {
             expected = "";
         boolean result = completeResults.replace(expected, "").equals("");
         if (!result)
-            System.out.println("[UBA ERROR]:"+ completeResults); // print failure messages.
+            System.out.println("[UBA ERROR]:" + completeResults); // print failure messages.
         return result;
     }
 
 
-
 }
-

@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Properties;
 
 import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
-
+import static com.qa.naukri.pages.NetworkListener.payloadList;
 
 
 public class Testsuite_TalentView extends Base{
@@ -63,6 +63,7 @@ public class Testsuite_TalentView extends Base{
     String expectedCourse, expectedSkill, expectedTalentMatrix;
 
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
+    String expContent;
 
 
     @BeforeMethod
@@ -71,19 +72,26 @@ public class Testsuite_TalentView extends Base{
             System.out.println("Is this getting triggered");
             prop = UrlProviderPage.loadPropertiesFile();
             pageLocal.set(playwrightFactory.initBrowser(prop, null));
-            pageLocal.remove();
             page = pageLocal.get();
             page.setDefaultTimeout(Double.parseDouble(prop.getProperty("setDefaultTimeOut")));
             tpp = new TalentViewPage(generic, page);
             login = new LoginPage(generic, page);
+//            network = new NetworkListener();
+//            network.setPage(page);
+
+
             MNRLoginUrl = prop.getProperty("MNRLoginURL");
             MNRLogoutUrl = prop.getProperty("MNRLogoutURL");
             username = prop.getProperty("talentPulseUsername");
             password = prop.getProperty("talentPulsePassword");
 
+
+
             login.login(RloginWeb, username,password);
             generic.navigateToURL(page, "https://recruit.naukri.com/pulse");
             tpp.clickOnTalentViewButton();
+
+
 
             expectedTalentViewPopUpTitle = prop.getProperty("expectedTalentViewPopUpTitle");
             expectedTalentViewPopUpSubTitle = prop.getProperty("expectedTalentViewPopUpSubTitle");
@@ -182,6 +190,7 @@ public class Testsuite_TalentView extends Base{
             expectedTalentMatrix = prop.getProperty("expectedTalentMatrix");
             expectedSkill = prop.getProperty("expectedSkill");
             expectedCourse = prop.getProperty("expectedCourse");
+            expContent = prop.getProperty("expContent");
             //network.startUBARecorder();
         }
         catch (Exception e) {
@@ -191,9 +200,28 @@ public class Testsuite_TalentView extends Base{
 
     @AfterMethod
     public void stopDriver(ITestResult result) throws Exception {
+        try{
+//            UbaEventWriter ubaEventWriter = new UbaEventWriter();
+//        write UBA events (if sheet with testcase name not present.)
+//            network.stopUBARecorder();
+//        Uncomment this if you want to update the xls file
+//        if(payloadList.get() != null){
+//            ubaEventWriter.writeUbaEvents("UBA\\TalentPulse.xls", NetworkListener.getEventData(), result.getMethod().getMethodName());
+//        }
+//            if (NetworkListener.payloadList.get() != null) {
+//                JSONObject data = NetworkListener.getEventData();
+//                System.out.println("uba data -: " + data);
+//                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", result.getMethod().getMethodName(), false).assertAll();
+//            }
+
+//        urlProviderPage.takeScreenShotOnFailure(result);
+
+        }catch (NullPointerException npe){
+            Assert.fail(UrlProviderPage.printReasonForFailure(npe));
+        }
+
 
         login.logout();
-        pageLocal.remove();
         playwrightFactory.getPage().close();
         playwrightFactory.getBrowser().close();
 
@@ -773,11 +801,6 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             List<List<String>> SubSectionList = tpp.getListOfSubSectionInfo(expectedCompanyFilter);
             boolean res = tpp.checkListEqual(homePageList, SubSectionList);
             Assert.assertTrue(res, "Value doesn't match");
-
-
-
-
-
 
 
         }catch (Exception e)
@@ -1418,7 +1441,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test = "")
+    @Xray(test = "NITM-50657")
     @Test(description = "It will check sorting of location detailed page")
     public void TP_UP_045_LocationFilterSortingCheck(){
         try{
@@ -1442,7 +1465,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test = "")
+    @Xray(test = "NITM-50658")
     @Test(description = "It will check sorting of Company detailed page")
     public void TP_UP_046_CompanyFilterSortingCheck(){
         try{
@@ -1466,7 +1489,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test = "")
+    @Xray(test = "NITM-50659")
     @Test(description = "It will check sorting of Designation detailed page")
     public void TP_UP_047_DesignationFilterSortingCheck(){
         try{
@@ -1490,7 +1513,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test = "")
+    @Xray(test = "NITM-50660")
     @Test(description = "It will check sorting of Department detailed page")
     public void TP_UP_048_DepartmentFilterSortingCheck(){
         try{
@@ -1514,7 +1537,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test = "")
+    @Xray(test = "NITM-50661")
     @Test(description = "It will check sorting of Industry detailed page")
     public void TP_UP_049_IndustryFilterSortingCheck(){
         try{
@@ -1538,7 +1561,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test = "")
+    @Xray(test = "NITM-50663")
     @Test(description = "It will check sorting of Institute detailed page")
     public void TP_UP_050_InstituteFilterSortingCheck(){
         try{
@@ -1562,7 +1585,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test = "")
+    @Xray(test = "NITM-50662")
     @Test(description = "It will check sorting of Course detailed page")
     public void TP_UP_051_CourseFilterSortingCheck(){
         try{
@@ -1586,7 +1609,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test = "")
+    @Xray(test = "NITM-50664")
     @Test(description = "It will check sorting of Skills detailed page")
     public void TP_UP_062_SkillsFilterSortingCheck(){
         try{
@@ -1607,6 +1630,51 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
+
+    @Xray(test = "NITM-50783")
+    @Test(description = "It will check sorting of Experience detailed page")
+    public void TP_UP_063_ExperienceFilterSortingCheck(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnLeftPaneButton(expectedExperience);
+
+            Assert.assertTrue(tpp.checkExpSorting(expContent), "Sorting is incorrect in the Skills detailed page");
+
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
+    @Xray(test = "NITM-50784")
+    @Test(description = "It will check sorting of Talent Matrix detailed page")
+    public void TP_UP_064_TalentMatrixFilterSortingCheck(){
+        try{
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
+
+
+            tpp.clickOnLeftPaneButton(expectedTalentMatrix);
+
+            Assert.assertTrue(tpp.checkExpSortingRow(expContent), "Sorting is incorrect in the Skills detailed page");
+
+
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+
 
     @Xray(test = "NITM-20670")
     @Test(description = "It will check left pane button of location")
@@ -1796,7 +1864,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test = "")
+    @Xray(test = "NITM-50665")
     @Test(description = "It will check left pane button of Talent Matrix")
     public void TP_UP_061_TalentMatrixLeftPaneButton(){
         try{

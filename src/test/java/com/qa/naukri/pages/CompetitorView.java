@@ -250,6 +250,10 @@ public class CompetitorView {
                 .collect(Collectors.toCollection(ArrayList::new));
         Collections.sort(depart);
         Collections.sort(arr);
+        for(int i = 0; i< depart.size();i++){
+                System.out.println(depart.get(i) +" != "+ arr.get(i));
+        }
+        System.out.println(depart);
         return arr.equals(depart);
     }
 
