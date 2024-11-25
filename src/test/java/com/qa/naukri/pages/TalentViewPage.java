@@ -149,7 +149,9 @@ public class TalentViewPage {
     private final String removeCallThisCandidateWidget= "//div[@id='gnb_reminders_parent']//a[2]";
     private final String getListInDropDown = "(//div[@class='wrap']//span[@class='label'])";
     private final String getGetListInDropDownLast = "(//div[@class='wrap']//span[@class='label'])[%s]";
-    private final String dropdownList = "//div[@class='wrap']";
+    public final String dropdownList = "//div[@class='wrap']";
+    public final String dropdownListDynamic = "(//div[@class='wrap'])[%s]";
+
 
 
 
@@ -170,6 +172,9 @@ public class TalentViewPage {
 
 
 
+    public String getDropdownXpath(int i){
+        return String.format(dropdownListDynamic, i);
+    }
 
     public String getTalentViewPopUpTitle() {
         return generic.getText(page, talentViewPopUpTitle);
@@ -1084,11 +1089,12 @@ throw new NullPointerException(e.getMessage());
         return Objects.equals(actualList,expectedList);
     }
 
-    public boolean checkNullInTheListOfDropdown(){
+    public boolean checkNullInTheListOfDropdown(String dropdownListXpath){
         generic.waitForSelector(page, getListInDropDown);
         page.waitForSelector(getListInDropDown, new Page.WaitForSelectorOptions()
                 .setState(WaitForSelectorState.VISIBLE));
-        Locator dropdown = page.locator(dropdownList);
+//        Locator dropdown = page.locator(dropdownList);
+        Locator dropdown = page.locator(dropdownListXpath);
         int previousItemCount = 0;
         int currentItemCount;
 
