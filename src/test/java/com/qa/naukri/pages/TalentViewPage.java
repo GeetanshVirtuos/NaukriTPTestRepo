@@ -1,6 +1,7 @@
 package com.qa.naukri.pages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.WaitForSelectorState;
 import org.json.JSONObject;
 import org.testng.Assert;
 
@@ -146,7 +147,9 @@ public class TalentViewPage {
 
     private final String expListInRow= "//div[@class='cell']";
     private final String removeCallThisCandidateWidget= "//div[@id='gnb_reminders_parent']//a[2]";
-
+    private final String getListInDropDown = "(//div[@class='wrap']//span[@class='label'])";
+    private final String getGetListInDropDownLast = "(//div[@class='wrap']//span[@class='label'])[%s]";
+    private final String dropdownList = "//div[@class='wrap']";
 
 
 
@@ -1079,6 +1082,26 @@ throw new NullPointerException(e.getMessage());
         List<String> expectedList = List.of(list.split(","));
 
         return Objects.equals(actualList,expectedList);
+    }
+
+    public boolean checkNullInTheListOfDropdown(){
+        generic.waitForSelector(page, getListInDropDown);
+        page.waitForSelector(getListInDropDown, new Page.WaitForSelectorOptions()
+                .setState(WaitForSelectorState.VISIBLE));
+        Locator dropdown = page.locator(dropdownList);
+        int previousItemCount = 0;
+        int currentItemCount;
+
+        do {
+            currentItemCount = page.locator(getListInDropDown).count();
+
+            dropdown.evaluate("dropdown => dropdown.scrollTop = dropdown.scrollHeight");
+
+            page.waitForTimeout(1000);
+        } while (currentItemCount > previousItemCount && (previousItemCount = currentItemCount) >= 0);
+
+        List<String> l2 = page.locator(getListInDropDown).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
+        return !l2.contains("");
     }
 
 }

@@ -622,6 +622,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             generic.waitForLoadstate(page);
 
             tpp.clickOnFilter(expectedLocationFilter);
+            Assert.assertTrue(tpp.checkNullInTheListOfDropdown(), "Dropdown List contains null values");
             tpp.searchLocation(locations);
             tpp.clickOnFilterSubmitButton();
             boolean res = tpp.checkLocationFilter(locations);
@@ -1415,6 +1416,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             tpp.clickOnFilter(expectedIndustryFilter);
+            Assert.assertTrue(tpp.checkNullInTheListOfDropdown(), "Dropdown List contains null values");
 
             tpp.searchIndustry(industry);
             tpp.clickOnFilterSubmitButton();
