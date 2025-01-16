@@ -511,7 +511,6 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean isVisibleSkillName2 = tpp.isVisibleSkillPopUp(tpSkill2);
             Assert.assertTrue(isVisibleSkillName2, "Skill 2 name not visible");
 
-            tpp.clickOnEntireResumeSearch();
             boolean result = tpp.entireResumeCheckedVerify();
             Assert.assertTrue(result, "Entire Resume is not checked");
             boolean submitButton = tpp.isSubmitButtonVisible();
@@ -531,7 +530,6 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
 
-            tpp.clickOnEntireResumeSearch();
             boolean result = tpp.entireResumeCheckedVerify();
             Assert.assertTrue(result, "Entire Resume is not checked");
             boolean submitButton = tpp.talentViewSubmitButtonDisable();

@@ -35,7 +35,7 @@ public class TalentViewPage {
 
     private final String booleanButtonOff = "//label[@class ='ts-switch boolean-toggle off']";
 
-    private final String talentViewKeySkillsMandatoryChecked = "//label[@class = '__left_label undefined checked']";
+    private final String talentViewKeySkillsMandatoryChecked = "(//label[@class = '__left_label undefined checked'])[2]";
     private final String talentViewSubmitButtonDisable = "//button[@disabled and text()='Submit']";
     private final String talentViewAddKeySkills = "//input[@class = 'suggestor-input ']";
     private final String keyskillSelect = "//li/div[@title='%s']";//"//div[contains(@class,'suggestor-drop-layer')]//*[contains(text(),'%s')]";
