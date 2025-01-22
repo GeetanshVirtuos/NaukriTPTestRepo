@@ -512,7 +512,6 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean isVisibleSkillName2 = tpp.isVisibleSkillPopUp(tpSkill2);
             Assert.assertTrue(isVisibleSkillName2, "Skill 2 name not visible");
 
-            tpp.clickOnEntireResumeSearch();
             boolean result = tpp.entireResumeCheckedVerify();
             Assert.assertTrue(result, "Entire Resume is not checked");
             boolean submitButton = tpp.isSubmitButtonVisible();
@@ -532,7 +531,6 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
 
-            tpp.clickOnEntireResumeSearch();
             boolean result = tpp.entireResumeCheckedVerify();
             Assert.assertTrue(result, "Entire Resume is not checked");
             boolean submitButton = tpp.talentViewSubmitButtonDisable();
@@ -647,8 +645,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             generic.waitForLoadstate(page);
 
             tpp.clickOnFilter(expectedLocationFilter);
-            Assert.assertTrue(tpp.checkNullInTheListOfDropdown(), "Dropdown List contains null values");
-
+            Assert.assertTrue(tpp.checkNullInTheListOfDropdown(tpp.dropdownList), "Dropdown List contains null values");
             network.setPage(page);
             network.startUBARecorder();
 
@@ -710,6 +707,8 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             network.startUBARecorder();
 
             tpp.clickOnFilter(expectedInstituteFilter);
+            Assert.assertTrue(tpp.checkNullInTheListOfDropdown(tpp.dropdownList), "Dropdown List contains null values");
+
             tpp.searchForInstitutes(institutes);
             tpp.clickOnFilterSubmitButton();
 
@@ -932,6 +931,8 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnMoreFilterButton();
 
+            Assert.assertTrue(tpp.checkNullInTheListOfDropdown(tpp.getDropdownXpath(1)), "Dropdown List contains null values");
+
             tpp.searchInTheListMoreFilter(companies, companySearch);
             tpp.clickOnMoreFilterSubmitButton();
 
@@ -985,6 +986,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
 
             tpp.clickOnMoreFilterButton();
+            Assert.assertTrue(tpp.checkNullInTheListOfDropdown(tpp.getDropdownXpath(2)), "Dropdown List contains null values");
 
             tpp.searchInTheListMoreFilter(role, designationSearch);
 
@@ -1043,6 +1045,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
 
             tpp.clickOnMoreFilterButton();
+            Assert.assertTrue(tpp.checkNullInTheListOfDropdown(tpp.getDropdownXpath(3)), "Dropdown List contains null values");
 
             tpp.searchInTheListMoreFilter(departments, departmentSearch);
             tpp.clickOnMoreFilterSubmitButton();
@@ -1750,7 +1753,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             tpp.clickOnFilter(expectedIndustryFilter);
-            Assert.assertTrue(tpp.checkNullInTheListOfDropdown(), "Dropdown List contains null values");
+            Assert.assertTrue(tpp.checkNullInTheListOfDropdown(tpp.dropdownList), "Dropdown List contains null values");
 
 
             network.setPage(page);
