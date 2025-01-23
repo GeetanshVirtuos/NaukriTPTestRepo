@@ -330,4 +330,17 @@ public class CompetitorView {
 
         return page.isVisible(PISubtitle1) && page.isVisible(PISubtitle2);
     }
+
+    public String getCurrentFunctionName() {
+        // Get the stack trace
+        StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
+
+        // The calling method is at index 2
+        // (Index 0 is getStackTrace itself, index 1 is getCurrentFunctionName)
+        if (stackTrace.length > 2) {
+            return stackTrace[2].getMethodName();
+        }
+
+        return "Unknown";
+    }
 }

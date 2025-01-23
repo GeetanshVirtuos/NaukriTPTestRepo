@@ -56,8 +56,7 @@ public class Testsuite_CompetitorView extends Base {
             tpp = new CompetitorView(generic, page);
 
             login = new LoginPage(generic, page);
-//            network = new NetworkListener();
-//            network.setPage(page);
+            network = new NetworkListener();
 
             MNRLoginUrl = prop.getProperty("MNRLoginURL");
             MNRLogoutUrl = prop.getProperty("MNRLogoutURL");
@@ -83,11 +82,6 @@ public class Testsuite_CompetitorView extends Base {
             listOfContent = prop.getProperty("listOfContent");
             listOfDepartment = prop.getProperty("listOfDepartment");
             listOfContent2 = prop.getProperty("listOfContent2");
-
-
-//            network.startUBARecorder();
-
-
         }
         catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -96,30 +90,6 @@ public class Testsuite_CompetitorView extends Base {
 
     @AfterMethod
     public void stopDriver(ITestResult result) throws Exception{
-//        try{
-//            UbaEventWriter ubaEventWriter = new UbaEventWriter();
-//        write UBA events (if sheet with testcase name not present.)
-//            network.stopUBARecorder();
-//        Uncomment this if you want to update the xls file
-//        if(payloadList.get() != null){
-//            ubaEventWriter.writeUbaEvents("UBA\\CVPulse.xls", NetworkListener.getEventData(), result.getMethod().getMethodName());
-//        }
-
-
-//
-//            if (NetworkListener.payloadList.get() != null) {
-//                JSONObject data = NetworkListener.getEventData();
-//                System.out.println("uba data -: " + data);
-//                ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", result.getMethod().getMethodName(), false).assertAll();
-//            }
-
-//        urlProviderPage.takeScreenShotOnFailure(result);
-
-//        }catch (NullPointerException npe){
-//            Assert.fail(UrlProviderPage.printReasonForFailure(npe));
-//        }
-
-
         login.logout();
         PlaywrightFactory.getPage().close();
         PlaywrightFactory.getBrowser().close();
@@ -186,7 +156,29 @@ public class Testsuite_CompetitorView extends Base {
 
             List<List<String>> list1 = tpp.getHomePageCompanyToFrom();
 
+            //UBA
+
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.clickOnViewDetailButtonTF();
+
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+                  ubaEventWriter.verifyUBAEvents(data, "UBA\\usagePulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             List<List<String>> list2 = tpp.getSubsectionCompanyToFrom();
 
             boolean res = tpp.checkListEquals(list2,list1);
@@ -211,7 +203,27 @@ public class Testsuite_CompetitorView extends Base {
             boolean res = tpp.checkCompetitorsInTheList(competitorListCV);
             Assert.assertTrue(res, "Competitor are not visible");
 
+            //UBA
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.clickOnSubmitButtonPopUp();
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+                  ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+
                 boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
     Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
 
@@ -315,8 +327,27 @@ public class Testsuite_CompetitorView extends Base {
                 boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
     Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
 
+            //UBA
+
+            network.setPage(page);
+            network.startUBARecorder();
 
             tpp.clickOnViewDetailButtonCD();
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+                  ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             generic.assertHasURL(page, cvCourseDistributionURL);
         }catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -411,8 +442,28 @@ public class Testsuite_CompetitorView extends Base {
                 boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
     Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
 
+            //UBA
+
+            network.setPage(page);
+            network.startUBARecorder();
 
             tpp.clickOnLeftPaneOption("1");
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+                  ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+
             generic.assertHasURL(page, cvTalentFlowURL);
         }catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -429,8 +480,27 @@ public class Testsuite_CompetitorView extends Base {
                 boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
             Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
 
+            //UBA
+
+            network.setPage(page);
+            network.startUBARecorder();
 
             tpp.clickOnLeftPaneOption("2");
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+                  ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+
             generic.assertHasURL(page, cvCourseDistributionURL);
         }catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
