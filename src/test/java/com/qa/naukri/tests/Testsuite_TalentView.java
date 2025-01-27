@@ -76,7 +76,7 @@ public class Testsuite_TalentView extends Base{
             page.setDefaultTimeout(Double.parseDouble(prop.getProperty("setDefaultTimeOut")));
             tpp = new TalentViewPage(generic, page);
             login = new LoginPage(generic, page);
-//            network = new NetworkListener();
+            network = new NetworkListener();
 //            network.setPage(page);
 
 
@@ -191,7 +191,6 @@ public class Testsuite_TalentView extends Base{
             expectedSkill = prop.getProperty("expectedSkill");
             expectedCourse = prop.getProperty("expectedCourse");
             expContent = prop.getProperty("expContent");
-            //network.startUBARecorder();
         }
         catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -200,25 +199,6 @@ public class Testsuite_TalentView extends Base{
 
     @AfterMethod
     public void stopDriver(ITestResult result) throws Exception {
-        try{
-//            UbaEventWriter ubaEventWriter = new UbaEventWriter();
-//        write UBA events (if sheet with testcase name not present.)
-//            network.stopUBARecorder();
-//        Uncomment this if you want to update the xls file
-//        if(payloadList.get() != null){
-//            ubaEventWriter.writeUbaEvents("UBA\\TalentPulse.xls", NetworkListener.getEventData(), result.getMethod().getMethodName());
-//        }
-//            if (NetworkListener.payloadList.get() != null) {
-//                JSONObject data = NetworkListener.getEventData();
-//                System.out.println("uba data -: " + data);
-//                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", result.getMethod().getMethodName(), false).assertAll();
-//            }
-
-//        urlProviderPage.takeScreenShotOnFailure(result);
-
-        }catch (NullPointerException npe){
-            Assert.fail(UrlProviderPage.printReasonForFailure(npe));
-        }
 
 
         login.logout();
@@ -329,7 +309,28 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
 
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.clickOnBooleanButton();
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+//                if(NetworkListener.payloadList.get() != null){
+//                    ubaEventWriter.writeUbaEvents("UBA\\TalentPulse.xls", NetworkListener.getEventData(), tpp.getCurrentFunctionName());
+//            }
+
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             boolean isKeySkillMandatoryOff = tpp.isKeySkillsMandataryVisible();
             Assert.assertTrue(isKeySkillMandatoryOff, "KeySkills Mandatory button is clickable");
             boolean checkSubmitButton = tpp.talentViewSubmitButtonDisable();
@@ -546,7 +547,31 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
+
+
+            network.setPage(page);
+            network.startUBARecorder();
+
+
             tpp.clickOnSubmitButton();
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+
+
 
             boolean res = tpp.verifyKeySkillsInHomePage(skillsList);
             Assert.assertTrue(res, "Skills doesn't match");
@@ -621,8 +646,30 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnFilter(expectedLocationFilter);
             Assert.assertTrue(tpp.checkNullInTheListOfDropdown(tpp.dropdownList), "Dropdown List contains null values");
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.searchLocation(locations);
+
             tpp.clickOnFilterSubmitButton();
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+//                if(NetworkListener.payloadList.get() != null){
+//                    ubaEventWriter.writeUbaEvents("UBA\\TalentPulse.xls", NetworkListener.getEventData(), tpp.getCurrentFunctionName());
+//                }
+
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             boolean res = tpp.checkLocationFilter(locations);
             generic.waitForLoadstate(page);
             Assert.assertTrue(res, "Location doesn't match");
@@ -655,11 +702,33 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.clickOnFilter(expectedInstituteFilter);
             Assert.assertTrue(tpp.checkNullInTheListOfDropdown(tpp.dropdownList), "Dropdown List contains null values");
 
             tpp.searchForInstitutes(institutes);
             tpp.clickOnFilterSubmitButton();
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+//                if(payloadList.get() != null){
+//                    ubaEventWriter.writeUbaEvents("UBA\\TalentPulse.xls", NetworkListener.getEventData(), tpp.getCurrentFunctionName());
+//                }
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
 
             boolean res1 = tpp.checkInstituteFilter(institutes);
             Assert.assertTrue(res1, "Institute does not match doesn't match");
@@ -692,9 +761,31 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             tpp.clickOnFilter(expectedCTCFilter);
+
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.searchOnAbsoluteCTCFilter(tppAbsoluteMinCTC,tppAbsoluteMaxCTC);
 
             tpp.clickOnRangeSubmitButton();
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+//                if(payloadList.get() != null){
+//                    ubaEventWriter.writeUbaEvents("UBA\\TalentPulse.xls", NetworkListener.getEventData(), tpp.getCurrentFunctionName());
+//                }
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             boolean res = tpp.checkNormalFlowOfPage();
             Assert.assertTrue(res, "No issue in the homepage");
 
@@ -722,12 +813,35 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.clickOnFilter(expectedCTCFilter);
             tpp.clickOnPercentileCTCButton();
+
             tpp.searchOnPercentileCTCFilter(tppPercentileMin, tppPercentileMax);
 
 
             tpp.clickOnRangeSubmitButton();
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+//                if(payloadList.get() != null){
+//                    ubaEventWriter.writeUbaEvents("UBA\\TalentPulse.xls", NetworkListener.getEventData(), tpp.getCurrentFunctionName());
+//                }
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             boolean res = tpp.checkNormalFlowOfPage();
             Assert.assertTrue(res, "No issue in the homepage");
 
@@ -755,12 +869,32 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.clickOnFilter(expectedExperienceFilter);
-            //search  button
-//            huhuhui;
+
+
             tpp.searchOnExperienceFilter(tppExperienceMinYear,tppExperienceMaxYear);
 
             tpp.clickOnRangeSubmitButton();
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
 
             boolean res = tpp.checkNormalFlowOfPage();
             Assert.assertTrue(res, "No issue in the homepage");
@@ -790,12 +924,33 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+
+            network.setPage(page);
+            network.startUBARecorder();
+
+
             tpp.clickOnMoreFilterButton();
 
             Assert.assertTrue(tpp.checkNullInTheListOfDropdown(tpp.getDropdownXpath(1)), "Dropdown List contains null values");
 
             tpp.searchInTheListMoreFilter(companies, companySearch);
             tpp.clickOnMoreFilterSubmitButton();
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
 
             boolean result = tpp.checkCompanyFilter(companies);
             Assert.assertTrue(result, "Applied Company are not showing in the home Page");
@@ -824,11 +979,34 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+
+
+            network.setPage(page);
+            network.startUBARecorder();
+
+
             tpp.clickOnMoreFilterButton();
             Assert.assertTrue(tpp.checkNullInTheListOfDropdown(tpp.getDropdownXpath(2)), "Dropdown List contains null values");
 
             tpp.searchInTheListMoreFilter(role, designationSearch);
+
             tpp.clickOnMoreFilterSubmitButton();
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
 
             //checkDesignationFilter
             boolean result = tpp.checkDesignationFilter(role);
@@ -861,11 +1039,32 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+
+            network.setPage(page);
+            network.startUBARecorder();
+
+
             tpp.clickOnMoreFilterButton();
             Assert.assertTrue(tpp.checkNullInTheListOfDropdown(tpp.getDropdownXpath(3)), "Dropdown List contains null values");
 
             tpp.searchInTheListMoreFilter(departments, departmentSearch);
             tpp.clickOnMoreFilterSubmitButton();
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
 
 
             boolean result = tpp.checkDepartmentFilter(departments);
@@ -1220,7 +1419,26 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
 
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.clickOnViewDetailsButton(expectedLocation);
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
 
             generic.assertHasURL(page, locationViewDetailsURL);
 
@@ -1241,7 +1459,27 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.clickOnViewDetailsButtonNormal(expectedCompanyFilter);
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
 
             generic.assertHasURL(page, companyViewDetailsURL);
 
@@ -1262,7 +1500,26 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.clickOnViewDetailsButtonNormal(expectedDesignationFilter);
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
 
             generic.assertHasURL(page, designationViewDetailsURL);
 
@@ -1283,7 +1540,26 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.clickOnViewDetailsButtonNormal(expectedExperience);
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
 
             generic.assertHasURL(page, experienceViewDetailsURL);
 
@@ -1305,7 +1581,26 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.clickOnViewDetailsButtonNormal(expectedDepartmentName);
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
 
             generic.assertHasURL(page, departmentViewDetailsURL);
 
@@ -1327,7 +1622,26 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.clickOnViewDetailsButtonNormal(expectedIndustry);
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
 
             generic.assertHasURL(page, industryViewDetailsURL);
 
@@ -1348,7 +1662,26 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.clickOnViewDetailsButtonNormal(expectedInstitute);
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
 
             generic.assertHasURL(page, instituteViewDetailsURL);
 
@@ -1422,8 +1755,28 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnFilter(expectedIndustryFilter);
             Assert.assertTrue(tpp.checkNullInTheListOfDropdown(tpp.dropdownList), "Dropdown List contains null values");
 
+
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.searchIndustry(industry);
             tpp.clickOnFilterSubmitButton();
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             //It will check if the given filters are present or not.
             boolean res = tpp.checkIndustryFilter(industry);
 
@@ -1694,7 +2047,28 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
 
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.clickOnLeftPaneButton(expectedLocation);
+
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+
 
             generic.assertHasURL(page, locationViewDetailsURL);
 
@@ -1714,9 +2088,29 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+            //add UBA here
+
+            network.setPage(page);
+            network.startUBARecorder();
 
             tpp.clickOnLeftPaneButton(expectedCompanyFilter);
 
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             generic.assertHasURL(page, companyViewDetailsURL);
 
         }catch (Exception e) {
@@ -1735,9 +2129,29 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+            //add UBA here
+
+            network.setPage(page);
+            network.startUBARecorder();
 
             tpp.clickOnLeftPaneButton(expectedDesignationFilter);
 
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             generic.assertHasURL(page, designationViewDetailsURL);
 
         }catch (Exception e) {
@@ -1756,9 +2170,29 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+            //add UBA here
+
+            network.setPage(page);
+            network.startUBARecorder();
 
             tpp.clickOnLeftPaneButton(expectedExperience);
 
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             generic.assertHasURL(page, experienceViewDetailsURL);
 
         }catch (Exception e) {
@@ -1777,9 +2211,29 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+            //add UBA here
+
+            network.setPage(page);
+            network.startUBARecorder();
 
             tpp.clickOnLeftPaneButton(expectedDepartmentFilter);
 
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             generic.assertHasURL(page, departmentViewDetailsURL);
 
         }catch (Exception e) {
@@ -1798,9 +2252,29 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+            //add UBA here
+
+            network.setPage(page);
+            network.startUBARecorder();
 
             tpp.clickOnLeftPaneButton(expectedIndustry);
 
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             generic.assertHasURL(page, industryViewDetailsURL);
 
         }catch (Exception e) {
@@ -1819,9 +2293,29 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+            //add UBA here
+
+            network.setPage(page);
+            network.startUBARecorder();
 
             tpp.clickOnLeftPaneButton(expectedInstitute);
 
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             generic.assertHasURL(page, instituteViewDetailsURL);
 
         }catch (Exception e) {
@@ -1839,9 +2333,29 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+            //add UBA here
+
+            network.setPage(page);
+            network.startUBARecorder();
 
             tpp.clickOnLeftPaneButton(expectedCourse);
 
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             generic.assertHasURL(page, courseViewDetailsURL);
 
         }catch (Exception e) {
@@ -1860,9 +2374,29 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+            //add UBA here
+
+            network.setPage(page);
+            network.startUBARecorder();
 
             tpp.clickOnLeftPaneButton(expectedSkill);
 
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             generic.assertHasURL(page, skillViewDetailsURL);
 
         }catch (Exception e) {
@@ -1881,9 +2415,29 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
+            //add UBA here
+
+            network.setPage(page);
+            network.startUBARecorder();
 
             tpp.clickOnLeftPaneButton(expectedTalentMatrix);
 
+
+            try{
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+
+              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
             generic.assertHasURL(page, talentMatrixViewDetailsURL);
 
         }catch (Exception e) {
