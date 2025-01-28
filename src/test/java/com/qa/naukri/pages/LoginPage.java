@@ -108,7 +108,7 @@ public class LoginPage {
     public static final String atsUsernameXpath = "//input[@name='username']";
     public static final String atsPasswordXpath = "//input[@name='password']";
     public static final String atsHtmlUsernameFieldXpath = "//input[@id='vendorUserName']";
-    String loginRegisterButton = "//li[@bind='login-container']";
+    String loginRegisterButton = "//div[text()='Register/Log in']";
     public static final String loginButtonWeb = "//*[@type='submit']";
     public static final String loginButtonPwa = "//*[@type='submit']";
     public static final String loginButtonAts = "//*[@type='submit']";
@@ -572,6 +572,22 @@ public class LoginPage {
         }
         return companyId == null ? null : ":" + companyId;
     }
+    public void clickWithJs(String xpath) {
+        page.evaluate("document.evaluate(\""+xpath+"\", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click();");
+    }
+
+    public static boolean waitUntilVisible(Page page, String locator, int timeInSecs, int pollingTime)
+    {
+        if (timeInSecs == 0 || page.locator(locator).isVisible()) {
+            return page.locator(locator).isVisible();
+        }
+        if(timeInSecs%pollingTime == 0) page.reload();
+        page.waitForTimeout(1000.0);
+        timeInSecs -= 1;
+        return waitUntilVisible(page, locator, timeInSecs, pollingTime);
+    }
+
+
     void enterUserNamePasswordAndClickSubmit(String username, String password) throws NoSuchElementException {
         String usernameXpath = isWeb ? webUsernameXpath : pwaUsernameXpath;
         String passwordXpath = isWeb ? webPasswordXpath : pwaPasswordXpath;
@@ -583,9 +599,13 @@ public class LoginPage {
                 clickOnLoginViaEmailViaRCommerce();
             } else {
                 try {
-                    if (generic.isVisible(page,loginRegisterButton)) {
-                        page.click(loginRegisterButton);
+                    int[] timeout = {60};
+                    if(waitUntilVisible(page, loginRegisterButton, timeout[0], 5)){
+                        clickWithJs(loginRegisterButton);
+                        System.out.println("waited for "+ timeout[0] + " secs for " + loginRegisterButton);
                     }
+                    else throw new Exception("Element with xpath "+loginRegisterButton+" not found! ever after "+timeout[0]+" secs");
+
                 } catch (Exception e) {
                     throw new NoSuchElementException("Failed to click on login Register button due to:" + e.getMessage());
                 }
@@ -605,13 +625,16 @@ public class LoginPage {
         if (!generic.isVisible(page,usernameXpath)) {
             throw new NoSuchElementException("Username field is not shown on the login form");
         }
-        page.fill(usernameXpath, username);
+        page.waitForTimeout(1000.0);
+        page.type(usernameXpath, username);
         if (isSSO) {
             page.keyboard().press("Tab");
             return;
         }
-        page.fill(passwordXpath, password);
-        page.click(loginButtonXpath);
+        page.waitForTimeout(1000.0);
+        page.type(passwordXpath, password);
+        page.waitForTimeout(1000.0);
+        clickWithJs(loginButtonXpath);
         waitForPage();
     }
 }
