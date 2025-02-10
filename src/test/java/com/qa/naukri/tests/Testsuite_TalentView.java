@@ -61,6 +61,9 @@ public class Testsuite_TalentView extends Base{
     String expectedDepartmentName;
     String environment;
     String expectedCourse, expectedSkill, expectedTalentMatrix;
+    String expectedLocationPageURL, expectedCompanyPageURL, expectedDesignationPageURL, expectedIndustryPageURL, expectedInstitutePageURL;
+    String expectedDemandColumnTitle, expectedSupplyColumnTitle, expectedMedianCTCColumnTitle;
+    String searchedInstitute;
 
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
     String expContent;
@@ -191,6 +194,18 @@ public class Testsuite_TalentView extends Base{
             expectedSkill = prop.getProperty("expectedSkill");
             expectedCourse = prop.getProperty("expectedCourse");
             expContent = prop.getProperty("expContent");
+
+            expectedLocationPageURL = prop.getProperty("locationPageURL");
+            expectedCompanyPageURL = prop.getProperty("companyPageURL");
+            expectedDesignationPageURL = prop.getProperty("designationPageURL");
+            expectedIndustryPageURL = prop.getProperty("industryPageURL");
+            expectedInstitutePageURL = prop.getProperty("institutePageURL");
+
+            expectedDemandColumnTitle = prop.getProperty("expectedDemandColumnTitle");
+            expectedSupplyColumnTitle = prop.getProperty("expectedSupplyColumnTitle");
+            expectedMedianCTCColumnTitle = prop.getProperty("expectedMedianCTCColumnTitle");
+
+            searchedInstitute = prop.getProperty("searchedInstitute");
         }
         catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -2445,7 +2460,688 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
+    // Demand and Supply Story Test cases
 
+    @Xray(test = "NITM-53513")
+    @Test(description = "It will check if demand column is visible in location details page when total candidates >= 2 lakhs")
+    public void TestSuite_TP_TC01_demandColumnVisibilityLocation(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedLocation);
+
+            String actualLocationPageUrl = tpp.getPageUrl();
+            Assert.assertEquals(actualLocationPageUrl, expectedLocationPageURL, "Location page url doesn't match.");
+            System.out.println("--- location page url matched ---");
+
+            boolean checkTotalCount = tpp.verifyTotalCandidatesCount();
+            Assert.assertTrue(checkTotalCount, "total count is less than 2,00,000.");
+
+            boolean checkDemandHeading = tpp.checkDemandColumnVisibility();
+            Assert.assertTrue(checkDemandHeading, "demand column is not visible.");
+
+            String actualDemandColumnTitle = tpp.getDemandColumnHeading();
+            Assert.assertEquals(actualDemandColumnTitle, expectedDemandColumnTitle, "Demand column heading is different.");
+            System.out.println("--- demand column title matched ---");
+
+            boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
+            Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
+            System.out.println("--- supply column visible ---");
+
+            String actualSupplyColumnTitle = tpp.getSupplyColumnHeading();
+            Assert.assertEquals(actualSupplyColumnTitle, expectedSupplyColumnTitle, "Supply column heading is different.");
+            System.out.println("--- supply column title matched ---");
+
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53514")
+    @Test(description = "It will check if demand column is visible in company details page when total candidates >= 2 lakhs")
+    public void TestSuite_TP_TC02_demandColumnVisibilityCompany(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedCompanyFilter);
+
+            String actualCompanyPageURL = tpp.getPageUrl();
+            Assert.assertEquals(actualCompanyPageURL, expectedCompanyPageURL, "Company page url doesn't match.");
+            System.out.println("--- company page url matched ---");
+
+            boolean checkTotalCount = tpp.verifyTotalCandidatesCount();
+            Assert.assertTrue(checkTotalCount, "total count is less than 2,00,000.");
+
+            boolean checkDemandHeading = tpp.checkDemandColumnVisibility();
+            Assert.assertTrue(checkDemandHeading, "demand column is not visible.");
+
+            String actualDemandColumnTitle = tpp.getDemandColumnHeading();
+            Assert.assertEquals(actualDemandColumnTitle, expectedDemandColumnTitle, "Demand column heading is different.");
+            System.out.println("--- demand column title matched ---");
+
+            boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
+            Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
+            System.out.println("--- supply column visible ---");
+
+            String actualSupplyColumnTitle = tpp.getSupplyColumnHeading();
+            Assert.assertEquals(actualSupplyColumnTitle, expectedSupplyColumnTitle, "Supply column heading is different.");
+            System.out.println("--- supply column title matched ---");
+
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53515")
+    @Test(description = "It will check if demand column is visible in designation details page when total candidates >= 2 lakhs")
+    public void TestSuite_TP_TC03_demandColumnVisibilityDesignation(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedDesignationFilter);
+
+            String actualDesignationPageURL = tpp.getPageUrl();
+            Assert.assertEquals(actualDesignationPageURL, expectedDesignationPageURL, "Designation page url doesn't match.");
+            System.out.println("--- designation page url matched ---");
+
+            boolean checkTotalCount = tpp.verifyTotalCandidatesCount();
+            Assert.assertTrue(checkTotalCount, "total count is less than 2,00,000.");
+
+            boolean checkDemandHeading = tpp.checkDemandColumnVisibility();
+            Assert.assertTrue(checkDemandHeading, "demand column is not visible.");
+
+            String actualDemandColumnTitle = tpp.getDemandColumnHeading();
+            Assert.assertEquals(actualDemandColumnTitle, expectedDemandColumnTitle, "Demand column heading is different.");
+            System.out.println("--- demand column title matched ---");
+
+            boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
+            Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
+            System.out.println("--- supply column visible ---");
+
+            String actualSupplyColumnTitle = tpp.getSupplyColumnHeading();
+            Assert.assertEquals(actualSupplyColumnTitle, expectedSupplyColumnTitle, "Supply column heading is different.");
+            System.out.println("--- supply column title matched ---");
+
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53516")
+    @Test(description = "It will check if demand column is visible in industry details page when total candidates >= 2 lakhs")
+    public void TestSuite_TP_TC04_demandColumnVisibilityIndustry() {
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedIndustry);
+
+            String actualIndustryPageURL = tpp.getPageUrl();
+            Assert.assertEquals(actualIndustryPageURL, expectedIndustryPageURL, "Industry page url doesn't match.");
+            System.out.println("--- industry page url matched ---");
+
+            boolean checkTotalCount = tpp.verifyTotalCandidatesCount();
+            Assert.assertTrue(checkTotalCount, "total count is less than 2,00,000.");
+
+            boolean checkDemandHeading = tpp.checkDemandColumnVisibility();
+            Assert.assertTrue(checkDemandHeading, "demand column is not visible.");
+
+            String actualDemandColumnTitle = tpp.getDemandColumnHeading();
+            Assert.assertEquals(actualDemandColumnTitle, expectedDemandColumnTitle, "Demand column heading is different.");
+            System.out.println("--- demand column title matched ---");
+
+            boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
+            Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
+            System.out.println("--- supply column visible ---");
+
+            String actualSupplyColumnTitle = tpp.getSupplyColumnHeading();
+            Assert.assertEquals(actualSupplyColumnTitle, expectedSupplyColumnTitle, "Supply column heading is different.");
+            System.out.println("--- supply column title matched ---");
+
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53517")
+    @Test(description = "It will check if demand column is visible in institute details page when total candidates >= 2 lakhs")
+    public void TestSuite_TP_TC05_demandColumnVisibilityInstitute() {
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedInstitute);
+
+            String actualInstitutePageURL = tpp.getPageUrl();
+            Assert.assertEquals(actualInstitutePageURL, expectedInstitutePageURL, "Institute page url doesn't match.");
+            System.out.println("--- institute page url matched ---");
+
+            boolean checkTotalCount = tpp.verifyTotalCandidatesCount();
+            Assert.assertTrue(checkTotalCount, "total count is less than 2,00,000.");
+
+            boolean checkDemandHeading = tpp.checkDemandColumnVisibility();
+            Assert.assertTrue(checkDemandHeading, "demand column is not visible.");
+
+            String actualDemandColumnTitle = tpp.getDemandColumnHeading();
+            Assert.assertEquals(actualDemandColumnTitle, expectedDemandColumnTitle, "Demand column heading is different.");
+            System.out.println("--- demand column title matched ---");
+
+            boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
+            Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
+            System.out.println("--- supply column visible ---");
+
+            String actualSupplyColumnTitle = tpp.getSupplyColumnHeading();
+            Assert.assertEquals(actualSupplyColumnTitle, expectedSupplyColumnTitle, "Supply column heading is different.");
+            System.out.println("--- supply column title matched ---");
+
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53518")
+    @Test(description = "It will check that demand column is not visible in location page when total candidates < 2 lakhs")
+    public void TestSuite_TP_TC06_demandColumnHiddenLocation() {
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedLocation);
+
+            tpp.clickOnFilter(expectedInstituteFilter);
+            tpp.searchForInstitutes(searchedInstitute);
+            tpp.clickOnFilterSubmitButton();
+
+            boolean checkCount = tpp.verifyTotalCandidatesCountHidden();
+            Assert.assertTrue(checkCount, "total count > 2 lakhs.");
+
+            boolean checkDemandHeadingHidden = tpp.checkDemandColumnHidden();
+            Assert.assertTrue(checkDemandHeadingHidden, "demand column is visible.");
+            System.out.println("--- demand column hidden ---");
+
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53519")
+    @Test(description = "It will check that demand column is not visible in company page when total candidates < 2 lakhs")
+    public void TestSuite_TP_TC07_demandColumnHiddenCompany() {
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedCompanyFilter);
+
+            tpp.clickOnFilter(expectedInstituteFilter);
+            tpp.searchForInstitutes(searchedInstitute);
+            tpp.clickOnFilterSubmitButton();
+
+            boolean checkCount = tpp.verifyTotalCandidatesCountHidden();
+            Assert.assertTrue(checkCount, "total count > 2 lakhs.");
+
+            boolean checkDemandHeadingHidden = tpp.checkDemandColumnHidden();
+            Assert.assertTrue(checkDemandHeadingHidden, "demand column is visible.");
+            System.out.println("--- demand column hidden ---");
+
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53520")
+    @Test(description = "It will check that demand column is not visible in designation page when total candidates < 2 lakhs")
+    public void TestSuite_TP_TC08_demandColumnHiddenDesignation() {
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedDesignationFilter);
+
+            tpp.clickOnFilter(expectedInstituteFilter);
+            tpp.searchForInstitutes(searchedInstitute);
+            tpp.clickOnFilterSubmitButton();
+
+            boolean checkCount = tpp.verifyTotalCandidatesCountHidden();
+            Assert.assertTrue(checkCount, "total count > 2 lakhs.");
+
+            boolean checkDemandHeadingHidden = tpp.checkDemandColumnHidden();
+            Assert.assertTrue(checkDemandHeadingHidden, "demand column is visible.");
+            System.out.println("--- demand column hidden ---");
+
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53521")
+    @Test(description = "It will check that demand column is not visible in industry page when total candidates < 2 lakhs")
+    public void TestSuite_TP_TC09_demandColumnHiddenIndustry() {
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedIndustry);
+
+            tpp.clickOnFilter(expectedInstituteFilter);
+            tpp.searchForInstitutes(searchedInstitute);
+            tpp.clickOnFilterSubmitButton();
+
+            boolean checkCount = tpp.verifyTotalCandidatesCountHidden();
+            Assert.assertTrue(checkCount, "total count > 2 lakhs.");
+
+            boolean checkDemandHeadingHidden = tpp.checkDemandColumnHidden();
+            Assert.assertTrue(checkDemandHeadingHidden, "demand column is visible.");
+            System.out.println("--- demand column hidden ---");
+
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53522")
+    @Test(description = "It will check that demand column is not visible in institute page when total candidates < 2 lakhs")
+    public void TestSuite_TP_TC10_demandColumnHiddenInstitute() {
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedInstitute);
+
+            tpp.clickOnFilter(expectedInstituteFilter);
+            tpp.searchForInstitutes(searchedInstitute);
+            tpp.clickOnFilterSubmitButton();
+
+            boolean checkCount = tpp.verifyTotalCandidatesCountHidden();
+            Assert.assertTrue(checkCount, "total count > 2 lakhs.");
+
+            boolean checkDemandHeadingHidden = tpp.checkDemandColumnHidden();
+            Assert.assertTrue(checkDemandHeadingHidden, "demand column is visible.");
+            System.out.println("--- demand column hidden ---");
+
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53525")
+    @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in location page.")
+    public void TestSuite_TP_TC11_checkSupplyGrowthDataVisibleLocation(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedLocation);
+
+            String actualLocationPageURL = tpp.getPageUrl();
+            Assert.assertEquals(actualLocationPageURL, locationViewDetailsURL, "Location page url doesn't match.");
+            System.out.println("--- location page url matched ---");
+
+            boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
+            Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
+            System.out.println("--- supply column visible ---");
+
+            boolean checkSupplyGrowthData = tpp.verifySupplyDataCountVisible();
+            Assert.assertTrue(checkSupplyGrowthData, "supply growth data is not visible.");
+            System.out.println("--- supply data visible ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53526")
+    @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in company page.")
+    public void TestSuite_TP_TC12_checkSupplyGrowthDataVisibleCompany(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedCompanyFilter);
+
+            String actualCompanyPageURL = tpp.getPageUrl();
+            Assert.assertEquals(actualCompanyPageURL, companyViewDetailsURL, "Company page url doesn't match.");
+            System.out.println("--- company page url matched ---");
+
+            boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
+            Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
+            System.out.println("--- supply column visible ---");
+
+            boolean checkSupplyGrowthData = tpp.verifySupplyDataCountVisible();
+            Assert.assertTrue(checkSupplyGrowthData, "supply growth data is not visible.");
+            System.out.println("--- supply data visible ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53527")
+    @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in designation page.")
+    public void TestSuite_TP_TC13_checkSupplyGrowthDataVisibleDesignation(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedDesignationFilter);
+
+            String actualDesignationPageURL = tpp.getPageUrl();
+            Assert.assertEquals(actualDesignationPageURL, designationViewDetailsURL, "Designation page url doesn't match.");
+            System.out.println("--- designation page url matched ---");
+
+            boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
+            Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
+            System.out.println("--- supply column visible ---");
+
+            boolean checkSupplyGrowthData = tpp.verifySupplyDataCountVisible();
+            Assert.assertTrue(checkSupplyGrowthData, "supply growth data is not visible.");
+            System.out.println("--- supply data visible ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53528")
+    @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in industry page.")
+    public void TestSuite_TP_TC14_checkSupplyGrowthDataVisibleIndustry(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedIndustry);
+
+            String actualIndustryPageURL = tpp.getPageUrl();
+            Assert.assertEquals(actualIndustryPageURL, industryViewDetailsURL, "Industry page url doesn't match.");
+            System.out.println("--- industry page url matched ---");
+
+            boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
+            Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
+            System.out.println("--- supply column visible ---");
+
+            boolean checkSupplyGrowthData = tpp.verifySupplyDataCountVisible();
+            Assert.assertTrue(checkSupplyGrowthData, "supply growth data is not visible.");
+            System.out.println("--- supply data visible ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53529")
+    @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in institute page.")
+    public void TestSuite_TP_TC15_checkSupplyGrowthDataVisibleInstitute(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedInstitute);
+
+            String actualInstitutePageURL = tpp.getPageUrl();
+            Assert.assertEquals(actualInstitutePageURL, instituteViewDetailsURL, "Institute page url doesn't match.");
+            System.out.println("--- institute page url matched ---");
+
+            boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
+            Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
+            System.out.println("--- supply column visible ---");
+
+            boolean checkSupplyGrowthData = tpp.verifySupplyDataCountVisible();
+            Assert.assertTrue(checkSupplyGrowthData, "supply growth data is not visible.");
+            System.out.println("--- supply data visible ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53530")
+    @Test(description = "It will check that supply data is not visible where candidates < 100 in location page.")
+    public void TestSuite_TP_TC16_checkSupplyGrowthDataHiddenLocation(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedLocation);
+
+            String actualLocationPageURL = tpp.getPageUrl();
+            Assert.assertEquals(actualLocationPageURL, locationViewDetailsURL, "Location page url doesn't match.");
+            System.out.println("--- location page url matched ---");
+
+            boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
+            Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
+            System.out.println("--- supply column visible ---");
+
+            boolean checkSupplyGrowthDataHidden = tpp.verifySupplyDataCountHidden();
+            Assert.assertTrue(checkSupplyGrowthDataHidden, "supply growth data is visible.");
+            System.out.println("--- trail (-) visible verified ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53531")
+    @Test(description = "It will check that supply data is not visible where candidates < 100 in company page.")
+    public void TestSuite_TP_TC17_checkSupplyGrowthDataHiddenCompany(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedCompanyFilter);
+
+            String actualPageURL = tpp.getPageUrl();
+            Assert.assertEquals(actualPageURL, companyViewDetailsURL, "Company page url doesn't match.");
+            System.out.println("--- company page url matched ---");
+
+            boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
+            Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
+            System.out.println("--- supply column visible ---");
+
+            boolean checkSupplyGrowthDataHidden = tpp.verifySupplyDataCountHidden();
+            Assert.assertTrue(checkSupplyGrowthDataHidden, "supply growth data is visible.");
+            System.out.println("--- trail (-) visible verified ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53532")
+    @Test(description = "It will check that supply data is not visible where candidates < 100 in designation page.")
+    public void TestSuite_TP_TC18_checkSupplyGrowthDataHiddenDesignation(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedDesignationFilter);
+
+            String actualPageURL = tpp.getPageUrl();
+            Assert.assertEquals(actualPageURL, designationViewDetailsURL, "Designation page url doesn't match.");
+            System.out.println("--- designation page url matched ---");
+
+            boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
+            Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
+            System.out.println("--- supply column visible ---");
+
+            boolean checkSupplyGrowthDataHidden = tpp.verifySupplyDataCountHidden();
+            Assert.assertTrue(checkSupplyGrowthDataHidden, "supply growth data is visible.");
+            System.out.println("--- trail (-) visible verified ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53533")
+    @Test(description = "It will check that supply data is not visible where candidates < 100 in industry page.")
+    public void TestSuite_TP_TC19_checkSupplyGrowthDataHiddenIndustry(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedIndustry);
+
+            String actualPageURL = tpp.getPageUrl();
+            Assert.assertEquals(actualPageURL, industryViewDetailsURL, "Industry page url doesn't match.");
+            System.out.println("--- industry page url matched ---");
+
+            boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
+            Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
+            System.out.println("--- supply column visible ---");
+
+            boolean checkSupplyGrowthDataHidden = tpp.verifySupplyDataCountHidden();
+            Assert.assertTrue(checkSupplyGrowthDataHidden, "supply growth data is visible.");
+            System.out.println("--- trail (-) visible verified ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53534")
+    @Test(description = "It will check that supply data is not visible where candidates < 100 in institute page.")
+    public void TestSuite_TP_TC20_checkSupplyGrowthDataHiddenInstitute(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedInstitute);
+
+            String actualPageURL = tpp.getPageUrl();
+            Assert.assertEquals(actualPageURL, instituteViewDetailsURL, "Institute page url doesn't match.");
+            System.out.println("--- institute page url matched ---");
+
+            boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
+            Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
+            System.out.println("--- supply column visible ---");
+
+            boolean checkSupplyGrowthDataHidden = tpp.verifySupplyDataCountHidden();
+            Assert.assertTrue(checkSupplyGrowthDataHidden, "supply growth data is visible.");
+            System.out.println("--- trail (-) visible verified ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53537")
+    @Test(description = "It will check that a single median ctc column is visible in institute details page.")
+    public void TestSuite_TP_TC25_instituteMedianCTCColumnVisible(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
+            Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
+            System.out.println("--- home page title matched ---");
+
+            tpp.clickOnLeftPaneButton(expectedInstitute);
+
+            String actualInstitutePageURL = tpp.getPageUrl();
+            Assert.assertEquals(actualInstitutePageURL, instituteViewDetailsURL, "Institute page url doesn't match.");
+            System.out.println("--- institute page url matched ---");
+
+            boolean isMedianCTCColumnVisible = tpp.checkColumnVisibility(expectedMedianCTCColumnTitle);
+            Assert.assertTrue(isMedianCTCColumnVisible, "median ctc column is not visible in institute");
+            System.out.println("--- column visible ---");
+
+            String actualMedianCTCColumnHeading = tpp.getColumnHeading(expectedMedianCTCColumnTitle);
+            Assert.assertEquals(actualMedianCTCColumnHeading, expectedMedianCTCColumnTitle, "Median CTC column title is different.");
+            System.out.println("--- column title matched ---");
+
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
 }
 
 

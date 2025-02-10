@@ -152,9 +152,14 @@ public class TalentViewPage {
     public final String dropdownList = "//div[@class='wrap']";
     public final String dropdownListDynamic = "(//div[@class='wrap'])[%s]";
 
-
-
-
+    // location details page locators
+    public final String demandColumnHeading = "(//div[@class='colName'])[5]//span[text()='Hiring Demand']";
+    public final String supplyColumnHeading = "(//div[@class='colName'])[4]";
+    public final String totalCandidatesCount = "(//div[@class='table-row-item'][2])";
+    public final String columnHeading = "//div[@class='colName']//span[text()='%s']";
+    public final String detailsTableRowItem = "(//div[@class='table-row-item'][%d])";
+    public final String supplyColumnData = "(//div[@class='table-row-item'][4])";
+    public final String downloadTalentReportButton = "div.download-pdf-chip";
 
     public String getTalentViewButton(){
         return generic.getText(page, talentViewButton);
@@ -1122,6 +1127,124 @@ throw new NullPointerException(e.getMessage());
         }
 
         return "Unknown";
+    }
+
+    public String getPageUrl(){
+        return generic.page.url();
+    }
+
+    public boolean checkDemandColumnVisibility(){
+        System.out.println("waiting for demand column heading...");
+        try{
+            generic.waitForSelector(page, demandColumnHeading);
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+        return generic.isVisible(page, demandColumnHeading);
+    }
+
+    public boolean checkDemandColumnHidden(){
+        return generic.waitUntilInvisible(page, demandColumnHeading);
+    }
+
+    public boolean checkSupplyColumnHeadingVisibility(){
+        System.out.println("waiting for supply column heading...");
+        try{
+            generic.waitForSelector(page, supplyColumnHeading);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        return generic.isVisible(page, supplyColumnHeading);
+    }
+
+    public boolean checkColumnVisibility(String colName){
+        System.out.println("waiting for " + colName + " column ....");
+        try{
+            generic.waitForSelector(page, String.format(columnHeading, colName));
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+        return generic.isVisible(page, String.format(columnHeading, colName));
+    }
+
+    public String getDemandColumnHeading(){
+        return generic.getText(page, demandColumnHeading);
+    }
+
+    public String getSupplyColumnHeading(){
+        return generic.getText(page, supplyColumnHeading);
+    }
+
+    public String getColumnHeading(String colName) {
+        return generic.getText(page, String.format(columnHeading, colName));
+    }
+
+    public boolean verifyTotalCandidatesCount(){
+        int totalCount = 0;
+        try {
+            generic.waitForSelector(page,totalCandidatesCount);
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+        List<Locator> totalCandidates = generic.locateByXpath(page, totalCandidatesCount).all();
+        for (Locator totalCandidate : totalCandidates) {
+            int count = Integer.parseInt(totalCandidate.textContent().replaceAll(",", "").trim());
+            totalCount += count;
+            System.out.println("count: " + count);
+            if (totalCount >= 200000) {
+                System.out.println("Total count:" + totalCount);
+                System.out.println("--- total count verified ---");
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean verifyTotalCandidatesCountHidden(){
+        int totalCount = 0;
+        try {
+            generic.waitForSelector(page,totalCandidatesCount);
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+        List<Locator> totalCandidates = generic.locateByXpath(page, totalCandidatesCount).all();
+        for (Locator totalCandidate : totalCandidates) {
+            int count = Integer.parseInt(totalCandidate.textContent().replaceAll(",", "").trim());
+            totalCount += count;
+            if (totalCount >= 200000) {
+                return false;
+            }
+        }
+
+        System.out.println("Total count:" + totalCount);
+        System.out.println("--- total count verified ---");
+        return true;
+    }
+
+    public boolean verifySupplyDataCountVisible(){
+        List<Locator> totalCandidates = generic.locateByXpath(page, totalCandidatesCount).all();
+        List<Locator> growthData = generic.locateByXpath(page, supplyColumnData).all();
+        for(int i=0;i< 4;i++){
+            int count = Integer.parseInt(totalCandidates.get(i).textContent().replaceAll(",", "").trim());
+            if(count >= 100){
+                if(growthData.get(i).textContent().contains("-")){
+                    System.out.println(i+1 + "th row: " + count + " -> " + growthData.get(i).textContent());
+                    return false;
+                }
+            }
+        }
+        System.out.println("--- supply data verified ---");
+        return true;
+    }
+
+    public boolean verifySupplyDataCountHidden(){
+        Locator growthData = generic.locateByXpath(page, supplyColumnData).last();
+        return growthData.textContent().trim().contains("-");
+    }
+
+    public String downloadTalentReport(){
+        return generic.downloadedFilePath(page, downloadTalentReportButton);
     }
 
 }
