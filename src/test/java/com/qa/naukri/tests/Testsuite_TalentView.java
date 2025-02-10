@@ -2814,7 +2814,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53525")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in location page.")
-    public void TestSuite_TP_TC11_checkSupplyGrowthDataVisibleLocation(){
+    public void TestSuite_TP_TC13_checkSupplyGrowthDataVisibleLocation(){
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -2844,7 +2844,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53526")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in company page.")
-    public void TestSuite_TP_TC12_checkSupplyGrowthDataVisibleCompany(){
+    public void TestSuite_TP_TC14_checkSupplyGrowthDataVisibleCompany(){
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -2874,7 +2874,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53527")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in designation page.")
-    public void TestSuite_TP_TC13_checkSupplyGrowthDataVisibleDesignation(){
+    public void TestSuite_TP_TC15_checkSupplyGrowthDataVisibleDesignation(){
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -2904,7 +2904,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53528")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in industry page.")
-    public void TestSuite_TP_TC14_checkSupplyGrowthDataVisibleIndustry(){
+    public void TestSuite_TP_TC16_checkSupplyGrowthDataVisibleIndustry(){
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -2934,7 +2934,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53529")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in institute page.")
-    public void TestSuite_TP_TC15_checkSupplyGrowthDataVisibleInstitute(){
+    public void TestSuite_TP_TC17_checkSupplyGrowthDataVisibleInstitute(){
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -2964,7 +2964,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53530")
     @Test(description = "It will check that supply data is not visible where candidates < 100 in location page.")
-    public void TestSuite_TP_TC16_checkSupplyGrowthDataHiddenLocation(){
+    public void TestSuite_TP_TC18_checkSupplyGrowthDataHiddenLocation(){
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -2994,7 +2994,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53531")
     @Test(description = "It will check that supply data is not visible where candidates < 100 in company page.")
-    public void TestSuite_TP_TC17_checkSupplyGrowthDataHiddenCompany(){
+    public void TestSuite_TP_TC19_checkSupplyGrowthDataHiddenCompany(){
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -3024,7 +3024,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53532")
     @Test(description = "It will check that supply data is not visible where candidates < 100 in designation page.")
-    public void TestSuite_TP_TC18_checkSupplyGrowthDataHiddenDesignation(){
+    public void TestSuite_TP_TC20_checkSupplyGrowthDataHiddenDesignation(){
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -3054,7 +3054,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53533")
     @Test(description = "It will check that supply data is not visible where candidates < 100 in industry page.")
-    public void TestSuite_TP_TC19_checkSupplyGrowthDataHiddenIndustry(){
+    public void TestSuite_TP_TC21_checkSupplyGrowthDataHiddenIndustry(){
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -3084,7 +3084,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53534")
     @Test(description = "It will check that supply data is not visible where candidates < 100 in institute page.")
-    public void TestSuite_TP_TC20_checkSupplyGrowthDataHiddenInstitute(){
+    public void TestSuite_TP_TC22_checkSupplyGrowthDataHiddenInstitute(){
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
