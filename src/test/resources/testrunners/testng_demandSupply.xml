@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Test Suite for Demand and Supply" thread-count="4">
+    <test name="Test Demand and Supply">
+        <classes>
+            <class name="com.qa.naukri.tests.Testsuite_TalentView">
+                <methods>
+                    <include name="TestSuite_TP_TC01_demandColumnVisibilityLocation" />
+                    <include name="TestSuite_TP_TC02_demandColumnVisibilityCompany" />
+                    <include name="TestSuite_TP_TC03_demandColumnVisibilityDesignation" />
+                    <include name="TestSuite_TP_TC04_demandColumnVisibilityIndustry" />
+                    <include name="TestSuite_TP_TC05_demandColumnVisibilityInstitute" />
+                    <include name="TestSuite_TP_TC06_demandColumnHiddenLocation" />
+                    <include name="TestSuite_TP_TC07_demandColumnHiddenCompany" />
+                    <include name="TestSuite_TP_TC08_demandColumnHiddenDesignation" />
+                    <include name="TestSuite_TP_TC09_demandColumnHiddenIndustry" />
+                    <include name="TestSuite_TP_TC10_demandColumnHiddenInstitute" />
+                    <include name="TestSuite_TP_TC11_demandColumnVisibilityReport" />
+                    <include name="TestSuite_TP_TC12_demandColumnHiddenReport" />
+                    <include name="TestSuite_TP_TC13_checkSupplyGrowthDataVisibleLocation" />
+                    <include name="TestSuite_TP_TC14_checkSupplyGrowthDataVisibleCompany" />
+                    <include name="TestSuite_TP_TC15_checkSupplyGrowthDataVisibleDesignation" />
+                    <include name="TestSuite_TP_TC16_checkSupplyGrowthDataVisibleIndustry" />
+                    <include name="TestSuite_TP_TC17_checkSupplyGrowthDataVisibleInstitute" />
+                    <include name="TestSuite_TP_TC18_checkSupplyGrowthDataHiddenLocation" />
+                    <include name="TestSuite_TP_TC19_checkSupplyGrowthDataHiddenCompany" />
+                    <include name="TestSuite_TP_TC20_checkSupplyGrowthDataHiddenDesignation" />
+                    <include name="TestSuite_TP_TC21_checkSupplyGrowthDataHiddenIndustry" />
+                    <include name="TestSuite_TP_TC22_checkSupplyGrowthDataHiddenInstitute" />
+                    <include name="TestSuite_TP_TC23_checkSupplyGrowthDataVisibleReport" />
+                    <include name="TestSuite_TP_TC25_instituteMedianCTCColumnVisible" />
+                    <include name="TestSuite_TP_TC26_instituteMedianCTCColumnVisibleReport" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

@@ -161,7 +161,7 @@ public class TalentViewPage {
     public final String columnHeading = "//div[@class='colName']//span[text()='%s']";
     public final String detailsTableRowItem = "(//div[@class='table-row-item'][%d])";
     public final String supplyColumnData = "(//div[@class='table-row-item'][4])";
-    public final String downloadTalentReportButton = "div.download-pdf-chip";
+    public final String downloadTalentReportButton = "//div[@class='download-pdf-chip ']";
 
     public String getTalentViewButton(){
         return generic.getText(page, talentViewButton);
@@ -1146,7 +1146,7 @@ throw new NullPointerException(e.getMessage());
     }
 
     public boolean checkDemandColumnHidden(){
-        return generic.waitUntilInvisible(page, demandColumnHeading);
+        return generic.isHidden(page, demandColumnHeading);
     }
 
     public boolean checkSupplyColumnHeadingVisibility(){

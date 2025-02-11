@@ -2684,11 +2684,11 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
             System.out.println("--- home page title matched ---");
 
-            tpp.clickOnLeftPaneButton(expectedLocation);
-
             tpp.clickOnFilter(expectedInstituteFilter);
             tpp.searchForInstitutes(searchedInstitute);
             tpp.clickOnFilterSubmitButton();
+
+            tpp.clickOnLeftPaneButton(expectedLocation);
 
             boolean checkCount = tpp.verifyTotalCandidatesCountHidden();
             Assert.assertTrue(checkCount, "total count > 2 lakhs.");
@@ -2714,11 +2714,11 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
             System.out.println("--- home page title matched ---");
 
-            tpp.clickOnLeftPaneButton(expectedCompanyFilter);
-
             tpp.clickOnFilter(expectedInstituteFilter);
             tpp.searchForInstitutes(searchedInstitute);
             tpp.clickOnFilterSubmitButton();
+
+            tpp.clickOnLeftPaneButton(expectedCompanyFilter);
 
             boolean checkCount = tpp.verifyTotalCandidatesCountHidden();
             Assert.assertTrue(checkCount, "total count > 2 lakhs.");
@@ -2744,11 +2744,11 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
             System.out.println("--- home page title matched ---");
 
-            tpp.clickOnLeftPaneButton(expectedDesignationFilter);
-
             tpp.clickOnFilter(expectedInstituteFilter);
             tpp.searchForInstitutes(searchedInstitute);
             tpp.clickOnFilterSubmitButton();
+
+            tpp.clickOnLeftPaneButton(expectedDesignationFilter);
 
             boolean checkCount = tpp.verifyTotalCandidatesCountHidden();
             Assert.assertTrue(checkCount, "total count > 2 lakhs.");
@@ -2773,12 +2773,11 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTalentPulseHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
             System.out.println("--- home page title matched ---");
-
-            tpp.clickOnLeftPaneButton(expectedIndustry);
-
             tpp.clickOnFilter(expectedInstituteFilter);
             tpp.searchForInstitutes(searchedInstitute);
             tpp.clickOnFilterSubmitButton();
+
+            tpp.clickOnLeftPaneButton(expectedIndustry);
 
             boolean checkCount = tpp.verifyTotalCandidatesCountHidden();
             Assert.assertTrue(checkCount, "total count > 2 lakhs.");
@@ -2804,11 +2803,11 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
             System.out.println("--- home page title matched ---");
 
-            tpp.clickOnLeftPaneButton(expectedInstitute);
-
             tpp.clickOnFilter(expectedInstituteFilter);
             tpp.searchForInstitutes(searchedInstitute);
             tpp.clickOnFilterSubmitButton();
+
+            tpp.clickOnLeftPaneButton(expectedInstitute);
 
             boolean checkCount = tpp.verifyTotalCandidatesCountHidden();
             Assert.assertTrue(checkCount, "total count > 2 lakhs.");
