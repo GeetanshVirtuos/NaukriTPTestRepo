@@ -4,7 +4,9 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import org.json.JSONObject;
 import org.testng.Assert;
-
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.text.PDFTextStripper;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -152,7 +154,7 @@ public class TalentViewPage {
     public final String dropdownList = "//div[@class='wrap']";
     public final String dropdownListDynamic = "(//div[@class='wrap'])[%s]";
 
-    // location details page locators
+    // location details page locators - demand and supply
     public final String demandColumnHeading = "(//div[@class='colName'])[5]//span[text()='Hiring Demand']";
     public final String supplyColumnHeading = "(//div[@class='colName'])[4]";
     public final String totalCandidatesCount = "(//div[@class='table-row-item'][2])";
@@ -1244,7 +1246,52 @@ throw new NullPointerException(e.getMessage());
     }
 
     public String downloadTalentReport(){
+        try {
+            generic.waitForSelector(page, downloadTalentReportButton);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
         return generic.downloadedFilePath(page, downloadTalentReportButton);
+    }
+
+    public String extractTextFromPDFByPaneName(String filePath, String paneName) throws IOException {
+        PDDocument document = PDDocument.load(new File(filePath));
+        PDFTextStripper stripper = new PDFTextStripper();
+        switch (paneName){
+            case "Location":
+                stripper.setStartPage(6);
+                stripper.setEndPage(6);
+                break;
+            case "Company":
+                stripper.setStartPage(10);
+                stripper.setEndPage(12);
+                break;
+            case "Designation":
+                stripper.setStartPage(13);
+                stripper.setEndPage(14);
+                break;
+            case "Industry":
+                stripper.setStartPage(16);
+                stripper.setEndPage(16);
+                break;
+            case "Institute":
+                stripper.setStartPage(17);
+                stripper.setEndPage(19);
+                break;
+        }
+
+        String extractedText = stripper.getText(document);
+        document.close();
+
+        return extractedText;
+    }
+
+    public boolean checkColumnVisibilityReport(String reportContent, String colName){
+        return reportContent.contains(colName);
+    }
+
+    public boolean checkSupplyColumnDataReport(String reportContent, String data){
+        return reportContent.contains(data);
     }
 
 }

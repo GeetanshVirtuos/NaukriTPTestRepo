@@ -7,6 +7,7 @@ import com.qa.naukri.pages.*;
 import com.qa.naukri.util.UbaEventWriter;
 import com.qa.naukri.xray.Xray;
 
+import org.apache.groovy.json.internal.IO;
 import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.ITestResult;
@@ -16,6 +17,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Properties;
 
@@ -64,6 +66,8 @@ public class Testsuite_TalentView extends Base{
     String expectedLocationPageURL, expectedCompanyPageURL, expectedDesignationPageURL, expectedIndustryPageURL, expectedInstitutePageURL;
     String expectedDemandColumnTitle, expectedSupplyColumnTitle, expectedMedianCTCColumnTitle;
     String searchedInstitute;
+    String expectedDemand;
+    String expectedSupplyLocation, expectedSupplyCompany, expectedSupplyDesignation, expectedSupplyIndustry, expectedSupplyInstitute;
 
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
     String expContent;
@@ -206,6 +210,12 @@ public class Testsuite_TalentView extends Base{
             expectedMedianCTCColumnTitle = prop.getProperty("expectedMedianCTCColumnTitle");
 
             searchedInstitute = prop.getProperty("searchedInstitute");
+            expectedDemand = prop.getProperty("expectedDemandColumn");
+            expectedSupplyLocation = prop.getProperty("expectedSupplyColumnDataLocation");
+            expectedSupplyCompany = prop.getProperty("expectedSupplyColumnDataCompany");
+            expectedSupplyDesignation = prop.getProperty("expectedSupplyColumnDataDesignation");
+            expectedSupplyIndustry = prop.getProperty("expectedSupplyColumnDataIndustry");
+            expectedSupplyInstitute = prop.getProperty("expectedSupplyColumnDataInstitute");
         }
         catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -2812,6 +2822,88 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
+    @Xray(test = "NITM-53523")
+    @Test(description = "It will check that demand column is visible in detailed report of location, company, designation, industry and institute.")
+    public void TestSuite_TP_TC11_demandColumnVisibilityReport() {
+        tpp.talentViewWriteSkills(tpSkill1);
+        tpp.talentViewWriteSkills(tpSkill2);
+        tpp.clickOnSubmitButton();
+
+        String reportPath = tpp.downloadTalentReport();
+        try{
+            String locationReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedLocation);
+            boolean locationDemandColumnVisible = tpp.checkColumnVisibilityReport(locationReportContent, expectedDemand);
+            Assert.assertTrue(locationDemandColumnVisible, "Demand column is not visible in location report.");
+            System.out.println("--- demand column visible in location report ---");
+
+            String companyReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedCompanyFilter);
+            boolean companyDemandColumnVisible = tpp.checkColumnVisibilityReport(companyReportContent, expectedDemand);
+            Assert.assertTrue(companyDemandColumnVisible, "Demand column is not visible in company report.");
+            System.out.println("--- demand column visible in company report ---");
+
+            String designationReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedDesignationFilter);
+            boolean designationDemandColumnVisible = tpp.checkColumnVisibilityReport(designationReportContent, expectedDemand);
+            Assert.assertTrue(designationDemandColumnVisible, "Demand column is not visible in designation report.");
+            System.out.println("--- demand column visible in designation report ---");
+
+            String industryReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedIndustry);
+            boolean industryDemandColumnVisible = tpp.checkColumnVisibilityReport(industryReportContent, expectedDemand);
+            Assert.assertTrue(industryDemandColumnVisible, "Demand column is not visible in industry report.");
+            System.out.println("--- demand column visible in industry report ---");
+
+            String instituteReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedInstitute);
+            boolean instituteDemandColumnVisible = tpp.checkColumnVisibilityReport(instituteReportContent, expectedDemand);
+            Assert.assertTrue(instituteDemandColumnVisible, "Demand column is not visible in institute report.");
+            System.out.println("--- demand column visible in institute report ---");
+
+        } catch (IOException e){
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Xray(test = "NITM-53524")
+    @Test(description = "It will check that demand column is hidden in detailed report of location, company, designation, industry and institute.")
+    public void TestSuite_TP_TC12_demandColumnHiddenReport() {
+        tpp.talentViewWriteSkills(tpSkill1);
+        tpp.talentViewWriteSkills(tpSkill2);
+        tpp.clickOnSubmitButton();
+
+        tpp.clickOnFilter(expectedInstituteFilter);
+        tpp.searchForInstitutes(searchedInstitute);
+        tpp.clickOnFilterSubmitButton();
+
+        String reportPath = tpp.downloadTalentReport();
+        try{
+            String locationReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedLocation);
+            boolean locationDemandColumnVisible = tpp.checkColumnVisibilityReport(locationReportContent, expectedDemand);
+            Assert.assertFalse(locationDemandColumnVisible, "Demand column is visible in location report.");
+            System.out.println("--- demand column hidden in location report ---");
+
+            String companyReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedCompanyFilter);
+            boolean companyDemandColumnVisible = tpp.checkColumnVisibilityReport(companyReportContent, expectedDemand);
+            Assert.assertFalse(companyDemandColumnVisible, "Demand column is visible in company report.");
+            System.out.println("--- demand column hidden in company report ---");
+
+            String designationReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedDesignationFilter);
+            boolean designationDemandColumnVisible = tpp.checkColumnVisibilityReport(designationReportContent, expectedDemand);
+            Assert.assertFalse(designationDemandColumnVisible, "Demand column is visible in designation report.");
+            System.out.println("--- demand column hidden in designation report ---");
+
+            String industryReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedIndustry);
+            boolean industryDemandColumnVisible = tpp.checkColumnVisibilityReport(industryReportContent, expectedDemand);
+            Assert.assertFalse(industryDemandColumnVisible, "Demand column is visible in industry report.");
+            System.out.println("--- demand column hidden in industry report ---");
+
+            String instituteReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedInstitute);
+            boolean instituteDemandColumnVisible = tpp.checkColumnVisibilityReport(instituteReportContent, expectedDemand);
+            Assert.assertFalse(instituteDemandColumnVisible, "Demand column is visible in institute report.");
+            System.out.println("--- demand column hidden in institute report ---");
+
+        } catch (IOException e){
+            throw new RuntimeException(e);
+        }
+    }
+
     @Xray(test = "NITM-53525")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in location page.")
     public void TestSuite_TP_TC13_checkSupplyGrowthDataVisibleLocation(){
@@ -3112,6 +3204,49 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
+    @Xray(test = "NITM-53535")
+    @Test(description = "It will check that supply data is visible where candidates >= 100 in report.")
+    public void TestSuite_TP_TC23_checkSupplyGrowthDataVisibleReport(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            String reportPath = tpp.downloadTalentReport();
+            try {
+                String locationReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedLocation);
+                boolean locationSupplyDataVisible = tpp.checkSupplyColumnDataReport(locationReportContent, expectedSupplyLocation);
+                Assert.assertTrue(locationSupplyDataVisible, "Supply data is not visible in location report.");
+                System.out.println("--- supply column data visible in location report ---");
+
+                String companyReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedCompanyFilter);
+                boolean companySupplyDataVisible = tpp.checkSupplyColumnDataReport(companyReportContent, expectedSupplyCompany);
+                Assert.assertTrue(companySupplyDataVisible, "Supply data is not visible in company report.");
+                System.out.println("--- supply column data visible in company report ---");
+
+                String designationReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedDesignationFilter);
+                boolean designationSupplyDataVisible = tpp.checkSupplyColumnDataReport(designationReportContent, expectedSupplyDesignation);
+                Assert.assertTrue(designationSupplyDataVisible, "Supply data is not visible in designation report.");
+                System.out.println("--- supply column data visible in designation report ---");
+
+                String industryReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedIndustry);
+                boolean industrySupplyDataVisible = tpp.checkSupplyColumnDataReport(industryReportContent, expectedSupplyIndustry);
+                Assert.assertTrue(industrySupplyDataVisible, "Supply data is not visible in industry report.");
+                System.out.println("--- supply column data visible in industry report ---");
+
+                String instituteReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedInstitute);
+                boolean instituteSupplyDataVisible = tpp.checkSupplyColumnDataReport(instituteReportContent, expectedSupplyInstitute);
+                Assert.assertTrue(instituteSupplyDataVisible, "Supply data is not visible in institute report.");
+                System.out.println("--- supply column data visible in institute report ---");
+
+            } catch (IOException e){
+                throw new RuntimeException(e);
+            }
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
     @Xray(test = "NITM-53537")
     @Test(description = "It will check that a single median ctc column is visible in institute details page.")
     public void TestSuite_TP_TC25_instituteMedianCTCColumnVisible(){
@@ -3142,6 +3277,23 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
+
+    @Xray(test = "NITM-53538")
+    @Test(description = "It will check that a single median ctc column is visible in detailed institute report.")
+    public void TestSuite_TP_TC26_instituteMedianCTCColumnVisibleReport(){
+        tpp.talentViewWriteSkills(tpSkill1);
+        tpp.talentViewWriteSkills(tpSkill2);
+        tpp.clickOnSubmitButton();
+
+        String reportPath = tpp.downloadTalentReport();
+        try{
+            String instituteReportContent = tpp.extractTextFromPDFByPaneName(reportPath, expectedInstitute);
+            boolean instituteMedianCTCColumn = tpp.checkColumnVisibilityReport(instituteReportContent, expectedMedianCTCColumnTitle);
+            Assert.assertTrue(instituteMedianCTCColumn, "Median CTC column is visible in institute report.");
+            System.out.println("--- Median CTC column visible in institute report ---");
+
+        } catch (IOException e){
+            throw new RuntimeException(e);
+        }
+    }
 }
-
-
