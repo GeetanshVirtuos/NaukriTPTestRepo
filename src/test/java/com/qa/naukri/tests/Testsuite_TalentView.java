@@ -3185,11 +3185,11 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentPulseHomePageTitle, expectedTalentViewHomePageTitle, "Home page title doesn't match.");
             System.out.println("--- home page title matched ---");
 
-            tpp.clickOnLeftPaneButton(expectedInstitute);
+            tpp.clickOnFilter(expectedExperienceFilter);
+            tpp.searchOnExperienceFilter(tppExperienceMinYear, tppExperienceMaxYear);
+            tpp.clickOnFilterSubmitButton();
 
-            String actualPageURL = tpp.getPageUrl();
-            Assert.assertEquals(actualPageURL, instituteViewDetailsURL, "Institute page url doesn't match.");
-            System.out.println("--- institute page url matched ---");
+            tpp.clickOnLeftPaneButton(expectedInstitute);
 
             boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
             Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");

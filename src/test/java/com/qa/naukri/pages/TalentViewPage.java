@@ -1246,12 +1246,15 @@ throw new NullPointerException(e.getMessage());
     }
 
     public String downloadTalentReport(){
+        String content = "";
         try {
             generic.waitForSelector(page, downloadTalentReportButton);
+            content += generic.downloadedFilePath(page, downloadTalentReportButton);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-        return generic.downloadedFilePath(page, downloadTalentReportButton);
+        generic.waitForSelector(page,downloadTalentReportButton);
+        return content;
     }
 
     public String extractTextFromPDFByPaneName(String filePath, String paneName) throws IOException {
