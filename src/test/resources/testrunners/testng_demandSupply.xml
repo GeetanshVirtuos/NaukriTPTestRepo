@@ -30,6 +30,11 @@
                     <include name="TestSuite_TP_TC23_checkSupplyGrowthDataVisibleReport" />
                     <include name="TestSuite_TP_TC25_instituteMedianCTCColumnVisible" />
                     <include name="TestSuite_TP_TC26_instituteMedianCTCColumnVisibleReport" />
+                    <include name="TestSuite_TP_TC27_verifyDemandSupplyLocationSearch" />
+                    <include name="TestSuite_TP_TC28_verifyDemandSupplyCompanySearch" />
+                    <include name="TestSuite_TP_TC29_verifyDemandSupplyDesignationSearch" />
+                    <include name="TestSuite_TP_TC30_verifyDemandSupplyIndustrySearch" />
+                    <include name="TestSuite_TP_TC31_verifyDemandSupplyInstituteSearch" />
                 </methods>
             </class>
         </classes>

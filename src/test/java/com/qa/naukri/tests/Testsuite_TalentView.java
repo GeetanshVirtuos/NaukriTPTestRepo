@@ -8,6 +8,7 @@ import com.qa.naukri.util.UbaEventWriter;
 import com.qa.naukri.xray.Xray;
 
 import org.apache.groovy.json.internal.IO;
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.ITestResult;
@@ -18,8 +19,7 @@ import org.testng.annotations.Test;
 
 
 import java.io.IOException;
-import java.util.List;
-import java.util.Properties;
+import java.util.*;
 
 import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
 import static com.qa.naukri.pages.NetworkListener.payloadList;
@@ -68,6 +68,11 @@ public class Testsuite_TalentView extends Base{
     String searchedInstitute;
     String expectedDemand;
     String expectedSupplyLocation, expectedSupplyCompany, expectedSupplyDesignation, expectedSupplyIndustry, expectedSupplyInstitute;
+    String expectedSearchedLocation, expectedSearchCompany, expectedSearchDesignation, expectedSearchIndustry, expectedSearchInstitute;
+    String locationInput, companyInput, designationInput, industryInput, instituteInput;
+    String demandLocationURI, demandCompanyURI, demandDesignationURI, demandIndustryURI, demandInstituteURI;
+    String supplyLocationURI, supplyCompanyURI, supplyDesignationURI, supplyIndustryURI, supplyInstituteURI;
+    String demandKey, supplyKey, locationKey, companyKey, industryKey, designationKey, instituteKey;
 
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
     String expContent;
@@ -216,6 +221,39 @@ public class Testsuite_TalentView extends Base{
             expectedSupplyDesignation = prop.getProperty("expectedSupplyColumnDataDesignation");
             expectedSupplyIndustry = prop.getProperty("expectedSupplyColumnDataIndustry");
             expectedSupplyInstitute = prop.getProperty("expectedSupplyColumnDataInstitute");
+
+            expectedSearchedLocation = prop.getProperty("expectedSearchLocation");
+            expectedSearchCompany = prop.getProperty("expectedSearchCompany");
+            expectedSearchDesignation = prop.getProperty("expectedSearchDesignation");
+            expectedSearchIndustry = prop.getProperty("expectedSearchIndustry");
+            expectedSearchInstitute = prop.getProperty("expectedSearchInstitute");
+
+            locationInput = prop.getProperty("locationInput");
+            companyInput = prop.getProperty("companyInput");
+            designationInput = prop.getProperty("designationInput");
+            industryInput = prop.getProperty("industryInput");
+            instituteInput = prop.getProperty("instituteInput");
+
+            demandLocationURI = prop.getProperty("demandLocationPath");
+            demandCompanyURI = prop.getProperty("demandCompanyPath");
+            demandDesignationURI = prop.getProperty("demandDesignationPath");
+            demandIndustryURI = prop.getProperty("demandIndustryPath");
+            demandInstituteURI = prop.getProperty("demandInstitutePath");
+
+            supplyLocationURI = prop.getProperty("supplyLocationPath");
+            supplyCompanyURI = prop.getProperty("supplyCompanyPath");
+            supplyDesignationURI = prop.getProperty("supplyDesignationPath");
+            supplyIndustryURI = prop.getProperty("supplyIndustryPath");
+            supplyInstituteURI = prop.getProperty("supplyInstitutePath");
+
+            locationKey = prop.getProperty("locationKey");
+            companyKey = prop.getProperty("companyKey");
+            designationKey = prop.getProperty("designationKey");
+            industryKey = prop.getProperty("industryKey");
+            instituteKey = prop.getProperty("instituteKey");
+
+            demandKey = prop.getProperty("demandKey");
+            supplyKey = prop.getProperty("supplyKey");
         }
         catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -2472,6 +2510,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     // Demand and Supply Story Test cases
 
+    // verifies location demand api data as well
     @Xray(test = "NITM-53513")
     @Test(description = "It will check if demand column is visible in location details page when total candidates >= 2 lakhs")
     public void TestSuite_TP_TC01_demandColumnVisibilityLocation(){
@@ -2489,6 +2528,35 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualLocationPageUrl, expectedLocationPageURL, "Location page url doesn't match.");
             System.out.println("--- location page url matched ---");
 
+            Map<String,String> apiDataMap = new HashMap<>();
+
+            try {
+                page.onResponse(response -> {
+                    if(response.url().contains(demandLocationURI)){
+                        System.out.println("location demand api response received...");
+                        String responseBody = response.text();
+                        JSONObject resObj = new JSONObject(responseBody);
+                        JSONArray primaryData = resObj.getJSONArray(prop.getProperty("apiFieldKey"));
+
+                        for (int i = 0; i < primaryData.length(); i++) {
+                            JSONObject data = primaryData.getJSONObject(i);
+                            String key = data.getString(locationKey);
+                            String value = data.getString(demandKey);
+                            apiDataMap.put(key,value);
+                        }
+
+                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData())){
+                            Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap,tpp.getDemandData()),"empty data not matched");
+                            System.out.println("**** data completely verified ****");
+                        } else{
+                            Assert.fail("child and parent data doesn't match");
+                        }
+                    }
+                });
+            } catch (Exception e){
+                Assert.fail("API verification failed: " + e.getMessage());
+            }
+
             boolean checkTotalCount = tpp.verifyTotalCandidatesCount();
             Assert.assertTrue(checkTotalCount, "total count is less than 2,00,000.");
 
@@ -2498,6 +2566,10 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualDemandColumnTitle = tpp.getDemandColumnHeading();
             Assert.assertEquals(actualDemandColumnTitle, expectedDemandColumnTitle, "Demand column heading is different.");
             System.out.println("--- demand column title matched ---");
+
+            boolean checkDemandColumnDataEmpty = tpp.checkDemandColumnNotEmpty();
+            Assert.assertTrue(checkDemandColumnDataEmpty, "demand column is empty");
+            System.out.println("--- demand column data valid ---");
 
             boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
             Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
@@ -2512,6 +2584,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
+    // verifies company demand api data as well
     @Xray(test = "NITM-53514")
     @Test(description = "It will check if demand column is visible in company details page when total candidates >= 2 lakhs")
     public void TestSuite_TP_TC02_demandColumnVisibilityCompany(){
@@ -2529,6 +2602,35 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualCompanyPageURL, expectedCompanyPageURL, "Company page url doesn't match.");
             System.out.println("--- company page url matched ---");
 
+            Map<String,String> apiDataMap = new HashMap<>();
+
+            try {
+                page.onResponse(response -> {
+                    if(response.url().contains(demandCompanyURI)){
+                        System.out.println("company demand api response received...");
+                        String responseBody = response.text();
+                        JSONObject resObj = new JSONObject(responseBody);
+                        JSONArray primaryData = resObj.getJSONArray(prop.getProperty("apiFieldKey"));
+
+                        for (int i = 0; i < primaryData.length(); i++) {
+                            JSONObject data = primaryData.getJSONObject(i);
+                            String key = data.getString(companyKey);
+                            String value = data.getString(demandKey);
+                            apiDataMap.put(key,value);
+                        }
+
+                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData())){
+                            Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap,tpp.getDemandData()),"empty data not matched");
+                            System.out.println("**** data completely verified ****");
+                        } else{
+                            Assert.fail("child and parent data doesn't match");
+                        }
+                    }
+                });
+            } catch (Exception e){
+                Assert.fail("API verification failed: " + e.getMessage());
+            }
+
             boolean checkTotalCount = tpp.verifyTotalCandidatesCount();
             Assert.assertTrue(checkTotalCount, "total count is less than 2,00,000.");
 
@@ -2538,6 +2640,10 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualDemandColumnTitle = tpp.getDemandColumnHeading();
             Assert.assertEquals(actualDemandColumnTitle, expectedDemandColumnTitle, "Demand column heading is different.");
             System.out.println("--- demand column title matched ---");
+
+            boolean checkDemandColumnDataEmpty = tpp.checkDemandColumnNotEmpty();
+            Assert.assertTrue(checkDemandColumnDataEmpty, "demand column is empty");
+            System.out.println("--- demand column data valid ---");
 
             boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
             Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
@@ -2552,6 +2658,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
+    // verifies designation api data as well
     @Xray(test = "NITM-53515")
     @Test(description = "It will check if demand column is visible in designation details page when total candidates >= 2 lakhs")
     public void TestSuite_TP_TC03_demandColumnVisibilityDesignation(){
@@ -2569,6 +2676,35 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualDesignationPageURL, expectedDesignationPageURL, "Designation page url doesn't match.");
             System.out.println("--- designation page url matched ---");
 
+            Map<String,String> apiDataMap = new HashMap<>();
+
+            try {
+                page.onResponse(response -> {
+                    if(response.url().contains(demandDesignationURI)){
+                        System.out.println("designation demand api response received...");
+                        String responseBody = response.text();
+                        JSONObject resObj = new JSONObject(responseBody);
+                        JSONArray primaryData = resObj.getJSONArray(prop.getProperty("apiFieldKey"));
+
+                        for (int i = 0; i < primaryData.length(); i++) {
+                            JSONObject data = primaryData.getJSONObject(i);
+                            String key = data.getString(designationKey);
+                            String value = data.getString(demandKey);
+                            apiDataMap.put(key,value);
+                        }
+
+                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData())){
+                            Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap,tpp.getDemandData()),"empty data not matched");
+                            System.out.println("**** data completely verified ****");
+                        } else{
+                            Assert.fail("child and parent data doesn't match");
+                        }
+                    }
+                });
+            } catch (Exception e){
+                Assert.fail("API verification failed: " + e.getMessage());
+            }
+
             boolean checkTotalCount = tpp.verifyTotalCandidatesCount();
             Assert.assertTrue(checkTotalCount, "total count is less than 2,00,000.");
 
@@ -2578,6 +2714,10 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualDemandColumnTitle = tpp.getDemandColumnHeading();
             Assert.assertEquals(actualDemandColumnTitle, expectedDemandColumnTitle, "Demand column heading is different.");
             System.out.println("--- demand column title matched ---");
+
+            boolean checkDemandColumnDataEmpty = tpp.checkDemandColumnNotEmpty();
+            Assert.assertTrue(checkDemandColumnDataEmpty, "demand column is empty");
+            System.out.println("--- demand column data valid ---");
 
             boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
             Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
@@ -2592,6 +2732,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
+    // verifies industry demand api data as well
     @Xray(test = "NITM-53516")
     @Test(description = "It will check if demand column is visible in industry details page when total candidates >= 2 lakhs")
     public void TestSuite_TP_TC04_demandColumnVisibilityIndustry() {
@@ -2609,6 +2750,35 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualIndustryPageURL, expectedIndustryPageURL, "Industry page url doesn't match.");
             System.out.println("--- industry page url matched ---");
 
+            Map<String,String> apiDataMap = new HashMap<>();
+
+            try {
+                page.onResponse(response -> {
+                    if(response.url().contains(demandIndustryURI)){
+                        System.out.println("industry demand api response received...");
+                        String responseBody = response.text();
+                        JSONObject resObj = new JSONObject(responseBody);
+                        JSONArray primaryData = resObj.getJSONArray(prop.getProperty("apiFieldKey"));
+
+                        for (int i = 0; i < primaryData.length(); i++) {
+                            JSONObject data = primaryData.getJSONObject(i);
+                            String key = data.getString(industryKey);
+                            String value = data.getString(demandKey);
+                            apiDataMap.put(key,value);
+                        }
+
+                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData())){
+                            Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap,tpp.getDemandData()),"empty data not matched");
+                            System.out.println("**** data completely verified ****");
+                        } else{
+                            Assert.fail("child and parent data doesn't match");
+                        }
+                    }
+                });
+            } catch (Exception e){
+                Assert.fail("API verification failed: " + e.getMessage());
+            }
+
             boolean checkTotalCount = tpp.verifyTotalCandidatesCount();
             Assert.assertTrue(checkTotalCount, "total count is less than 2,00,000.");
 
@@ -2618,6 +2788,10 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualDemandColumnTitle = tpp.getDemandColumnHeading();
             Assert.assertEquals(actualDemandColumnTitle, expectedDemandColumnTitle, "Demand column heading is different.");
             System.out.println("--- demand column title matched ---");
+
+            boolean checkDemandColumnDataEmpty = tpp.checkDemandColumnNotEmpty();
+            Assert.assertTrue(checkDemandColumnDataEmpty, "demand column is empty");
+            System.out.println("--- demand column data valid ---");
 
             boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
             Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
@@ -2632,6 +2806,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
+    // verifies institute demand api data as well
     @Xray(test = "NITM-53517")
     @Test(description = "It will check if demand column is visible in institute details page when total candidates >= 2 lakhs")
     public void TestSuite_TP_TC05_demandColumnVisibilityInstitute() {
@@ -2649,6 +2824,35 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualInstitutePageURL, expectedInstitutePageURL, "Institute page url doesn't match.");
             System.out.println("--- institute page url matched ---");
 
+            Map<String,String> apiDataMap = new HashMap<>();
+
+            try {
+                page.onResponse(response -> {
+                    if(response.url().contains(demandInstituteURI)){
+                        System.out.println("institute demand api response received...");
+                        String responseBody = response.text();
+                        JSONObject resObj = new JSONObject(responseBody);
+                        JSONArray primaryData = resObj.getJSONArray(prop.getProperty("apiFieldKey"));
+
+                        for (int i = 0; i < primaryData.length(); i++) {
+                            JSONObject data = primaryData.getJSONObject(i);
+                            String key = data.getString(instituteKey);
+                            String value = data.getString(demandKey);
+                            apiDataMap.put(key,value);
+                        }
+
+                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData())){
+                            Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap,tpp.getDemandData()),"empty data not matched");
+                            System.out.println("**** data completely verified ****");
+                        } else{
+                            Assert.fail("child and parent data doesn't match");
+                        }
+                    }
+                });
+            } catch (Exception e){
+                Assert.fail("API verification failed: " + e.getMessage());
+            }
+
             boolean checkTotalCount = tpp.verifyTotalCandidatesCount();
             Assert.assertTrue(checkTotalCount, "total count is less than 2,00,000.");
 
@@ -2658,6 +2862,10 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualDemandColumnTitle = tpp.getDemandColumnHeading();
             Assert.assertEquals(actualDemandColumnTitle, expectedDemandColumnTitle, "Demand column heading is different.");
             System.out.println("--- demand column title matched ---");
+
+            boolean checkDemandColumnDataEmpty = tpp.checkDemandColumnNotEmpty();
+            Assert.assertTrue(checkDemandColumnDataEmpty, "demand column is empty");
+            System.out.println("--- demand column data valid ---");
 
             boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
             Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
@@ -2903,6 +3111,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
+    // verifies location supply api data as well
     @Xray(test = "NITM-53525")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in location page.")
     public void TestSuite_TP_TC13_checkSupplyGrowthDataVisibleLocation(){
@@ -2933,6 +3142,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
+    // verifies company supply api data as well
     @Xray(test = "NITM-53526")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in company page.")
     public void TestSuite_TP_TC14_checkSupplyGrowthDataVisibleCompany(){
@@ -2963,6 +3173,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
+    // verifies designation supply api data as well
     @Xray(test = "NITM-53527")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in designation page.")
     public void TestSuite_TP_TC15_checkSupplyGrowthDataVisibleDesignation(){
@@ -2993,6 +3204,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
+    // verifies industry supply api data as well
     @Xray(test = "NITM-53528")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in industry page.")
     public void TestSuite_TP_TC16_checkSupplyGrowthDataVisibleIndustry(){
@@ -3023,6 +3235,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
+    // verifies institute supply api data as well
     @Xray(test = "NITM-53529")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in institute page.")
     public void TestSuite_TP_TC17_checkSupplyGrowthDataVisibleInstitute(){
@@ -3295,4 +3508,115 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             throw new RuntimeException(e);
         }
     }
+
+    @Xray(test = "NITM-53659")
+    @Test(description = "It will check demand and supply for particular location search")
+    public void TestSuite_TP_TC27_verifyDemandSupplyLocationSearch(){
+        tpp.talentViewWriteSkills(tpSkill1);
+        tpp.clickOnSubmitButton();
+
+        tpp.clickOnLeftPaneButton(expectedLocation);
+
+        tpp.searchInputDashboard(locationInput, expectedSearchedLocation);
+
+        boolean verifyDemand = tpp.checkDemandColumnVisibility();
+        Assert.assertTrue(verifyDemand, "demand column is not visible");
+        System.out.println("--- demand column verified ---");
+
+        boolean verifySupply = tpp.checkSupplyColumnHeadingVisibility();
+        Assert.assertTrue(verifySupply, "supply column is not visible");
+        System.out.println("--- supply column verified ---");
+
+        boolean verifySupplyData = tpp.verifySupplyData();
+        Assert.assertTrue(verifySupplyData, "supply data is not correctly matched");
+    }
+
+    @Xray(test = "NITM-53660")
+    @Test(description = "It will check demand and supply for particular company search")
+    public void TestSuite_TP_TC28_verifyDemandSupplyCompanySearch(){
+        tpp.talentViewWriteSkills(tpSkill1);
+        tpp.clickOnSubmitButton();
+
+        tpp.clickOnLeftPaneButton(expectedCompanyFilter);
+
+        tpp.searchInputDashboard(companyInput, expectedSearchCompany);
+
+        boolean verifyDemand = tpp.checkDemandColumnVisibility();
+        Assert.assertTrue(verifyDemand, "demand column is not visible");
+        System.out.println("--- demand column verified ---");
+
+        boolean verifySupply = tpp.checkSupplyColumnHeadingVisibility();
+        Assert.assertTrue(verifySupply, "supply column is not visible");
+        System.out.println("--- supply column verified ---");
+
+        boolean verifySupplyData = tpp.verifySupplyData();
+        Assert.assertTrue(verifySupplyData, "supply data is not correctly matched");
+    }
+
+    @Xray(test = "NITM-53661")
+    @Test(description = "It will check demand and supply for particular designation search")
+    public void TestSuite_TP_TC29_verifyDemandSupplyDesignationSearch(){
+        tpp.talentViewWriteSkills(tpSkill1);
+        tpp.clickOnSubmitButton();
+
+        tpp.clickOnLeftPaneButton(expectedDesignationFilter);
+
+        tpp.searchInputDashboard(designationInput, expectedSearchDesignation);
+
+        boolean verifyDemand = tpp.checkDemandColumnVisibility();
+        Assert.assertTrue(verifyDemand, "demand column is not visible");
+        System.out.println("--- demand column verified ---");
+
+        boolean verifySupply = tpp.checkSupplyColumnHeadingVisibility();
+        Assert.assertTrue(verifySupply, "supply column is not visible");
+        System.out.println("--- supply column verified ---");
+
+        boolean verifySupplyData = tpp.verifySupplyData();
+        Assert.assertTrue(verifySupplyData, "supply data is not correctly matched");
+    }
+
+    @Xray(test = "NITM-53662")
+    @Test(description = "It will check demand and supply for particular industry search")
+    public void TestSuite_TP_TC30_verifyDemandSupplyIndustrySearch(){
+        tpp.talentViewWriteSkills(tpSkill1);
+        tpp.clickOnSubmitButton();
+
+        tpp.clickOnLeftPaneButton(expectedIndustry);
+
+        tpp.searchInputDashboard(industryInput, expectedSearchIndustry);
+
+        boolean verifyDemand = tpp.checkDemandColumnVisibility();
+        Assert.assertTrue(verifyDemand, "demand column is not visible");
+        System.out.println("--- demand column verified ---");
+
+        boolean verifySupply = tpp.checkSupplyColumnHeadingVisibility();
+        Assert.assertTrue(verifySupply, "supply column is not visible");
+        System.out.println("--- supply column verified ---");
+
+        boolean verifySupplyData = tpp.verifySupplyData();
+        Assert.assertTrue(verifySupplyData, "supply data is not correctly matched");
+    }
+
+    @Xray(test = "NITM-53663")
+    @Test(description = "It will check demand and supply for particular institute search")
+    public void TestSuite_TP_TC31_verifyDemandSupplyInstituteSearch(){
+        tpp.talentViewWriteSkills(tpSkill1);
+        tpp.clickOnSubmitButton();
+
+        tpp.clickOnLeftPaneButton(expectedInstitute);
+
+        tpp.searchInputDashboard(instituteInput, expectedSearchInstitute);
+
+        boolean verifyDemand = tpp.checkDemandColumnVisibility();
+        Assert.assertTrue(verifyDemand, "demand column is not visible");
+        System.out.println("--- demand column verified ---");
+
+        boolean verifySupply = tpp.checkSupplyColumnHeadingVisibility();
+        Assert.assertTrue(verifySupply, "supply column is not visible");
+        System.out.println("--- supply column verified ---");
+
+        boolean verifySupplyData = tpp.verifySupplyData();
+        Assert.assertTrue(verifySupplyData, "supply data is not correctly matched");
+    }
+
 }

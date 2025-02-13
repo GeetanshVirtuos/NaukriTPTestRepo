@@ -1,16 +1,20 @@
 package com.qa.naukri.pages;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.WaitForSelectorState;
+import org.json.JSONArray;
 import org.json.JSONObject;
-import org.testng.Assert;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
+import org.testng.Assert;
+
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 
 
@@ -162,6 +166,11 @@ public class TalentViewPage {
     public final String detailsTableRowItem = "(//div[@class='table-row-item'][%d])";
     public final String supplyColumnData = "(//div[@class='table-row-item'][4])";
     public final String downloadTalentReportButton = "//div[@class='download-pdf-chip ']";
+    public final String firstColumnList = "(//div[@class='table-row-item'][1])";
+    public final String demandList = "(//div[@class='table-row-item'][5])";
+    public final String supplyList = "(//div[@class='table-row-item'][4])//div";
+    public final String supplyDownList = "(//div[@class='table-row-item'][4])//div[@class='supply down']";
+    public final String searchInputField = "//input[@placeholder='Search %s']";
 
     public String getTalentViewButton(){
         return generic.getText(page, talentViewButton);
@@ -1227,7 +1236,7 @@ throw new NullPointerException(e.getMessage());
     public boolean verifySupplyDataCountVisible(){
         List<Locator> totalCandidates = generic.locateByXpath(page, totalCandidatesCount).all();
         List<Locator> growthData = generic.locateByXpath(page, supplyColumnData).all();
-        for(int i=0;i< 4;i++){
+        for(int i=0;i<totalCandidates.size();i++){
             int count = Integer.parseInt(totalCandidates.get(i).textContent().replaceAll(",", "").trim());
             if(count >= 100){
                 if(growthData.get(i).textContent().contains("-")){
@@ -1241,8 +1250,19 @@ throw new NullPointerException(e.getMessage());
     }
 
     public boolean verifySupplyDataCountHidden(){
-        Locator growthData = generic.locateByXpath(page, supplyColumnData).last();
-        return growthData.textContent().trim().contains("-");
+        List<Locator> totalCandidates = generic.locateByXpath(page, totalCandidatesCount).all();
+        List<Locator> growthData = generic.locateByXpath(page, supplyColumnData).all();
+        for(int i=totalCandidates.size()-1;i>=0;i--){
+            int count = Integer.parseInt(totalCandidates.get(i).textContent().replaceAll(",", "").trim());
+            if(count < 100){
+                if(!growthData.get(i).textContent().contains("-")){
+                    System.out.println(i+1 + "th row: " + count + " -> " + growthData.get(i).textContent());
+                    return false;
+                }
+            }
+        }
+        System.out.println("--- supply data verified ---");
+        return true;
     }
 
     public String downloadTalentReport(){
@@ -1297,4 +1317,161 @@ throw new NullPointerException(e.getMessage());
         return reportContent.contains(data);
     }
 
+    public Map<String,String> getDemandData(){
+        Map<String, String> demandData = new HashMap<>();
+
+        try {
+            generic.waitForSelector(page, firstColumnList);
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+
+        List<String> firstColumnDataList = generic.locateByXpath(page, firstColumnList).allTextContents();
+        List<String> demandColumnDataList= generic.locateByXpath(page, demandList).allTextContents();
+
+        for(int i=0;i<firstColumnDataList.size();i++){
+            String key = firstColumnDataList.get(i).trim();
+            String value = demandColumnDataList.get(i).trim();
+            demandData.put(key,value.toUpperCase());
+        }
+
+        return demandData;
+    }
+
+    public Map<String,String> getSupplyData(){
+        Map<String, String> supplyData = new HashMap<>();
+
+        try {
+            generic.waitForSelector(page, firstColumnList);
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+
+        List<String> firstColumnDataList = generic.locateByXpath(page, firstColumnList).allTextContents();
+        List<String> supplyColumnDataList = generic.locateByXpath(page, supplyList).allTextContents();
+
+        for(int i=0;i<firstColumnDataList.size();i++){
+            String key = firstColumnDataList.get(i).trim();
+            String value = supplyColumnDataList.get(i).trim();
+
+            if(value.endsWith("%")){
+                value = value.replace("%", "") + ".0";
+            }
+
+            supplyData.put(key,value);
+        }
+
+        return supplyData;
+    }
+
+    public void searchInputDashboard(String inputName, String location){
+        generic.locateByXpath(page, String.format(searchInputField, inputName)).click();
+        generic.fill(page, String.format(searchInputField, inputName), location);
+    }
+
+    public boolean verifySupplyData(){
+        List<Locator> totalCandidates = generic.locateByXpath(page, totalCandidatesCount).all();
+        List<Locator> growthData = generic.locateByXpath(page, supplyColumnData).all();
+        for(int i=0;i<totalCandidates.size();i++){
+            int count = Integer.parseInt(totalCandidates.get(i).textContent().replaceAll(",", "").trim());
+            if(count >= 100){
+                if(growthData.get(i).textContent().contains("-")){
+                    System.out.println(i+1 + "th row: " + count + " -> " + growthData.get(i).textContent());
+                    return false;
+                }
+            } else{
+                if(!growthData.get(i).textContent().contains("-")){
+                    System.out.println(i+1 + "th row: " + count + " -> " + growthData.get(i).textContent());
+                    return false;
+                }
+            }
+        }
+        System.out.println("--- supply data verified ---");
+        return true;
+    }
+
+    public boolean checkDemandColumnNotEmpty(){
+        List<String> demandColumnData= generic.locateByXpath(page, demandList).allTextContents();
+        boolean containsValidDemand = false;
+        boolean allDash = true;
+        for (String demand: demandColumnData){
+            if(demand.trim().contains("Very High")
+                    || demand.trim().contains("High") || demand.trim().contains("Medium") || demand.trim().contains("Low")){
+                containsValidDemand = true;
+            }
+            if(!demand.trim().contains("-")){
+                allDash = false;
+            }
+        }
+        return containsValidDemand && !allDash;
+    }
+
+    public void verifyDataFromAPI(Page pathPage, String path, String dataKey, String dataValue){
+        Map<String,String> apiDataMap = new HashMap<>();
+
+        try {
+            pathPage.onResponse(response -> {
+                if(response.url().contains(path)){
+                    System.out.println(dataValue + " api response received...");
+                    String responseBody = response.text();
+                    JSONObject resObj = new JSONObject(responseBody);
+                    JSONArray primaryData = resObj.getJSONArray(prop.getProperty("apiFieldKey"));
+
+                    for (int i = 0; i < primaryData.length(); i++) {
+                        JSONObject data = primaryData.getJSONObject(i);
+                        String key = data.getString(dataKey);
+                        String value = data.getString(dataValue);
+                        apiDataMap.put(key,value);
+                    }
+
+                    System.out.println("API Data: " + apiDataMap);
+                    System.out.println("UI Data: " + getDemandData());
+                    if (verifyChildData(apiDataMap, getDemandData())){
+                        Assert.assertTrue(checkRemainingParentKeys(apiDataMap,getDemandData()),"empty data not matched");
+                        System.out.println("**** data completely verified ****");
+                    } else{
+                        System.out.println("child and parent data doesn't match");
+                    }
+                }
+            });
+        } catch (Exception e){
+            Assert.fail("API verification failed: " + e.getMessage());
+        }
+    }
+
+    public boolean verifyChildData(Map<String, String> apiDataMap, Map<String, String> dataMap) {
+        boolean isValid = true;
+
+        for (String key : apiDataMap.keySet()) {
+            if (dataMap.containsKey(key)) {
+                String parentValue = dataMap.get(key);
+                String childValue = apiDataMap.get(key);
+                if (!parentValue.equals(childValue)) {
+                    isValid = false;
+                    System.out.println("Mismatch for key: " + key + ". Parent value: " + parentValue + ", Child value: " + childValue);
+                }
+            } else {
+                isValid = false;
+                System.out.println("Key not found in parent map: " + key);
+            }
+        }
+
+        return isValid;
+    }
+
+    public boolean checkRemainingParentKeys(Map<String, String> apiDataMap, Map<String, String> dataMap) {
+        boolean isValid = true;
+
+        for (String key : dataMap.keySet()) {
+            if (!apiDataMap.containsKey(key)) {
+                String parentValue = dataMap.get(key);
+                if (!"-".equals(parentValue)) {
+                    isValid = false;
+                    System.out.println("Key " + key + " in parent map has a value other than '-': " + parentValue);
+                }
+            }
+        }
+
+        return isValid;
+    }
 }
