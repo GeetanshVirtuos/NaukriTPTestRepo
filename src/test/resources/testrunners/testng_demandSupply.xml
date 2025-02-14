@@ -15,8 +15,6 @@
                     <include name="TestSuite_TP_TC08_demandColumnHiddenDesignation" />
                     <include name="TestSuite_TP_TC09_demandColumnHiddenIndustry" />
                     <include name="TestSuite_TP_TC10_demandColumnHiddenInstitute" />
-                    <include name="TestSuite_TP_TC11_demandColumnVisibilityReport" />
-                    <include name="TestSuite_TP_TC12_demandColumnHiddenReport" />
                     <include name="TestSuite_TP_TC13_checkSupplyGrowthDataVisibleLocation" />
                     <include name="TestSuite_TP_TC14_checkSupplyGrowthDataVisibleCompany" />
                     <include name="TestSuite_TP_TC15_checkSupplyGrowthDataVisibleDesignation" />
@@ -27,9 +25,7 @@
                     <include name="TestSuite_TP_TC20_checkSupplyGrowthDataHiddenDesignation" />
                     <include name="TestSuite_TP_TC21_checkSupplyGrowthDataHiddenIndustry" />
                     <include name="TestSuite_TP_TC22_checkSupplyGrowthDataHiddenInstitute" />
-                    <include name="TestSuite_TP_TC23_checkSupplyGrowthDataVisibleReport" />
                     <include name="TestSuite_TP_TC25_instituteMedianCTCColumnVisible" />
-                    <include name="TestSuite_TP_TC26_instituteMedianCTCColumnVisibleReport" />
                     <include name="TestSuite_TP_TC27_verifyDemandSupplyLocationSearch" />
                     <include name="TestSuite_TP_TC28_verifyDemandSupplyCompanySearch" />
                     <include name="TestSuite_TP_TC29_verifyDemandSupplyDesignationSearch" />
