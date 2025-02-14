@@ -7,7 +7,7 @@ import com.qa.naukri.pages.*;
 import com.qa.naukri.util.UbaEventWriter;
 import com.qa.naukri.xray.Xray;
 
-import org.apache.groovy.json.internal.IO;
+//import org.apache.groovy.json.internal.IO;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.testng.Assert;
