@@ -1349,16 +1349,19 @@ throw new NullPointerException(e.getMessage());
 
         List<String> firstColumnDataList = generic.locateByXpath(page, firstColumnList).allTextContents();
         List<String> supplyColumnDataList = generic.locateByXpath(page, supplyList).allTextContents();
+        List<Locator> totalCandidates = generic.locateByXpath(page, totalCandidatesCount).all();
 
         for(int i=0;i<firstColumnDataList.size();i++){
             String key = firstColumnDataList.get(i).trim();
             String value = supplyColumnDataList.get(i).trim();
+            int count = Integer.parseInt(totalCandidates.get(i).textContent().replaceAll(",", "").trim());
 
-            if(value.endsWith("%")){
-                value = value.replace("%", "") + ".0";
+            if(count > 100){
+                if(value.endsWith("%")){
+                    value = value.replace("%", "") + ".0";
+                }
+                supplyData.put(key,value);
             }
-
-            supplyData.put(key,value);
         }
 
         return supplyData;
@@ -1453,6 +1456,23 @@ throw new NullPointerException(e.getMessage());
             } else {
                 isValid = false;
                 System.out.println("Key not found in parent map: " + key);
+            }
+        }
+
+        return isValid;
+    }
+
+    public boolean verifySupplyChildData(Map<String, String> apiDataMap, Map<String, String> dataMap) {
+        boolean isValid = true;
+
+        for (String key : apiDataMap.keySet()) {
+            if (dataMap.containsKey(key)) {
+                String parentValue = dataMap.get(key);
+                String childValue = apiDataMap.get(key);
+                if (!parentValue.equals(childValue)) {
+                    isValid = false;
+                    System.out.println("Mismatch for key: " + key + ". Parent value: " + parentValue + ", Child value: " + childValue);
+                }
             }
         }
 

@@ -3130,6 +3130,34 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualLocationPageURL, locationViewDetailsURL, "Location page url doesn't match.");
             System.out.println("--- location page url matched ---");
 
+            Map<String,String> apiDataMap = new HashMap<>();
+
+            try {
+                page.onResponse(response -> {
+                    if(response.url().contains(supplyLocationURI)){
+                        System.out.println("location supply api response received...");
+                        String responseBody = response.text();
+                        JSONObject resObj = new JSONObject(responseBody);
+                        JSONArray primaryData = resObj.getJSONArray(prop.getProperty("apiFieldKey"));
+
+                        for (int i = 0; i < primaryData.length(); i++) {
+                            JSONObject data = primaryData.getJSONObject(i);
+                            String key = data.getString(locationKey);
+                            String value = data.getString(supplyKey);
+                            if(value.startsWith("-") && value.endsWith(".0")){
+                                value = value.replace("-","");
+                            }
+                            apiDataMap.put(key,value);
+                        }
+
+                        Assert.assertTrue(tpp.verifySupplyChildData(apiDataMap, tpp.getSupplyData()),"supply data not matched");
+                        System.out.println("*** supply data verified ***");
+                    }
+                });
+            } catch (Exception e){
+                Assert.fail("API verification failed: " + e.getMessage());
+            }
+
             boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
             Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
             System.out.println("--- supply column visible ---");
@@ -3156,6 +3184,46 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             System.out.println("--- home page title matched ---");
 
             tpp.clickOnLeftPaneButton(expectedCompanyFilter);
+            Map<String, String> apiDataMap = new HashMap<>();
+
+            try {
+                page.onResponse(response -> {
+                    if(response.url().contains(supplyCompanyURI)){
+                        System.out.println("Company supply API response received...");
+                        String responseBody = response.text();
+                        JSONObject resObj = new JSONObject(responseBody);
+
+                        if (resObj.has(prop.getProperty("apiFieldKey"))) {
+                            JSONArray primaryData = resObj.getJSONArray(prop.getProperty("apiFieldKey"));
+
+                            for (int i = 0; i < primaryData.length(); i++) {
+                                JSONObject data = primaryData.getJSONObject(i);
+
+                                String key = data.has(companyKey) ? data.getString(companyKey) : null;
+                                String value = data.has(supplyKey) ? data.getString(supplyKey) : null;
+
+                                if (key == null || value == null) {
+                                    System.out.println("Missing data for key: " + key + " or value: " + value);
+                                    continue;
+                                }
+
+                                if(value.startsWith("-") && value.endsWith(".0")){
+                                    value = value.replace("-", "");
+                                }
+
+                                apiDataMap.put(key, value);
+                            }
+
+                            if (!apiDataMap.isEmpty()) {
+                                Assert.assertTrue(tpp.verifySupplyChildData(apiDataMap, tpp.getSupplyData()), "supply data not matched");
+                                System.out.println("*** supply data verified ***");
+                            }
+                        }
+                    }
+                });
+            } catch (Exception e) {
+                Assert.fail("API verification failed: " + e.getMessage());
+            }
 
             String actualCompanyPageURL = tpp.getPageUrl();
             Assert.assertEquals(actualCompanyPageURL, companyViewDetailsURL, "Company page url doesn't match.");
@@ -3188,6 +3256,47 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnLeftPaneButton(expectedDesignationFilter);
 
+            Map<String,String> apiDataMap = new HashMap<>();
+
+            try {
+                page.onResponse(response -> {
+                    if(response.url().contains(supplyDesignationURI)){
+                        System.out.println("Designation supply API response received...");
+                        String responseBody = response.text();
+                        JSONObject resObj = new JSONObject(responseBody);
+
+                        if (resObj.has(prop.getProperty("apiFieldKey"))) {
+                            JSONArray primaryData = resObj.getJSONArray(prop.getProperty("apiFieldKey"));
+
+                            for (int i = 0; i < primaryData.length(); i++) {
+                                JSONObject data = primaryData.getJSONObject(i);
+
+                                String key = data.has(designationKey) ? data.getString(designationKey) : null;
+                                String value = data.has(supplyKey) ? data.getString(supplyKey) : null;
+
+                                if (key == null || value == null) {
+                                    System.out.println("Missing data for key: " + key + " or value: " + value);
+                                    continue;
+                                }
+
+                                if(value.startsWith("-") && value.endsWith(".0")){
+                                    value = value.replace("-", "");
+                                }
+
+                                apiDataMap.put(key, value);
+                            }
+
+                            if (!apiDataMap.isEmpty()) {
+                                Assert.assertTrue(tpp.verifySupplyChildData(apiDataMap, tpp.getSupplyData()), "supply data not matched");
+                                System.out.println("*** supply data verified ***");
+                            }
+                        }
+                    }
+                });
+            } catch (Exception e) {
+                Assert.fail("API verification failed: " + e.getMessage());
+            }
+
             String actualDesignationPageURL = tpp.getPageUrl();
             Assert.assertEquals(actualDesignationPageURL, designationViewDetailsURL, "Designation page url doesn't match.");
             System.out.println("--- designation page url matched ---");
@@ -3219,6 +3328,47 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnLeftPaneButton(expectedIndustry);
 
+            Map<String, String> apiDataMap = new HashMap<>();
+
+            try {
+                page.onResponse(response -> {
+                    if(response.url().contains(supplyIndustryURI)){
+                        System.out.println("Industry supply API response received...");
+                        String responseBody = response.text();
+                        JSONObject resObj = new JSONObject(responseBody);
+
+                        if (resObj.has(prop.getProperty("apiFieldKey"))) {
+                            JSONArray primaryData = resObj.getJSONArray(prop.getProperty("apiFieldKey"));
+
+                            for (int i = 0; i < primaryData.length(); i++) {
+                                JSONObject data = primaryData.getJSONObject(i);
+
+                                String key = data.has(industryKey) ? data.getString(industryKey) : null;
+                                String value = data.has(supplyKey) ? data.getString(supplyKey) : null;
+
+                                if (key == null || value == null) {
+                                    System.out.println("Missing data for key: " + key + " or value: " + value);
+                                    continue;
+                                }
+
+                                if(value.startsWith("-") && value.endsWith(".0")){
+                                    value = value.replace("-", "");
+                                }
+
+                                apiDataMap.put(key, value);
+                            }
+
+                            if (!apiDataMap.isEmpty()) {
+                                Assert.assertTrue(tpp.verifySupplyChildData(apiDataMap, tpp.getSupplyData()), "supply data not matched");
+                                System.out.println("*** supply data verified ***");
+                            }
+                        }
+                    }
+                });
+            } catch (Exception e) {
+                Assert.fail("API verification failed: " + e.getMessage());
+            }
+
             String actualIndustryPageURL = tpp.getPageUrl();
             Assert.assertEquals(actualIndustryPageURL, industryViewDetailsURL, "Industry page url doesn't match.");
             System.out.println("--- industry page url matched ---");
@@ -3249,6 +3399,47 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             System.out.println("--- home page title matched ---");
 
             tpp.clickOnLeftPaneButton(expectedInstitute);
+
+            Map<String, String> apiDataMap = new HashMap<>();
+
+            try {
+                page.onResponse(response -> {
+                    if(response.url().contains(supplyInstituteURI)){
+                        System.out.println("Institute supply API response received...");
+                        String responseBody = response.text();
+                        JSONObject resObj = new JSONObject(responseBody);
+
+                        if (resObj.has(prop.getProperty("apiFieldKey"))) {
+                            JSONArray primaryData = resObj.getJSONArray(prop.getProperty("apiFieldKey"));
+
+                            for (int i = 0; i < primaryData.length(); i++) {
+                                JSONObject data = primaryData.getJSONObject(i);
+
+                                String key = data.has(instituteKey) ? data.getString(instituteKey) : null;
+                                String value = data.has(supplyKey) ? data.getString(supplyKey) : null;
+
+                                if (key == null || value == null) {
+                                    System.out.println("Missing data for key: " + key + " or value: " + value);
+                                    continue;
+                                }
+
+                                if(value.startsWith("-") && value.endsWith(".0")){
+                                    value = value.replace("-", "");
+                                }
+
+                                apiDataMap.put(key, value);
+                            }
+
+                            if (!apiDataMap.isEmpty()) {
+                                Assert.assertTrue(tpp.verifySupplyChildData(apiDataMap, tpp.getSupplyData()), "supply data not matched");
+                                System.out.println("*** supply data verified ***");
+                            }
+                        }
+                    }
+                });
+            } catch (Exception e) {
+                Assert.fail("API verification failed: " + e.getMessage());
+            }
 
             String actualInstitutePageURL = tpp.getPageUrl();
             Assert.assertEquals(actualInstitutePageURL, instituteViewDetailsURL, "Institute page url doesn't match.");
