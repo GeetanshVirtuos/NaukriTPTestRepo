@@ -1,14 +1,20 @@
 package com.qa.naukri.pages;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.WaitForSelectorState;
+import org.json.JSONArray;
 import org.json.JSONObject;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.text.PDFTextStripper;
 import org.testng.Assert;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 
 
@@ -152,9 +158,19 @@ public class TalentViewPage {
     public final String dropdownList = "//div[@class='wrap']";
     public final String dropdownListDynamic = "(//div[@class='wrap'])[%s]";
 
-
-
-
+    // location details page locators - demand and supply
+    public final String demandColumnHeading = "(//div[@class='colName'])[5]//span[text()='Hiring Demand']";
+    public final String supplyColumnHeading = "(//div[@class='colName'])[4]";
+    public final String totalCandidatesCount = "(//div[@class='table-row-item'][2])";
+    public final String columnHeading = "//div[@class='colName']//span[text()='%s']";
+    public final String detailsTableRowItem = "(//div[@class='table-row-item'][%d])";
+    public final String supplyColumnData = "(//div[@class='table-row-item'][4])";
+    public final String downloadTalentReportButton = "//div[@class='download-pdf-chip ']";
+    public final String firstColumnList = "(//div[@class='table-row-item'][1])";
+    public final String demandList = "(//div[@class='table-row-item'][5])";
+    public final String supplyList = "(//div[@class='table-row-item'][4])//div";
+    public final String supplyDownList = "(//div[@class='table-row-item'][4])//div[@class='supply down']";
+    public final String searchInputField = "//input[@placeholder='Search %s']";
 
     public String getTalentViewButton(){
         return generic.getText(page, talentViewButton);
@@ -1124,4 +1140,358 @@ throw new NullPointerException(e.getMessage());
         return "Unknown";
     }
 
+    public String getPageUrl(){
+        return generic.page.url();
+    }
+
+    public boolean checkDemandColumnVisibility(){
+        System.out.println("waiting for demand column heading...");
+        try{
+            generic.waitForSelector(page, demandColumnHeading);
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+        return generic.isVisible(page, demandColumnHeading);
+    }
+
+    public boolean checkDemandColumnHidden(){
+        return generic.isHidden(page, demandColumnHeading);
+    }
+
+    public boolean checkSupplyColumnHeadingVisibility(){
+        System.out.println("waiting for supply column heading...");
+        try{
+            generic.waitForSelector(page, supplyColumnHeading);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        return generic.isVisible(page, supplyColumnHeading);
+    }
+
+    public boolean checkColumnVisibility(String colName){
+        System.out.println("waiting for " + colName + " column ....");
+        try{
+            generic.waitForSelector(page, String.format(columnHeading, colName));
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+        return generic.isVisible(page, String.format(columnHeading, colName));
+    }
+
+    public String getDemandColumnHeading(){
+        return generic.getText(page, demandColumnHeading);
+    }
+
+    public String getSupplyColumnHeading(){
+        return generic.getText(page, supplyColumnHeading);
+    }
+
+    public String getColumnHeading(String colName) {
+        return generic.getText(page, String.format(columnHeading, colName));
+    }
+
+    public boolean verifyTotalCandidatesCount(){
+        int totalCount = 0;
+        try {
+            generic.waitForSelector(page,totalCandidatesCount);
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+        List<Locator> totalCandidates = generic.locateByXpath(page, totalCandidatesCount).all();
+        for (Locator totalCandidate : totalCandidates) {
+            int count = Integer.parseInt(totalCandidate.textContent().replaceAll(",", "").trim());
+            totalCount += count;
+            System.out.println("count: " + count);
+            if (totalCount >= 200000) {
+                System.out.println("Total count:" + totalCount);
+                System.out.println("--- total count verified ---");
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean verifyTotalCandidatesCountHidden(){
+        int totalCount = 0;
+        try {
+            generic.waitForSelector(page,totalCandidatesCount);
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+        List<Locator> totalCandidates = generic.locateByXpath(page, totalCandidatesCount).all();
+        for (Locator totalCandidate : totalCandidates) {
+            int count = Integer.parseInt(totalCandidate.textContent().replaceAll(",", "").trim());
+            totalCount += count;
+            if (totalCount >= 200000) {
+                return false;
+            }
+        }
+
+        System.out.println("Total count:" + totalCount);
+        System.out.println("--- total count verified ---");
+        return true;
+    }
+
+    public boolean verifySupplyDataCountVisible(){
+        List<Locator> totalCandidates = generic.locateByXpath(page, totalCandidatesCount).all();
+        List<Locator> growthData = generic.locateByXpath(page, supplyColumnData).all();
+        for(int i=0;i<totalCandidates.size();i++){
+            int count = Integer.parseInt(totalCandidates.get(i).textContent().replaceAll(",", "").trim());
+            if(count >= 100){
+                if(growthData.get(i).textContent().contains("-")){
+                    System.out.println(i+1 + "th row: " + count + " -> " + growthData.get(i).textContent());
+                    return false;
+                }
+            }
+        }
+        System.out.println("--- supply data verified ---");
+        return true;
+    }
+
+    public boolean verifySupplyDataCountHidden(){
+        List<Locator> totalCandidates = generic.locateByXpath(page, totalCandidatesCount).all();
+        List<Locator> growthData = generic.locateByXpath(page, supplyColumnData).all();
+        for(int i=totalCandidates.size()-1;i>=0;i--){
+            int count = Integer.parseInt(totalCandidates.get(i).textContent().replaceAll(",", "").trim());
+            if(count < 100){
+                if(!growthData.get(i).textContent().contains("-")){
+                    System.out.println(i+1 + "th row: " + count + " -> " + growthData.get(i).textContent());
+                    return false;
+                }
+            }
+        }
+        System.out.println("--- supply data verified ---");
+        return true;
+    }
+
+    public String downloadTalentReport(){
+        String content = "";
+        try {
+            generic.waitForSelector(page, downloadTalentReportButton);
+            content += generic.downloadedFilePath(page, downloadTalentReportButton);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        generic.waitForSelector(page,downloadTalentReportButton);
+        return content;
+    }
+
+    public String extractTextFromPDFByPaneName(String filePath, String paneName) throws IOException {
+        PDDocument document = PDDocument.load(new File(filePath));
+        PDFTextStripper stripper = new PDFTextStripper();
+        switch (paneName){
+            case "Location":
+                stripper.setStartPage(6);
+                stripper.setEndPage(6);
+                break;
+            case "Company":
+                stripper.setStartPage(10);
+                stripper.setEndPage(12);
+                break;
+            case "Designation":
+                stripper.setStartPage(13);
+                stripper.setEndPage(14);
+                break;
+            case "Industry":
+                stripper.setStartPage(16);
+                stripper.setEndPage(16);
+                break;
+            case "Institute":
+                stripper.setStartPage(17);
+                stripper.setEndPage(19);
+                break;
+        }
+
+        String extractedText = stripper.getText(document);
+        document.close();
+
+        return extractedText;
+    }
+
+    public boolean checkColumnVisibilityReport(String reportContent, String colName){
+        return reportContent.contains(colName);
+    }
+
+    public boolean checkSupplyColumnDataReport(String reportContent, String data){
+        return reportContent.contains(data);
+    }
+
+    public Map<String,String> getDemandData(){
+        Map<String, String> demandData = new HashMap<>();
+
+        try {
+            generic.waitForSelector(page, firstColumnList);
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+
+        List<String> firstColumnDataList = generic.locateByXpath(page, firstColumnList).allTextContents();
+        List<String> demandColumnDataList= generic.locateByXpath(page, demandList).allTextContents();
+
+        for(int i=0;i<firstColumnDataList.size();i++){
+            String key = firstColumnDataList.get(i).trim();
+            String value = demandColumnDataList.get(i).trim();
+            demandData.put(key,value.toUpperCase());
+        }
+
+        return demandData;
+    }
+
+    public Map<String,String> getSupplyData(){
+        Map<String, String> supplyData = new HashMap<>();
+
+        try {
+            generic.waitForSelector(page, firstColumnList);
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+
+        List<String> firstColumnDataList = generic.locateByXpath(page, firstColumnList).allTextContents();
+        List<String> supplyColumnDataList = generic.locateByXpath(page, supplyList).allTextContents();
+        List<Locator> totalCandidates = generic.locateByXpath(page, totalCandidatesCount).all();
+
+        for(int i=0;i<firstColumnDataList.size();i++){
+            String key = firstColumnDataList.get(i).trim();
+            String value = supplyColumnDataList.get(i).trim();
+            int count = Integer.parseInt(totalCandidates.get(i).textContent().replaceAll(",", "").trim());
+
+            if(count > 100){
+                if(value.endsWith("%")){
+                    value = value.replace("%", "") + ".0";
+                }
+                supplyData.put(key,value);
+            }
+        }
+
+        return supplyData;
+    }
+
+    public void searchInputDashboard(String inputName, String location){
+        generic.locateByXpath(page, String.format(searchInputField, inputName)).click();
+        generic.fill(page, String.format(searchInputField, inputName), location);
+    }
+
+    public boolean verifySupplyData(){
+        List<Locator> totalCandidates = generic.locateByXpath(page, totalCandidatesCount).all();
+        List<Locator> growthData = generic.locateByXpath(page, supplyColumnData).all();
+        for(int i=0;i<totalCandidates.size();i++){
+            int count = Integer.parseInt(totalCandidates.get(i).textContent().replaceAll(",", "").trim());
+            if(count >= 100){
+                if(growthData.get(i).textContent().contains("-")){
+                    System.out.println(i+1 + "th row: " + count + " -> " + growthData.get(i).textContent());
+                    return false;
+                }
+            } else{
+                if(!growthData.get(i).textContent().contains("-")){
+                    System.out.println(i+1 + "th row: " + count + " -> " + growthData.get(i).textContent());
+                    return false;
+                }
+            }
+        }
+        System.out.println("--- supply data verified ---");
+        return true;
+    }
+
+    public boolean checkDemandColumnNotEmpty(){
+        List<String> demandColumnData= generic.locateByXpath(page, demandList).allTextContents();
+        boolean containsValidDemand = false;
+        boolean allDash = true;
+        for (String demand: demandColumnData){
+            if(demand.trim().contains("Very High")
+                    || demand.trim().contains("High") || demand.trim().contains("Medium") || demand.trim().contains("Low")){
+                containsValidDemand = true;
+            }
+            if(!demand.trim().contains("-")){
+                allDash = false;
+            }
+        }
+        return containsValidDemand && !allDash;
+    }
+
+    public void verifyDataFromAPI(Page pathPage, String path, String dataKey, String dataValue){
+        Map<String,String> apiDataMap = new HashMap<>();
+
+        try {
+            pathPage.onResponse(response -> {
+                if(response.url().contains(path)){
+                    System.out.println(dataValue + " api response received...");
+                    String responseBody = response.text();
+                    JSONObject resObj = new JSONObject(responseBody);
+                    JSONArray primaryData = resObj.getJSONArray(prop.getProperty("apiFieldKey"));
+
+                    for (int i = 0; i < primaryData.length(); i++) {
+                        JSONObject data = primaryData.getJSONObject(i);
+                        String key = data.getString(dataKey);
+                        String value = data.getString(dataValue);
+                        apiDataMap.put(key,value);
+                    }
+
+                    System.out.println("API Data: " + apiDataMap);
+                    System.out.println("UI Data: " + getDemandData());
+                    if (verifyChildData(apiDataMap, getDemandData())){
+                        Assert.assertTrue(checkRemainingParentKeys(apiDataMap,getDemandData()),"empty data not matched");
+                        System.out.println("**** data completely verified ****");
+                    } else{
+                        System.out.println("child and parent data doesn't match");
+                    }
+                }
+            });
+        } catch (Exception e){
+            Assert.fail("API verification failed: " + e.getMessage());
+        }
+    }
+
+    public boolean verifyChildData(Map<String, String> apiDataMap, Map<String, String> dataMap) {
+        boolean isValid = true;
+
+        for (String key : apiDataMap.keySet()) {
+            if (dataMap.containsKey(key)) {
+                String parentValue = dataMap.get(key);
+                String childValue = apiDataMap.get(key);
+                if (!parentValue.equals(childValue)) {
+                    isValid = false;
+                    System.out.println("Mismatch for key: " + key + ". Parent value: " + parentValue + ", Child value: " + childValue);
+                }
+            } else {
+                isValid = false;
+                System.out.println("Key not found in parent map: " + key);
+            }
+        }
+
+        return isValid;
+    }
+
+    public boolean verifySupplyChildData(Map<String, String> apiDataMap, Map<String, String> dataMap) {
+        boolean isValid = true;
+
+        for (String key : apiDataMap.keySet()) {
+            if (dataMap.containsKey(key)) {
+                String parentValue = dataMap.get(key);
+                String childValue = apiDataMap.get(key);
+                if (!parentValue.equals(childValue)) {
+                    isValid = false;
+                    System.out.println("Mismatch for key: " + key + ". Parent value: " + parentValue + ", Child value: " + childValue);
+                }
+            }
+        }
+
+        return isValid;
+    }
+
+    public boolean checkRemainingParentKeys(Map<String, String> apiDataMap, Map<String, String> dataMap) {
+        boolean isValid = true;
+
+        for (String key : dataMap.keySet()) {
+            if (!apiDataMap.containsKey(key)) {
+                String parentValue = dataMap.get(key);
+                if (!"-".equals(parentValue)) {
+                    isValid = false;
+                    System.out.println("Key " + key + " in parent map has a value other than '-': " + parentValue);
+                }
+            }
+        }
+
+        return isValid;
+    }
 }
