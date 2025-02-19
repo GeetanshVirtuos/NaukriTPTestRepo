@@ -73,6 +73,9 @@ public class Testsuite_TalentView extends Base{
     String demandLocationURI, demandCompanyURI, demandDesignationURI, demandIndustryURI, demandInstituteURI;
     String supplyLocationURI, supplyCompanyURI, supplyDesignationURI, supplyIndustryURI, supplyInstituteURI;
     String demandKey, supplyKey, locationKey, companyKey, industryKey, designationKey, instituteKey;
+    String expectedSupplyTooltipContent;
+    String expectedDemandTooltipContent;
+    String tppAbsoluteMaxCTC2, locations2;
 
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
     String expContent;
@@ -254,6 +257,11 @@ public class Testsuite_TalentView extends Base{
 
             demandKey = prop.getProperty("demandKey");
             supplyKey = prop.getProperty("supplyKey");
+
+            expectedSupplyTooltipContent = prop.getProperty("expectedSupplyTooltipContent");
+            expectedDemandTooltipContent = prop.getProperty("expectedDemandTooltipContent");
+            tppAbsoluteMaxCTC2 = prop.getProperty("tppAbsoluteMaxCTC2");
+            locations2 = prop.getProperty("locations2");
         }
         catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -2512,7 +2520,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     // verifies location demand api data as well
     @Xray(test = "NITM-53513")
-    @Test(description = "It will check if demand column is visible in location details page when total candidates >= 2 lakhs")
+    @Test(description = "It will check if demand column is visible in location details page when total candidates >= 10,000")
     public void TestSuite_TP_TC01_demandColumnVisibilityLocation(){
         try {
             tpp.talentViewWriteSkills(tpSkill1);
@@ -2542,10 +2550,10 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                             JSONObject data = primaryData.getJSONObject(i);
                             String key = data.getString(locationKey);
                             String value = data.getString(demandKey);
-                            apiDataMap.put(key,value);
+                            apiDataMap.put(key.toUpperCase().trim(),value);
                         }
 
-                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData())){
+                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(),tpp.getSupplyData())){
                             Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap,tpp.getDemandData()),"empty data not matched");
                             System.out.println("**** data completely verified ****");
                         } else{
@@ -2558,7 +2566,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             }
 
             boolean checkTotalCount = tpp.verifyTotalCandidatesCount();
-            Assert.assertTrue(checkTotalCount, "total count is less than 2,00,000.");
+            Assert.assertTrue(checkTotalCount, "total count is less than 10,000.");
 
             boolean checkDemandHeading = tpp.checkDemandColumnVisibility();
             Assert.assertTrue(checkDemandHeading, "demand column is not visible.");
@@ -2586,7 +2594,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     // verifies company demand api data as well
     @Xray(test = "NITM-53514")
-    @Test(description = "It will check if demand column is visible in company details page when total candidates >= 2 lakhs")
+    @Test(description = "It will check if demand column is visible in company details page when total candidates >= 10,000")
     public void TestSuite_TP_TC02_demandColumnVisibilityCompany(){
         try {
             tpp.talentViewWriteSkills(tpSkill1);
@@ -2616,10 +2624,10 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                             JSONObject data = primaryData.getJSONObject(i);
                             String key = data.getString(companyKey);
                             String value = data.getString(demandKey);
-                            apiDataMap.put(key,value);
+                            apiDataMap.put(key.toUpperCase().trim(),value);
                         }
 
-                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData())){
+                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(),tpp.getSupplyData())){
                             Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap,tpp.getDemandData()),"empty data not matched");
                             System.out.println("**** data completely verified ****");
                         } else{
@@ -2632,7 +2640,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             }
 
             boolean checkTotalCount = tpp.verifyTotalCandidatesCount();
-            Assert.assertTrue(checkTotalCount, "total count is less than 2,00,000.");
+            Assert.assertTrue(checkTotalCount, "total count is less than 10,000.");
 
             boolean checkDemandHeading = tpp.checkDemandColumnVisibility();
             Assert.assertTrue(checkDemandHeading, "demand column is not visible.");
@@ -2660,7 +2668,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     // verifies designation api data as well
     @Xray(test = "NITM-53515")
-    @Test(description = "It will check if demand column is visible in designation details page when total candidates >= 2 lakhs")
+    @Test(description = "It will check if demand column is visible in designation details page when total candidates >= 10,000")
     public void TestSuite_TP_TC03_demandColumnVisibilityDesignation(){
         try {
             tpp.talentViewWriteSkills(tpSkill1);
@@ -2690,10 +2698,10 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                             JSONObject data = primaryData.getJSONObject(i);
                             String key = data.getString(designationKey);
                             String value = data.getString(demandKey);
-                            apiDataMap.put(key,value);
+                            apiDataMap.put(key.toUpperCase().trim(),value);
                         }
 
-                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData())){
+                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(),tpp.getSupplyData())){
                             Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap,tpp.getDemandData()),"empty data not matched");
                             System.out.println("**** data completely verified ****");
                         } else{
@@ -2706,7 +2714,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             }
 
             boolean checkTotalCount = tpp.verifyTotalCandidatesCount();
-            Assert.assertTrue(checkTotalCount, "total count is less than 2,00,000.");
+            Assert.assertTrue(checkTotalCount, "total count is less than 10,000.");
 
             boolean checkDemandHeading = tpp.checkDemandColumnVisibility();
             Assert.assertTrue(checkDemandHeading, "demand column is not visible.");
@@ -2734,7 +2742,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     // verifies industry demand api data as well
     @Xray(test = "NITM-53516")
-    @Test(description = "It will check if demand column is visible in industry details page when total candidates >= 2 lakhs")
+    @Test(description = "It will check if demand column is visible in industry details page when total candidates >= 10,000")
     public void TestSuite_TP_TC04_demandColumnVisibilityIndustry() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
@@ -2762,12 +2770,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
                         for (int i = 0; i < primaryData.length(); i++) {
                             JSONObject data = primaryData.getJSONObject(i);
-                            String key = data.getString(industryKey);
-                            String value = data.getString(demandKey);
-                            apiDataMap.put(key,value);
+                            if(data.has(industryKey)){
+                                if(data.get(industryKey) instanceof String){
+                                    String key = data.getString(industryKey);
+                                    String value = data.getString(demandKey);
+                                    apiDataMap.put(key.toUpperCase().trim(),value);
+                                } else{
+                                    System.out.println("Warning: The value for key '" + industryKey + "' is not a string. Skipping entry.");
+                                }
+                            }
                         }
 
-                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData())){
+                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(),tpp.getSupplyData())){
                             Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap,tpp.getDemandData()),"empty data not matched");
                             System.out.println("**** data completely verified ****");
                         } else{
@@ -2780,7 +2794,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             }
 
             boolean checkTotalCount = tpp.verifyTotalCandidatesCount();
-            Assert.assertTrue(checkTotalCount, "total count is less than 2,00,000.");
+            Assert.assertTrue(checkTotalCount, "total count is less than 10,000.");
 
             boolean checkDemandHeading = tpp.checkDemandColumnVisibility();
             Assert.assertTrue(checkDemandHeading, "demand column is not visible.");
@@ -2808,7 +2822,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     // verifies institute demand api data as well
     @Xray(test = "NITM-53517")
-    @Test(description = "It will check if demand column is visible in institute details page when total candidates >= 2 lakhs")
+    @Test(description = "It will check if demand column is visible in institute details page when total candidates >= 10,000")
     public void TestSuite_TP_TC05_demandColumnVisibilityInstitute() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
@@ -2836,12 +2850,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
                         for (int i = 0; i < primaryData.length(); i++) {
                             JSONObject data = primaryData.getJSONObject(i);
-                            String key = data.getString(instituteKey);
-                            String value = data.getString(demandKey);
-                            apiDataMap.put(key,value);
+                            if(data.has(instituteKey)){
+                                if(data.get(instituteKey) instanceof String){
+                                    String key = data.getString(instituteKey);
+                                    String value = data.getString(demandKey);
+                                    apiDataMap.put(key.toUpperCase().trim(),value);
+                                } else{
+                                    System.out.println("Warning: The value for key '" + instituteKey + "' is not a string. Skipping entry.");
+                                }
+                            }
                         }
 
-                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData())){
+                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(),tpp.getSupplyData())){
                             Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap,tpp.getDemandData()),"empty data not matched");
                             System.out.println("**** data completely verified ****");
                         } else{
@@ -2854,7 +2874,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             }
 
             boolean checkTotalCount = tpp.verifyTotalCandidatesCount();
-            Assert.assertTrue(checkTotalCount, "total count is less than 2,00,000.");
+            Assert.assertTrue(checkTotalCount, "total count is less than 10,000.");
 
             boolean checkDemandHeading = tpp.checkDemandColumnVisibility();
             Assert.assertTrue(checkDemandHeading, "demand column is not visible.");
@@ -2881,7 +2901,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     }
 
     @Xray(test = "NITM-53518")
-    @Test(description = "It will check that demand column is not visible in location page when total candidates < 2 lakhs")
+    @Test(description = "It will check that demand column is not visible in location page when total candidates < 10,000")
     public void TestSuite_TP_TC06_demandColumnHiddenLocation() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
@@ -2896,10 +2916,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.searchForInstitutes(searchedInstitute);
             tpp.clickOnFilterSubmitButton();
 
+            tpp.clickOnFilter(expectedCTCFilter);
+            tpp.searchOnAbsoluteCTCFilter(tppAbsoluteMinCTC, tppAbsoluteMaxCTC2);
+            tpp.clickOnFilterSubmitButton();
+
+            tpp.clickOnFilter(expectedExperienceFilter);
+            tpp.searchOnExperienceFilter(tppExperienceMinYear,tppExperienceMaxYear);
+            tpp.clickOnFilterSubmitButton();
+
             tpp.clickOnLeftPaneButton(expectedLocation);
 
             boolean checkCount = tpp.verifyTotalCandidatesCountHidden();
-            Assert.assertTrue(checkCount, "total count > 2 lakhs.");
+            Assert.assertTrue(checkCount, "total count >= 10,000.");
 
             boolean checkDemandHeadingHidden = tpp.checkDemandColumnHidden();
             Assert.assertTrue(checkDemandHeadingHidden, "demand column is visible.");
@@ -2911,7 +2939,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     }
 
     @Xray(test = "NITM-53519")
-    @Test(description = "It will check that demand column is not visible in company page when total candidates < 2 lakhs")
+    @Test(description = "It will check that demand column is not visible in company page when total candidates < 10,000")
     public void TestSuite_TP_TC07_demandColumnHiddenCompany() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
@@ -2926,10 +2954,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.searchForInstitutes(searchedInstitute);
             tpp.clickOnFilterSubmitButton();
 
+            tpp.clickOnFilter(expectedCTCFilter);
+            tpp.searchOnAbsoluteCTCFilter(tppAbsoluteMinCTC, tppAbsoluteMaxCTC2);
+            tpp.clickOnFilterSubmitButton();
+
+            tpp.clickOnFilter(expectedExperienceFilter);
+            tpp.searchOnExperienceFilter(tppExperienceMinYear,tppExperienceMaxYear);
+            tpp.clickOnFilterSubmitButton();
+
             tpp.clickOnLeftPaneButton(expectedCompanyFilter);
 
             boolean checkCount = tpp.verifyTotalCandidatesCountHidden();
-            Assert.assertTrue(checkCount, "total count > 2 lakhs.");
+            Assert.assertTrue(checkCount, "total count >= 10,000.");
 
             boolean checkDemandHeadingHidden = tpp.checkDemandColumnHidden();
             Assert.assertTrue(checkDemandHeadingHidden, "demand column is visible.");
@@ -2941,7 +2977,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     }
 
     @Xray(test = "NITM-53520")
-    @Test(description = "It will check that demand column is not visible in designation page when total candidates < 2 lakhs")
+    @Test(description = "It will check that demand column is not visible in designation page when total candidates < 10,000")
     public void TestSuite_TP_TC08_demandColumnHiddenDesignation() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
@@ -2956,10 +2992,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.searchForInstitutes(searchedInstitute);
             tpp.clickOnFilterSubmitButton();
 
+            tpp.clickOnFilter(expectedCTCFilter);
+            tpp.searchOnAbsoluteCTCFilter(tppAbsoluteMinCTC, tppAbsoluteMaxCTC2);
+            tpp.clickOnFilterSubmitButton();
+
+            tpp.clickOnFilter(expectedExperienceFilter);
+            tpp.searchOnExperienceFilter(tppExperienceMinYear,tppExperienceMaxYear);
+            tpp.clickOnFilterSubmitButton();
+
             tpp.clickOnLeftPaneButton(expectedDesignationFilter);
 
             boolean checkCount = tpp.verifyTotalCandidatesCountHidden();
-            Assert.assertTrue(checkCount, "total count > 2 lakhs.");
+            Assert.assertTrue(checkCount, "total count >= 10,000.");
 
             boolean checkDemandHeadingHidden = tpp.checkDemandColumnHidden();
             Assert.assertTrue(checkDemandHeadingHidden, "demand column is visible.");
@@ -2971,7 +3015,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     }
 
     @Xray(test = "NITM-53521")
-    @Test(description = "It will check that demand column is not visible in industry page when total candidates < 2 lakhs")
+    @Test(description = "It will check that demand column is not visible in industry page when total candidates < 10,000")
     public void TestSuite_TP_TC09_demandColumnHiddenIndustry() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
@@ -2985,10 +3029,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.searchForInstitutes(searchedInstitute);
             tpp.clickOnFilterSubmitButton();
 
+            tpp.clickOnFilter(expectedCTCFilter);
+            tpp.searchOnAbsoluteCTCFilter(tppAbsoluteMinCTC, tppAbsoluteMaxCTC2);
+            tpp.clickOnFilterSubmitButton();
+
+            tpp.clickOnFilter(expectedExperienceFilter);
+            tpp.searchOnExperienceFilter(tppExperienceMinYear,tppExperienceMaxYear);
+            tpp.clickOnFilterSubmitButton();
+
             tpp.clickOnLeftPaneButton(expectedIndustry);
 
             boolean checkCount = tpp.verifyTotalCandidatesCountHidden();
-            Assert.assertTrue(checkCount, "total count > 2 lakhs.");
+            Assert.assertTrue(checkCount, "total count >= 10,000.");
 
             boolean checkDemandHeadingHidden = tpp.checkDemandColumnHidden();
             Assert.assertTrue(checkDemandHeadingHidden, "demand column is visible.");
@@ -3000,7 +3052,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     }
 
     @Xray(test = "NITM-53522")
-    @Test(description = "It will check that demand column is not visible in institute page when total candidates < 2 lakhs")
+    @Test(description = "It will check that demand column is not visible in institute page when total candidates < 10,000")
     public void TestSuite_TP_TC10_demandColumnHiddenInstitute() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
@@ -3015,10 +3067,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.searchForInstitutes(searchedInstitute);
             tpp.clickOnFilterSubmitButton();
 
+            tpp.clickOnFilter(expectedExperienceFilter);
+            tpp.searchOnExperienceFilter(tppExperienceMinYear,tppExperienceMaxYear);
+            tpp.clickOnFilterSubmitButton();
+
+            tpp.clickOnFilter(expectedCTCFilter);
+            tpp.searchOnAbsoluteCTCFilter(tppAbsoluteMinCTC, tppAbsoluteMaxCTC2);
+            tpp.clickOnFilterSubmitButton();
+
             tpp.clickOnLeftPaneButton(expectedInstitute);
 
             boolean checkCount = tpp.verifyTotalCandidatesCountHidden();
-            Assert.assertTrue(checkCount, "total count > 2 lakhs.");
+            Assert.assertTrue(checkCount, "total count >= 10,000.");
 
             boolean checkDemandHeadingHidden = tpp.checkDemandColumnHidden();
             Assert.assertTrue(checkDemandHeadingHidden, "demand column is visible.");
@@ -3345,7 +3405,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                                     value = value.replace("-", "");
                                 }
 
-                                apiDataMap.put(key, value);
+                                apiDataMap.put(key.toUpperCase().trim(), value);
                             }
 
                             if (!apiDataMap.isEmpty()) {
@@ -3664,6 +3724,91 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
         boolean verifySupplyData = tpp.verifySupplyData();
         Assert.assertTrue(verifySupplyData, "supply data is not correctly matched");
+    }
+
+    @Xray(test = "NITM-53827")
+    @Test(description = "It checks tooltip structure for demand and supply in location.")
+    public void TestSuite_TP_TC32_verifyDemandSupplyTooltipLocation(){
+        tpp.talentViewWriteSkills(tpSkill1);
+        tpp.clickOnSubmitButton();
+
+        tpp.clickOnLeftPaneButton(expectedLocation);
+
+        String actualSupplyTooltipContent = tpp.getSupplyTooltipContent();
+        Assert.assertEquals(actualSupplyTooltipContent, expectedSupplyTooltipContent, "Supply tooltip content doesn't match.");
+        System.out.println("--- supply tooltip verified ---");
+
+        String actualDemandTooltipContent = tpp.getDemandTooltipContent();
+        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"locations"), "Demand tooltip content doesn't match.");
+        System.out.println("--- demand tooltip verified ---");
+    }
+
+    @Xray(test = "NITM-53828")
+    @Test(description = "It checks tooltip structure for demand and supply in company.")
+    public void TestSuite_TP_TC33_verifyDemandSupplyTooltipCompany(){
+        tpp.talentViewWriteSkills(tpSkill1);
+        tpp.clickOnSubmitButton();
+
+        tpp.clickOnLeftPaneButton(expectedCompanyFilter);
+
+        String actualSupplyTooltipContent = tpp.getSupplyTooltipContent();
+        Assert.assertEquals(actualSupplyTooltipContent, expectedSupplyTooltipContent, "Supply tooltip content doesn't match.");
+        System.out.println("--- supply tooltip verified ---");
+
+        String actualDemandTooltipContent = tpp.getDemandTooltipContent();
+        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"companies"), "Demand tooltip content doesn't match.");
+        System.out.println("--- demand tooltip verified ---");
+    }
+
+    @Xray(test = "NITM-53829")
+    @Test(description = "It checks tooltip structure for demand and supply in designation.")
+    public void TestSuite_TP_TC34_verifyDemandSupplyTooltipDesignation(){
+        tpp.talentViewWriteSkills(tpSkill1);
+        tpp.clickOnSubmitButton();
+
+        tpp.clickOnLeftPaneButton(expectedDesignationFilter);
+
+        String actualSupplyTooltipContent = tpp.getSupplyTooltipContent();
+        Assert.assertEquals(actualSupplyTooltipContent, expectedSupplyTooltipContent, "Supply tooltip content doesn't match.");
+        System.out.println("--- supply tooltip verified ---");
+
+        String actualDemandTooltipContent = tpp.getDemandTooltipContent();
+        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"designations"), "Demand tooltip content doesn't match.");
+        System.out.println("--- demand tooltip verified ---");
+    }
+
+    @Xray(test = "NITM-53830")
+    @Test(description = "It checks tooltip structure for demand and supply in industry.")
+    public void TestSuite_TP_TC35_verifyDemandSupplyTooltipIndustry(){
+        tpp.talentViewWriteSkills(tpSkill1);
+        tpp.clickOnSubmitButton();
+
+        tpp.clickOnLeftPaneButton(expectedIndustry);
+
+        String actualSupplyTooltipContent = tpp.getSupplyTooltipContent();
+        Assert.assertEquals(actualSupplyTooltipContent, expectedSupplyTooltipContent, "Supply tooltip content doesn't match.");
+        System.out.println("--- supply tooltip verified ---");
+
+        String actualDemandTooltipContent = tpp.getDemandTooltipContent();
+        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"industries"), "Demand tooltip content doesn't match.");
+        System.out.println("--- demand tooltip verified ---");
+    }
+
+    @Xray(test = "NITM-53831")
+    @Test(description = "It checks tooltip structure for demand and supply in institute.")
+    public void TestSuite_TP_TC36_verifyDemandSupplyTooltipInstitute(){
+        tpp.talentViewWriteSkills(tpSkill1);
+        tpp.clickOnSubmitButton();
+
+        tpp.clickOnLeftPaneButton(expectedInstitute);
+
+        String actualSupplyTooltipContent = tpp.getSupplyTooltipContent();
+        Assert.assertEquals(actualSupplyTooltipContent, expectedSupplyTooltipContent, "Supply tooltip content doesn't match.");
+        System.out.println("--- supply tooltip verified ---");
+
+        String actualDemandTooltipContent = tpp.getDemandTooltipContent();
+        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"institutes"), "Demand tooltip content doesn't match.");
+        System.out.println("--- demand tooltip verified ---");
     }
 
 }
