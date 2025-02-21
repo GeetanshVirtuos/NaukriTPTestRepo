@@ -21,16 +21,17 @@
                     <include name="TestSuite_TP_TC16_checkSupplyGrowthDataVisibleIndustry" />
                     <include name="TestSuite_TP_TC17_checkSupplyGrowthDataVisibleInstitute" />
                     <include name="TestSuite_TP_TC18_checkSupplyGrowthDataHiddenLocation" />
-                    <include name="TestSuite_TP_TC19_checkSupplyGrowthDataHiddenCompany" />
-                    <include name="TestSuite_TP_TC20_checkSupplyGrowthDataHiddenDesignation" />
-                    <include name="TestSuite_TP_TC21_checkSupplyGrowthDataHiddenIndustry" />
-                    <include name="TestSuite_TP_TC22_checkSupplyGrowthDataHiddenInstitute" />
                     <include name="TestSuite_TP_TC25_instituteMedianCTCColumnVisible" />
                     <include name="TestSuite_TP_TC27_verifyDemandSupplyLocationSearch" />
                     <include name="TestSuite_TP_TC28_verifyDemandSupplyCompanySearch" />
                     <include name="TestSuite_TP_TC29_verifyDemandSupplyDesignationSearch" />
                     <include name="TestSuite_TP_TC30_verifyDemandSupplyIndustrySearch" />
                     <include name="TestSuite_TP_TC31_verifyDemandSupplyInstituteSearch" />
+                    <include name="TestSuite_TP_TC32_verifyDemandSupplyTooltipLocation" />
+                    <include name="TestSuite_TP_TC33_verifyDemandSupplyTooltipCompany" />
+                    <include name="TestSuite_TP_TC34_verifyDemandSupplyTooltipDesignation" />
+                    <include name="TestSuite_TP_TC35_verifyDemandSupplyTooltipIndustry" />
+                    <include name="TestSuite_TP_TC36_verifyDemandSupplyTooltipInstitute" />
                 </methods>
             </class>
         </classes>

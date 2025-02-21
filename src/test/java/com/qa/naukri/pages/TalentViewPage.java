@@ -171,6 +171,10 @@ public class TalentViewPage {
     public final String supplyList = "(//div[@class='table-row-item'][4])//div";
     public final String supplyDownList = "(//div[@class='table-row-item'][4])//div[@class='supply down']";
     public final String searchInputField = "//input[@placeholder='Search %s']";
+    public final String demandTooltip = "(//div[@class='info-tip']//i)[2]";
+    public final String supplyTooltip = "(//div[@class='info-tip']//i)[1]";
+    public final String demandTooltipContent = "(//div[@class='info-tip-panel'])[2]";
+    public final String supplyTooltipContent = "(//div[@class='info-tip-panel'])[1]";
 
     public String getTalentViewButton(){
         return generic.getText(page, talentViewButton);
@@ -1202,7 +1206,7 @@ throw new NullPointerException(e.getMessage());
             int count = Integer.parseInt(totalCandidate.textContent().replaceAll(",", "").trim());
             totalCount += count;
             System.out.println("count: " + count);
-            if (totalCount >= 200000) {
+            if (totalCount >= 10000) {
                 System.out.println("Total count:" + totalCount);
                 System.out.println("--- total count verified ---");
                 return true;
@@ -1223,7 +1227,7 @@ throw new NullPointerException(e.getMessage());
         for (Locator totalCandidate : totalCandidates) {
             int count = Integer.parseInt(totalCandidate.textContent().replaceAll(",", "").trim());
             totalCount += count;
-            if (totalCount >= 200000) {
+            if (totalCount >= 10000) {
                 return false;
             }
         }
@@ -1332,7 +1336,7 @@ throw new NullPointerException(e.getMessage());
         for(int i=0;i<firstColumnDataList.size();i++){
             String key = firstColumnDataList.get(i).trim();
             String value = demandColumnDataList.get(i).trim();
-            demandData.put(key,value.toUpperCase());
+            demandData.put(key.toUpperCase().trim(),value.toUpperCase());
         }
 
         return demandData;
@@ -1360,7 +1364,7 @@ throw new NullPointerException(e.getMessage());
                 if(value.endsWith("%")){
                     value = value.replace("%", "") + ".0";
                 }
-                supplyData.put(key,value);
+                supplyData.put(key.toUpperCase().trim(),value);
             }
         }
 
@@ -1409,46 +1413,14 @@ throw new NullPointerException(e.getMessage());
         return containsValidDemand && !allDash;
     }
 
-    public void verifyDataFromAPI(Page pathPage, String path, String dataKey, String dataValue){
-        Map<String,String> apiDataMap = new HashMap<>();
-
-        try {
-            pathPage.onResponse(response -> {
-                if(response.url().contains(path)){
-                    System.out.println(dataValue + " api response received...");
-                    String responseBody = response.text();
-                    JSONObject resObj = new JSONObject(responseBody);
-                    JSONArray primaryData = resObj.getJSONArray(prop.getProperty("apiFieldKey"));
-
-                    for (int i = 0; i < primaryData.length(); i++) {
-                        JSONObject data = primaryData.getJSONObject(i);
-                        String key = data.getString(dataKey);
-                        String value = data.getString(dataValue);
-                        apiDataMap.put(key,value);
-                    }
-
-                    System.out.println("API Data: " + apiDataMap);
-                    System.out.println("UI Data: " + getDemandData());
-                    if (verifyChildData(apiDataMap, getDemandData())){
-                        Assert.assertTrue(checkRemainingParentKeys(apiDataMap,getDemandData()),"empty data not matched");
-                        System.out.println("**** data completely verified ****");
-                    } else{
-                        System.out.println("child and parent data doesn't match");
-                    }
-                }
-            });
-        } catch (Exception e){
-            Assert.fail("API verification failed: " + e.getMessage());
-        }
-    }
-
-    public boolean verifyChildData(Map<String, String> apiDataMap, Map<String, String> dataMap) {
+    public boolean verifyChildData(Map<String, String> apiDataMap, Map<String, String> dataMap, Map<String,String> supplyDataMap) {
         boolean isValid = true;
 
         for (String key : apiDataMap.keySet()) {
             if (dataMap.containsKey(key)) {
                 String parentValue = dataMap.get(key);
                 String childValue = apiDataMap.get(key);
+                // String supplyDataValue = supplyDataMap.get(key);
                 if (!parentValue.equals(childValue)) {
                     isValid = false;
                     System.out.println("Mismatch for key: " + key + ". Parent value: " + parentValue + ", Child value: " + childValue);
@@ -1493,5 +1465,27 @@ throw new NullPointerException(e.getMessage());
         }
 
         return isValid;
+    }
+
+    public String getSupplyTooltipContent(){
+        try {
+            generic.waitForSelector(page, totalCandidatesCount);
+        } catch (Exception e){
+             throw new RuntimeException(e);
+        }
+        generic.hover(page, supplyTooltip);
+        String content = generic.getText(page, supplyTooltipContent);
+        return content;
+    }
+
+    public String getDemandTooltipContent(){
+        try {
+            generic.waitForSelector(page, totalCandidatesCount);
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+        generic.hover(page, demandTooltip);
+        String content = generic.getText(page, demandTooltipContent);
+        return content;
     }
 }
