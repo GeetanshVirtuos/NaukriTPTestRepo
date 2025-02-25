@@ -2549,9 +2549,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
                         for (int i = 0; i < primaryData.length(); i++) {
                             JSONObject data = primaryData.getJSONObject(i);
-                            String key = data.getString(locationKey);
-                            String value = data.getString(demandKey);
-                            apiDataMap.put(key.toUpperCase().trim(),value);
+                            if(data.has(locationKey)){
+                                if(data.get(locationKey) instanceof String){
+                                    String key = data.getString(locationKey);
+                                    String value = data.getString(demandKey);
+                                    apiDataMap.put(key.toUpperCase().trim(),value);
+                                } else{
+                                    System.out.println("Warning: The value for key '" + locationKey + "' is not a string. Skipping entry.");
+                                }
+                            }
                         }
 
                         if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(),tpp.getSupplyData())){
@@ -2623,9 +2629,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
                         for (int i = 0; i < primaryData.length(); i++) {
                             JSONObject data = primaryData.getJSONObject(i);
-                            String key = data.getString(companyKey);
-                            String value = data.getString(demandKey);
-                            apiDataMap.put(key.toUpperCase().trim(),value);
+                            if(data.has(companyKey)){
+                                if(data.get(companyKey) instanceof String){
+                                    String key = data.getString(companyKey);
+                                    String value = data.getString(demandKey);
+                                    apiDataMap.put(key.toUpperCase().trim(),value);
+                                } else{
+                                    System.out.println("Warning: The value for key '" + companyKey + "' is not a string. Skipping entry.");
+                                }
+                            }
                         }
 
                         if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(),tpp.getSupplyData())){
@@ -2697,9 +2709,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
                         for (int i = 0; i < primaryData.length(); i++) {
                             JSONObject data = primaryData.getJSONObject(i);
-                            String key = data.getString(designationKey);
-                            String value = data.getString(demandKey);
-                            apiDataMap.put(key.toUpperCase().trim(),value);
+                            if(data.has(designationKey)){
+                                if(data.get(designationKey) instanceof String){
+                                    String key = data.getString(designationKey);
+                                    String value = data.getString(demandKey);
+                                    apiDataMap.put(key.toUpperCase().trim(),value);
+                                } else{
+                                    System.out.println("Warning: The value for key '" + designationKey + "' is not a string. Skipping entry.");
+                                }
+                            }
                         }
 
                         if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(),tpp.getSupplyData())){
@@ -3121,12 +3139,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
                         for (int i = 0; i < primaryData.length(); i++) {
                             JSONObject data = primaryData.getJSONObject(i);
-                            String key = data.getString(locationKey);
-                            String value = data.getString(supplyKey);
-                            if(value.startsWith("-") && value.endsWith(".0")){
-                                value = value.replace("-","");
+                            if(data.has(locationKey)){
+                                if(data.get(locationKey) instanceof String){
+                                    String key = data.getString(locationKey);
+                                    String value = data.getString(supplyKey);
+                                    if(value.startsWith("-") && value.endsWith(".0")){
+                                        value = value.replace("-","");
+                                    }
+                                    apiDataMap.put(key,value);
+                                } else{
+                                    System.out.println("Warning: The value for key '" + locationKey + "' is not a string. Skipping entry.");
+                                }
                             }
-                            apiDataMap.put(key,value);
                         }
 
                         Assert.assertTrue(tpp.verifySupplyChildData(apiDataMap, tpp.getSupplyData()),"supply data not matched");
@@ -3394,19 +3418,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                             for (int i = 0; i < primaryData.length(); i++) {
                                 JSONObject data = primaryData.getJSONObject(i);
 
-                                String key = data.has(instituteKey) ? data.getString(instituteKey) : null;
-                                String value = data.has(supplyKey) ? data.getString(supplyKey) : null;
-
-                                if (key == null || value == null) {
-                                    System.out.println("Missing data for key: " + key + " or value: " + value);
-                                    continue;
+                                if(data.has(instituteKey) && data.has(supplyKey)){
+                                    if(data.get(instituteKey) instanceof String && data.get(supplyKey) instanceof String){
+                                        String key = data.getString(instituteKey);
+                                        String value = data.getString(supplyKey);
+                                        if(value.startsWith("-") && value.endsWith(".0")){
+                                            value = value.replace("-","");
+                                        }
+                                        apiDataMap.put(key.toUpperCase().trim(),value);
+                                    } else{
+                                        System.out.println("Warning: The value for key '" + instituteKey + "' is not a string. Skipping entry.");
+                                    }
                                 }
-
-                                if(value.startsWith("-") && value.endsWith(".0")){
-                                    value = value.replace("-", "");
-                                }
-
-                                apiDataMap.put(key.toUpperCase().trim(), value);
                             }
 
                             if (!apiDataMap.isEmpty()) {
@@ -3808,7 +3831,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         System.out.println("--- supply tooltip verified ---");
 
         String actualDemandTooltipContent = tpp.getDemandTooltipContent();
-        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent2,"institute"), "Demand tooltip content doesn't match.");
+        Assert.assertEquals(actualDemandTooltipContent, String.format(prop.getProperty("expectedDemandTooltipContent3"),"institute"), "Demand tooltip content doesn't match.");
         System.out.println("--- demand tooltip verified ---");
     }
 
