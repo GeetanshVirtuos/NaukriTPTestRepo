@@ -74,7 +74,7 @@ public class Testsuite_TalentView extends Base{
     String supplyLocationURI, supplyCompanyURI, supplyDesignationURI, supplyIndustryURI, supplyInstituteURI;
     String demandKey, supplyKey, locationKey, companyKey, industryKey, designationKey, instituteKey;
     String expectedSupplyTooltipContent;
-    String expectedDemandTooltipContent;
+    String expectedDemandTooltipContent,expectedDemandTooltipContent2;
     String tppAbsoluteMaxCTC2, locations2;
 
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
@@ -260,6 +260,7 @@ public class Testsuite_TalentView extends Base{
 
             expectedSupplyTooltipContent = prop.getProperty("expectedSupplyTooltipContent");
             expectedDemandTooltipContent = prop.getProperty("expectedDemandTooltipContent");
+            expectedDemandTooltipContent2 = prop.getProperty("expectedDemandTooltipContent2");
             tppAbsoluteMaxCTC2 = prop.getProperty("tppAbsoluteMaxCTC2");
             locations2 = prop.getProperty("locations2");
         }
@@ -3739,7 +3740,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         System.out.println("--- supply tooltip verified ---");
 
         String actualDemandTooltipContent = tpp.getDemandTooltipContent();
-        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"locations"), "Demand tooltip content doesn't match.");
+        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"location"), "Demand tooltip content doesn't match.");
         System.out.println("--- demand tooltip verified ---");
     }
 
@@ -3756,7 +3757,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         System.out.println("--- supply tooltip verified ---");
 
         String actualDemandTooltipContent = tpp.getDemandTooltipContent();
-        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"companies"), "Demand tooltip content doesn't match.");
+        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"company"), "Demand tooltip content doesn't match.");
         System.out.println("--- demand tooltip verified ---");
     }
 
@@ -3773,7 +3774,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         System.out.println("--- supply tooltip verified ---");
 
         String actualDemandTooltipContent = tpp.getDemandTooltipContent();
-        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"designations"), "Demand tooltip content doesn't match.");
+        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"designation"), "Demand tooltip content doesn't match.");
         System.out.println("--- demand tooltip verified ---");
     }
 
@@ -3790,7 +3791,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         System.out.println("--- supply tooltip verified ---");
 
         String actualDemandTooltipContent = tpp.getDemandTooltipContent();
-        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"industries"), "Demand tooltip content doesn't match.");
+        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent2,"industry"), "Demand tooltip content doesn't match.");
         System.out.println("--- demand tooltip verified ---");
     }
 
@@ -3807,7 +3808,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         System.out.println("--- supply tooltip verified ---");
 
         String actualDemandTooltipContent = tpp.getDemandTooltipContent();
-        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"institutes"), "Demand tooltip content doesn't match.");
+        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent2,"institute"), "Demand tooltip content doesn't match.");
         System.out.println("--- demand tooltip verified ---");
     }
 
