@@ -3835,4 +3835,133 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         System.out.println("--- demand tooltip verified ---");
     }
 
+    // FAQ Tooltip and Help Button Test Cases
+    @Xray(test = "NITM-53766")
+    @Test(description = "It verifies ? help button and tooltip visibility in Talent View.")
+    public void TestSuite_TalentPulse_TC_04_FAQ_verifyHelpButtonAndTooltipTalentView(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            // already in talent view
+            // verify help button in all reports page
+            boolean helpButtonVisibleAllReportsPage = tpp.checkHelpBtnVisibility();
+            Assert.assertTrue(helpButtonVisibleAllReportsPage, "Help button not visible in all reports page.");
+            System.out.println("--- help button visible in all reports page ---");
+            String actualHelpButtonTooltipContent = tpp.getFaqHelpBtnTooltipContent();
+            Assert.assertEquals(actualHelpButtonTooltipContent, prop.getProperty("expectedHelpButtonTooltipContent"),
+                    "Help button tooltip content doesn't match.");
+            System.out.println("--- Help button tooltip verified ---");
+
+            tpp.clickOnLeftPaneButton(expectedTalentMatrix);
+            // verify help button in talent matrix dashboard
+            boolean helpButtonVisibleTalentMatrix = tpp.checkHelpBtnVisibility();
+            Assert.assertTrue(helpButtonVisibleTalentMatrix, "Help button not visible in talent matrix dashboard.");
+            System.out.println("--- help button visible in talent matrix dashboard ---");
+            String actualHelpButtonTooltipContentComponent = tpp.getFaqHelpBtnTooltipContent();
+            Assert.assertEquals(actualHelpButtonTooltipContentComponent, prop.getProperty("expectedHelpButtonTooltipContent"),
+                    "Help button tooltip content in component doesn't match.");
+            System.out.println("--- Help button tooltip verified in component ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53767")
+    @Test(description = "It checks FAQ section accessibility with ? help button from Talent View.")
+    public void TestSuite_TalentPulse_TC_06_FAQ_checkFAQAccessibilityTalentView(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            Page newPage = tpp.navigateToHomePageFAQSection();
+            String actualNewPageUrl = newPage.url();
+            Assert.assertEquals(actualNewPageUrl, prop.getProperty("expectedNewPageUrl"), "Pulse page url doesn't match.");
+            System.out.println("--- New Pulse page url matched ---");
+
+            TalentPulsePage pp = new TalentPulsePage(generic, newPage);
+            String actualFAQSectionTitle = pp.getFaqSectionTitle();
+            Assert.assertEquals(actualFAQSectionTitle, prop.getProperty("expectedFAQSectionTitle"), "FAQ section title doesn't match.");
+            System.out.println("--- FAQ section title matched ---");
+
+            boolean allCollapsed = pp.checkAllFAQsCollapsed();
+            Assert.assertTrue(allCollapsed, "all faq's are not collapsed in default view.");
+            System.out.println("--- All FAQs are in collapsed state ---");
+
+            boolean allVisible = pp.checkAllFAQsVisible();
+            Assert.assertTrue(allVisible, "all faq questions are not visible in default view.");
+            System.out.println("--- All FAQ questions are visible ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53769")
+    @Test(description = "It checks tooltip structure of Boolean off in Talent Insights form.")
+    public void TestSuite_TalentPulse_TC_08_FAQ_verifyToolTipBooleanOff(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.openBooleanTooltipModel();
+
+            boolean isModelVisible = tpp.checkBooleanModelVisible();
+            Assert.assertTrue(isModelVisible, "boolean model is not visible");
+            System.out.println("--- Boolean model opened ---");
+
+            String actualBooleanHeading = tpp.getBooleanModelHeading();
+            Assert.assertEquals(actualBooleanHeading, prop.getProperty("expectedBooleanModelHeading"), "Model heading doesn't match.");
+            System.out.println("--- Model heading verified ---");
+
+            String actualBooleanModelDescription = tpp.getBooleanModelDescriptionContent();
+            Assert.assertEquals(actualBooleanModelDescription, prop.getProperty("expectedBooleanModelContent"), "Model content doesn't match.");
+            System.out.println("--- Model content verified ---");
+
+            boolean isCrossVisible = tpp.checkBooleanModelCrossVisible();
+            Assert.assertTrue(isCrossVisible, "boolean model's cross icon is not visible");
+            System.out.println("--- Cross icon is visible ---");
+
+            tpp.closeBooleanTooltipModel();
+            System.out.println("--- Boolean Model closed ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53770")
+    @Test(description = "It checks tooltip structure of Search in entire resume in Talent Insights form.")
+    public void TestSuite_TalentPulse_TC_09_FAQ_verifyToolTipSearchInEntireResume(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+
+            boolean isToolTipVisible = tpp.checkSearchInEntireResumeTooltipVisible();
+            Assert.assertTrue(isToolTipVisible, "Tooltip is not visible.");
+            System.out.println("--- tooltip visible ---");
+
+            String actualTooltipContent = tpp.getSearchInEntireResumeTooltipContent();
+            Assert.assertEquals(actualTooltipContent, prop.getProperty("expectedSearchInEntireResumeTooltipContent"), "Tooltip content doesn't match.");
+            System.out.println("--- tooltip content verified ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53773")
+    @Test(description = "It checks tooltip structure of Expected Hike widget in Talent View.")
+    public void TestSuite_TalentPulse_TC_11_FAQ_verifyToolTipExpectedHike(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            boolean isToolTipVisible = tpp.checkExpectedHikeTooltipVisible();
+            Assert.assertTrue(isToolTipVisible, "Expected Hike tooltip is not visible.");
+            System.out.println("--- Tooltip is visible ---");
+
+            String actualTooltipContent = tpp.getExpectedHikeTooltipContent();
+            Assert.assertEquals(actualTooltipContent, prop.getProperty("expectedHikeTooltipContent"), "Expected Hike tooltip content doesn't match.");
+            System.out.println("--- Expected Hike tooltip content verified ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
 }

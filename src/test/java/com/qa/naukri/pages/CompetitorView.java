@@ -68,6 +68,10 @@ public class CompetitorView {
     private final String PISubtitle1 = "//div[@class='data-container standard-view']//p[text()='Employees in your Company']";
     private final String PISubtitle2 = "//div[@class='data-container standard-view']//p[text()='Employees in your Competition']";
 
+    // FAQ Locators
+    private final String faqHelpBtn = "//button[@class='faq']";
+    private final String faqHelpBtnTooltipContent = "//div[@class=\"faq-tip-panel\"]";
+
 
 
     public boolean isMedianCTCTitleVisible(){
@@ -342,5 +346,21 @@ public class CompetitorView {
         }
 
         return "Unknown";
+    }
+
+    // FAQ methods
+    public boolean checkHelpBtnVisibility(){
+        return generic.isVisible(page, faqHelpBtn);
+    }
+
+    public String getFaqHelpBtnTooltipContent(){
+        generic.hover(page, faqHelpBtn);
+        return generic.getText(page, faqHelpBtnTooltipContent);
+    }
+
+    public Page navigateToHomePageFAQSection(){
+        return page.waitForPopup(()->{
+            generic.click(page, faqHelpBtn);
+        });
     }
 }

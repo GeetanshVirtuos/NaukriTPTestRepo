@@ -41,6 +41,7 @@ public class Testsuite_CompetitorView extends Base {
     String infoCardContent;
     String cvTalentFlowURL, cvCourseDistributionURL;
     String listOfContent, listOfDepartment,listOfDepartment2, listOfContent2;
+    String departmentFAQ;
 
 
 
@@ -82,6 +83,8 @@ public class Testsuite_CompetitorView extends Base {
             listOfContent = prop.getProperty("listOfContent");
             listOfDepartment = prop.getProperty("listOfDepartment");
             listOfContent2 = prop.getProperty("listOfContent2");
+
+            departmentFAQ = prop.getProperty("departmentFAQ");
         }
         catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -551,5 +554,65 @@ public class Testsuite_CompetitorView extends Base {
         }
     }
 
+    // FAQ Test cases
+    @Xray(test = "NITM-53903")
+    @Test(description = "It verifies ? help button and tooltip visibility in Competitor View.")
+    public void TestSuite_TalentPulse_TC_05_FAQ_verifyHelpButtonAndTooltipCompetitorView(){
+        try {
+            tpp.selectIndustryInPopUp(departmentFAQ);
+            tpp.clickOnSubmitButtonPopUp();
+
+            // verify help button in all reports page
+            boolean helpButtonVisibleAllReportsPage = tpp.checkHelpBtnVisibility();
+            Assert.assertTrue(helpButtonVisibleAllReportsPage, "Help button not visible in all reports page.");
+            System.out.println("--- help button visible in all reports page ---");
+            String actualHelpButtonTooltipContent = tpp.getFaqHelpBtnTooltipContent();
+            Assert.assertEquals(actualHelpButtonTooltipContent, prop.getProperty("expectedHelpButtonTooltipContent"),
+                    "Help button tooltip content doesn't match.");
+            System.out.println("--- Help button tooltip verified ---");
+
+            tpp.clickOnLeftPaneOption("1");
+
+            // verify help button in talent flow dashboard
+            boolean helpButtonVisibleTalentFlow = tpp.checkHelpBtnVisibility();
+            Assert.assertTrue(helpButtonVisibleTalentFlow, "Help button not visible in Talent Flow dashboard.");
+            System.out.println("--- help button visible in Talent Flow dashboard ---");
+            String actualHelpButtonTooltipContentComponent = tpp.getFaqHelpBtnTooltipContent();
+            Assert.assertEquals(actualHelpButtonTooltipContentComponent, prop.getProperty("expectedHelpButtonTooltipContent"),
+                    "Help button tooltip content in component doesn't match.");
+            System.out.println("--- Help button tooltip verified in component ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53768")
+    @Test(description = "It checks FAQ section accessibility with ? help button from Competitor View.")
+    public void TestSuite_TalentPulse_TC_07_FAQ_checkFAQAccessibilityCompetitorView(){
+        try {
+            tpp.selectIndustryInPopUp(departmentFAQ);
+            tpp.clickOnSubmitButtonPopUp();
+
+            Page newPage = tpp.navigateToHomePageFAQSection();
+            String actualNewPageUrl = newPage.url();
+            Assert.assertEquals(actualNewPageUrl, prop.getProperty("expectedNewPageUrl"), "Pulse page url doesn't match.");
+            System.out.println("--- New Pulse page url matched ---");
+
+            TalentPulsePage pp = new TalentPulsePage(generic, newPage);
+            String actualFAQSectionTitle = pp.getFaqSectionTitle();
+            Assert.assertEquals(actualFAQSectionTitle, prop.getProperty("expectedFAQSectionTitle"), "FAQ section title doesn't match.");
+            System.out.println("--- FAQ section title matched ---");
+
+            boolean allCollapsed = pp.checkAllFAQsCollapsed();
+            Assert.assertTrue(allCollapsed, "all faq's are not collapsed in default view.");
+            System.out.println("--- All FAQs are in collapsed state ---");
+
+            boolean allVisible = pp.checkAllFAQsVisible();
+            Assert.assertTrue(allVisible, "all faq questions are not visible in default view.");
+            System.out.println("--- All FAQ questions are visible ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
 
 }
