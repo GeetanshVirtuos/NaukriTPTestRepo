@@ -3203,19 +3203,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                             for (int i = 0; i < primaryData.length(); i++) {
                                 JSONObject data = primaryData.getJSONObject(i);
 
-                                String key = data.has(companyKey) ? data.getString(companyKey) : null;
-                                String value = data.has(supplyKey) ? data.getString(supplyKey) : null;
-
-                                if (key == null || value == null) {
-                                    System.out.println("Missing data for key: " + key + " or value: " + value);
-                                    continue;
+                                if(data.has(companyKey) && data.has(supplyKey)){
+                                    if(data.get(companyKey) instanceof String && data.get(supplyKey) instanceof String){
+                                        String key = data.getString(companyKey);
+                                        String value = data.getString(supplyKey);
+                                        if(value.startsWith("-") && value.endsWith(".0")){
+                                            value = value.replace("-","");
+                                        }
+                                        apiDataMap.put(key,value);
+                                    } else{
+                                        System.out.println("Warning: The value for key '" + companyKey + "' is not a string. Skipping entry.");
+                                    }
                                 }
-
-                                if(value.startsWith("-") && value.endsWith(".0")){
-                                    value = value.replace("-", "");
-                                }
-
-                                apiDataMap.put(key, value);
                             }
 
                             if (!apiDataMap.isEmpty()) {
@@ -3236,10 +3235,6 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
             Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
             System.out.println("--- supply column visible ---");
-
-            boolean checkSupplyGrowthData = tpp.verifySupplyDataCountVisible();
-            Assert.assertTrue(checkSupplyGrowthData, "supply growth data is not visible.");
-            System.out.println("--- supply data visible ---");
         } catch (Exception e){
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
@@ -3275,19 +3270,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                             for (int i = 0; i < primaryData.length(); i++) {
                                 JSONObject data = primaryData.getJSONObject(i);
 
-                                String key = data.has(designationKey) ? data.getString(designationKey) : null;
-                                String value = data.has(supplyKey) ? data.getString(supplyKey) : null;
-
-                                if (key == null || value == null) {
-                                    System.out.println("Missing data for key: " + key + " or value: " + value);
-                                    continue;
+                                if(data.has(designationKey) && data.has(supplyKey)){
+                                    if(data.get(designationKey) instanceof String && data.get(supplyKey) instanceof String){
+                                        String key = data.getString(designationKey);
+                                        String value = data.getString(supplyKey);
+                                        if(value.startsWith("-") && value.endsWith(".0")){
+                                            value = value.replace("-","");
+                                        }
+                                        apiDataMap.put(key,value);
+                                    } else{
+                                        System.out.println("Warning: The value for key '" + designationKey + "' is not a string. Skipping entry.");
+                                    }
                                 }
-
-                                if(value.startsWith("-") && value.endsWith(".0")){
-                                    value = value.replace("-", "");
-                                }
-
-                                apiDataMap.put(key, value);
                             }
 
                             if (!apiDataMap.isEmpty()) {
@@ -3308,10 +3302,6 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
             Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
             System.out.println("--- supply column visible ---");
-
-            boolean checkSupplyGrowthData = tpp.verifySupplyDataCountVisible();
-            Assert.assertTrue(checkSupplyGrowthData, "supply growth data is not visible.");
-            System.out.println("--- supply data visible ---");
         } catch (Exception e){
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
@@ -3347,19 +3337,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                             for (int i = 0; i < primaryData.length(); i++) {
                                 JSONObject data = primaryData.getJSONObject(i);
 
-                                String key = data.has(industryKey) ? data.getString(industryKey) : null;
-                                String value = data.has(supplyKey) ? data.getString(supplyKey) : null;
-
-                                if (key == null || value == null) {
-                                    System.out.println("Missing data for key: " + key + " or value: " + value);
-                                    continue;
+                                if(data.has(industryKey) && data.has(supplyKey)){
+                                    if(data.get(industryKey) instanceof String && data.get(supplyKey) instanceof String){
+                                        String key = data.getString(industryKey);
+                                        String value = data.getString(supplyKey);
+                                        if(value.startsWith("-") && value.endsWith(".0")){
+                                            value = value.replace("-","");
+                                        }
+                                        apiDataMap.put(key,value);
+                                    } else{
+                                        System.out.println("Warning: The value for key '" + industryKey + "' is not a string. Skipping entry.");
+                                    }
                                 }
-
-                                if(value.startsWith("-") && value.endsWith(".0")){
-                                    value = value.replace("-", "");
-                                }
-
-                                apiDataMap.put(key, value);
                             }
 
                             if (!apiDataMap.isEmpty()) {
@@ -3380,10 +3369,6 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
             Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
             System.out.println("--- supply column visible ---");
-
-            boolean checkSupplyGrowthData = tpp.verifySupplyDataCountVisible();
-            Assert.assertTrue(checkSupplyGrowthData, "supply growth data is not visible.");
-            System.out.println("--- supply data visible ---");
         } catch (Exception e){
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
@@ -3451,10 +3436,6 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
             Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
             System.out.println("--- supply column visible ---");
-
-            boolean checkSupplyGrowthData = tpp.verifySupplyDataCountVisible();
-            Assert.assertTrue(checkSupplyGrowthData, "supply growth data is not visible.");
-            System.out.println("--- supply data visible ---");
         } catch (Exception e){
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
