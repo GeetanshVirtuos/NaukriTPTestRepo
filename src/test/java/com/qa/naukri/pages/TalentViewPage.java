@@ -183,7 +183,7 @@ public class TalentViewPage {
     private final String booleanModel = "//div[@class='boolean-container']";
     private final String booleanModelHeading = "//div[@class='boolean-container']//div[@class='heading']";
     private final String booleanModelCloseBtn = "//div[@class='close-btn']//i";
-    private final String faqHelpBtn = "//button[@class='faq']";
+    public final String faqHelpBtn = "//button[@class='faq']";
     private final String faqHelpBtnTooltipContent = "//div[@class=\"faq-tip-panel\"]";
     private final String expectedHikeWidget = "//div[@class='expected_hike_row']";
     private final String expectedHikeTooltip = "//div[@class='expected_hike_row']//div";
@@ -1562,11 +1562,5 @@ throw new NullPointerException(e.getMessage());
             Assert.fail("Experience widget not visible.");
         }
         return generic.isVisible(page, expectedHikeTooltip);
-    }
-
-    public Page navigateToHomePageFAQSection(){
-        return page.waitForPopup(()->{
-            generic.click(page, faqHelpBtn);
-        });
     }
 }

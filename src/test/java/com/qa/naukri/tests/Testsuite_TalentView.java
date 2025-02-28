@@ -10,6 +10,7 @@ import com.qa.naukri.xray.Xray;
 //import org.apache.groovy.json.internal.IO;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.json.JSONString;
 import org.testng.Assert;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
@@ -3863,6 +3864,26 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualHelpButtonTooltipContentComponent, prop.getProperty("expectedHelpButtonTooltipContent"),
                     "Help button tooltip content in component doesn't match.");
             System.out.println("--- Help button tooltip verified in component ---");
+
+            network.setPage(page);
+            network.startUBARecorder();
+            Page newPage = generic.handlePopupInNewTab(page, tpp.faqHelpBtn);
+            generic.waitForTimeout(page, 1000);
+            network.stopUBARecorder();
+
+            try{
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
         } catch (Exception e){
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
@@ -3876,7 +3897,26 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
 
-            Page newPage = tpp.navigateToHomePageFAQSection();
+            network.setPage(page);
+            network.startUBARecorder();
+            Page newPage = generic.handlePopupInNewTab(page, tpp.faqHelpBtn);
+            generic.waitForTimeout(page, 1000);
+            network.stopUBARecorder();
+
+            try{
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+
             String actualNewPageUrl = newPage.url();
             Assert.assertEquals(actualNewPageUrl, prop.getProperty("expectedNewPageUrl"), "Pulse page url doesn't match.");
             System.out.println("--- New Pulse page url matched ---");
@@ -3900,10 +3940,27 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53769")
     @Test(description = "It checks tooltip structure of Boolean off in Talent Insights form.")
-    public void TestSuite_TalentPulse_TC_08_FAQ_verifyToolTipBooleanOff(){
+    public void TestSuite_TalentPulse_TC_08_FAQ_BooleanTooltipModel(){
         try {
             tpp.talentViewWriteSkills(tpSkill1);
+            network.setPage(page);
+            network.startUBARecorder();
+
             tpp.openBooleanTooltipModel();
+
+            try {
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("--- UBA data ---");
+                System.out.println(data);
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e){
+                Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
 
             boolean isModelVisible = tpp.checkBooleanModelVisible();
             Assert.assertTrue(isModelVisible, "boolean model is not visible");

@@ -2,6 +2,8 @@ package com.qa.naukri.pages;
 
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Locator;
+import com.qa.naukri.util.UbaEventWriter;
+import org.json.JSONObject;
 import org.testng.Assert;
 
 import java.util.*;
@@ -69,7 +71,7 @@ public class CompetitorView {
     private final String PISubtitle2 = "//div[@class='data-container standard-view']//p[text()='Employees in your Competition']";
 
     // FAQ Locators
-    private final String faqHelpBtn = "//button[@class='faq']";
+    public final String faqHelpBtn = "//button[@class='faq']";
     private final String faqHelpBtnTooltipContent = "//div[@class=\"faq-tip-panel\"]";
 
 
@@ -356,11 +358,5 @@ public class CompetitorView {
     public String getFaqHelpBtnTooltipContent(){
         generic.hover(page, faqHelpBtn);
         return generic.getText(page, faqHelpBtnTooltipContent);
-    }
-
-    public Page navigateToHomePageFAQSection(){
-        return page.waitForPopup(()->{
-            generic.click(page, faqHelpBtn);
-        });
     }
 }

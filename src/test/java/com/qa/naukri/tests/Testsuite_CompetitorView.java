@@ -557,7 +557,7 @@ public class Testsuite_CompetitorView extends Base {
     // FAQ Test cases
     @Xray(test = "NITM-53903")
     @Test(description = "It verifies ? help button and tooltip visibility in Competitor View.")
-    public void TestSuite_TalentPulse_TC_05_FAQ_verifyHelpButtonAndTooltipCompetitorView(){
+    public void TS_CV_TC_05_FAQ_verifyHelpButtonAndTooltipCompetitorView(){
         try {
             tpp.selectIndustryInPopUp(departmentFAQ);
             tpp.clickOnSubmitButtonPopUp();
@@ -581,6 +581,26 @@ public class Testsuite_CompetitorView extends Base {
             Assert.assertEquals(actualHelpButtonTooltipContentComponent, prop.getProperty("expectedHelpButtonTooltipContent"),
                     "Help button tooltip content in component doesn't match.");
             System.out.println("--- Help button tooltip verified in component ---");
+
+            network.setPage(page);
+            network.startUBARecorder();
+            Page newPage = generic.handlePopupInNewTab(page, tpp.faqHelpBtn);
+            generic.waitForTimeout(page, 1000);
+            network.stopUBARecorder();
+
+            try{
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
         } catch (Exception e){
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
@@ -588,12 +608,31 @@ public class Testsuite_CompetitorView extends Base {
 
     @Xray(test = "NITM-53768")
     @Test(description = "It checks FAQ section accessibility with ? help button from Competitor View.")
-    public void TestSuite_TalentPulse_TC_07_FAQ_checkFAQAccessibilityCompetitorView(){
+    public void TS_CV_TC_07_FAQ_checkFAQAccessibilityCompetitorView(){
         try {
             tpp.selectIndustryInPopUp(departmentFAQ);
             tpp.clickOnSubmitButtonPopUp();
 
-            Page newPage = tpp.navigateToHomePageFAQSection();
+            network.setPage(page);
+            network.startUBARecorder();
+            Page newPage = generic.handlePopupInNewTab(page, tpp.faqHelpBtn);
+            generic.waitForTimeout(page, 1000);
+            network.stopUBARecorder();
+
+            try{
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("UBA data---------->  " + data);
+
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+
+            } catch (Exception e) {
+                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+
             String actualNewPageUrl = newPage.url();
             Assert.assertEquals(actualNewPageUrl, prop.getProperty("expectedNewPageUrl"), "Pulse page url doesn't match.");
             System.out.println("--- New Pulse page url matched ---");
@@ -609,10 +648,10 @@ public class Testsuite_CompetitorView extends Base {
 
             boolean allVisible = pp.checkAllFAQsVisible();
             Assert.assertTrue(allVisible, "all faq questions are not visible in default view.");
+
             System.out.println("--- All FAQ questions are visible ---");
         } catch (Exception e){
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
-
 }
