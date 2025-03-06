@@ -201,6 +201,11 @@ public class TalentPulsePage {
     }
 
     public String getFaqSectionTitle(){
+        try {
+            generic.waitForSelector(page, faqSectionTitle);
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
         return generic.getText(page, faqSectionTitle);
     }
 

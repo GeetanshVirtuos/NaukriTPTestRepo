@@ -3848,8 +3848,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             network.setPage(page);
             network.startUBARecorder();
-            Page newPage = generic.handlePopupInNewTab(page, tpp.faqHelpBtn);
-            generic.waitForTimeout(page, 1000);
+            generic.handlePopupInNewTab(page, tpp.faqHelpBtn);
             network.stopUBARecorder();
 
             try{

@@ -1537,6 +1537,7 @@ throw new NullPointerException(e.getMessage());
     }
 
     public boolean checkHelpBtnVisibility(){
+        generic.waitForTimeout(page, 1000);
         return generic.isVisible(page, faqHelpBtn);
     }
 
