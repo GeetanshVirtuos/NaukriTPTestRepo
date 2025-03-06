@@ -121,7 +121,7 @@ public class Testsuite_CompetitorView extends Base {
             boolean res1 = tpp.checkDepartmentLengthLP();
             Assert.assertTrue(res1, "Length doesn't match");
 
-            boolean res2 = tpp.checkDepartmentName(listOfDepartment2);
+            boolean res2 = tpp.checkDepartmentName(listOfDepartment);
             Assert.assertTrue(res2, "Department doesn't match doesn't match");
 
 
