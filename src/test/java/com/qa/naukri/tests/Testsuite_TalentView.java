@@ -3411,12 +3411,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                                         if(value.startsWith("-") && value.endsWith(".0")){
                                             value = value.replace("-","");
                                         }
-                                        apiDataMap.put(key.toUpperCase().trim(),value);
+                                        apiDataMap.put(key.trim(),value);
                                     } else{
                                         System.out.println("Warning: The value for key '" + instituteKey + "' is not a string. Skipping entry.");
                                     }
                                 }
                             }
+
+                            System.out.println(apiDataMap);
 
                             if (!apiDataMap.isEmpty()) {
                                 Assert.assertTrue(tpp.verifySupplyChildData(apiDataMap, tpp.getSupplyData()), "supply data not matched");
