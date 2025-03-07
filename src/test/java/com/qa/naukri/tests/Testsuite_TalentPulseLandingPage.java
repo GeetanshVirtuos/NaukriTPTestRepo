@@ -1,5 +1,6 @@
 package com.qa.naukri.tests;
 
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.qa.naukri.base.Base;
 import com.qa.naukri.factory.PlaywrightFactory;
@@ -14,6 +15,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 
+import java.util.List;
 import java.util.Properties;
 
 import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
@@ -265,8 +267,9 @@ public class Testsuite_TalentPulseLandingPage extends Base {
     }
 
 
+    // Update: This section is removed in FAQ story (NIR-45802)
     //Have More Question Section starts from here.
-    @Xray (test = "NITM-49895")
+    /* @Xray (test = "NITM-49895")
     @Test (description = "Talent Pulse Landing page Have More Question Section Test")
     public void Testsuite_TalentPulse_006LandingPageHaveMoreQuestionSection(){
         // It will test the Title and Subtitle of this section
@@ -301,6 +304,112 @@ public class Testsuite_TalentPulseLandingPage extends Base {
         {
 
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
+        }
+    }
+    */
+
+    // This section is added in FAQ story in place of Have More Question Section.
+    @Xray(test = "NITM-53762")
+    @Test(description = "It checks the default view of Talent Pulse Landing Page Frequently Asked Questions section")
+    public void TestSuite_TalentPulse_TC_01_FAQ_DefaultViewFAQSection(){
+        try{
+            String actualFAQSectionTitle = tpp.getFaqSectionTitle();
+            Assert.assertEquals(actualFAQSectionTitle, prop.getProperty("expectedFAQSectionTitle"), "FAQ section title doesn't match.");
+            System.out.println("--- FAQ section title matched ---");
+
+            boolean allCollapsed = tpp.checkAllFAQsCollapsed();
+            Assert.assertTrue(allCollapsed, "all faq's are not collapsed in default view.");
+            System.out.println("--- All FAQs are in collapsed state ---");
+
+            boolean allVisible = tpp.checkAllFAQsVisible();
+            Assert.assertTrue(allVisible, "all faq questions are not visible in default view.");
+            System.out.println("--- All FAQ questions are visible ---");
+
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53764")
+    @Test(description = "It checks the content and count of all FAQs in expanded state.")
+    public void TestSuite_TalentPulse_TC_02_FAQ_ExpandedViewFAQSection(){
+        try {
+
+            int actualFAQCount = tpp.getTotalFAQCount();
+            Assert.assertEquals(String.valueOf(actualFAQCount), prop.getProperty("expectedFAQCount"),"FAQ count doesn't match.");
+            System.out.println("--- faq count matched ---");
+
+            List<Locator> faqList = tpp.getFaqQuestionsList();
+            // expand all faqs
+            for (int i = 0; i < faqList.size(); i++) {
+                String actualFAQ = generic.getText(faqList.get(i)).trim();
+                actualFAQ = actualFAQ.replace("‘","'").replace("’","'");
+                Assert.assertEquals(actualFAQ, prop.getProperty("expectedFAQ" + (i+1)).trim(),"faq " + (i+1) + " doesn't match.");
+                tpp.getFaqToggleButton(i).click();
+            }
+            System.out.println("*** All faqs verified. ***");
+
+            List<String> answersList = tpp.getAnswersList();
+            for (int i = 0; i < answersList.size(); i++) {
+                String actualAnswer = answersList.get(i).trim();
+                actualAnswer = actualAnswer.replace("‘","'").replace("’","'");
+                Assert.assertEquals(actualAnswer, prop.getProperty("expectedAnswer" + (i+1)).trim(),"Answer " + (i+1) + " doesn't match.");
+            }
+            System.out.println("*** All answers verified. ***");
+
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53765")
+    @Test(description = "It checks the expand/collapse functionality of a FAQ")
+    public void TestSuite_TalentPulse_TC_03_FAQ_FAQExpandCollapseFunctionality(){
+        try {
+            String actualExpandedDescription = tpp.verifyExpandedFAQ();
+            Assert.assertEquals(actualExpandedDescription, prop.getProperty("expandedFAQDescription"));
+            System.out.println("--- Expanded FAQ Description verified ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53772")
+    @Test(description = "It verified ? FAQ help button is hidden on Talent Pulse page.")
+    public void TestSuite_TalentPulse_TC_10_FAQ_helpButtonHiddenTalentPulsePage(){
+        try {
+            boolean isHelpButtonVisible = tpp.checkHelpBtnVisibility();
+            Assert.assertFalse(isHelpButtonVisible, "FAQ help button is visible.");
+            System.out.println("--- FAQ '?' Help button is hidden on home page ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-53775")
+    @Test(description = "It checks FAQ section behaviour on consecutive expansion.")
+    public void TestSuite_TalentPulse_TC_12_FAQ_verifyFAQBehaviourOnConsecutiveExpansion(){
+        try {
+            boolean allFAQsCollapsed = tpp.checkAllFAQsCollapsed();
+            Assert.assertTrue(allFAQsCollapsed, "Not in default view.");
+
+            Locator fourthFAQToggleButton = tpp.getFaqToggleButton(4);
+            Locator sixthFAQToggleButton = tpp.getFaqToggleButton(6);
+
+            // expand 4th faq
+            fourthFAQToggleButton.click();
+            System.out.println("--- 4th FAQ expanded ---");
+
+            // expand 6th faq consecutively
+            sixthFAQToggleButton.click();
+            System.out.println("--- 6th FAQ expanded ---");
+
+            // verify expanding 6th doesn't collapse 4th faq
+            boolean isFourthFAQExpanded = generic.getText(fourthFAQToggleButton).equals("+");
+            Assert.assertFalse(isFourthFAQExpanded, "4th FAQ is not expanded.");
+            System.out.println("--- Expansion behaviour correctly verified ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 }
