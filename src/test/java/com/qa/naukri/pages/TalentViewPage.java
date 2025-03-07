@@ -176,22 +176,6 @@ public class TalentViewPage {
     public final String demandTooltipContent = "(//div[@class='info-tip-panel'])[2]";
     public final String supplyTooltipContent = "(//div[@class='info-tip-panel'])[1]";
 
-    // FAQ story tooltip and model locators - candidates skill insights
-    private final String searchInEntireResumeTooltip = "//div[@class='info-tip']//i";
-    private final String searchInEntireResumeTooltipContent = "//div[@class='info-tip-panel']";
-    private final String booleanOffTooltip = "//div[@class='trigger-icon-boolean-tooltip']//i";
-    private final String booleanModel = "//div[@class='boolean-container']";
-    private final String booleanModelHeading = "//div[@class='boolean-container']//div[@class='heading']";
-    private final String booleanModelCloseBtn = "//div[@class='close-btn']//i";
-    public final String faqHelpBtn = "//button[@class='faq']";
-    private final String faqHelpBtnTooltipContent = "//div[@class=\"faq-tip-panel\"]";
-    private final String expectedHikeWidget = "//div[@class='expected_hike_row']";
-    private final String expectedHikeTooltip = "//div[@class='expected_hike_row']//div";
-    private final String expectedHikeTooltipContent = "//div[@class='info-tip-panel']";
-    private final String faqSectionTitle = "//div[@class='faq-subheading']";
-    private final String faqQuestions = "//div[@class='question']";
-    private final String faqToggleButtons = "//div[@class='toggle-icon']";
-
     public String getTalentViewButton(){
         return generic.getText(page, talentViewButton);
     }
@@ -1503,65 +1487,5 @@ throw new NullPointerException(e.getMessage());
         generic.hover(page, demandTooltip);
         String content = generic.getText(page, demandTooltipContent);
         return content;
-    }
-
-    // FAQ story: tooltip and help button methods
-
-    public boolean checkSearchInEntireResumeTooltipVisible(){ return generic.isVisible(page, searchInEntireResumeTooltip); }
-
-    public String getSearchInEntireResumeTooltipContent(){
-        generic.hover(page, searchInEntireResumeTooltip);
-        return generic.getText(page, searchInEntireResumeTooltipContent);
-    }
-
-    public String getBooleanModelHeading(){
-        return generic.getText(page, booleanModelHeading);
-    }
-
-    public String getBooleanModelDescriptionContent(){
-        return generic.getText(page, booleanModel).substring(19);
-    }
-
-    public boolean checkBooleanModelCrossVisible(){ return generic.isVisible(page, booleanModelCloseBtn); }
-
-    public boolean checkBooleanModelVisible(){
-        return generic.isVisible(page, booleanModel);
-    }
-
-    public void openBooleanTooltipModel(){
-        generic.click(page, booleanOffTooltip);
-    }
-
-    public void closeBooleanTooltipModel(){
-        generic.click(page, booleanModelCloseBtn);
-    }
-
-    public boolean checkHelpBtnVisibility(){
-        generic.waitForTimeout(page, 1000);
-        return generic.isVisible(page, faqHelpBtn);
-    }
-
-    public String getFaqHelpBtnTooltipContent(){
-        generic.hover(page, faqHelpBtn);
-        return generic.getText(page, faqHelpBtnTooltipContent);
-    }
-
-    public String getExpectedHikeTooltipContent(){
-        try {
-            generic.waitForSelector(page, expectedHikeTooltip);
-        } catch (Exception e){
-            throw new RuntimeException(e);
-        }
-        generic.hover(page, expectedHikeTooltip);
-        return generic.getText(page, expectedHikeTooltipContent);
-    }
-
-    public boolean checkExpectedHikeTooltipVisible(){
-        try {
-            generic.waitForSelector(page, expectedHikeWidget);
-        } catch (Exception e){
-            Assert.fail("Experience widget not visible.");
-        }
-        return generic.isVisible(page, expectedHikeTooltip);
     }
 }
