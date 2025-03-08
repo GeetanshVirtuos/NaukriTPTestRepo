@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Test Suite for FAQ" thread-count="4" parallel="classes">
+    <test name="Test FAQ">
+        <classes>
+            <class name="com.qa.naukri.tests.Testsuite_TalentPulseLandingPage">
+                <methods>
+                    <include name="TestSuite_TalentPulse_TC_01_FAQ_DefaultViewFAQSection" />
+                    <include name="TestSuite_TalentPulse_TC_02_FAQ_ExpandedViewFAQSection" />
+                    <include name="TestSuite_TalentPulse_TC_03_FAQ_FAQExpandCollapseFunctionality" />
+                    <include name="TestSuite_TalentPulse_TC_10_FAQ_helpButtonHiddenTalentPulsePage" />
+                    <include name="TestSuite_TalentPulse_TC_12_FAQ_verifyFAQBehaviourOnConsecutiveExpansion" />
+                </methods>
+            </class>
+            <class name="com.qa.naukri.tests.Testsuite_TalentView">
+                <methods>
+                    <include name="TestSuite_TalentPulse_TC_04_FAQ_verifyHelpButtonAndTooltipTalentView" />
+                    <include name="TestSuite_TalentPulse_TC_06_FAQ_checkFAQAccessibilityTalentView" />
+                    <include name="TestSuite_TalentPulse_TC_08_FAQ_BooleanTooltipModel" />
+                    <include name="TestSuite_TalentPulse_TC_09_FAQ_verifyToolTipSearchInEntireResume" />
+                    <include name="TestSuite_TalentPulse_TC_11_FAQ_verifyToolTipExpectedHike" />
+                </methods>
+            </class>
+            <class name="com.qa.naukri.tests.Testsuite_CompetitorView">
+                <methods>
+                    <include name="TS_CV_TC_05_FAQ_verifyHelpButtonAndTooltipCompetitorView" />
+                    <include name="TS_CV_TC_07_FAQ_checkFAQAccessibilityCompetitorView" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
