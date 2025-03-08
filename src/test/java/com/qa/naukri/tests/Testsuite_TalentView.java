@@ -77,6 +77,7 @@ public class Testsuite_TalentView extends Base{
     String expectedSupplyTooltipContent;
     String expectedDemandTooltipContent,expectedDemandTooltipContent2;
     String tppAbsoluteMaxCTC2, locations2;
+    String expectedSearch1, expectedSearch2, expectedSearch3, expectedSearch4, expectedSearch5, expectedSearch6, expectedSearch7, expectedSearch8;
 
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
     String expContent;
@@ -264,6 +265,15 @@ public class Testsuite_TalentView extends Base{
             expectedDemandTooltipContent2 = prop.getProperty("expectedDemandTooltipContent2");
             tppAbsoluteMaxCTC2 = prop.getProperty("tppAbsoluteMaxCTC2");
             locations2 = prop.getProperty("locations2");
+
+            expectedSearch1 = prop.getProperty("expectedSearch1");
+            expectedSearch2 = prop.getProperty("expectedSearch2");
+            expectedSearch3 = prop.getProperty("expectedSearch3");
+            expectedSearch4 = prop.getProperty("expectedSearch4");
+            expectedSearch5 = prop.getProperty("expectedSearch5");
+            expectedSearch6 = prop.getProperty("expectedSearch6");
+            expectedSearch7 = prop.getProperty("expectedSearch7");
+            expectedSearch8 = prop.getProperty("expectedSearch8");
         }
         catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -3999,6 +4009,569 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTooltipContent = tpp.getExpectedHikeTooltipContent();
             Assert.assertEquals(actualTooltipContent, prop.getProperty("expectedHikeTooltipContent"), "Expected Hike tooltip content doesn't match.");
             System.out.println("--- Expected Hike tooltip content verified ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    // Recent Search Story (NIR-45801) Test cases
+    @Xray(test = "NITM-54028")
+    @Test(description = "It checks the default search flow in the recent search dropdown.")
+    public void TestSuite_TP_TC_01_RecentSearch_checkDefaultSearchFlow(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill2"));
+            tpp.clickOnSubmitButton();
+
+            generic.waitForSelector(page, tpp.infoCard);
+            generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
+            tpp.navigateToSearchDropdown();
+
+            boolean isDropdownVisible = tpp.checkRecentSearchDropdownVisible();
+            Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
+
+            String actualSearch = tpp.getRecentSearchFromDropdown(1);
+            Assert.assertEquals(actualSearch,expectedSearch1, "Recent search doesn't match.");
+
+            network.setPage(page);
+            network.startUBARecorder();
+            tpp.clickOnMostRecentSearch();
+
+            boolean isCheckBoxesStatePersisted = tpp.checkDefaultSearchPersistence();
+            Assert.assertTrue(isCheckBoxesStatePersisted, "Default search state doesn't persist.");
+
+            try {
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("--- UBA data ---");
+                System.out.println(data);
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e){
+                Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54029")
+    @Test(description = "It checks non-boolean strong search flow in recent search dropdown")
+    public void TestSuite_TP_TC_02_RecentSearch_checkNonBooleanStrongSearchFlow(){
+        try {
+            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill3"));
+            tpp.clickOnEntireResumeSearch();
+            tpp.clickOnSubmitButton();
+
+            generic.waitForSelector(page, tpp.infoCard);
+            generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
+            tpp.navigateToSearchDropdown();
+
+            boolean isDropdownVisible = tpp.checkRecentSearchDropdownVisible();
+            Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
+
+            String actualSearch = tpp.getRecentSearchFromDropdown(1);
+            Assert.assertEquals(actualSearch,expectedSearch2, "Recent search doesn't match.");
+
+            network.setPage(page);
+            network.startUBARecorder();
+            tpp.clickOnMostRecentSearch();
+
+            boolean isCheckBoxesStatePersisted = tpp.checkNonBooleanStrongSearchPersistence();
+            Assert.assertTrue(isCheckBoxesStatePersisted, "Non-boolean strong search state doesn't persist.");
+
+            try {
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("--- UBA data ---");
+                System.out.println(data);
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e){
+                Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54030")
+    @Test(description = "It checks non-boolean weak search flow in recent search dropdown")
+    public void TestSuite_TP_TC_03_RecentSearch_checkNonBooleanWeakSearchFlow(){
+        try {
+            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill4"));
+            tpp.uncheckMandatorySkillsCheckbox();
+            tpp.clickOnSubmitButton();
+
+            generic.waitForSelector(page, tpp.infoCard);
+            generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
+            tpp.navigateToSearchDropdown();
+
+            boolean isDropdownVisible = tpp.checkRecentSearchDropdownVisible();
+            Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
+
+            String actualSearch = tpp.getRecentSearchFromDropdown(1);
+            Assert.assertEquals(actualSearch,expectedSearch3, "Recent search doesn't match.");
+
+            network.setPage(page);
+            network.startUBARecorder();
+            tpp.clickOnMostRecentSearch();
+
+            boolean isCheckBoxesStatePersisted = tpp.checkNonBooleanWeakSearchPersistence();
+            Assert.assertTrue(isCheckBoxesStatePersisted, "Non-boolean weak search state doesn't persist.");
+
+            try {
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("--- UBA data ---");
+                System.out.println(data);
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e){
+                Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54031")
+    @Test(description = "It verifies the flow of non-boolean search (with both unchecked) in recent search dropdown")
+    public void TestSuite_TP_TC_04_RecentSearch_bothUncheckedNonBooleanSearchFlow(){
+        try {
+            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill5"));
+            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill6"));
+            tpp.clickOnEntireResumeSearch();
+            tpp.uncheckMandatorySkillsCheckbox2();
+            tpp.clickOnSubmitButton();
+
+            generic.waitForSelector(page, tpp.infoCard);
+            generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
+            tpp.navigateToSearchDropdown();
+
+            boolean isDropdownVisible = tpp.checkRecentSearchDropdownVisible();
+            Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
+
+            String actualSearch = tpp.getRecentSearchFromDropdown(1);
+            Assert.assertEquals(actualSearch,expectedSearch4, "Recent search doesn't match.");
+
+            network.setPage(page);
+            network.startUBARecorder();
+            tpp.clickOnMostRecentSearch();
+
+            boolean isCheckBoxesStatePersisted = tpp.checkBothUncheckedNonBooleanSearchPersistence();
+            Assert.assertTrue(isCheckBoxesStatePersisted, "Both unchecked non-boolean search state doesn't persist.");
+
+            try {
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("--- UBA data ---");
+                System.out.println(data);
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e){
+                Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54032")
+    @Test(description = "It checks strong boolean search flow in recent search dropdown")
+    public void TestSuite_TP_TC_05_RecentSearch_checkStrongBooleanSearchFlow(){
+        try {
+            tpp.clickOnBooleanButton();
+            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill7"));
+            tpp.clickOnBooleanOperators(booleanOR);
+            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill8"));
+            tpp.clickOnSubmitButton();
+
+            generic.waitForSelector(page, tpp.infoCard);
+            generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
+            tpp.navigateToSearchDropdown();
+
+            boolean isDropdownVisible = tpp.checkRecentSearchDropdownVisible();
+            Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
+
+            String actualSearch = tpp.getRecentSearchFromDropdown(1);
+            Assert.assertEquals(actualSearch,expectedSearch5, "Recent search doesn't match.");
+
+            network.setPage(page);
+            network.startUBARecorder();
+            tpp.clickOnMostRecentSearch();
+
+            boolean isCheckBoxesStatePersisted = tpp.checkStrongBooleanSearchPersistence();
+            Assert.assertTrue(isCheckBoxesStatePersisted, "Strong boolean search state doesn't persist.");
+
+            try {
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("--- UBA data ---");
+                System.out.println(data);
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e){
+                Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54033")
+    @Test(description = "It checks weak boolean search flow in recent search dropdown")
+    public void TestSuite_TP_TC_06_RecentSearch_checkWeakBooleanSearchFlow(){
+        try {
+            tpp.clickOnBooleanButton();
+            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill7"));
+            tpp.clickOnBooleanOperators(booleanAND);
+            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill8"));
+            tpp.clickOnEntireResumeSearch();
+            tpp.clickOnSubmitButton();
+
+            generic.waitForSelector(page, tpp.infoCard);
+            generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
+            tpp.navigateToSearchDropdown();
+
+            boolean isDropdownVisible = tpp.checkRecentSearchDropdownVisible();
+            Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
+
+            String actualSearch = tpp.getRecentSearchFromDropdown(1);
+            Assert.assertEquals(actualSearch,expectedSearch6, "Recent search doesn't match.");
+
+            network.setPage(page);
+            network.startUBARecorder();
+            tpp.clickOnMostRecentSearch();
+
+            boolean isCheckBoxesStatePersisted = tpp.checkWeakBooleanSearchPersistence();
+            Assert.assertTrue(isCheckBoxesStatePersisted, "Weak boolean search state doesn't persist.");
+
+            try {
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("--- UBA data ---");
+                System.out.println(data);
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e){
+                Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54037")
+    @Test(description = "It checks that both boolean and non-boolean search appears in the recent searches dropdown.")
+    public void TestSuite_TP_TC_07_RecentSearch_verifyBothBooleanAndNonBooleanSearchFlow(){
+        try {
+            // non-boolean search
+            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill9"));
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            generic.waitForSelector(page, tpp.infoCard);
+            generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
+            tpp.navigateToSearchDropdown();
+
+            // boolean search
+            tpp.clickOnBooleanButton();
+            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill10"));
+            tpp.clickOnBooleanOperators(booleanAND);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnBooleanOperators(booleanOR);
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            generic.waitForSelector(page, tpp.infoCard);
+            generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
+            tpp.navigateToSearchDropdown();
+
+            boolean isDropdownVisible = tpp.checkRecentSearchDropdownVisible();
+            Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
+
+            String actualMostRecentSearch = tpp.getRecentSearchFromDropdown(1);
+            Assert.assertEquals(actualMostRecentSearch,expectedSearch8, "Most Recent search doesn't match with boolean search.");
+            System.out.println("--- most recent boolean search verified ---");
+
+            String actualSecondMostRecentSearch = tpp.getRecentSearchFromDropdown(2);
+            Assert.assertEquals(actualSecondMostRecentSearch,expectedSearch7, "Second Most Recent search doesn't match with non-boolean search.");
+            System.out.println("--- non-boolean search visible ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54038")
+    @Test(description = "It verifies that a single skill search in both boolean and non-boolean mode is not repeated in the dropdown.")
+    public void TestSuite_TP_TC_08_RecentSearch_verifySingleSkillSearchInBothMode(){
+        try {
+            // non-boolean search
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            generic.waitForSelector(page, tpp.infoCard);
+            generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
+            tpp.navigateToSearchDropdown();
+
+            // boolean search
+            tpp.clickOnBooleanButton();
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            generic.waitForSelector(page, tpp.infoCard);
+            generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
+            tpp.navigateToSearchDropdown();
+
+            boolean isDropdownVisible = tpp.checkRecentSearchDropdownVisible();
+            Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
+
+            boolean isSkillDuplicated = tpp.checkSkillRepetitionInDropdown(tpSkill1);
+            Assert.assertTrue(isSkillDuplicated, "Skill is repeated in the recent search dropdown.");
+            System.out.println("--- same single skill updated ---");
+
+            network.setPage(page);
+            network.startUBARecorder();
+            tpp.clickOnMostRecentSearch();
+
+            boolean isCheckBoxesStatePersisted = tpp.checkStrongBooleanSearchPersistence();
+            Assert.assertTrue(isCheckBoxesStatePersisted, "Most recent boolean search state doesn't persist.");
+
+            try {
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("--- UBA data ---");
+                System.out.println(data);
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e){
+                Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54039")
+    @Test(description = "It verifies the recent searches dropdown displays only the last 30 searches.")
+    public void TestSuite_TP_TC_09_RecentSearch_verifyOnlyLastThirtySearchesVisible(){
+        try {
+            tpp.navigateToSearchDropdown2();
+
+            boolean isDropdownVisible = tpp.checkRecentSearchDropdownVisible();
+            Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
+
+            int beforeSearchesCount = tpp.getAllRecentSearchesList().count();
+            Assert.assertEquals(beforeSearchesCount, Integer.parseInt(prop.getProperty("expectedMostSearchesCount")), "Max search count doesn't match.");
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnSubmitButton();
+
+            generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
+            tpp.navigateToSearchDropdown();
+
+            int afterMaxSearchesCount = tpp.getAllRecentSearchesList().count();
+            Assert.assertEquals(afterMaxSearchesCount, Integer.parseInt(prop.getProperty("expectedMostSearchesCount")), "Max Searches are than more than possible.");
+            System.out.println("--- max search count validated ---");
+
+            String actualMostRecentSearch = tpp.getRecentSearchFromDropdown(1);
+            Assert.assertEquals(actualMostRecentSearch,prop.getProperty("expectedSearch9"), "Most Recent search doesn't match.");
+            System.out.println("*** most recent search verified ***");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54043")
+    @Test(description = "It checks if refreshing the page maintains the recent searches dropdown and shows the latest searches.")
+    public void TestSuite_TP_TC_10_RecentSearch_checkSearchDropdownBehaviourOnRefresh(){
+        try {
+            tpp.navigateToSearchDropdown2();
+
+            boolean isDropdownVisible = tpp.checkRecentSearchDropdownVisible();
+            Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
+
+            boolean searchListsValid = tpp.verifySearchLists();
+            Assert.assertTrue(searchListsValid, "Before and after searches doesn't match.");
+
+            System.out.println("*** Search lists verified ***");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54045")
+    @Test(description = "It checks if a search with invalid Boolean operators is handled correctly.")
+    public void TestSuite_TP_TC_11_RecentSearch_verifyInvalidBooleanSearchHandling(){
+        try {
+            tpp.clickOnBooleanButton();
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnBooleanOperators(booleanOR);
+            tpp.talentViewWriteSkills(tpSkill2);
+            tpp.clickOnBooleanOperators(booleanAND);
+            tpp.clickOnSubmitButton();
+
+            boolean isInvalidErrorVisible = tpp.checkInvalidSearchErrorVisible();
+            Assert.assertTrue(isInvalidErrorVisible, "Invalid boolean query message isn't visible.");
+            System.out.println("--- Invalid query error message visible ---");
+
+            tpp.clickOnClearAll();
+            tpp.navigateToSearchDropdown2();
+
+            String actualMostRecentSearch = tpp.getRecentSearchFromDropdown(1);
+            Assert.assertNotEquals(actualMostRecentSearch, prop.getProperty("expectedInvalidSearch"), "Invalid search is visible in dropdown.");
+            System.out.println("--- Recent search dropdown validated ---");
+
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54047")
+    @Test(description = "It verifies that a user can modify the search after clicking on a recent non-boolean search.")
+    public void TestSuite_TP_TC_12_RecentSearch_verifyNonBooleanRecentSearchModification(){
+        try {
+            tpp.navigateToSearchDropdown2();
+            network.setPage(page);
+            network.startUBARecorder();
+            tpp.clickOnRecentSearch(expectedSearch2);
+            tpp.clickOnSubmitButton();
+
+            generic.waitForSelector(page, tpp.infoCard);
+            tpp.clickModifyButton();
+
+            boolean isCheckBoxesStatePersisted = tpp.checkNonBooleanStrongSearchPersistence();
+            Assert.assertTrue(isCheckBoxesStatePersisted, "Non-boolean strong search state doesn't persist.");
+            System.out.println("--- non-boolean search state verified ---");
+
+            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill9"));
+            tpp.clickOnModifyKeySkillsButton();
+
+            tpp.clickModifyButton();
+            tpp.clickOnClearAll();
+            tpp.navigateToSearchDropdown2();
+
+            String actualMostRecentSearch = tpp.getRecentSearchFromDropdown(1);
+            Assert.assertEquals(actualMostRecentSearch, prop.getProperty("expectedSearch10"), "Most recent search doesn't match.");
+
+            String secondMostRecentSearch = tpp.getRecentSearchFromDropdown(2);
+            Assert.assertEquals(secondMostRecentSearch, expectedSearch2, "Second recent search doesn't match.");
+
+            System.out.println("--- both searches visible after modification ---");
+
+            try {
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("--- UBA data ---");
+                System.out.println(data);
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e){
+                Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54048")
+    @Test(description = "It verifies that a user can modify the search after clicking on a recent boolean search.")
+    public void TestSuite_TP_TC_13_RecentSearch_verifyBooleanRecentSearchModification(){
+        try {
+            tpp.navigateToSearchDropdown2();
+            network.setPage(page);
+            network.startUBARecorder();
+            tpp.clickOnRecentSearch(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            generic.waitForSelector(page, tpp.infoCard);
+            tpp.clickModifyButton();
+
+            boolean isCheckBoxesStatePersisted = tpp.checkStrongBooleanSearchPersistence();
+            Assert.assertTrue(isCheckBoxesStatePersisted, "Strong boolean search state doesn't persist.");
+            System.out.println("--- boolean search state verified ---");
+
+            tpp.clickOnBooleanOperators(booleanAND);
+            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill11"));
+            tpp.clickOnModifyKeySkillsButton();
+
+            tpp.clickModifyButton();
+            tpp.clickOnClearAll();
+            tpp.navigateToSearchDropdown2();
+
+            String actualMostRecentSearch = tpp.getRecentSearchFromDropdown(1);
+            Assert.assertEquals(actualMostRecentSearch, prop.getProperty("expectedSearch11"), "Most recent search doesn't match.");
+
+            String secondMostRecentSearch = tpp.getRecentSearchFromDropdown(2);
+            Assert.assertEquals(secondMostRecentSearch, tpSkill1, "Second recent search doesn't match.");
+
+            System.out.println("--- both searches visible after modification ---");
+
+            try {
+                network.stopUBARecorder();
+
+                JSONObject data = NetworkListener.getEventData();
+                System.out.println("--- UBA data ---");
+                System.out.println(data);
+
+                UbaEventWriter ubaEventWriter = new UbaEventWriter();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e){
+                Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            }
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54049")
+    @Test(description = "It checks that recent search dropdown appears only when skills field is empty.")
+    public void TestSuite_TP_TC_14_RecentSearch_verifyDefaultDropdownBehaviour(){
+        try {
+            tpp.navigateToSearchDropdown2();
+            // suggester field is empty
+            boolean isDropdownVisibleWhenEmpty = tpp.checkRecentSearchDropdownVisible();
+            Assert.assertTrue(isDropdownVisibleWhenEmpty, "Dropdown isn't visible when suggester field is empty.");
+            System.out.println("--- Dropdown visible when suggester is empty ---");
+
+            tpp.talentViewWriteSkills(tpSkill1);
+            // suggester field is not empty
+            tpp.navigateToSearchDropdown2();
+            boolean isDropdownVisibleWhenFilled = tpp.checkRecentSearchDropdownVisible();
+            Assert.assertFalse(isDropdownVisibleWhenFilled, "Dropdown is visible when suggester field is filled.");
+            System.out.println("--- Dropdown hidden when suggester is filled ---");
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54036")
+    @Test(description = "It verifies that the time is correctly displayed in the recent searches dropdown.")
+    public void TestSuite_TP_TC_15_RecentSearch_verifySearchExecutionTimeDisplayed(){
+        try {
+            tpp.navigateToSearchDropdown2();
+
+            boolean isSearchExecutionExecutionValid = tpp.checkValidSearchExecutionTime();
+            Assert.assertTrue(isSearchExecutionExecutionValid, "Search execution time doesn't match.");
+            System.out.println("--- Search Query Execution time verified ---");
         } catch (Exception e){
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }

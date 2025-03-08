@@ -42,6 +42,9 @@ public class TalentViewPage {
     private final String booleanButtonOff = "//label[@class ='ts-switch boolean-toggle off']";
 
     private final String talentViewKeySkillsMandatoryChecked = "(//label[@class = '__left_label undefined checked'])[2]";
+    private final String talentViewKeySkillsMandatoryChecked2 = "(//label[@class = '__left_label undefined checked'])[1]";
+    private final String talentViewKeySkillsMandatoryUnChecked = "(//label[@class='__left_label undefined '])[2]";
+    private final String talentViewKeySkillsMandatoryUnChecked2 = "(//label[@class='__left_label undefined '])[1]";
     private final String talentViewSubmitButtonDisable = "//button[@disabled and text()='Submit']";
     private final String talentViewAddKeySkills = "//input[@class = 'suggestor-input ']";
     private final String keyskillSelect = "//li/div[@title='%s']";//"//div[contains(@class,'suggestor-drop-layer')]//*[contains(text(),'%s')]";
@@ -106,7 +109,7 @@ public class TalentViewPage {
 
     private final String dropDownListTalentView = "//div[@class='row-2 ']//ul[@class='layer-wrap']";
 
-    private final String infoCard = "//div[@class='info-cards-talent']//div[@class='col-md-3']";
+    public final String infoCard = "//div[@class='info-cards-talent']//div[@class='col-md-3']";
 
     private final String infoCardContent = "//div[@class='info-cards-talent']//h3";
 
@@ -189,6 +192,16 @@ public class TalentViewPage {
     private final String expectedHikeTooltip = "//div[@class='expected_hike_row']//div";
     private final String expectedHikeTooltipContent = "//div[text()='Expected hike is based on job seeker data and salary trends for similar roles.']";
 
+    // Recent Search locators - recent search dropdown
+    private final String recentSearchHeader = "//div[text()='Recent search']";
+    private final String recentSearch = "//li[@class='tuple-wrap recent-search-item']";
+    private final String mostRecentSearch = "(//li[@class='tuple-wrap recent-search-item'])[%d]";
+    private final String searchItem = "//div[text()='%s']";
+    private final String errorMessage = "//div[text()='Please enter a valid boolean query.']";
+    private final String modifyBtn = "//span[text()='Modify']";
+    private final String modifyKeySkillsBtn = "//button[text()='Modify Keyskills']";
+    private final String searchTime = "//div[@class='rsearch-date']";
+
     public String getTalentViewButton(){
         return generic.getText(page, talentViewButton);
     }
@@ -249,6 +262,26 @@ public class TalentViewPage {
 
     public boolean TalentViewDefaultMandatoryCheck2(){
         return generic.isVisible(page, talentViewKeySkillsMandatoryChecked);
+    }
+
+    public boolean TalentViewMandatoryCheck3(){
+        return generic.isVisible(page, talentViewKeySkillsMandatoryChecked2);
+    }
+
+    public void uncheckMandatorySkillsCheckbox(){
+        generic.click(page, talentViewKeySkillsMandatoryChecked);
+    }
+
+    public void uncheckMandatorySkillsCheckbox2(){
+        generic.click(page, talentViewKeySkillsMandatoryChecked2);
+    }
+
+    public boolean TalentViewDefaultMandatoryUnCheck(){
+        return generic.isVisible(page, talentViewKeySkillsMandatoryUnChecked);
+    }
+
+    public boolean TalentViewDefaultMandatoryUnCheck2(){
+        return generic.isVisible(page, talentViewKeySkillsMandatoryUnChecked2);
     }
 
     public boolean talentViewSubmitButtonDisable(){
@@ -331,10 +364,14 @@ public class TalentViewPage {
     }
 
     public void clickOnEntireResumeSearch(){
-        generic.click(page, entireResumeUnCheck);
+        generic.click(page, entireResumeChecked);
     }
     public boolean entireResumeCheckedVerify(){
         return generic.isVisible(page, entireResumeChecked);
+    }
+
+    public boolean entireResumeUncheckedVerify(){
+        return generic.isVisible(page, entireResumeUnCheck);
     }
 
     public void clickOnSubmitButton(){
@@ -1508,5 +1545,111 @@ throw new NullPointerException(e.getMessage());
             Assert.fail("Experience widget not visible.");
         }
         return generic.isVisible(page, expectedHikeTooltip);
+    }
+
+    // Recent Search Methods
+    public void navigateToSearchDropdown(){
+        generic.click(page, talentViewButton);
+        generic.click(page, talentViewAddKeySkills);
+    }
+
+    public void navigateToSearchDropdown2(){
+        generic.click(page, talentViewAddKeySkills);
+    }
+
+    public String getRecentSearchFromDropdown(int searchIdx) {
+        try {
+            generic.waitForSelector(page, recentSearchHeader);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        String recentSearchString = generic.getText(page, String.format(mostRecentSearch, searchIdx));
+        return recentSearchString.substring(0, recentSearchString.length()-3);
+    }
+
+    public boolean checkRecentSearchDropdownVisible(){
+        return generic.isVisible(page, recentSearchHeader);
+    }
+
+    public void clickOnMostRecentSearch(){
+        generic.click(generic.locateByXpath(page, recentSearch).first());
+    }
+
+    public void clickOnRecentSearch(String searchText){
+        generic.click(generic.locateByXpath(page, String.format(searchItem, searchText)));
+    }
+
+    public boolean checkDefaultSearchPersistence(){
+        return TalentViewbooleanCheckOff() && entireResumeCheckedVerify() && TalentViewDefaultMandatoryCheck2();
+    }
+
+    public boolean checkNonBooleanStrongSearchPersistence(){
+        return TalentViewbooleanCheckOff() && entireResumeUncheckedVerify() && TalentViewMandatoryCheck3();
+    }
+
+    public boolean checkNonBooleanWeakSearchPersistence(){
+        return TalentViewbooleanCheckOff() && entireResumeCheckedVerify() && TalentViewDefaultMandatoryUnCheck2();
+    }
+
+    public boolean checkBothUncheckedNonBooleanSearchPersistence(){
+        return TalentViewbooleanCheckOff() && entireResumeUncheckedVerify() && TalentViewDefaultMandatoryUnCheck2();
+    }
+
+    public boolean checkStrongBooleanSearchPersistence(){
+        return !TalentViewbooleanCheckOff() && entireResumeCheckedVerify() && TalentViewMandatoryCheck3();
+    }
+
+    public boolean checkWeakBooleanSearchPersistence(){
+        return !TalentViewbooleanCheckOff() && entireResumeUncheckedVerify() && TalentViewDefaultMandatoryUnCheck();
+    }
+
+    public boolean checkSkillRepetitionInDropdown(String skill){
+        return generic.locateByXpath(page, String.format(searchItem, skill)).count() == 1;
+    }
+
+    public Locator getAllRecentSearchesList(){
+        return generic.locateByXpath(page, recentSearch);
+    }
+
+    public boolean verifySearchLists() {
+        List<String> beforeReloadSearchList = getAllRecentSearchesList().allTextContents();
+        generic.reload(page);
+
+        navigateToSearchDropdown();
+        List<String> afterReloadSearchList = getAllRecentSearchesList().allTextContents();
+        for (int i=0;i<beforeReloadSearchList.size();i++){
+            String beforeSearch = beforeReloadSearchList.get(i);
+            String afterSearch = afterReloadSearchList.get(i);
+            if(!beforeSearch.equals(afterSearch)){
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean checkInvalidSearchErrorVisible(){
+        return generic.isVisible(page, errorMessage);
+    }
+
+    public void clickModifyButton(){
+        generic.click(page, modifyBtn);
+    }
+
+    public void clickOnModifyKeySkillsButton(){
+        generic.click(page, modifyKeySkillsBtn);
+    }
+
+    public boolean checkValidSearchExecutionTime(){
+        List<String> searchExecutionDates = generic.locateByXpath(page, searchTime).allTextContents();
+
+        String validTimeRegex = "^(now|([1-9]|1[0-9]|2[0-3])h ago|([1-6])d ago)$";
+
+        for (String searchDate: searchExecutionDates){
+            if(!searchDate.matches(validTimeRegex)){
+                return false;
+            }
+        }
+
+        return true;
     }
 }
