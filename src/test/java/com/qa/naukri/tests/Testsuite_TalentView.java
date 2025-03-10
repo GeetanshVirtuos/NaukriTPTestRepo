@@ -78,6 +78,7 @@ public class Testsuite_TalentView extends Base{
     String expectedDemandTooltipContent,expectedDemandTooltipContent2;
     String tppAbsoluteMaxCTC2, locations2;
     String expectedSearch1, expectedSearch2, expectedSearch3, expectedSearch4, expectedSearch5, expectedSearch6, expectedSearch7, expectedSearch8;
+    String expectedSkill7, expectedSkill8;
 
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
     String expContent;
@@ -274,6 +275,9 @@ public class Testsuite_TalentView extends Base{
             expectedSearch6 = prop.getProperty("expectedSearch6");
             expectedSearch7 = prop.getProperty("expectedSearch7");
             expectedSearch8 = prop.getProperty("expectedSearch8");
+
+            expectedSkill7 = prop.getProperty("expectedSkill7");
+            expectedSkill8 = prop.getProperty("expectedSkill8");
         }
         catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -4190,9 +4194,9 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     public void TestSuite_TP_TC_05_RecentSearch_checkStrongBooleanSearchFlow(){
         try {
             tpp.clickOnBooleanButton();
-            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill7"));
+            tpp.talentViewWriteSkills(expectedSkill7);
             tpp.clickOnBooleanOperators(booleanOR);
-            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill8"));
+            tpp.talentViewWriteSkills(expectedSkill8);
             tpp.clickOnSubmitButton();
 
             generic.waitForSelector(page, tpp.infoCard);
@@ -4211,6 +4215,9 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             boolean isCheckBoxesStatePersisted = tpp.checkStrongBooleanSearchPersistence();
             Assert.assertTrue(isCheckBoxesStatePersisted, "Strong boolean search state doesn't persist.");
+
+            boolean skillsFilled = tpp.checkSkillsFilledInSuggester(expectedSkill7, expectedSkill8);
+            Assert.assertTrue(skillsFilled, "Skills are not filled correctly in the suggester input field.");
 
             try {
                 network.stopUBARecorder();
@@ -4234,9 +4241,9 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     public void TestSuite_TP_TC_06_RecentSearch_checkWeakBooleanSearchFlow(){
         try {
             tpp.clickOnBooleanButton();
-            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill7"));
+            tpp.talentViewWriteSkills(expectedSkill7);
             tpp.clickOnBooleanOperators(booleanAND);
-            tpp.talentViewWriteSkills(prop.getProperty("expectedSkill8"));
+            tpp.talentViewWriteSkills(expectedSkill8);
             tpp.clickOnEntireResumeSearch();
             tpp.clickOnSubmitButton();
 

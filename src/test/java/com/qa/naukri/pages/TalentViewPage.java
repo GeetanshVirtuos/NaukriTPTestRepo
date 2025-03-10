@@ -1652,4 +1652,8 @@ throw new NullPointerException(e.getMessage());
 
         return true;
     }
+
+    public boolean checkSkillsFilledInSuggester(String skill1, String skill2){
+        return isVisibleSkillPopUp(skill1) && isVisibleSkillPopUp(skill2);
+    }
 }
