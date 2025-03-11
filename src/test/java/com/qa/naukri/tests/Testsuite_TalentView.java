@@ -4413,6 +4413,21 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     public void TestSuite_TP_TC_10_RecentSearch_checkSearchDropdownBehaviourOnRefresh(){
         try {
             tpp.navigateToSearchDropdown2();
+            try {
+                page.onResponse(response -> {
+                    if (response.url().contains(prop.getProperty("searchAPIURL"))) {
+                        System.out.println("search api response received...");
+                        String responseBody = response.text();
+                        JSONObject resObj = new JSONObject(responseBody);
+                        JSONArray searchResponse = resObj.getJSONArray(prop.getProperty("searchAPIKey"));
+                        boolean validateData = tpp.validateRecentSearchData(searchResponse);
+                        Assert.assertTrue(validateData, "API data doesn't match.");
+                        System.out.println("--- Search API data validated ---");
+                    }
+                });
+            } catch (Exception e){
+                Assert.fail("API verification failed: " + e.getMessage());
+            }
 
             boolean isDropdownVisible = tpp.checkRecentSearchDropdownVisible();
             Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");

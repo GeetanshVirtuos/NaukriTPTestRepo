@@ -2,6 +2,7 @@ package com.qa.naukri.pages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.WaitForSelectorState;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.FileInputStream;
@@ -194,6 +195,7 @@ public class TalentViewPage {
     private final String modifyKeySkillsBtn = "//button[text()='Modify Keyskills']";
     private final String searchTime = "//div[@class='rsearch-date']";
     private final String searchedSkillString = "//p[@class='skills-selected-text']";
+    private final String recentSearchList = "//div[@class='rsearch-query']";
 
     public String getTalentViewButton(){
         return generic.getText(page, talentViewButton);
@@ -1659,4 +1661,49 @@ throw new NullPointerException(e.getMessage());
         return str.replace(",", " and");
     }
 
+    public boolean validateRecentSearchData(JSONArray response){
+        navigateToSearchDropdown2();
+        List<String> searchList = generic.locateByXpath(page, recentSearchList).allTextContents();
+        for (int i = 0; i < response.length(); i++) {
+            JSONObject searchData = response.getJSONObject(i);
+            JSONArray query = searchData.getJSONArray("query");
+            System.out.println(query);
+            String formattedQuery = joinQuery(query);
+            if(!searchList.get(i).trim().equals(formattedQuery.trim())){
+                System.out.println("Search data doesn't match.");
+                System.out.println("API Query: " + formattedQuery);
+                System.out.println("UI Query: " + searchList.get(i));
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private String joinQuery(JSONArray query) {
+        StringBuilder result = new StringBuilder();
+        boolean hasOperator = false;
+
+        for (int i = 0; i < query.length(); i++) {
+            String word = query.getString(i);
+
+            if ("AND".equals(word) || "OR".equals(word) || "NOT".equals(word) || "(".equals(word) || ")".equals(word)) {
+                hasOperator = true;
+            }
+        }
+
+        for (int i = 0; i < query.length(); i++) {
+            String word = query.getString(i);
+
+            if (result.length() > 0) {
+                if (hasOperator || "(".equals(word) || ")".equals(word)) {
+                    result.append(" ");
+                } else {
+                    result.append(", ");
+                }
+            }
+            result.append(word);
+        }
+
+        return result.toString();
+    }
 }
