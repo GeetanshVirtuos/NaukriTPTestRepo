@@ -4,7 +4,6 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Locator;
 import com.qa.naukri.util.UbaEventWriter;
 import org.json.JSONObject;
-import org.testng.Assert;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -69,10 +68,6 @@ public class CompetitorView {
     private final String premierInsTitle = "//div[@class='premium-college-dist widget']//h2[text()='Premium Institute Graduates']";
     private final String PISubtitle1 = "//div[@class='data-container standard-view']//p[text()='Employees in your Company']";
     private final String PISubtitle2 = "//div[@class='data-container standard-view']//p[text()='Employees in your Competition']";
-
-    // FAQ Locators
-    public final String faqHelpBtn = "//button[@class='faq']";
-    private final String faqHelpBtnTooltipContent = "//div[text()='Help and FAQs']";
 
 
 
@@ -352,11 +347,11 @@ public class CompetitorView {
 
     // FAQ methods
     public boolean checkHelpBtnVisibility(){
-        return generic.isVisible(page, faqHelpBtn);
+        return generic.isVisible(page, TalentViewPage.faqHelpBtn);
     }
 
     public String getFaqHelpBtnTooltipContent(){
-        generic.hover(page, faqHelpBtn);
-        return generic.getText(page, faqHelpBtnTooltipContent);
+        generic.hover(page, TalentViewPage.faqHelpBtn);
+        return generic.getText(page, TalentViewPage.faqHelpBtnTooltipContent);
     }
 }

@@ -4,12 +4,12 @@ package com.qa.naukri.pages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.qa.naukri.base.Base;
-import org.testng.Assert;
 
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Properties;
 
 public class TalentPulsePage {
@@ -72,7 +72,6 @@ public class TalentPulsePage {
     private final String faqToggleButtons = "//div[@class='toggle-icon']";
     private final String faqToggleButtonsExpanded = "//div[@class='collapse']";
     private final String faqExpandedDescription = "//div[@class='answer expanded ']";
-    private final String faqHelpBtn = "//button[@class='faq']";
 
     //Function definition start from here
 
@@ -259,7 +258,9 @@ public class TalentPulsePage {
         // expand 2nd faq
         generic.click(secondFAQToggleBtn);
         System.out.println("--- 2nd FAQ expanded ---");
-        Assert.assertTrue(generic.isVisible(secondFAQToggleBtnExpanded), "- toggle button doesn't show when expanded.");
+        if(!generic.isVisible(secondFAQToggleBtnExpanded)) {
+            throw new NoSuchElementException("- toggle button doesn't show when expanded.");
+        }
         System.out.println("--- Expanded state toggle button verified ---");
 
         // expanded faq description
@@ -268,7 +269,9 @@ public class TalentPulsePage {
         // collapse same 2nd faq
         generic.click(secondFAQToggleBtnExpanded);
         System.out.println("--- 2nd FAQ collapsed ---");
-        Assert.assertTrue(generic.isVisible(secondFAQToggleBtn), "+ toggle button doesn't show when collapsed.");
+        if(!generic.isVisible(secondFAQToggleBtn)) {
+            throw new NoSuchElementException("+ toggle button doesn't show when collapsed.");
+        }
         System.out.println("--- Collapsed state toggle button verified ---");
 
         return actualExpandedFAQDescription;
@@ -280,21 +283,24 @@ public class TalentPulsePage {
         for (int i = 0; i < faqList.size(); i++) {
             String actualFAQ = generic.getText(faqList.get(i)).trim();
             actualFAQ = actualFAQ.replace("‘","'").replace("’","'");
-            Assert.assertEquals(actualFAQ, prop.getProperty("expectedFAQ" + (i+1)).trim(),"faq " + (i+1) + " doesn't match.");
+            if(!actualFAQ.equals(prop.getProperty("expectedFAQ" + (i+1)).trim())){
+                throw new NoSuchElementException("faq " + (i+1) + " doesn't match.");
+            }
             generic.click(getFaqToggleButton(i));
         }
 
         return true;
     }
 
-    public boolean verifyAllAnswers(Properties prop){
+    public boolean verifyAllAnswers(Properties prop) {
         List<String> answersList = getAnswersList();
         for (int i = 0; i < answersList.size(); i++) {
             String actualAnswer = answersList.get(i).trim();
             actualAnswer = actualAnswer.replace("‘","'").replace("’","'");
-            Assert.assertEquals(actualAnswer, prop.getProperty("expectedAnswer" + (i+1)).trim(),"Answer " + (i+1) + " doesn't match.");
+            if(!actualAnswer.equals(prop.getProperty("expectedAnswer" + (i+1)).trim())) {
+                throw new NoSuchElementException("Answer " + (i + 1) + " doesn't match.");
+            }
         }
-
         return true;
     }
 
@@ -303,6 +309,6 @@ public class TalentPulsePage {
     }
 
     public boolean checkHelpBtnVisibility(){
-        return generic.isVisible(page, faqHelpBtn);
+        return generic.isVisible(page, TalentViewPage.faqHelpBtn);
     }
 }

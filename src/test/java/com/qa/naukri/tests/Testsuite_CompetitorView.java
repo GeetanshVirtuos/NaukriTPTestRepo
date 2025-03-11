@@ -584,7 +584,7 @@ public class Testsuite_CompetitorView extends Base {
 
             network.setPage(page);
             network.startUBARecorder();
-            generic.click(page, tpp.faqHelpBtn);
+            generic.click(page, TalentViewPage.faqHelpBtn);
             generic.waitForTimeout(page, 1000);
             network.stopUBARecorder();
 
@@ -615,7 +615,7 @@ public class Testsuite_CompetitorView extends Base {
 
             network.setPage(page);
             network.startUBARecorder();
-            Page newPage = generic.handlePopupInNewTab(page, tpp.faqHelpBtn);
+            Page newPage = generic.handlePopupInNewTab(page, TalentViewPage.faqHelpBtn);
             generic.waitForTimeout(page, 1000);
             network.stopUBARecorder();
 

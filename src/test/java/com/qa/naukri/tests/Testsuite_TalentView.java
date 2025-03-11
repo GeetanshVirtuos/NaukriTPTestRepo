@@ -332,9 +332,9 @@ public class Testsuite_TalentView extends Base{
         try{
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
-            boolean booleanDefaultButtonCheck = tpp.TalentViewbooleanCheckOff();
+            boolean booleanDefaultButtonCheck = tpp.talentViewBooleanCheckOff();
             Assert.assertTrue(booleanDefaultButtonCheck, "Boolean Button is not in the default state");
-            boolean defaultMandatoryCheck2 = tpp.TalentViewDefaultMandatoryCheck2();
+            boolean defaultMandatoryCheck2 = tpp.talentViewDefaultMandatoryCheck2();
             Assert.assertTrue(defaultMandatoryCheck2, "Default Check button is not checked");
             boolean defaultSubmitButton = tpp.talentViewSubmitButtonDisable();
             Assert.assertTrue(defaultSubmitButton, "Submit Option is showing");
@@ -3864,7 +3864,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             network.setPage(page);
             network.startUBARecorder();
-            generic.click(page, tpp.faqHelpBtn);
+            generic.click(page, TalentViewPage.faqHelpBtn);
             network.stopUBARecorder();
 
             try{
@@ -3895,7 +3895,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             network.setPage(page);
             network.startUBARecorder();
-            Page newPage = generic.handlePopupInNewTab(page, tpp.faqHelpBtn);
+            Page newPage = generic.handlePopupInNewTab(page, TalentViewPage.faqHelpBtn);
             generic.waitForTimeout(page, 1000);
             network.stopUBARecorder();
 
@@ -4028,6 +4028,9 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnSubmitButton();
 
             generic.waitForSelector(page, tpp.infoCard);
+            String actualSkillsString = tpp.getSearchedSkillsString();
+            Assert.assertEquals(actualSkillsString, tpp.modifySkillString(expectedSearch1), "Skills text doesn't match.");
+
             generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
             tpp.navigateToSearchDropdown();
 
