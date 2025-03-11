@@ -1667,7 +1667,6 @@ throw new NullPointerException(e.getMessage());
         for (int i = 0; i < response.length(); i++) {
             JSONObject searchData = response.getJSONObject(i);
             JSONArray query = searchData.getJSONArray("query");
-            System.out.println(query);
             String formattedQuery = joinQuery(query);
             if(!searchList.get(i).trim().equals(formattedQuery.trim())){
                 System.out.println("Search data doesn't match.");
