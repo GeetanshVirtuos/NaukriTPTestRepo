@@ -2,7 +2,8 @@ package com.qa.naukri.pages;
 
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Locator;
-import org.testng.Assert;
+import com.qa.naukri.util.UbaEventWriter;
+import org.json.JSONObject;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -342,5 +343,15 @@ public class CompetitorView {
         }
 
         return "Unknown";
+    }
+
+    // FAQ methods
+    public boolean checkHelpBtnVisibility(){
+        return generic.isVisible(page, TalentViewPage.faqHelpBtn);
+    }
+
+    public String getFaqHelpBtnTooltipContent(){
+        generic.hover(page, TalentViewPage.faqHelpBtn);
+        return generic.getText(page, TalentViewPage.faqHelpBtnTooltipContent);
     }
 }

@@ -3,10 +3,14 @@ package com.qa.naukri.pages;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.qa.naukri.base.Base;
 
-import java.nio.charset.Charset;
-import java.util.*;
-import java.util.stream.Collectors;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Properties;
 
 public class TalentPulsePage {
 
@@ -62,6 +66,12 @@ public class TalentPulsePage {
     private final String haveMoreQuesSubSection3Content = "(//div[@class='about-text-content'])[3]"; //
 
 
+    // Locators for FAQ Section Landing Page
+    private final String faqSectionTitle = "//div[text()='Frequently asked questions']";
+    private final String faqQuestions = "//div[@class='question']";
+    private final String faqToggleButtons = "//div[@class='toggle-icon']";
+    private final String faqToggleButtonsExpanded = "//div[@class='collapse']";
+    private final String faqExpandedDescription = "//div[@class='answer expanded ']";
 
     //Function definition start from here
 
@@ -194,5 +204,111 @@ public class TalentPulsePage {
 
     }
 
+    public String getFaqSectionTitle(){
+        try {
+            generic.waitForSelector(page, faqSectionTitle);
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+        return generic.getText(page, faqSectionTitle);
+    }
 
+    public String getFaqExpandedDescription(){
+        return generic.getText(page, faqExpandedDescription);
+    }
+
+    public List<String> getAnswersList(){
+        return generic.locateByXpath(page, faqExpandedDescription).allTextContents();
+    }
+
+    public List<Locator> getFaqQuestionsList(){
+        return generic.locateByXpath(page, faqQuestions).all();
+    }
+
+    public List<String> getFaqToggleButtonsList() {
+        return generic.locateByXpath(page, faqToggleButtons).allTextContents();
+    }
+
+    public Locator getFaqToggleButton(int button){
+        return generic.locateByXpath(page, faqToggleButtons).nth(button-1);
+    }
+
+    public boolean checkAllFAQsCollapsed(){
+        List<String> toggleButtonsList = getFaqToggleButtonsList();
+        boolean allCollapsed = false;
+        for(String toggleButton : toggleButtonsList){
+            allCollapsed = toggleButton.equals("+");
+        }
+        return allCollapsed;
+    }
+
+    public boolean checkAllFAQsVisible(){
+        List<Locator> faqQuestionsList = getFaqQuestionsList();
+        boolean allVisible = false;
+        for (Locator faqQues: faqQuestionsList){
+            allVisible = generic.isVisible(faqQues);
+        }
+        return allVisible;
+    }
+
+    public String verifyExpandedFAQ(){
+        Locator secondFAQToggleBtn = generic.locateByXpath(page,faqToggleButtons).nth(1);
+        Locator secondFAQToggleBtnExpanded = generic.locateByXpath(page, faqToggleButtonsExpanded);
+
+        // expand 2nd faq
+        generic.click(secondFAQToggleBtn);
+        System.out.println("--- 2nd FAQ expanded ---");
+        if(!generic.isVisible(secondFAQToggleBtnExpanded)) {
+            throw new NoSuchElementException("- toggle button doesn't show when expanded.");
+        }
+        System.out.println("--- Expanded state toggle button verified ---");
+
+        // expanded faq description
+        String actualExpandedFAQDescription = getFaqExpandedDescription();
+
+        // collapse same 2nd faq
+        generic.click(secondFAQToggleBtnExpanded);
+        System.out.println("--- 2nd FAQ collapsed ---");
+        if(!generic.isVisible(secondFAQToggleBtn)) {
+            throw new NoSuchElementException("+ toggle button doesn't show when collapsed.");
+        }
+        System.out.println("--- Collapsed state toggle button verified ---");
+
+        return actualExpandedFAQDescription;
+    }
+
+    public boolean verifyAllFAQQuestions(Properties prop){
+        List<Locator> faqList = getFaqQuestionsList();
+        // expand all faqs
+        for (int i = 0; i < faqList.size(); i++) {
+            String actualFAQ = generic.getText(faqList.get(i)).trim();
+            actualFAQ = actualFAQ.replace("‘","'").replace("’","'");
+            if(!actualFAQ.equals(prop.getProperty("expectedFAQ" + (i+1)).trim())){
+                throw new NoSuchElementException("faq " + (i+1) + " doesn't match.");
+            }
+            generic.click(getFaqToggleButton(i));
+        }
+
+        return true;
+    }
+
+    public boolean verifyAllAnswers(Properties prop) {
+        List<String> answersList = getAnswersList();
+        for (int i = 0; i < answersList.size(); i++) {
+            String actualAnswer = answersList.get(i).trim();
+            actualAnswer = actualAnswer.replace("‘","'").replace("’","'");
+            if(!actualAnswer.equals(prop.getProperty("expectedAnswer" + (i+1)).trim())) {
+                throw new NoSuchElementException("Answer " + (i + 1) + " doesn't match.");
+            }
+        }
+        return true;
+    }
+
+    public int getTotalFAQCount(){
+        return getFaqQuestionsList().size();
+    }
+
+    public boolean checkHelpBtnVisibility(){
+        return generic.isVisible(page, TalentViewPage.faqHelpBtn);
+    }
 }

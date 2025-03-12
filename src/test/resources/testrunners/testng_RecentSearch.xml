@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Test Suite for Recent Search" thread-count="4" parallel="classes">
+    <test name="Test Recent Search">
+        <classes>
+            <class name="com.qa.naukri.tests.Testsuite_TalentView">
+                <methods>
+                    <include name="TestSuite_TP_TC_01_RecentSearch_checkDefaultSearchFlow" />
+                    <include name="TestSuite_TP_TC_02_RecentSearch_checkNonBooleanStrongSearchFlow" />
+                    <include name="TestSuite_TP_TC_03_RecentSearch_checkNonBooleanWeakSearchFlow" />
+                    <include name="TestSuite_TP_TC_04_RecentSearch_bothUncheckedNonBooleanSearchFlow" />
+                    <include name="TestSuite_TP_TC_05_RecentSearch_checkStrongBooleanSearchFlow" />
+                    <include name="TestSuite_TP_TC_06_RecentSearch_checkWeakBooleanSearchFlow" />
+                    <include name="TestSuite_TP_TC_07_RecentSearch_verifyBothBooleanAndNonBooleanSearchFlow" />
+                    <include name="TestSuite_TP_TC_08_RecentSearch_verifySingleSkillSearchInBothMode" />
+                    <include name="TestSuite_TP_TC_09_RecentSearch_verifyOnlyLastThirtySearchesVisible" />
+                    <include name="TestSuite_TP_TC_10_RecentSearch_checkSearchDropdownBehaviourOnRefresh" />
+                    <include name="TestSuite_TP_TC_11_RecentSearch_verifyInvalidBooleanSearchHandling" />
+                    <include name="TestSuite_TP_TC_12_RecentSearch_verifyNonBooleanRecentSearchModification" />
+                    <include name="TestSuite_TP_TC_13_RecentSearch_verifyBooleanRecentSearchModification" />
+                    <include name="TestSuite_TP_TC_14_RecentSearch_verifyDefaultDropdownBehaviour" />
+                    <include name="TestSuite_TP_TC_15_RecentSearch_verifySearchExecutionTimeDisplayed" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

@@ -1,20 +1,14 @@
 package com.qa.naukri.pages;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import org.json.JSONArray;
 import org.json.JSONObject;
-import org.apache.pdfbox.pdmodel.PDDocument;
-import org.apache.pdfbox.text.PDFTextStripper;
-import org.testng.Assert;
 
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.*;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 
 
@@ -42,6 +36,9 @@ public class TalentViewPage {
     private final String booleanButtonOff = "//label[@class ='ts-switch boolean-toggle off']";
 
     private final String talentViewKeySkillsMandatoryChecked = "(//label[@class = '__left_label undefined checked'])[2]";
+    private final String talentViewKeySkillsMandatoryChecked2 = "(//label[@class = '__left_label undefined checked'])[1]";
+    private final String talentViewKeySkillsMandatoryUnChecked = "(//label[@class='__left_label undefined '])[2]";
+    private final String talentViewKeySkillsMandatoryUnChecked2 = "(//label[@class='__left_label undefined '])[1]";
     private final String talentViewSubmitButtonDisable = "//button[@disabled and text()='Submit']";
     private final String talentViewAddKeySkills = "//input[@class = 'suggestor-input ']";
     private final String keyskillSelect = "//li/div[@title='%s']";//"//div[contains(@class,'suggestor-drop-layer')]//*[contains(text(),'%s')]";
@@ -72,7 +69,6 @@ public class TalentViewPage {
     private final String talentViewSubmitButtonRange = "//button[text()='Apply filter']";//range-filter-apply-button naukri-btn-primary naukri-btn-regular
     private final String talentViewLocationList = "//div[@class= 'loc-distri-table']//li//span[@class='%s']";
     private final String talentViewIndustrySearch = "//input[@placeholder= 'Search for Industries']";
-    ////div[contains(@class, 'loc-distri-table')]//li//span[@class='%s']
     private final String getListSubSectionInfo = "//li[@class='table-data-row list ']//div[@class='table-row-item'][%s]";
 
     private final String clickOnSubSection = "//div[@id='sideBar']//span[text()='%s']";
@@ -106,7 +102,7 @@ public class TalentViewPage {
 
     private final String dropDownListTalentView = "//div[@class='row-2 ']//ul[@class='layer-wrap']";
 
-    private final String infoCard = "//div[@class='info-cards-talent']//div[@class='col-md-3']";
+    public final String infoCard = "//div[@class='info-cards-talent']//div[@class='col-md-3']";
 
     private final String infoCardContent = "//div[@class='info-cards-talent']//h3";
 
@@ -141,7 +137,7 @@ public class TalentViewPage {
     private final String skillCheckInSkillWidget = "//div[@id='skills-widget']//span[text()='%s']";
 
     private final String viewDetailsButton = "//div[@class='%s-distribution widget']//a[@class='view-details']";
-    ////div[@id='designation-widget']//a[@class='view-details']
+
     private final String viewDetailsButton2 = "//div[@id='%s-widget']//a[@class='view-details']";
 
     private final String candidateSortingCheck = "//ul[@class='TableComponent']//div[@class='table-row-item'][2]";
@@ -175,6 +171,31 @@ public class TalentViewPage {
     public final String supplyTooltip = "(//div[@class='info-tip']//i)[1]";
     public final String demandTooltipContent = "(//div[@class='info-tip-panel'])[2]";
     public final String supplyTooltipContent = "(//div[@class='info-tip-panel'])[1]";
+
+    // FAQ story tooltip and model locators - candidates skill insights
+    private final String searchInEntireResumeTooltip = "//div[@class='info-tip']//i";
+    private final String searchInEntireResumeTooltipContent = "//div[text()='Look for keywords anywhere in a resume. If turned off, the search will be limited to key skills section only.']";
+    private final String booleanOffTooltip = "//div[@class='trigger-icon-boolean-tooltip']//i";
+    private final String booleanModel = "//div[@class='boolean-container']";
+    private final String booleanModelHeading = "//div[text()='Boolean search']";
+    private final String booleanModelCloseBtn = "//div[@class='close-btn']//i";
+    public final static String faqHelpBtn = "//button[@class='faq']";
+    public final static String faqHelpBtnTooltipContent = "//div[text()='Help and FAQs']";
+    private final String expectedHikeWidget = "//div[@class='expected_hike_row']";
+    private final String expectedHikeTooltip = "//div[@class='expected_hike_row']//div";
+    private final String expectedHikeTooltipContent = "//div[text()='Expected hike is based on job seeker data and salary trends for similar roles.']";
+
+    // Recent Search locators - recent search dropdown
+    private final String recentSearchHeader = "//div[text()='Recent search']";
+    private final String recentSearch = "//li[@class='tuple-wrap recent-search-item']";
+    private final String mostRecentSearch = "(//li[@class='tuple-wrap recent-search-item'])[%d]";
+    private final String searchItem = "//div[text()='%s']";
+    private final String errorMessage = "//div[text()='Please enter a valid boolean query.']";
+    private final String modifyBtn = "//span[text()='Modify']";
+    private final String modifyKeySkillsBtn = "//button[text()='Modify Keyskills']";
+    private final String searchTime = "//div[@class='rsearch-date']";
+    private final String searchedSkillString = "//p[@class='skills-selected-text']";
+    private final String recentSearchList = "//div[@class='rsearch-query']";
 
     public String getTalentViewButton(){
         return generic.getText(page, talentViewButton);
@@ -229,13 +250,33 @@ public class TalentViewPage {
         generic.click(page,talentViewButton);
     }
 
-    public boolean TalentViewbooleanCheckOff(){
+    public boolean talentViewBooleanCheckOff(){
         return generic.isVisible(page,booleanButtonOff);
     }
 
 
-    public boolean TalentViewDefaultMandatoryCheck2(){
+    public boolean talentViewDefaultMandatoryCheck2(){
         return generic.isVisible(page, talentViewKeySkillsMandatoryChecked);
+    }
+
+    public boolean talentViewMandatoryCheck3(){
+        return generic.isVisible(page, talentViewKeySkillsMandatoryChecked2);
+    }
+
+    public void uncheckMandatorySkillsCheckbox(){
+        generic.click(page, talentViewKeySkillsMandatoryChecked);
+    }
+
+    public void uncheckMandatorySkillsCheckbox2(){
+        generic.click(page, talentViewKeySkillsMandatoryChecked2);
+    }
+
+    public boolean talentViewDefaultMandatoryUnCheck(){
+        return generic.isVisible(page, talentViewKeySkillsMandatoryUnChecked);
+    }
+
+    public boolean talentViewDefaultMandatoryUnCheck2(){
+        return generic.isVisible(page, talentViewKeySkillsMandatoryUnChecked2);
     }
 
     public boolean talentViewSubmitButtonDisable(){
@@ -248,7 +289,7 @@ public class TalentViewPage {
         generic.waitForSelector(page, dropDownListTalentView);
         try{
             generic.waitForSelector(page, String.format(keyskillSelect,skills));
-            //generic.isVisible(page, String.format(keyskillSelect,skills));
+//            generic.isVisible(page, String.format(keyskillSelect,skills));
         }catch(Exception e){
             generic.clear(page,talentViewAddKeySkills);
             generic.click(page, talentViewAddKeySkills);
@@ -318,10 +359,14 @@ public class TalentViewPage {
     }
 
     public void clickOnEntireResumeSearch(){
-        generic.click(page, entireResumeUnCheck);
+        generic.click(page, entireResumeChecked);
     }
     public boolean entireResumeCheckedVerify(){
         return generic.isVisible(page, entireResumeChecked);
+    }
+
+    public boolean entireResumeUncheckedVerify(){
+        return generic.isVisible(page, entireResumeUnCheck);
     }
 
     public void clickOnSubmitButton(){
@@ -1269,58 +1314,6 @@ throw new NullPointerException(e.getMessage());
         return true;
     }
 
-    public String downloadTalentReport(){
-        String content = "";
-        try {
-            generic.waitForSelector(page, downloadTalentReportButton);
-            content += generic.downloadedFilePath(page, downloadTalentReportButton);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-        generic.waitForSelector(page,downloadTalentReportButton);
-        return content;
-    }
-
-    public String extractTextFromPDFByPaneName(String filePath, String paneName) throws IOException {
-        PDDocument document = PDDocument.load(new File(filePath));
-        PDFTextStripper stripper = new PDFTextStripper();
-        switch (paneName){
-            case "Location":
-                stripper.setStartPage(6);
-                stripper.setEndPage(6);
-                break;
-            case "Company":
-                stripper.setStartPage(10);
-                stripper.setEndPage(12);
-                break;
-            case "Designation":
-                stripper.setStartPage(13);
-                stripper.setEndPage(14);
-                break;
-            case "Industry":
-                stripper.setStartPage(16);
-                stripper.setEndPage(16);
-                break;
-            case "Institute":
-                stripper.setStartPage(17);
-                stripper.setEndPage(19);
-                break;
-        }
-
-        String extractedText = stripper.getText(document);
-        document.close();
-
-        return extractedText;
-    }
-
-    public boolean checkColumnVisibilityReport(String reportContent, String colName){
-        return reportContent.contains(colName);
-    }
-
-    public boolean checkSupplyColumnDataReport(String reportContent, String data){
-        return reportContent.contains(data);
-    }
-
     public Map<String,String> getDemandData(){
         Map<String, String> demandData = new HashMap<>();
 
@@ -1487,5 +1480,229 @@ throw new NullPointerException(e.getMessage());
         generic.hover(page, demandTooltip);
         String content = generic.getText(page, demandTooltipContent);
         return content;
+    }
+
+    // FAQ story: tooltip and help button methods
+
+    public boolean checkSearchInEntireResumeTooltipVisible(){ return generic.isVisible(page, searchInEntireResumeTooltip); }
+
+    public String getSearchInEntireResumeTooltipContent(){
+        generic.hover(page, searchInEntireResumeTooltip);
+        return generic.getText(page, searchInEntireResumeTooltipContent);
+    }
+
+    public String getBooleanModelHeading(){
+        return generic.getText(page, booleanModelHeading);
+    }
+
+    public String getBooleanModelDescriptionContent(){
+        return generic.getText(page, booleanModel).substring(19);
+    }
+
+    public boolean checkBooleanModelCrossVisible(){ return generic.isVisible(page, booleanModelCloseBtn); }
+
+    public boolean checkBooleanModelVisible(){
+        return generic.isVisible(page, booleanModel);
+    }
+
+    public void openBooleanTooltipModel(){
+        generic.click(page, booleanOffTooltip);
+    }
+
+    public void closeBooleanTooltipModel(){
+        generic.click(page, booleanModelCloseBtn);
+    }
+
+    public boolean checkHelpBtnVisibility(){
+        generic.waitForTimeout(page, 1000);
+        return generic.isVisible(page, faqHelpBtn);
+    }
+
+    public String getFaqHelpBtnTooltipContent(){
+        generic.hover(page, faqHelpBtn);
+        return generic.getText(page, faqHelpBtnTooltipContent);
+    }
+
+    public String getExpectedHikeTooltipContent(){
+        try {
+            generic.waitForSelector(page, expectedHikeTooltip);
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+        generic.hover(page, expectedHikeTooltip);
+        return generic.getText(page, expectedHikeTooltipContent);
+    }
+
+    public boolean checkExpectedHikeTooltipVisible(){
+        try {
+            generic.waitForSelector(page, expectedHikeWidget);
+        } catch (Exception e){
+            throw new NoSuchElementException("Experience widget not visible.");
+        }
+        return generic.isVisible(page, expectedHikeTooltip);
+    }
+
+    // Recent Search Methods
+    public void navigateToSearchDropdown(){
+        generic.click(page, talentViewButton);
+        generic.click(page, talentViewAddKeySkills);
+    }
+
+    public void navigateToSearchDropdown2(){
+        generic.click(page, talentViewAddKeySkills);
+    }
+
+    public String getRecentSearchFromDropdown(int searchIdx) {
+        try {
+            generic.waitForSelector(page, recentSearchHeader);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        String recentSearchString = generic.getText(page, String.format(mostRecentSearch, searchIdx));
+        return recentSearchString.substring(0, recentSearchString.length()-3);
+    }
+
+    public boolean checkRecentSearchDropdownVisible(){
+        return generic.isVisible(page, recentSearchHeader);
+    }
+
+    public void clickOnMostRecentSearch(){
+        generic.click(generic.locateByXpath(page, recentSearch).first());
+    }
+
+    public void clickOnRecentSearch(String searchText){
+        generic.click(generic.locateByXpath(page, String.format(searchItem, searchText)));
+    }
+
+    public boolean checkDefaultSearchPersistence(){
+        return talentViewBooleanCheckOff() && entireResumeCheckedVerify() && talentViewDefaultMandatoryCheck2();
+    }
+
+    public boolean checkNonBooleanStrongSearchPersistence(){
+        return talentViewBooleanCheckOff() && entireResumeUncheckedVerify() && talentViewMandatoryCheck3();
+    }
+
+    public boolean checkNonBooleanWeakSearchPersistence(){
+        return talentViewBooleanCheckOff() && entireResumeCheckedVerify() && talentViewDefaultMandatoryUnCheck2();
+    }
+
+    public boolean checkBothUncheckedNonBooleanSearchPersistence(){
+        return talentViewBooleanCheckOff() && entireResumeUncheckedVerify() && talentViewDefaultMandatoryUnCheck2();
+    }
+
+    public boolean checkStrongBooleanSearchPersistence(){
+        return !talentViewBooleanCheckOff() && entireResumeCheckedVerify() && talentViewMandatoryCheck3();
+    }
+
+    public boolean checkWeakBooleanSearchPersistence(){
+        return !talentViewBooleanCheckOff() && entireResumeUncheckedVerify() && talentViewDefaultMandatoryUnCheck();
+    }
+
+    public boolean checkSkillRepetitionInDropdown(String skill){
+        return generic.locateByXpath(page, String.format(searchItem, skill)).count() == 1;
+    }
+
+    public Locator getAllRecentSearchesList(){
+        return generic.locateByXpath(page, recentSearch);
+    }
+
+    public boolean verifySearchLists() {
+        List<String> beforeReloadSearchList = getAllRecentSearchesList().allTextContents();
+        generic.reload(page);
+
+        navigateToSearchDropdown();
+        List<String> afterReloadSearchList = getAllRecentSearchesList().allTextContents();
+        for (int i=0;i<beforeReloadSearchList.size();i++){
+            String beforeSearch = beforeReloadSearchList.get(i);
+            String afterSearch = afterReloadSearchList.get(i);
+            if(!beforeSearch.equals(afterSearch)){
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean checkInvalidSearchErrorVisible(){
+        return generic.isVisible(page, errorMessage);
+    }
+
+    public void clickModifyButton(){
+        generic.click(page, modifyBtn);
+    }
+
+    public void clickOnModifyKeySkillsButton(){
+        generic.click(page, modifyKeySkillsBtn);
+    }
+
+    public boolean checkValidSearchExecutionTime(){
+        List<String> searchExecutionDates = generic.locateByXpath(page, searchTime).allTextContents();
+
+        String validTimeRegex = "^(now|([1-9]|1[0-9]|2[0-3])h ago|([1-6])d ago)$";
+
+        for (String searchDate: searchExecutionDates){
+            if(!searchDate.matches(validTimeRegex)){
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public boolean checkSkillsFilledInSuggester(String skill1, String skill2){
+        return isVisibleSkillPopUp(skill1) && isVisibleSkillPopUp(skill2);
+    }
+
+    public String getSearchedSkillsString(){
+        String skillsText = generic.getText(page, searchedSkillString);
+        return skillsText.substring(0,skillsText.length()-6);
+    }
+
+    public String modifySkillString(String str){
+        return str.replace(",", " and");
+    }
+
+    public boolean validateRecentSearchData(JSONArray response){
+        navigateToSearchDropdown2();
+        List<String> searchList = generic.locateByXpath(page, recentSearchList).allTextContents();
+        for (int i = 0; i < response.length(); i++) {
+            JSONObject searchData = response.getJSONObject(i);
+            JSONArray query = searchData.getJSONArray("query");
+            String formattedQuery = joinQuery(query);
+            if(!searchList.get(i).trim().equals(formattedQuery.trim())){
+                System.out.println("Search data doesn't match.");
+                System.out.println("API Query: " + formattedQuery);
+                System.out.println("UI Query: " + searchList.get(i));
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private String joinQuery(JSONArray query) {
+        StringBuilder result = new StringBuilder();
+        boolean hasOperator = false;
+
+        for (int i = 0; i < query.length(); i++) {
+            String word = query.getString(i);
+
+            if ("AND".equals(word) || "OR".equals(word) || "NOT".equals(word) || "(".equals(word) || ")".equals(word)) {
+                hasOperator = true;
+            }
+        }
+
+        for (int i = 0; i < query.length(); i++) {
+            String word = query.getString(i);
+
+            if (result.length() > 0) {
+                if (hasOperator || "(".equals(word) || ")".equals(word)) {
+                    result.append(" ");
+                } else {
+                    result.append(", ");
+                }
+            }
+            result.append(word);
+        }
+
+        return result.toString();
     }
 }
