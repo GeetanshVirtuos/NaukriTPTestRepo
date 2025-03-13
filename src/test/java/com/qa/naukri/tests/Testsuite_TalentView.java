@@ -79,6 +79,7 @@ public class Testsuite_TalentView extends Base{
     String tppAbsoluteMaxCTC2, locations2;
     String expectedSearch1, expectedSearch2, expectedSearch3, expectedSearch4, expectedSearch5, expectedSearch6, expectedSearch7, expectedSearch8;
     String expectedSkill7, expectedSkill8;
+    String locations3, companies2, designations, designations2, industry2, institutes2;
 
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
     String expContent;
@@ -278,6 +279,13 @@ public class Testsuite_TalentView extends Base{
 
             expectedSkill7 = prop.getProperty("expectedSkill7");
             expectedSkill8 = prop.getProperty("expectedSkill8");
+
+            locations3 = prop.getProperty("locations3");
+            companies2 = prop.getProperty("companies2");
+            designations = prop.getProperty("designations");
+            designations2 = prop.getProperty("designations2");
+            industry2 = prop.getProperty("industry2");
+            institutes2 = prop.getProperty("institutes2");
         }
         catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -3831,6 +3839,169 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         String actualDemandTooltipContent = tpp.getDemandTooltipContent();
         Assert.assertEquals(actualDemandTooltipContent, String.format(prop.getProperty("expectedDemandTooltipContent3"),"institute"), "Demand tooltip content doesn't match.");
         System.out.println("--- demand tooltip verified ---");
+    }
+
+    // Demand Column 3 rows check test cases
+    @Xray(test = "NITM-54248")
+    @Test(description = "It verifies the visibility of demand column as per 3 rows check in location.")
+    public void TestSuite_TP_TC37_verifyThreeRowCheckLocation(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            tpp.clickOnLeftPaneButton(expectedLocation);
+
+            // select less than 3 locations - demand hidden
+            tpp.clickOnFilter(expectedLocationFilter);
+            tpp.searchLocation(locations);
+            tpp.clickOnFilterSubmitButton();
+
+            boolean isDemandColumnHidden = tpp.checkDemandColumnHidden();
+            Assert.assertTrue(isDemandColumnHidden, "Demand column is visible.");
+            System.out.println("--- check verified for less than 3 rows");
+
+            // select 3 or more locations - demand visible
+            tpp.clickOnFilter(expectedLocationFilter);
+            tpp.searchLocation(locations3);
+            tpp.clickOnFilterSubmitButton();
+
+            boolean isDemandColumnVisibleMoreThan3 = tpp.checkDemandColumnVisibility();
+            Assert.assertTrue(isDemandColumnVisibleMoreThan3, "Demand column is hidden.");
+            System.out.println("--- check verified for more than 3 rows");
+
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54249")
+    @Test(description = "It verifies the visibility of demand column as per 3 rows check in company.")
+    public void TestSuite_TP_TC38_verifyThreeRowCheckCompany(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            tpp.clickOnLeftPaneButton(expectedCompanyFilter);
+
+            // select less than 3 companies - demand hidden
+            tpp.clickOnMoreFilterButton();
+            tpp.searchInTheListMoreFilter(companies2, companySearch);
+            tpp.clickOnMoreFilterSubmitButton();
+
+            boolean isDemandColumnHidden = tpp.checkDemandColumnHidden();
+            Assert.assertTrue(isDemandColumnHidden, "Demand column is visible.");
+            System.out.println("--- check verified for less than 3 rows");
+
+            tpp.clickOnResetFiltersButton();
+            // select 3 or more companies - demand visible
+            tpp.clickOnMoreFilterButton();
+            tpp.searchInTheListMoreFilter(companies, companySearch);
+            tpp.clickOnMoreFilterSubmitButton();
+
+            boolean isDemandColumnVisibleMoreThan3 = tpp.checkDemandColumnVisibility();
+            Assert.assertTrue(isDemandColumnVisibleMoreThan3, "Demand column is hidden.");
+            System.out.println("--- check verified for more than 3 rows");
+
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54250")
+    @Test(description = "It verifies the visibility of demand column as per 3 rows check in designation.")
+    public void TestSuite_TP_TC39_verifyThreeRowCheckDesignation(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            tpp.clickOnLeftPaneButton(expectedDesignationFilter);
+
+            // select less than 3 designations - demand hidden
+            tpp.clickOnMoreFilterButton();
+            tpp.searchInTheListMoreFilter(designations, designationSearch);
+            tpp.clickOnMoreFilterSubmitButton();
+
+            boolean isDemandColumnHidden = tpp.checkDemandColumnHidden();
+            Assert.assertTrue(isDemandColumnHidden, "Demand column is visible.");
+            System.out.println("--- check verified for less than 3 rows");
+
+            tpp.clickOnResetFiltersButton();
+            // select 3 or more designations - demand visible
+            tpp.clickOnMoreFilterButton();
+            tpp.searchInTheListMoreFilter(designations2, designationSearch);
+            tpp.clickOnMoreFilterSubmitButton();
+
+            boolean isDemandColumnVisibleMoreThan3 = tpp.checkDemandColumnVisibility();
+            Assert.assertTrue(isDemandColumnVisibleMoreThan3, "Demand column is hidden.");
+            System.out.println("--- check verified for more than 3 rows");
+
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54251")
+    @Test(description = "It verifies the visibility of demand column as per 3 rows check in industry.")
+    public void TestSuite_TP_TC40_verifyThreeRowCheckIndustry(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            tpp.clickOnLeftPaneButton(expectedIndustry);
+
+            // select less than 3 industries - demand hidden
+            tpp.clickOnFilter(expectedIndustryFilter);
+            tpp.searchIndustry(industry);
+            tpp.clickOnFilterSubmitButton();
+
+            boolean isDemandColumnHidden = tpp.checkDemandColumnHidden();
+            Assert.assertTrue(isDemandColumnHidden, "Demand column is visible.");
+            System.out.println("--- check verified for less than 3 rows");
+
+            // select 3 or more industries - demand visible
+            tpp.clickOnFilter(expectedIndustryFilter);
+            tpp.searchIndustry(industry2);
+            tpp.clickOnFilterSubmitButton();
+
+            boolean isDemandColumnVisibleMoreThan3 = tpp.checkDemandColumnVisibility();
+            Assert.assertTrue(isDemandColumnVisibleMoreThan3, "Demand column is hidden.");
+            System.out.println("--- check verified for more than 3 rows");
+
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NITM-54252")
+    @Test(description = "It verifies the visibility of demand column as per 3 rows check in institute.")
+    public void TestSuite_TP_TC41_verifyThreeRowCheckInstitute(){
+        try {
+            tpp.talentViewWriteSkills(tpSkill1);
+            tpp.clickOnSubmitButton();
+
+            tpp.clickOnLeftPaneButton(expectedLocation);
+
+            // select less than 3 institutes - demand hidden
+            tpp.clickOnFilter(expectedInstituteFilter);
+            tpp.searchForInstitutes(institutes);
+            tpp.clickOnFilterSubmitButton();
+
+            boolean isDemandColumnHidden = tpp.checkDemandColumnHidden();
+            Assert.assertTrue(isDemandColumnHidden, "Demand column is visible.");
+            System.out.println("--- check verified for less than 3 rows");
+
+            // select 3 or more institutes - demand visible
+            tpp.clickOnFilter(expectedInstituteFilter);
+            tpp.searchForInstitutes(institutes2);
+            tpp.clickOnFilterSubmitButton();
+
+            boolean isDemandColumnVisibleMoreThan3 = tpp.checkDemandColumnVisibility();
+            Assert.assertTrue(isDemandColumnVisibleMoreThan3, "Demand column is hidden.");
+            System.out.println("--- check verified for more than 3 rows");
+
+        } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
     }
 
     // FAQ Tooltip and Help Button Test Cases

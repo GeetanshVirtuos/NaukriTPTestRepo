@@ -171,6 +171,7 @@ public class TalentViewPage {
     public final String supplyTooltip = "(//div[@class='info-tip']//i)[1]";
     public final String demandTooltipContent = "(//div[@class='info-tip-panel'])[2]";
     public final String supplyTooltipContent = "(//div[@class='info-tip-panel'])[1]";
+    private final String resetFilterBtn = "//div[text()='Reset Filters']";
 
     // FAQ story tooltip and model locators - candidates skill insights
     private final String searchInEntireResumeTooltip = "//div[@class='info-tip']//i";
@@ -1480,6 +1481,15 @@ throw new NullPointerException(e.getMessage());
         generic.hover(page, demandTooltip);
         String content = generic.getText(page, demandTooltipContent);
         return content;
+    }
+
+    public void clickOnResetFiltersButton(){
+        try {
+            generic.waitForSelector(page, resetFilterBtn);
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
+        generic.click(page, resetFilterBtn);
     }
 
     // FAQ story: tooltip and help button methods
