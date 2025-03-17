@@ -9,6 +9,8 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 
@@ -193,7 +195,7 @@ public class TalentViewPage {
     private final String searchItem = "//div[text()='%s']";
     private final String errorMessage = "//div[text()='Please enter a valid boolean query.']";
     private final String modifyBtn = "//span[text()='Modify']";
-    private final String modifyKeySkillsBtn = "//button[text()='Modify Keyskills']";
+    private final String modifyKeySkillsBtn = "//button[text()='Modify key skills']";
     private final String searchTime = "//div[@class='rsearch-date']";
     private final String searchedSkillString = "//p[@class='skills-selected-text']";
     private final String recentSearchList = "//div[@class='rsearch-query']";
@@ -1569,7 +1571,16 @@ throw new NullPointerException(e.getMessage());
             throw new RuntimeException(e);
         }
         String recentSearchString = generic.getText(page, String.format(mostRecentSearch, searchIdx));
-        return recentSearchString.substring(0, recentSearchString.length()-3);
+        return recentSearchString.substring(0, getSearchBreakPointIndex(recentSearchString));
+    }
+
+    public int getSearchBreakPointIndex(String recentSearchString){
+        Pattern pattern = Pattern.compile(".*?(just now|\\d+s ago)$");
+        Matcher matcher = pattern.matcher(recentSearchString);
+        if (matcher.find()){
+            return matcher.start(1);
+        }
+        return recentSearchString.length();
     }
 
     public boolean checkRecentSearchDropdownVisible(){
@@ -1644,13 +1655,13 @@ throw new NullPointerException(e.getMessage());
         generic.click(page, modifyKeySkillsBtn);
     }
 
-    public boolean checkValidSearchExecutionTime(){
+    public boolean checkValidSearchExecutionTime() {
         List<String> searchExecutionDates = generic.locateByXpath(page, searchTime).allTextContents();
 
-        String validTimeRegex = "^(now|([1-9]|1[0-9]|2[0-3])h ago|([1-6])d ago)$";
+        String validTimeRegex = "^(just now|[1-9]s ago|[1-5][0-9]s ago|[1-9]min ago|[1-5][0-9]min ago|[1-9]h ago|1[0-9]h ago|2[0-3]h ago|[1-6]d ago)$";
 
-        for (String searchDate: searchExecutionDates){
-            if(!searchDate.matches(validTimeRegex)){
+        for (String searchDate : searchExecutionDates) {
+            if (!searchDate.trim().matches(validTimeRegex)) {
                 return false;
             }
         }
@@ -1714,5 +1725,20 @@ throw new NullPointerException(e.getMessage());
         }
 
         return result.toString();
+    }
+
+    public void appendThirtySearchesIfNeeded(int beforeSearchesCount, Properties prop) {
+        if(beforeSearchesCount < 30){
+            int searchSize = 30 - beforeSearchesCount;
+            for (int i = 0; i < searchSize; i++) {
+                String[] randomQueries = prop.getProperty("randomSkills").split(",");
+                generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
+                navigateToSearchDropdown();
+                talentViewWriteSkills(randomQueries[i]);
+                clickOnSubmitButton();
+            }
+            generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
+            navigateToSearchDropdown();
+        }
     }
 }

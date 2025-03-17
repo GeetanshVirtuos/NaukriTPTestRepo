@@ -4558,7 +4558,8 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
 
             int beforeSearchesCount = tpp.getAllRecentSearchesList().count();
-            Assert.assertEquals(beforeSearchesCount, Integer.parseInt(prop.getProperty("expectedMostSearchesCount")), "Max search count doesn't match.");
+            Assert.assertTrue(beforeSearchesCount <= Integer.parseInt(prop.getProperty("expectedMostSearchesCount")), "Max searches count doesn't match");
+            tpp.appendThirtySearchesIfNeeded(beforeSearchesCount, prop);
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
