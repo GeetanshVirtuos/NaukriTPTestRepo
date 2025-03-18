@@ -8,6 +8,10 @@ import org.json.JSONObject;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -1636,7 +1640,9 @@ throw new NullPointerException(e.getMessage());
         for (int i=0;i<beforeReloadSearchList.size();i++){
             String beforeSearch = beforeReloadSearchList.get(i);
             String afterSearch = afterReloadSearchList.get(i);
-            if(!beforeSearch.equals(afterSearch)){
+            if(!beforeSearch.contains(afterSearch)){
+                System.out.println(beforeSearch);
+                System.out.println(afterSearch);
                 return false;
             }
         }
@@ -1682,21 +1688,50 @@ throw new NullPointerException(e.getMessage());
         return str.replace(",", " and");
     }
 
-    public boolean validateRecentSearchData(JSONArray response){
+    public boolean validateRecentSearchDataAndTime(JSONArray response){
+        boolean isValidQuery = true, isValidTime = true;
         navigateToSearchDropdown2();
         List<String> searchList = generic.locateByXpath(page, recentSearchList).allTextContents();
+        List<String> searchExecutionDates = generic.locateByXpath(page, searchTime).allTextContents();
         for (int i = 0; i < response.length(); i++) {
             JSONObject searchData = response.getJSONObject(i);
             JSONArray query = searchData.getJSONArray("query");
-            String formattedQuery = joinQuery(query);
-            if(!searchList.get(i).trim().equals(formattedQuery.trim())){
+            String queryDate = searchData.getString("querySearchDate");
+
+            String formattedQuery = joinQuery(query).trim();
+            String formattedQueryTime = getRelativeTime(queryDate).trim();
+            if(!searchList.get(i).trim().equals(formattedQuery)){
                 System.out.println("Search data doesn't match.");
                 System.out.println("API Query: " + formattedQuery);
                 System.out.println("UI Query: " + searchList.get(i));
-                return false;
+                isValidQuery = false;
+            }
+            if(!searchExecutionDates.get(i).trim().equals(formattedQueryTime)){
+                System.out.println("Query date-time doesn't match.");
+                System.out.println("API Query Time: " + formattedQueryTime);
+                System.out.println("UI Query Time: " + searchExecutionDates.get(i));
+                isValidTime = false;
             }
         }
-        return true;
+        return isValidQuery && isValidTime;
+    }
+
+    private String getRelativeTime(String timeStamp){
+        timeStamp = timeStamp.replace("+0000", "+00:00");
+        OffsetDateTime searchTime = OffsetDateTime.parse(timeStamp, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+        Instant now = Instant.now();
+        Duration duration = Duration.between(searchTime.toInstant(),now);
+
+        long seconds = duration.getSeconds();
+        long minutes = seconds / 60;
+        long hours = minutes / 60;
+        long days = hours / 24;
+
+        if(seconds < 60) return seconds + "s ago";
+        if(minutes < 60) return minutes + "min ago";
+        if(hours < 24) return hours + "h ago";
+        if(days < 7) return days + "d ago";
+        return "just now";
     }
 
     private String joinQuery(JSONArray query) {

@@ -4592,9 +4592,9 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                         String responseBody = response.text();
                         JSONObject resObj = new JSONObject(responseBody);
                         JSONArray searchResponse = resObj.getJSONArray(prop.getProperty("searchAPIKey"));
-                        boolean validateData = tpp.validateRecentSearchData(searchResponse);
-                        Assert.assertTrue(validateData, "API data doesn't match.");
-                        System.out.println("--- Search API data validated ---");
+                        boolean isValidSearchDataAndTime = tpp.validateRecentSearchDataAndTime(searchResponse);
+                        Assert.assertTrue(isValidSearchDataAndTime, "API data doesn't match.");
+                        System.out.println("--- Search API query data and time validated ---");
                     }
                 });
             } catch (Exception e){
