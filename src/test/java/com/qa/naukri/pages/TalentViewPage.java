@@ -1579,7 +1579,7 @@ throw new NullPointerException(e.getMessage());
     }
 
     public int getSearchBreakPointIndex(String recentSearchString){
-        Pattern pattern = Pattern.compile(".*?(just now|\\d+s ago)$");
+        Pattern pattern = Pattern.compile(".*?(just now|\\d+s ago|\\d+min ago|\\d+h ago|\\d+d ago)$");
         Matcher matcher = pattern.matcher(recentSearchString);
         if (matcher.find()){
             return matcher.start(1);
@@ -1688,31 +1688,58 @@ throw new NullPointerException(e.getMessage());
         return str.replace(",", " and");
     }
 
-    public boolean validateRecentSearchDataAndTime(JSONArray response){
+    public boolean validateRecentSearchDataAndTime(JSONArray response) {
         boolean isValidQuery = true, isValidTime = true;
         navigateToSearchDropdown2();
-        List<String> searchList = generic.locateByXpath(page, recentSearchList).allTextContents();
+
+        Set<String> searchSet = new LinkedHashSet<>(generic.locateByXpath(page, recentSearchList).allTextContents());
+        Map<String, String> searchTimeMap = new HashMap<>();
+
         List<String> searchExecutionDates = generic.locateByXpath(page, searchTime).allTextContents();
+        Iterator<String> uiTimeIterator = searchExecutionDates.iterator();
+
+        for (String query : searchSet) {
+            if (!uiTimeIterator.hasNext()) break;
+            searchTimeMap.put(query, uiTimeIterator.next());
+        }
+
+        Map<String, String> latestApiQueries = new HashMap<>();
+
         for (int i = 0; i < response.length(); i++) {
             JSONObject searchData = response.getJSONObject(i);
-            JSONArray query = searchData.getJSONArray("query");
+            JSONArray queryArray = searchData.getJSONArray("query");
             String queryDate = searchData.getString("querySearchDate");
 
-            String formattedQuery = joinQuery(query).trim();
-            String formattedQueryTime = getRelativeTime(queryDate).trim();
-            if(!searchList.get(i).trim().equals(formattedQuery)){
-                System.out.println("Search data doesn't match.");
-                System.out.println("API Query: " + formattedQuery);
-                System.out.println("UI Query: " + searchList.get(i));
-                isValidQuery = false;
+            String formattedQuery = joinQuery(queryArray).trim();
+
+            queryDate = queryDate.replace("+0000", "+00:00");
+            OffsetDateTime parsedQueryTime = OffsetDateTime.parse(queryDate, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+
+            if (!latestApiQueries.containsKey(formattedQuery) ||
+                    parsedQueryTime.isAfter(OffsetDateTime.parse(latestApiQueries.get(formattedQuery), DateTimeFormatter.ISO_OFFSET_DATE_TIME))) {
+                latestApiQueries.put(formattedQuery, queryDate);
             }
-            if(!searchExecutionDates.get(i).trim().equals(formattedQueryTime)){
+        }
+
+        for (Map.Entry<String, String> entry : latestApiQueries.entrySet()) {
+            String apiQuery = entry.getKey();
+            String apiQueryTime = getRelativeTime(entry.getValue()).trim();
+
+            if (!searchSet.contains(apiQuery)) {
+                System.out.println("UI is missing expected query: " + apiQuery);
+                isValidQuery = false;
+                continue;
+            }
+
+            String uiQueryTime = searchTimeMap.get(apiQuery);
+            if (!uiQueryTime.equals(apiQueryTime)) {
                 System.out.println("Query date-time doesn't match.");
-                System.out.println("API Query Time: " + formattedQueryTime);
-                System.out.println("UI Query Time: " + searchExecutionDates.get(i));
+                System.out.println("API Query Time: " + apiQueryTime);
+                System.out.println("UI Query Time: " + uiQueryTime);
                 isValidTime = false;
             }
         }
+
         return isValidQuery && isValidTime;
     }
 

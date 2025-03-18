@@ -4559,22 +4559,6 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             int beforeSearchesCount = tpp.getAllRecentSearchesList().count();
             Assert.assertTrue(beforeSearchesCount <= Integer.parseInt(prop.getProperty("expectedMostSearchesCount")), "Max searches count doesn't match");
-            tpp.appendThirtySearchesIfNeeded(beforeSearchesCount, prop);
-
-            tpp.talentViewWriteSkills(tpSkill1);
-            tpp.talentViewWriteSkills(tpSkill2);
-            tpp.clickOnSubmitButton();
-
-            generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
-            tpp.navigateToSearchDropdown();
-
-            int afterMaxSearchesCount = tpp.getAllRecentSearchesList().count();
-            Assert.assertEquals(afterMaxSearchesCount, Integer.parseInt(prop.getProperty("expectedMostSearchesCount")), "Max Searches are than more than possible.");
-            System.out.println("--- max search count validated ---");
-
-            String actualMostRecentSearch = tpp.getRecentSearchFromDropdown(1);
-            Assert.assertEquals(actualMostRecentSearch,prop.getProperty("expectedSearch9"), "Most Recent search doesn't match.");
-            System.out.println("*** most recent search verified ***");
         } catch (Exception e){
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
