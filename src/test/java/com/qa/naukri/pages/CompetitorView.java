@@ -2,10 +2,13 @@ package com.qa.naukri.pages;
 
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Locator;
-import com.qa.naukri.util.UbaEventWriter;
+import org.json.JSONArray;
 import org.json.JSONObject;
+import org.testng.Assert;
 
 import java.util.*;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 
 public class CompetitorView {
@@ -69,7 +72,15 @@ public class CompetitorView {
     private final String PISubtitle1 = "//div[@class='data-container standard-view']//p[text()='Employees in your Company']";
     private final String PISubtitle2 = "//div[@class='data-container standard-view']//p[text()='Employees in your Competition']";
 
+    // Competitor-only View Locators
+    private final String covSubtitlePopup = "//div//span[text()='Choose Competitors']";
 
+    // Subsidiary View Locators
+    private final String subsidiaryLabel = "//div//span[text()='Choose Subsidiary']";
+    private final String clickOnSubsidiaryDropdown = "//input[@placeholder='Select subsidiary']";
+    private final String selectSubsidiaryFromList = "//li//span[text()='%s']";
+    private final String subsidiaryDropdownList = "//div[@id='sa-dd-scrollsubsidiary']//li";
+    private final String departmentDropdownList = "//div[@id='sa-dd-scrollfa']//li";
 
     public boolean isMedianCTCTitleVisible(){
 
@@ -353,5 +364,114 @@ public class CompetitorView {
     public String getFaqHelpBtnTooltipContent(){
         generic.hover(page, TalentViewPage.faqHelpBtn);
         return generic.getText(page, TalentViewPage.faqHelpBtnTooltipContent);
+    }
+
+    // Competitor-Only View Methods
+
+    public String getCOVSubtitlePopup() {
+        return generic.getText(page, covSubtitlePopup);
+    }
+
+    // Subsidiary View Methods
+    public String getSubsidiaryLabel(){
+        return generic.getText(page, subsidiaryLabel);
+    }
+
+    public boolean checkSubsidiaryDropdownVisible() {
+        return generic.isVisible(page, clickOnSubsidiaryDropdown);
+    }
+
+    public void selectSubsidiaryInPopup(String subsidiary){
+        generic.click(page, clickOnSubsidiaryDropdown);
+        generic.fill(page, clickOnSubsidiaryDropdown, subsidiary);
+        generic.click(page, String.format(selectSubsidiaryFromList, subsidiary));
+    }
+
+    public boolean checkDepartmentDropdownVisible(){
+        return generic.isVisible(page, clickOnDepartmentDropDown);
+    }
+
+    public String getCompetitorsLabel() {
+        return generic.getText(page, covSubtitlePopup);
+    }
+
+    public Locator getSubsidiaryList(){
+        return generic.locateByXpath(page, subsidiaryDropdownList);
+    }
+
+    public boolean checkSubsidiaryListLength(){
+        return getSubsidiaryList().count() == 2;
+    }
+
+    public boolean validateSubsidiaryListWithAPI(Page page, String subsidiaryAPI, String key){
+        List<String> subsidiariesList = getSubsidiaryList().allTextContents();
+        AtomicBoolean isValidData = new AtomicBoolean(true);
+        try {
+            CountDownLatch latch = new CountDownLatch(1);
+            page.onResponse(response -> {
+                if (response.url().contains(subsidiaryAPI)) {
+                    System.out.println("subsidiary api response received...");
+                    String responseBody = response.text();
+                    JSONObject resObj = new JSONObject(responseBody);
+                    JSONArray res = resObj.getJSONArray(key);
+
+                    for (int i = 0; i < res.length(); i++) {
+                        JSONObject subsidiaryData = res.getJSONObject(i);
+                        String subsidiary = subsidiaryData.getString("label");
+
+                        if(i >= subsidiariesList.size() || !subsidiariesList.get(i).equals(subsidiary)){
+                            System.out.println("UI is missing expected subsidiary: " + subsidiary);
+                            isValidData.set(false);
+                            break;
+                        }
+                    }
+                }
+                latch.countDown();
+            });
+            latch.await();
+        } catch (Exception e){
+            Assert.fail("API verification failed: " + e.getMessage());
+        }
+        return isValidData.get();
+    }
+
+    public boolean verifySubsidiaryViewData(Page page, Properties prop){
+//        boolean isValidSubsidiaryList = validateSubsidiaryListWithAPI(page, prop.getProperty("subsidiaryAPI"), prop.getProperty("subsidiaryAPIKey"));
+
+        boolean isValidDepartmentList = validateDepartmentListWithAPI(page, prop.getProperty("departmentAPI"), prop.getProperty("departmentAPIKey"));
+
+        return isValidDepartmentList;
+    }
+
+    private boolean validateDepartmentListWithAPI(Page page, String departmentAPI, String departmentAPIKey) {
+        List<String> departmentsList = generic.locateByXpath(page, departmentDropdownList).allTextContents();
+        AtomicBoolean isValidData = new AtomicBoolean(true);
+        try {
+            CountDownLatch latch = new CountDownLatch(1);
+            page.onResponse(response -> {
+                if (response.url().contains(departmentAPI)) {
+                    System.out.println("department api response received...");
+                    String responseBody = response.text();
+                    JSONObject resObj = new JSONObject(responseBody);
+                    JSONArray res = resObj.getJSONArray(departmentAPIKey);
+
+                    for (int i = 0; i < res.length(); i++) {
+                        JSONObject departmentData = res.getJSONObject(i);
+                        String department = departmentData.getString("label");
+
+                        if(departmentsList.get(i).equals(department)){
+                            System.out.println("UI is missing expected department: " + department);
+                            isValidData.set(false);
+                            break;
+                        }
+                    }
+                }
+                latch.countDown();
+            });
+            latch.await();
+        } catch (Exception e){
+            Assert.fail("API verification failed: " + e.getMessage());
+        }
+        return isValidData.get();
     }
 }
