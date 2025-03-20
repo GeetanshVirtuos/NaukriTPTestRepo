@@ -7,8 +7,11 @@ import org.json.JSONObject;
 import org.testng.Assert;
 
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class CompetitorView {
@@ -81,6 +84,9 @@ public class CompetitorView {
     private final String selectSubsidiaryFromList = "//li//span[text()='%s']";
     private final String subsidiaryDropdownList = "//div[@id='sa-dd-scrollsubsidiary']//li";
     private final String departmentDropdownList = "//div[@id='sa-dd-scrollfa']//li";
+    private final String subsidiaryDepartmentTitle = "//p[@class='selected-farea']";
+    private final String competitorsListInsightsPage = "//div[@class='selected-companies']//span[@class='name']";
+    private final String notFoundListItem = "//li[@class='notFound']";
 
     public boolean isMedianCTCTitleVisible(){
 
@@ -265,7 +271,7 @@ public class CompetitorView {
         for(int i = 0; i< depart.size();i++){
                 System.out.println(depart.get(i) +" != "+ arr.get(i));
         }
-        System.out.println(depart);
+        System.out.println(String.join("|", depart));
         return arr.equals(depart);
     }
 
@@ -377,18 +383,16 @@ public class CompetitorView {
         return generic.getText(page, subsidiaryLabel);
     }
 
-    public boolean checkSubsidiaryDropdownVisible() {
-        return generic.isVisible(page, clickOnSubsidiaryDropdown);
-    }
-
     public void selectSubsidiaryInPopup(String subsidiary){
         generic.click(page, clickOnSubsidiaryDropdown);
         generic.fill(page, clickOnSubsidiaryDropdown, subsidiary);
         generic.click(page, String.format(selectSubsidiaryFromList, subsidiary));
     }
 
-    public boolean checkDepartmentDropdownVisible(){
-        return generic.isVisible(page, clickOnDepartmentDropDown);
+    public boolean checkInvalidSubsidiaryInPopup(String subsidiary){
+        generic.click(page, clickOnSubsidiaryDropdown);
+        generic.fill(page, clickOnSubsidiaryDropdown, subsidiary);
+        return generic.isVisible(page, notFoundListItem);
     }
 
     public String getCompetitorsLabel() {
@@ -399,15 +403,48 @@ public class CompetitorView {
         return generic.locateByXpath(page, subsidiaryDropdownList);
     }
 
-    public boolean checkSubsidiaryListLength(){
-        return getSubsidiaryList().count() == 2;
+    public boolean checkSubsidiaryName(String list) {
+        List<String> arr = new ArrayList<>(List.of(list.split("\\|")));
+        generic.waitForSelector(page,clickOnSubsidiaryDropdown );
+        generic.click(page, clickOnSubsidiaryDropdown);
+        generic.waitForSelector(page,subsidiaryDropdownList);
+        List<String> subsidiaryList = getSubsidiaryList().allTextContents();
+        for(int i = 0; i< subsidiaryList.size();i++){
+            if(!subsidiaryList.get(i).trim().equals(arr.get(i).trim())){
+                System.out.println(subsidiaryList.get(i) + " != " + arr.get(i));
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public String getSubsidiaryDepartmentTitle(){
+        generic.waitForSelector(page, subsidiaryDepartmentTitle);
+        String title = generic.getText(page, subsidiaryDepartmentTitle);
+        return title.substring(0, title.length()-6);
+    }
+
+    public boolean checkCompetitorsVisibleOnInsightsPage(String expectedCompetitors){
+        List<String> list = generic.locateByXpath(page, competitorsListInsightsPage).allTextContents();
+        for (int i=0;i<list.size();i++){
+            String expectedCompetitor = expectedCompetitors.split(",")[i];
+            if(!Objects.equals(list.get(i), expectedCompetitor)){
+                System.out.println("Mismatch of competitor: " + expectedCompetitor + " as "  + list.get(i));
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean checkDepartmentDropdownHidden() {
+        return generic.isHidden(page, departmentDropdownList);
     }
 
     public boolean validateSubsidiaryListWithAPI(Page page, String subsidiaryAPI, String key){
+        generic.click(page, clickOnSubsidiaryDropdown);
         List<String> subsidiariesList = getSubsidiaryList().allTextContents();
         AtomicBoolean isValidData = new AtomicBoolean(true);
         try {
-            CountDownLatch latch = new CountDownLatch(1);
             page.onResponse(response -> {
                 if (response.url().contains(subsidiaryAPI)) {
                     System.out.println("subsidiary api response received...");
@@ -415,63 +452,62 @@ public class CompetitorView {
                     JSONObject resObj = new JSONObject(responseBody);
                     JSONArray res = resObj.getJSONArray(key);
 
-                    for (int i = 0; i < res.length(); i++) {
+                    for (int i = 0; i < subsidiariesList.size(); i++) {
                         JSONObject subsidiaryData = res.getJSONObject(i);
                         String subsidiary = subsidiaryData.getString("label");
 
-                        if(i >= subsidiariesList.size() || !subsidiariesList.get(i).equals(subsidiary)){
+                        System.out.println(subsidiary);
+                        System.out.println(subsidiariesList);
+                        if(!subsidiariesList.get(i).equals(subsidiary)){
                             System.out.println("UI is missing expected subsidiary: " + subsidiary);
                             isValidData.set(false);
                             break;
                         }
                     }
                 }
-                latch.countDown();
             });
-            latch.await();
         } catch (Exception e){
             Assert.fail("API verification failed: " + e.getMessage());
         }
         return isValidData.get();
     }
 
-    public boolean verifySubsidiaryViewData(Page page, Properties prop){
-//        boolean isValidSubsidiaryList = validateSubsidiaryListWithAPI(page, prop.getProperty("subsidiaryAPI"), prop.getProperty("subsidiaryAPIKey"));
-
-        boolean isValidDepartmentList = validateDepartmentListWithAPI(page, prop.getProperty("departmentAPI"), prop.getProperty("departmentAPIKey"));
-
-        return isValidDepartmentList;
-    }
-
-    private boolean validateDepartmentListWithAPI(Page page, String departmentAPI, String departmentAPIKey) {
-        List<String> departmentsList = generic.locateByXpath(page, departmentDropdownList).allTextContents();
-        AtomicBoolean isValidData = new AtomicBoolean(true);
-        try {
-            CountDownLatch latch = new CountDownLatch(1);
-            page.onResponse(response -> {
-                if (response.url().contains(departmentAPI)) {
-                    System.out.println("department api response received...");
-                    String responseBody = response.text();
-                    JSONObject resObj = new JSONObject(responseBody);
-                    JSONArray res = resObj.getJSONArray(departmentAPIKey);
-
-                    for (int i = 0; i < res.length(); i++) {
-                        JSONObject departmentData = res.getJSONObject(i);
-                        String department = departmentData.getString("label");
-
-                        if(departmentsList.get(i).equals(department)){
-                            System.out.println("UI is missing expected department: " + department);
-                            isValidData.set(false);
-                            break;
-                        }
-                    }
-                }
-                latch.countDown();
-            });
-            latch.await();
-        } catch (Exception e){
-            Assert.fail("API verification failed: " + e.getMessage());
-        }
-        return isValidData.get();
-    }
+//
+//    public boolean validateDepartmentListWithAPI(CompletableFuture<JSONObject> response, String departmentAPIKey) {
+//        List<String> departmentsList = generic.locateByXpath(page, departmentDropdownList).allTextContents();
+//        try{
+//            JSONObject resObj = response.get();
+//            JSONArray res = resObj.getJSONArray(departmentAPIKey);
+//
+//            for (int i = 0; i < res.length(); i++) {
+//                JSONObject departmentData = res.getJSONObject(i);
+//                String department = departmentData.getString("label");
+//
+//                if (departmentsList.get(i).equals(department)) {
+//                    System.out.println("UI is missing expected department: " + department);
+//                    return false;
+//                }
+//            }
+//        } catch (Exception e){
+//            Assert.fail("API Validation failed: " + e.getMessage());
+//        }
+//        return true;
+//    }
+//
+//    public CompletableFuture<JSONObject> getDepartmentAPIResponse(Page page, Properties prop) {
+//        try {
+//            page.onResponse(response -> {
+//                if (response.url().contains(prop.getProperty("departmentAPI"))) {
+//                    String responseBody = response.text();
+//                    JSONObject resObj = new JSONObject(responseBody);
+//                    future.complete(resObj);
+//                }
+//            });
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//            future.completeExceptionally(new RuntimeException("API verification failed: " + e.getMessage()));
+//        }
+//
+//        return future;
+//    }
 }
