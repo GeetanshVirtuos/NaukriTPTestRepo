@@ -1,11 +1,14 @@
 package com.qa.naukri.tests;
 
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.qa.naukri.base.Base;
 import com.microsoft.playwright.Page;
 import com.qa.naukri.factory.PlaywrightFactory;
 import com.qa.naukri.pages.*;
 import com.qa.naukri.util.UbaEventWriter;
 import com.qa.naukri.xray.Xray;
+import io.restassured.internal.common.assertion.AssertionSupport;
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.ITestResult;
@@ -13,11 +16,17 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Properties;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
 import static com.qa.naukri.pages.NetworkListener.payloadList;
+import static com.qa.naukri.pages.NetworkListener.responseBodywithBaseUrl;
 
 public class Testsuite_CompetitorView extends Base {
     GenericFunctionsLibrary generic = new GenericFunctionsLibrary();
@@ -34,7 +43,7 @@ public class Testsuite_CompetitorView extends Base {
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
     NetworkListener network;
 
-
+    // Standard View
     String expectedTitleCVPopUP, expectedSubtitleCVPopUp;
     String competitorListCV, departmentCV, cvWrongCompany;
 
@@ -43,11 +52,12 @@ public class Testsuite_CompetitorView extends Base {
     String listOfContent, listOfDepartment,listOfDepartment2, listOfContent2;
     String departmentFAQ;
 
-
-
+    // Competitor-Only View
+    String usernameCOV, passwordCOV;
+    String pulseHomePageURL;
 
     @BeforeMethod
-    public void startMethod() {
+    public void startMethod(Method method) {
         try {
             prop = UrlProviderPage.loadPropertiesFile();
             pageLocal.set(playwrightFactory.initBrowser(prop, null));
@@ -63,9 +73,18 @@ public class Testsuite_CompetitorView extends Base {
             MNRLogoutUrl = prop.getProperty("MNRLogoutURL");
             username = prop.getProperty("talentPulseUsername");
             password = prop.getProperty("talentPulsePassword");
+            pulseHomePageURL = prop.getProperty("PulseHomePageURL");
+            usernameCOV = prop.getProperty("talentPulseCOVUsername");
+            passwordCOV = prop.getProperty("talentPulseCOVPassword");
 
-            login.login(RloginWeb, username,password);
-            generic.navigateToURL(page, "https://recruit.naukri.com/pulse");
+            if (method.getName().startsWith("TP_COV_CV")) {
+                login.login(RloginWeb, usernameCOV, passwordCOV);
+            } else {
+                login.login(RloginWeb, username, password);
+            }
+
+            generic.navigateToURL(page, pulseHomePageURL);
+
             tpp.clickOnCompetitorViewButton();
 
 
@@ -651,6 +670,37 @@ public class Testsuite_CompetitorView extends Base {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
         } catch (Exception e){
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    // Competitor-Only View Test Cases
+
+    @Test(description = "It will test the competitor-only default view in Competitor View")
+    public void TP_COV_CV_PopupDefaultFlowTest(){
+        try{
+            String actualTitle = tpp.getTitleCVPopUp();
+            Assert.assertEquals(actualTitle, expectedTitleCVPopUP, "Competitor-only view pop up title doesn't match");
+
+            String actualSubTitle = tpp.getCOVSubtitlePopup();
+            Assert.assertEquals(actualSubTitle, prop.getProperty("expectedSubtitleCOVPopUp"), "Competitor-only view subtitle doesn't match");
+        }catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Test(description = "It will check if the all department are present or not")
+    public void TP_COV_CV_DepartmentCheck(){
+        try{
+            listOfDepartment2 = prop.getProperty("listOfDepartment2");
+            tpp.addCompetitorsInTheList("Amazon");
+
+            boolean res1 = tpp.checkDepartmentLengthLP();
+            Assert.assertTrue(res1, "Length doesn't match");
+
+            boolean res2 = tpp.checkDepartmentName(listOfDepartment);
+            Assert.assertTrue(res2, "Department doesn't match doesn't match");
+        }catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }

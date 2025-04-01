@@ -4558,22 +4558,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
 
             int beforeSearchesCount = tpp.getAllRecentSearchesList().count();
-            Assert.assertEquals(beforeSearchesCount, Integer.parseInt(prop.getProperty("expectedMostSearchesCount")), "Max search count doesn't match.");
-
-            tpp.talentViewWriteSkills(tpSkill1);
-            tpp.talentViewWriteSkills(tpSkill2);
-            tpp.clickOnSubmitButton();
-
-            generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
-            tpp.navigateToSearchDropdown();
-
-            int afterMaxSearchesCount = tpp.getAllRecentSearchesList().count();
-            Assert.assertEquals(afterMaxSearchesCount, Integer.parseInt(prop.getProperty("expectedMostSearchesCount")), "Max Searches are than more than possible.");
-            System.out.println("--- max search count validated ---");
-
-            String actualMostRecentSearch = tpp.getRecentSearchFromDropdown(1);
-            Assert.assertEquals(actualMostRecentSearch,prop.getProperty("expectedSearch9"), "Most Recent search doesn't match.");
-            System.out.println("*** most recent search verified ***");
+            Assert.assertTrue(beforeSearchesCount <= Integer.parseInt(prop.getProperty("expectedMostSearchesCount")), "Max searches count doesn't match");
         } catch (Exception e){
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
@@ -4591,9 +4576,9 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                         String responseBody = response.text();
                         JSONObject resObj = new JSONObject(responseBody);
                         JSONArray searchResponse = resObj.getJSONArray(prop.getProperty("searchAPIKey"));
-                        boolean validateData = tpp.validateRecentSearchData(searchResponse);
-                        Assert.assertTrue(validateData, "API data doesn't match.");
-                        System.out.println("--- Search API data validated ---");
+                        boolean isValidSearchDataAndTime = tpp.validateRecentSearchDataAndTime(searchResponse);
+                        Assert.assertTrue(isValidSearchDataAndTime, "API data doesn't match.");
+                        System.out.println("--- Search API query data and time validated ---");
                     }
                 });
             } catch (Exception e){

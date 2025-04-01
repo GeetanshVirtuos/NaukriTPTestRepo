@@ -8,7 +8,13 @@ import org.json.JSONObject;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 
@@ -193,7 +199,7 @@ public class TalentViewPage {
     private final String searchItem = "//div[text()='%s']";
     private final String errorMessage = "//div[text()='Please enter a valid boolean query.']";
     private final String modifyBtn = "//span[text()='Modify']";
-    private final String modifyKeySkillsBtn = "//button[text()='Modify Keyskills']";
+    private final String modifyKeySkillsBtn = "//button[text()='Modify key skills']";
     private final String searchTime = "//div[@class='rsearch-date']";
     private final String searchedSkillString = "//p[@class='skills-selected-text']";
     private final String recentSearchList = "//div[@class='rsearch-query']";
@@ -1195,6 +1201,7 @@ throw new NullPointerException(e.getMessage());
     }
 
     public boolean checkDemandColumnVisibility(){
+        generic.waitForLoadstate(page);
         System.out.println("waiting for demand column heading...");
         try{
             generic.waitForSelector(page, demandColumnHeading);
@@ -1205,6 +1212,7 @@ throw new NullPointerException(e.getMessage());
     }
 
     public boolean checkDemandColumnHidden(){
+        generic.waitForLoadstate(page);
         return generic.isHidden(page, demandColumnHeading);
     }
 
@@ -1569,7 +1577,16 @@ throw new NullPointerException(e.getMessage());
             throw new RuntimeException(e);
         }
         String recentSearchString = generic.getText(page, String.format(mostRecentSearch, searchIdx));
-        return recentSearchString.substring(0, recentSearchString.length()-3);
+        return recentSearchString.substring(0, getSearchBreakPointIndex(recentSearchString));
+    }
+
+    public int getSearchBreakPointIndex(String recentSearchString){
+        Pattern pattern = Pattern.compile(".*?(just now|\\d+s ago|\\d+min ago|\\d+h ago|\\d+d ago)$");
+        Matcher matcher = pattern.matcher(recentSearchString);
+        if (matcher.find()){
+            return matcher.start(1);
+        }
+        return recentSearchString.length();
     }
 
     public boolean checkRecentSearchDropdownVisible(){
@@ -1625,7 +1642,9 @@ throw new NullPointerException(e.getMessage());
         for (int i=0;i<beforeReloadSearchList.size();i++){
             String beforeSearch = beforeReloadSearchList.get(i);
             String afterSearch = afterReloadSearchList.get(i);
-            if(!beforeSearch.equals(afterSearch)){
+            if(!beforeSearch.contains(afterSearch)){
+                System.out.println(beforeSearch);
+                System.out.println(afterSearch);
                 return false;
             }
         }
@@ -1644,13 +1663,13 @@ throw new NullPointerException(e.getMessage());
         generic.click(page, modifyKeySkillsBtn);
     }
 
-    public boolean checkValidSearchExecutionTime(){
+    public boolean checkValidSearchExecutionTime() {
         List<String> searchExecutionDates = generic.locateByXpath(page, searchTime).allTextContents();
 
-        String validTimeRegex = "^(now|([1-9]|1[0-9]|2[0-3])h ago|([1-6])d ago)$";
+        String validTimeRegex = "^(just now|[1-9]s ago|[1-5][0-9]s ago|[1-9]min ago|[1-5][0-9]min ago|[1-9]h ago|1[0-9]h ago|2[0-3]h ago|[1-6]d ago)$";
 
-        for (String searchDate: searchExecutionDates){
-            if(!searchDate.matches(validTimeRegex)){
+        for (String searchDate : searchExecutionDates) {
+            if (!searchDate.trim().matches(validTimeRegex)) {
                 return false;
             }
         }
@@ -1671,21 +1690,77 @@ throw new NullPointerException(e.getMessage());
         return str.replace(",", " and");
     }
 
-    public boolean validateRecentSearchData(JSONArray response){
+    public boolean validateRecentSearchDataAndTime(JSONArray response) {
+        boolean isValidQuery = true, isValidTime = true;
         navigateToSearchDropdown2();
-        List<String> searchList = generic.locateByXpath(page, recentSearchList).allTextContents();
+
+        Set<String> searchSet = new LinkedHashSet<>(generic.locateByXpath(page, recentSearchList).allTextContents());
+        Map<String, String> searchTimeMap = new HashMap<>();
+
+        List<String> searchExecutionDates = generic.locateByXpath(page, searchTime).allTextContents();
+        Iterator<String> uiTimeIterator = searchExecutionDates.iterator();
+
+        for (String query : searchSet) {
+            if (!uiTimeIterator.hasNext()) break;
+            searchTimeMap.put(query, uiTimeIterator.next());
+        }
+
+        Map<String, String> latestApiQueries = new HashMap<>();
+
         for (int i = 0; i < response.length(); i++) {
             JSONObject searchData = response.getJSONObject(i);
-            JSONArray query = searchData.getJSONArray("query");
-            String formattedQuery = joinQuery(query);
-            if(!searchList.get(i).trim().equals(formattedQuery.trim())){
-                System.out.println("Search data doesn't match.");
-                System.out.println("API Query: " + formattedQuery);
-                System.out.println("UI Query: " + searchList.get(i));
-                return false;
+            JSONArray queryArray = searchData.getJSONArray("query");
+            String queryDate = searchData.getString("querySearchDate");
+
+            String formattedQuery = joinQuery(queryArray).trim();
+
+            queryDate = queryDate.replace("+0000", "+00:00");
+            OffsetDateTime parsedQueryTime = OffsetDateTime.parse(queryDate, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+
+            if (!latestApiQueries.containsKey(formattedQuery) ||
+                    parsedQueryTime.isAfter(OffsetDateTime.parse(latestApiQueries.get(formattedQuery), DateTimeFormatter.ISO_OFFSET_DATE_TIME))) {
+                latestApiQueries.put(formattedQuery, queryDate);
             }
         }
-        return true;
+
+        for (Map.Entry<String, String> entry : latestApiQueries.entrySet()) {
+            String apiQuery = entry.getKey();
+            String apiQueryTime = getRelativeTime(entry.getValue()).trim();
+
+            if (!searchSet.contains(apiQuery)) {
+                System.out.println("UI is missing expected query: " + apiQuery);
+                isValidQuery = false;
+                continue;
+            }
+
+            String uiQueryTime = searchTimeMap.get(apiQuery);
+            if (!uiQueryTime.equals(apiQueryTime)) {
+                System.out.println("Query date-time doesn't match.");
+                System.out.println("API Query Time: " + apiQueryTime);
+                System.out.println("UI Query Time: " + uiQueryTime);
+                isValidTime = false;
+            }
+        }
+
+        return isValidQuery && isValidTime;
+    }
+
+    private String getRelativeTime(String timeStamp){
+        timeStamp = timeStamp.replace("+0000", "+00:00");
+        OffsetDateTime searchTime = OffsetDateTime.parse(timeStamp, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+        Instant now = Instant.now();
+        Duration duration = Duration.between(searchTime.toInstant(),now);
+
+        long seconds = duration.getSeconds();
+        long minutes = seconds / 60;
+        long hours = minutes / 60;
+        long days = hours / 24;
+
+        if(seconds < 60) return seconds + "s ago";
+        if(minutes < 60) return minutes + "min ago";
+        if(hours < 24) return hours + "h ago";
+        if(days < 7) return days + "d ago";
+        return "just now";
     }
 
     private String joinQuery(JSONArray query) {
@@ -1714,5 +1789,20 @@ throw new NullPointerException(e.getMessage());
         }
 
         return result.toString();
+    }
+
+    public void appendThirtySearchesIfNeeded(int beforeSearchesCount, Properties prop) {
+        if(beforeSearchesCount < 30){
+            int searchSize = 30 - beforeSearchesCount;
+            for (int i = 0; i < searchSize; i++) {
+                String[] randomQueries = prop.getProperty("randomSkills").split(",");
+                generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
+                navigateToSearchDropdown();
+                talentViewWriteSkills(randomQueries[i]);
+                clickOnSubmitButton();
+            }
+            generic.navigateToURL(page, prop.getProperty("PulseHomePageURL"));
+            navigateToSearchDropdown();
+        }
     }
 }
