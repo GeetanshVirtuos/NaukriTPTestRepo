@@ -32,6 +32,11 @@
                     <include name="TestSuite_TP_TC34_verifyDemandSupplyTooltipDesignation" />
                     <include name="TestSuite_TP_TC35_verifyDemandSupplyTooltipIndustry" />
                     <include name="TestSuite_TP_TC36_verifyDemandSupplyTooltipInstitute" />
+                    <include name="TestSuite_TP_TC37_verifyThreeRowCheckLocation" />
+                    <include name="TestSuite_TP_TC38_verifyThreeRowCheckCompany" />
+                    <include name="TestSuite_TP_TC39_verifyThreeRowCheckDesignation" />
+                    <include name="TestSuite_TP_TC40_verifyThreeRowCheckIndustry" />
+                    <include name="TestSuite_TP_TC41_verifyThreeRowCheckInstitute" />
                 </methods>
             </class>
         </classes>

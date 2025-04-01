@@ -1201,6 +1201,7 @@ throw new NullPointerException(e.getMessage());
     }
 
     public boolean checkDemandColumnVisibility(){
+        generic.waitForLoadstate(page);
         System.out.println("waiting for demand column heading...");
         try{
             generic.waitForSelector(page, demandColumnHeading);
@@ -1211,6 +1212,7 @@ throw new NullPointerException(e.getMessage());
     }
 
     public boolean checkDemandColumnHidden(){
+        generic.waitForLoadstate(page);
         return generic.isHidden(page, demandColumnHeading);
     }
 

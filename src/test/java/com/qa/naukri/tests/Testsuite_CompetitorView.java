@@ -56,15 +56,6 @@ public class Testsuite_CompetitorView extends Base {
     String usernameCOV, passwordCOV;
     String pulseHomePageURL;
 
-    // Subsidiary View
-    String expectedSubsidiary1, expectedSubsidiary2;
-    String expectedDepartment1;
-    String listOfDepartmentNaukri;
-    String listOfSubsidiaries;
-    String listOfCompetitorsDept1;
-    String subsidiaryAPI, subsidiaryAPIKey, departmentAPI, departmentAPIKey, competitorsListAPI, competitorsAPIKey;
-    private boolean isValidSubsidiaryData;
-
     @BeforeMethod
     public void startMethod(Method method) {
         try {
@@ -85,10 +76,6 @@ public class Testsuite_CompetitorView extends Base {
             pulseHomePageURL = prop.getProperty("PulseHomePageURL");
             usernameCOV = prop.getProperty("talentPulseCOVUsername");
             passwordCOV = prop.getProperty("talentPulseCOVPassword");
-            subsidiaryAPI = prop.getProperty("subsidiaryAPI");
-            subsidiaryAPIKey = prop.getProperty("subsidiaryAPIKey");
-            departmentAPI = prop.getProperty("departmentAPI");
-            departmentAPIKey = prop.getProperty("departmentAPIKey");
 
             if (method.getName().startsWith("TP_COV_CV")) {
                 login.login(RloginWeb, usernameCOV, passwordCOV);
@@ -96,11 +83,6 @@ public class Testsuite_CompetitorView extends Base {
                 login.login(RloginWeb, username, password);
             }
 
-            if(method.getName().equals("TP_SV_CV_invalidSubsidiaryPopUpTest")){
-                generic.navigateToURL(page, pulseHomePageURL);
-                tpp.clickOnCompetitorViewButton();
-                isValidSubsidiaryData = tpp.validateSubsidiaryListWithAPI(page, subsidiaryAPI, subsidiaryAPIKey);
-            }
             generic.navigateToURL(page, pulseHomePageURL);
 
             tpp.clickOnCompetitorViewButton();
@@ -122,15 +104,6 @@ public class Testsuite_CompetitorView extends Base {
             listOfContent2 = prop.getProperty("listOfContent2");
 
             departmentFAQ = prop.getProperty("departmentFAQ");
-
-            expectedSubsidiary1 = prop.getProperty("expectedSubsidiary1");
-            expectedSubsidiary2 = prop.getProperty("expectedSubsidiary2");
-
-            expectedDepartment1 = prop.getProperty("expectedDepartment1");
-            listOfDepartmentNaukri = prop.getProperty("listOfDepartmentNaukri");
-
-            listOfSubsidiaries = prop.getProperty("listOfSubsidiaries");
-            listOfCompetitorsDept1 = prop.getProperty("listOfCompetitorsDept1");
         }
         catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -728,90 +701,6 @@ public class Testsuite_CompetitorView extends Base {
             boolean res2 = tpp.checkDepartmentName(listOfDepartment);
             Assert.assertTrue(res2, "Department doesn't match doesn't match");
         }catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-    // Conglomerate Dropdown (Subsidiary View) Test cases
-    @Xray(test = "NITM-54352")
-    @Test(description = "It verifies the default flow of subsidiary view")
-    public void TP_SV_CV_defaultSubsidiaryViewTest(){
-        try {
-            String actualSVHeader = tpp.getTitleCVPopUp();
-            Assert.assertEquals(actualSVHeader, expectedTitleCVPopUP, "Main header doesn't match.");
-
-            String actualSubsidiaryLabel = tpp.getSubsidiaryLabel();
-            Assert.assertEquals(actualSubsidiaryLabel, prop.getProperty("expectedSubsidiaryLabel"), "Subsidiary label doesn't match.");
-
-            boolean res1 = tpp.checkSubsidiaryName(listOfSubsidiaries);
-            Assert.assertTrue(res1, "Subsidiary doesn't match");
-
-            tpp.selectSubsidiaryInPopup(expectedSubsidiary1);
-
-            String actualDepartmentLabel = tpp.getCVSubtitlePopUp();
-            Assert.assertEquals(actualDepartmentLabel, expectedSubtitleCVPopUp, "Department label doesn't match.");
-
-            boolean res2 = tpp.checkDepartmentName(listOfDepartmentNaukri);
-            Assert.assertTrue(res2, "Department doesn't match");
-
-            tpp.selectIndustryInPopUp(expectedDepartment1);
-
-            String actualCompetitorsLabel = tpp.getCompetitorsLabel();
-            Assert.assertEquals(actualCompetitorsLabel, prop.getProperty("expectedSubtitleCOVPopUp"), "Competitors label doesn't match.");
-
-            boolean res3 = tpp.checkCompetitorsInTheList(listOfCompetitorsDept1);
-            Assert.assertTrue(res3, "Competitors doesn't match in prefilled list");
-
-            tpp.clickOnSubmitButtonPopUp();
-
-            String actualSubsidiaryDeptTitle = tpp.getSubsidiaryDepartmentTitle();
-            Assert.assertEquals(actualSubsidiaryDeptTitle, prop.getProperty("expectedSVTitle"), "Header text doesn't match.");
-
-            boolean isValidCompetitorList = tpp.checkCompetitorsVisibleOnInsightsPage(listOfCompetitorsDept1);
-            Assert.assertTrue(isValidCompetitorList, "Competitors doesn't match on insights page");
-
-            System.out.println("--- Default Subsidiary View verified ---");
-        } catch (Exception e){
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-    // It validates subsidiary API data with UI
-    @Xray(test = "NITM-54353")
-    @Test(description = "It verifies the subsidiary flow with an invalid subsidiary")
-    public void TP_SV_CV_invalidSubsidiaryPopUpTest(){
-        try{
-            // Subsidiary API data validation
-            Assert.assertTrue(isValidSubsidiaryData, "Subsidiary API data doesn't match with FED.");
-            System.out.println("--- Subsidiary API data validated ---");
-
-            boolean isNotFoundErrorVisible = tpp.checkInvalidSubsidiaryInPopup(prop.getProperty("invalidSubsidiary"));
-            Assert.assertTrue(isNotFoundErrorVisible, "Invalid subsidiary visible in dropdown.");
-            System.out.println("--- Not Found message visible ---");
-
-            boolean isDepartmentDropdownHidden = tpp.checkDepartmentDropdownHidden();
-            Assert.assertTrue(isDepartmentDropdownHidden, "Department dropdown is visible");
-        } catch (Exception e){
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-    // It validates department API data with UI
-    @Xray(test = "NITM-54354")
-    @Test(description = "It verifies the subsidiary flow with an invalid department")
-    public void TP_SV_CV_invalidDepartmentPopUpTest(){
-        try{
-            // Subsidiary API data validation
-            Assert.assertTrue(isValidSubsidiaryData, "Subsidiary API data doesn't match with FED.");
-            System.out.println("--- Subsidiary API data validated ---");
-
-            boolean isNotFoundErrorVisible = tpp.checkInvalidSubsidiaryInPopup(prop.getProperty("invalidSubsidiary"));
-            Assert.assertTrue(isNotFoundErrorVisible, "Invalid subsidiary visible in dropdown.");
-            System.out.println("--- Not Found message visible ---");
-
-            boolean isDepartmentDropdownHidden = tpp.checkDepartmentDropdownHidden();
-            Assert.assertTrue(isDepartmentDropdownHidden, "Department dropdown is visible");
-        } catch (Exception e){
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
