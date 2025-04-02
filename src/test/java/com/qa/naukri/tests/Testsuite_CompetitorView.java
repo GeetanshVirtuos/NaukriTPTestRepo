@@ -49,7 +49,7 @@ public class Testsuite_CompetitorView extends Base {
 
     String infoCardContent;
     String cvTalentFlowURL, cvCourseDistributionURL;
-    String listOfContent, listOfDepartment,listOfDepartment2, listOfContent2;
+    String listOfContent, listOfDepartment,listOfDepartment2, listOfContent2, listOfDepartment3;
     String departmentFAQ;
 
     // Competitor-Only View
@@ -74,14 +74,7 @@ public class Testsuite_CompetitorView extends Base {
             username = prop.getProperty("talentPulseUsername");
             password = prop.getProperty("talentPulsePassword");
             pulseHomePageURL = prop.getProperty("PulseHomePageURL");
-            usernameCOV = prop.getProperty("talentPulseCOVUsername");
-            passwordCOV = prop.getProperty("talentPulseCOVPassword");
-
-            if (method.getName().startsWith("TP_COV_CV")) {
-                login.login(RloginWeb, usernameCOV, passwordCOV);
-            } else {
-                login.login(RloginWeb, username, password);
-            }
+            login.login(RloginWeb, username, password);
 
             generic.navigateToURL(page, pulseHomePageURL);
 
@@ -136,11 +129,11 @@ public class Testsuite_CompetitorView extends Base {
     @Test(description = "It will check if the all department are present or not")
     public void TP_CV_DepartmentCheck(){
         try{
-            listOfDepartment2 = prop.getProperty("listOfDepartment2");
+            listOfDepartment3 = prop.getProperty("listOfDepartment3");
             boolean res1 = tpp.checkDepartmentLengthLP();
             Assert.assertTrue(res1, "Length doesn't match");
 
-            boolean res2 = tpp.checkDepartmentName(listOfDepartment);
+            boolean res2 = tpp.checkDepartmentName(listOfDepartment3);
             Assert.assertTrue(res2, "Department doesn't match doesn't match");
 
 

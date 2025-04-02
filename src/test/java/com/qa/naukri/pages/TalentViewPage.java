@@ -36,7 +36,7 @@ public class TalentViewPage {
     private final String talentViewPopUpBooleanOption = "//span[@class ='toggle-switch-label']";
     private final String talentViewPopUpClearAll = "//button[text()='Clear all']";
     private final String talentViewButtonOption1 = "//div[@class='row-3']//label[text()='Search in entire resume']";
-    private final String talentViewButtonOption2 = "//div[@class='row-3']//label[text()='Make all Keyskills mandatory']";//
+    private final String talentViewButtonOption2 = "//div[@class='row-3']//label[text()='Make all key skills mandatory']";//
     private final String talentViewButtonPopUpSubmitButton = "//button[text()='Submit']";
 
     private final String booleanButtonOff = "//label[@class ='ts-switch boolean-toggle off']";
@@ -1580,10 +1580,10 @@ throw new NullPointerException(e.getMessage());
         return recentSearchString.substring(0, getSearchBreakPointIndex(recentSearchString));
     }
 
-    public int getSearchBreakPointIndex(String recentSearchString){
-        Pattern pattern = Pattern.compile(".*?(just now|\\d+s ago|\\d+min ago|\\d+h ago|\\d+d ago)$");
+    public int getSearchBreakPointIndex(String recentSearchString) {
+        Pattern pattern = Pattern.compile(".*?(just now|-?\\d+s ago|-?\\d+min ago|-?\\d+h ago|-?\\d+d ago)$");
         Matcher matcher = pattern.matcher(recentSearchString);
-        if (matcher.find()){
+        if (matcher.find()) {
             return matcher.start(1);
         }
         return recentSearchString.length();
@@ -1618,6 +1618,9 @@ throw new NullPointerException(e.getMessage());
     }
 
     public boolean checkStrongBooleanSearchPersistence(){
+        System.out.println(!talentViewBooleanCheckOff());
+        System.out.println(entireResumeCheckedVerify());
+        System.out.println(talentViewMandatoryCheck3());
         return !talentViewBooleanCheckOff() && entireResumeCheckedVerify() && talentViewMandatoryCheck3();
     }
 
