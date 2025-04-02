@@ -199,7 +199,7 @@ public class TalentViewPage {
     private final String searchItem = "//div[text()='%s']";
     private final String errorMessage = "//div[text()='Please enter a valid boolean query.']";
     private final String modifyBtn = "//span[text()='Modify']";
-    private final String modifyKeySkillsBtn = "//button[text()='Modify key skills']";
+    private final String modifyKeySkillsBtn = "//button[text()='Modify Keyskills']";
     private final String searchTime = "//div[@class='rsearch-date']";
     private final String searchedSkillString = "//p[@class='skills-selected-text']";
     private final String recentSearchList = "//div[@class='rsearch-query']";
