@@ -131,17 +131,29 @@ public class CompetitorView {
     public void addCompetitorsInTheList(String list){
         String[] arr = list.split(",");
         //get the list of company and check if it is present or not.
+        generic.waitForTimeout(page, 1000);
         generic.waitForSelector(page, searchBoxCVPopUp);
         List<String> l2 = page.locator(getCompetitorListDD).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
 
         for(String company : arr){
             if(!l2.contains(company)){
                 generic.fill(page, searchBoxCVPopUp, company);
-                if(!generic.isVisible(page, String.format(checkIfCompetitorVisible, company))) {
+//                if(!generic.isVisible(page, String.format(checkIfCompetitorVisible, company))) {
+//                    generic.click(page, String.format(selectCompetitorFromDropDown, company));
+//                }else{
+//                    generic.clear(page,searchBoxCVPopUp);
+//                }
+                if(generic.isVisible(page, String.format(selectCompetitorFromDropDown, company))) {
                     generic.click(page, String.format(selectCompetitorFromDropDown, company));
                 }else{
                     generic.clear(page,searchBoxCVPopUp);
+                    generic.click(page,CVTitleCheck);
+                    generic.fill(page, searchBoxCVPopUp, company);
+                    if(generic.isVisible(page, String.format(selectCompetitorFromDropDown, company))) {
+                        generic.click(page, String.format(selectCompetitorFromDropDown, company));
+                    }
                 }
+
             }
         }
     }
