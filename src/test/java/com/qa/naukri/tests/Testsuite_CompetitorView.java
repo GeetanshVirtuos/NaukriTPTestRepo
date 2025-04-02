@@ -74,14 +74,7 @@ public class Testsuite_CompetitorView extends Base {
             username = prop.getProperty("talentPulseUsername");
             password = prop.getProperty("talentPulsePassword");
             pulseHomePageURL = prop.getProperty("PulseHomePageURL");
-            usernameCOV = prop.getProperty("talentPulseCOVUsername");
-            passwordCOV = prop.getProperty("talentPulseCOVPassword");
-
-            if (method.getName().startsWith("TP_COV_CV")) {
-                login.login(RloginWeb, usernameCOV, passwordCOV);
-            } else {
-                login.login(RloginWeb, username, password);
-            }
+            login.login(RloginWeb, username, password);
 
             generic.navigateToURL(page, pulseHomePageURL);
 
