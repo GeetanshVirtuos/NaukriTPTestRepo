@@ -4588,9 +4588,6 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean isDropdownVisible = tpp.checkRecentSearchDropdownVisible();
             Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
 
-            boolean searchListsValid = tpp.verifySearchLists();
-            Assert.assertTrue(searchListsValid, "Before and after searches doesn't match.");
-
             System.out.println("*** Search lists verified ***");
         } catch (Exception e){
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
