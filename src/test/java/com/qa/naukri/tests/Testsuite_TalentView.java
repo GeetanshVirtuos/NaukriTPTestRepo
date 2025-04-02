@@ -474,7 +474,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test= "NITM-49771")
     @Test (description = "It will check after writing various skills OR option visible or not after turing on Boolean button")
-    public void Testsuite_TalentPulse_007TalentViewBooleanOptionsCheckingInSearchBar(){
+        public void Testsuite_TalentPulse_007TalentViewBooleanOptionsCheckingInSearchBar(){
         try
         {
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
