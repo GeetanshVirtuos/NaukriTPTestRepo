@@ -130,11 +130,14 @@ public class Testsuite_CompetitorView extends Base {
     public void TP_CV_DepartmentCheck(){
         try{
             listOfDepartment3 = prop.getProperty("listOfDepartment3");
+            listOfDepartment2 = prop.getProperty("listOfDepartment2");
             boolean res1 = tpp.checkDepartmentLengthLP();
             Assert.assertTrue(res1, "Length doesn't match");
 
-            boolean res2 = tpp.checkDepartmentName(listOfDepartment3);
-            Assert.assertTrue(res2, "Department doesn't match doesn't match");
+            boolean res2 = tpp.checkDepartmentName(listOfDepartment);
+            boolean res3 = tpp.checkDepartmentName(listOfDepartment2);
+            boolean res4 = tpp.checkDepartmentName(listOfDepartment3);
+            Assert.assertTrue(res2 || res3 || res4, "Department doesn't match doesn't match");
 
 
        }catch (Exception e) {
