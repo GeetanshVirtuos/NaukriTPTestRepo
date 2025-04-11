@@ -187,7 +187,7 @@ public class TalentViewPage {
     private final String booleanModelHeading = "//div[text()='Boolean search']";
     private final String booleanModelCloseBtn = "//div[@class='close-btn']//i";
     public final static String faqHelpBtn = "//button[@class='faq']";
-    public final static String faqHelpBtnTooltipContent = "//div[text()='Help and FAQs']";
+    public final static String faqHelpBtnTooltipContent = "//div[@class='faq-tip-panel']";
     private final String expectedHikeWidget = "//div[@class='expected_hike_row']";
     private final String expectedHikeTooltip = "//div[@class='expected_hike_row']//div";
     private final String expectedHikeTooltipContent = "//div[text()='Expected hike is based on job seeker data and salary trends for similar roles.']";
