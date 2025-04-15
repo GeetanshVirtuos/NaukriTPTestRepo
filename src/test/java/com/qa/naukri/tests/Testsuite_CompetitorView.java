@@ -575,6 +575,7 @@ public class Testsuite_CompetitorView extends Base {
     public void TS_CV_TC_05_FAQ_verifyHelpButtonAndTooltipCompetitorView(){
         try {
             tpp.selectIndustryInPopUp(departmentFAQ);
+            tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
 
             // verify help button in all reports page
@@ -626,6 +627,7 @@ public class Testsuite_CompetitorView extends Base {
     public void TS_CV_TC_07_FAQ_checkFAQAccessibilityCompetitorView(){
         try {
             tpp.selectIndustryInPopUp(departmentFAQ);
+            tpp.addCompetitorsInTheList(competitorListCV);
             tpp.clickOnSubmitButtonPopUp();
 
             network.setPage(page);
