@@ -1669,7 +1669,7 @@ throw new NullPointerException(e.getMessage());
     public boolean checkValidSearchExecutionTime() {
         List<String> searchExecutionDates = generic.locateByXpath(page, searchTime).allTextContents();
 
-        String validTimeRegex = "^(just now|[1-9]s ago|[1-5][0-9]s ago|[1-9]min ago|[1-5][0-9]min ago|[1-9]h ago|1[0-9]h ago|2[0-3]h ago|[1-6]d ago)$";
+        String validTimeRegex = "^(\\-?)(just now|[1-9]s ago|[1-5][0-9]s ago|[1-9]min ago|[1-5][0-9]min ago|[1-9]h ago|1[0-9]h ago|2[0-3]h ago|[1-6]d ago)$";
 
         for (String searchDate : searchExecutionDates) {
             if (!searchDate.trim().matches(validTimeRegex)) {
