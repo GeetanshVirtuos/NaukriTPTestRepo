@@ -27,7 +27,7 @@ public class CompetitorView {
     private final String competitorViewButton = "//button[text()='View Competitor View']";
     private final String clickOnSelectIndustry = "//input[@placeholder = 'Select department']";
     private final String CVTitleCheck = "//div//h1[text()='Know your competitors in each department']";
-    private final String CVSubtitleCheck = "//div//span[text()='Choose Department']";
+    private final String CVSubtitleCheck = "//span[text()='Choose a department']";
     private final String disabledSubmitButton = "//button[@disabled and text()='Submit']";
     private final String clickOnDepartmentDropDown ="//input[@placeholder='Select department']";
     private final String selectDepartmentFromList = "//div[@class='col2']//span[text()='%s']";
@@ -76,10 +76,10 @@ public class CompetitorView {
     private final String PISubtitle2 = "//div[@class='data-container standard-view']//p[text()='Employees in your Competition']";
 
     // Competitor-only View Locators
-    private final String covSubtitlePopup = "//div//span[text()='Choose Competitors']";
+    private final String covSubtitlePopup = "//div//span[text()='Choose your competitors']";
 
     // Subsidiary View Locators
-    private final String subsidiaryLabel = "//div//span[text()='Choose Subsidiary']";
+    private final String subsidiaryLabel = "//div//span[text()='Choose a subsidiary']";
     private final String clickOnSubsidiaryDropdown = "//input[@placeholder='Select subsidiary']";
     private final String selectSubsidiaryFromList = "//li//span[text()='%s']";
     private final String subsidiaryDropdownList = "//div[@id='sa-dd-scrollsubsidiary']//li";
@@ -186,9 +186,8 @@ public class CompetitorView {
     public boolean checkModifyButton(){
         generic.waitForSelector(page, modifyButton);
         generic.click(page, modifyButton);
-        boolean res1 = generic.isVisible(page,String.format(modifyFilterOptions, "Department"));
-        boolean res2 = generic.isVisible(page,String.format(modifyFilterOptions, "Competitors"));
-
+        boolean res1 = generic.isVisible(page,String.format(modifyFilterOptions, "a department"));
+        boolean res2 = generic.isVisible(page,String.format(modifyFilterOptions, "your competitors"));
 
         return res1 && res2;
     }
