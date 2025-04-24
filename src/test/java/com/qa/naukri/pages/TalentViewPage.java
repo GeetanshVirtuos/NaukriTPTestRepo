@@ -31,7 +31,7 @@ public class TalentViewPage {
     }
     private final String talentViewButton = "//button[text()='View Talent View']";
 
-    private final String talentViewPopUpTitle = "//h1[text()='Find insights on candidates with below skills']";
+    private final String talentViewPopUpTitle = "//h1[text()='Find candidate insights based on skills']";
     private final String talentViewPopUpSubTitle = "//div[@class='skills-title-text']";
     private final String talentViewPopUpBooleanOption = "//span[@class ='toggle-switch-label']";
     private final String talentViewPopUpClearAll = "//button[text()='Clear all']";
