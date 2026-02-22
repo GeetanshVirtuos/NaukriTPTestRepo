@@ -1,17 +1,13 @@
 package com.qa.naukri.pages;
 
-import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Response;
 import org.json.JSONArray;
 import org.json.JSONObject;
-import org.testng.Assert;
 
 import java.util.*;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
 public class CompetitorView {
@@ -19,506 +15,532 @@ public class CompetitorView {
     Page page;
 
 
-    public CompetitorView(GenericFunctionsLibrary generic, Page page){
+    public CompetitorView(GenericFunctionsLibrary generic, Page page) {
         this.generic = generic;
         this.page = page;
         generic.page = page;
     }
-    private final String competitorViewButton = "//button[text()='View Competitor View']";
-    private final String clickOnSelectIndustry = "//input[@placeholder = 'Select department']";
-    private final String CVTitleCheck = "//div//h1[text()='Know your competitors in each department']";
-    private final String CVSubtitleCheck = "//span[text()='Choose a department']";
-    private final String disabledSubmitButton = "//button[@disabled and text()='Submit']";
-    private final String clickOnDepartmentDropDown ="//input[@placeholder='Select department']";
-    private final String selectDepartmentFromList = "//div[@class='col2']//span[text()='%s']";
-    private final String searchBoxCVPopUp = "//input[@placeholder='Add competitor companies']";
-    private final String checkIfCompetitorVisible = "//div[@class='col2']//span[text()='%s']";
+
+    private final String competitorInsightsHeading = "//button[contains(@data-testid,'tab-1')][contains(.,'Competitor insights')]";
+    private final String addCompetitorsLabel = "//div[contains(@class,'competitor-view-container')]//span[@class='label' and normalize-space(text())='Add competitors']";
+    private final String competitorsInput = "//div[@data-testid='select-competitor']//input[contains(@class,'competitors-select')]";
+    private final String competitorChipRemove = "//div[@data-testid='select-competitor']//button[contains(@aria-label,'Remove') or contains(@aria-label,'remove') or contains(@aria-label,'Delete')]";
+    private final String competitorChipDeleteIcon = "//div[@data-testid='select-competitor']//*[contains(@class,'deleteIcon') or contains(@class,'clearIcon') or contains(@class,'MuiChip-deleteIcon')]";
     private final String selectCompetitorFromDropDown = "//ul//div[@title='%s']";
-    private final String clickOnSubmitButtonPopUp = "//button[text()='Submit']";
-    private final String wrongSkillCheck = "//div[@class='col2']//div[@class='message']";
-    private final String infoCardTitle = "//div[@class='info-card-1']//p[@class='label']";
-    private final String getCompetitorListDD= "(//div[@class='filter-row'])[2]//span[@class='txt ellipsis']";
-
-
-
-    private final String modifyButton = "//p[@class='selected-farea']//span[@class='modify']";
-
-    private final String modifyFilterOptions = "//div[@class='ci-filter-body']//span[text()='Choose %s']";
-    private final String viewDetailsButtonTF = "//div[@id='sankeyCI-widget']//a";
-
-    private final String viewDetailsButtonCD = "//div[@id='courseCI-widget']//a";
-    private final String tfYourCompanyButton = "//div[@id='sankeyCI-widget']//div[@class='tab tab0 on']";
-    private final String tfYourCompetitorButton = "//div[@id='sankeyCI-widget']//div[@class='tab tab1 ']";
-    private final String CTCContents = "//div[@class='salary-dist widget']//p";
-    private final String listOfCourse = "//div[@id='courseCI-widget']//div[@class='label']";
-
-    private final String leftPaneOptions = "//a[@class='side-bar-click-option-%s option ']";
+    private final String clickOnSelectIndustry = "//input[@placeholder = 'Select department']";
+    private final String selectDepartmentFromList = "//div[@class='col2']//span[text()='%s']";
+    private final String CVTitleCheck = "//div//h1[text()='Know your competitors']";
+    private final String clickOnSubmitButtonPopUp = "//button[@data-testid='submit-competitor-query']";
     private final String tfTitle = "//div[@id='sankeyCI-widget']//h2[text()='Talent Flow']";
+    private final String talentFlowSelectedCompaniesText = "//*[@data-testid='company-selected-text']";
+    private final String departmentDropdown = "//*[@data-testid='departments-dropdown']";
+    private final String departmentDropdownOptions = "//*[@role='listbox']//*[@role='option']";
+    private final String competitorAverageDropdown = "//*[@data-testid='dropdown_view-dropdown']";
+    private final String competitorAverageTooltip = "//*[@role='tooltip' and contains(.,'Feature coming soon')]";
+    private final String competitorAverageTooltipByText = "//*[contains(text(),'Feature coming soon')]";
+    private final String talentFlowSankeyGraph = "//*[@data-testid='talent-flow-sankey']";
+    private final String talentFlowSankeyCompetitorsTab = "(//button[@data-testid='talent-flow-sankey-tab-competitors'])[1]";
+    private final String talentFlowSankeyMyCompanyTab = "(//button[@data-testid='talent-flow-sankey-tab-my-company'])[1]";
+    private final String clickOnTalentFlow = "//span[text()='Talent Flow']";
+    private final String modifyButton = "//a[@data-testid='modify-companies-link']";
 
-    private final String departmentList = "//div[@class='dropdownPrimary']//li";
-    private final String companyList = "//div[@class='drop-layer suggestor-drop-layer  direction-bottom ']//li";
+    // === Download report flow ===
+    private final String downloadReport = "//span[text()='Download report']";
+    private final String downloadNowButton = "//button[normalize-space(text())='Download report']";
+    private final String preparingToDownloadText = "//*[contains(text(),'Preparing to download')]";
+    private final String reportDownloadedText = "//*[contains(text(),'Report downloaded')]";
 
-    private final String fromCompainesListTFContent = "//*[@class='nodeName' and @x='-12']//*";
-    private final String fromCompainesListTF = "//*[@class='nodeName' and @x='-12']";
-    private final String toCompainesListTF = "//*[@class='nodeName' and @x='15']";
-    private final String toCompainesListTFContent = "//*[@class='nodeName' and @x='15']//*";
+    private final String continueButton = "//button[@data-testid='submit-competitor-query']";
 
-    private final String getListFromSubSectionTF = "//li[@class='table-data-row list ']//div[@class='table-row-item'][%s]";
-    private final String tfYCHeading1 = "//*[@class='node']//*[@class='mainNodeHeader' and @x='10']";
-    private final String medianCTCTitle = "//div[@class='salary-dist widget']//h2[text()='Median CTC by Experience']";
-
-    private final String expDistributionWidgetTitle= "//div[@class='ci-experience-dist widget']//h2[text()='Experience Distribution']";
-
-    private final String expDistrubutionSubtitle = "//div[@class='ci-experience-dist widget']//p";
-
-    private final String premierInsTitle = "//div[@class='premium-college-dist widget']//h2[text()='Premium Institute Graduates']";
-    private final String PISubtitle1 = "//div[@class='data-container standard-view']//p[text()='Employees in your Company']";
-    private final String PISubtitle2 = "//div[@class='data-container standard-view']//p[text()='Employees in your Competition']";
-
-    // Competitor-only View Locators
-    private final String covSubtitlePopup = "//div//span[text()='Choose your competitors']";
-
-    // Subsidiary View Locators
-    private final String subsidiaryLabel = "//div//span[text()='Choose a subsidiary']";
-    private final String clickOnSubsidiaryDropdown = "//input[@placeholder='Select subsidiary']";
-    private final String selectSubsidiaryFromList = "//li//span[text()='%s']";
-    private final String subsidiaryDropdownList = "//div[@id='sa-dd-scrollsubsidiary']//li";
-    private final String departmentDropdownList = "//div[@id='sa-dd-scrollfa']//li";
-    private final String subsidiaryDepartmentTitle = "//p[@class='selected-farea']";
-    private final String competitorsListInsightsPage = "//div[@class='selected-companies']//span[@class='name']";
-    private final String notFoundListItem = "//li[@class='notFound']";
-
-    public boolean isMedianCTCTitleVisible(){
-
-        return generic.isVisible(page, medianCTCTitle);
+    public boolean isContinueButtonEnabled() {
+        return page.locator(continueButton).isEnabled();
     }
 
 
-    public void clickOnCompetitorViewButton(){
-        generic.waitForSelector(page, competitorViewButton);
-        generic.click(page, competitorViewButton);
+
+    public void clickOnCompetitorViewButton() {
+        generic.waitForSelector(page, competitorInsightsHeading);
+        generic.click(page, competitorInsightsHeading);
     }
 
-    public void selectIndustryInPopUp(String industry){
+    public void clickTalentFlowCompetitorsTab() {
+        generic.waitForSelector(page, talentFlowSankeyCompetitorsTab);
+        generic.click(page, talentFlowSankeyCompetitorsTab);
+    }
+
+    public void clickTalentFlowMyCompanyTab() {
+        generic.waitForSelector(page, talentFlowSankeyMyCompanyTab);
+        generic.click(page, talentFlowSankeyMyCompanyTab);
+    }
+
+    /** Selected tab has text-blue-500 (or similar) in class; unselected has neutral/gray. */
+    private boolean isTabSelectedByClass(Locator tab) {
+        if (tab.count() == 0) return false;
+        String ariaSelected = tab.getAttribute("aria-selected");
+        if (ariaSelected != null) return "true".equalsIgnoreCase(ariaSelected.trim());
+        String cls = tab.getAttribute("class");
+        if (cls == null) return false;
+        return cls.contains("text-blue-500") || cls.contains("text-blue-") || cls.contains("active") || cls.contains("selected") || cls.contains("is-selected");
+    }
+
+    public boolean isTalentFlowMyCompanyTabSelected() {
+        return isTabSelectedByClass(page.locator(talentFlowSankeyMyCompanyTab).first());
+    }
+
+    public boolean isTalentFlowCompetitorsTabSelected() {
+        return isTabSelectedByClass(page.locator(talentFlowSankeyCompetitorsTab).first());
+    }
+
+    /** Returns a stable snapshot string for the Sankey graph, used to verify it updates when switching tabs. */
+    public String getTalentFlowSankeySnapshot() {
+        generic.waitForSelector(page, talentFlowSankeyGraph);
+        Locator sankey = page.locator(talentFlowSankeyGraph).first();
+        if (sankey.count() == 0) return "";
+        try {
+            return sankey.innerText();
+        } catch (Exception ignored) {
+            try {
+                return sankey.innerHTML();
+            } catch (Exception ignored2) {
+                return "";
+            }
+        }
+    }
+
+    private static boolean isSankeyResponse(Response r) {
+        return r.url().contains("competition/v2/sankey") && r.status() == 200;
+    }
+
+    /** Wait for the sankey API response triggered by the given action and return its body. */
+    public String waitForSankeyApiResponseBodyAfterAction(Runnable action) {
+        Response response = page.waitForResponse(CompetitorView::isSankeyResponse, action);
+        if (response == null) return "";
+        try {
+            return response.text();
+        } catch (Exception ignored) {
+            return "";
+        }
+    }
+
+    /**
+     * Sum of link "value" in inData.links (→ Hired talent %) and outData.links (→ Lost talent %).
+     * My company tab: read ONLY primaryData.inData.links and primaryData.outData.links.
+     * Competitors tab: read ONLY competitorData.inData.links and competitorData.outData.links.
+     * Uses exact keys: primaryData / competitorData, then inData / outData, then links[].value.
+     */
+    public static double[] getSankeyInDataOutDataSums(String sankeyApiJson, boolean useCompetitorData) {
+        double[] out = new double[]{0, 0};
+        if (sankeyApiJson == null || sankeyApiJson.isEmpty()) return out;
+        try {
+            JSONObject root = new JSONObject(sankeyApiJson.trim());
+            JSONObject payload = root.has("data") ? root.getJSONObject("data") : root;
+            String sectionKey = useCompetitorData ? "competitorData" : "primaryData";
+            if (!payload.has(sectionKey)) {
+                if (payload.has("inData") && payload.has("outData")) {
+                    out[0] = sumLinkValues(payload.getJSONObject("inData"));
+                    out[1] = sumLinkValues(payload.getJSONObject("outData"));
+                }
+                return out;
+            }
+            JSONObject section = payload.getJSONObject(sectionKey);
+            JSONObject inData = section.has("inData") ? section.getJSONObject("inData") : null;
+            JSONObject outData = section.has("outData") ? section.getJSONObject("outData") : null;
+            out[0] = sumLinkValues(inData);
+            out[1] = sumLinkValues(outData);
+        } catch (Exception ignored) { }
+        return out;
+    }
+
+    private static double sumLinkValues(JSONObject inOrOutData) {
+        if (inOrOutData == null || !inOrOutData.has("links")) return 0;
+        JSONArray links = inOrOutData.getJSONArray("links");
+        double sum = 0;
+        for (int i = 0; i < links.length(); i++) {
+            JSONObject link = links.getJSONObject(i);
+            if (!link.has("value")) continue;
+            Object v = link.get("value");
+            if (v == null) continue;
+            try {
+                sum += Double.parseDouble(String.valueOf(v).trim());
+            } catch (NumberFormatException ignored) { }
+        }
+        return sum;
+    }
+
+    /** Extract first number that is followed by % in the given text (e.g. "4.3%" or "8%"). */
+    private static double parsePercentFromText(String text) {
+        if (text == null || text.isEmpty()) return -1;
+        java.util.regex.Pattern p = java.util.regex.Pattern.compile("([0-9]+(?:\\.[0-9]+)?)\\s*%");
+        java.util.regex.Matcher m = p.matcher(text);
+        return m.find() ? Double.parseDouble(m.group(1)) : -1;
+    }
+
+    /**
+     * Get "Hired talent" % and "Lost talent" % from UI.
+     * UI: each [data-testid='sankey-target-node'] has label (Hired/Lost talent) and a &lt;p&gt; with the % (e.g. "4.3%").
+     * We wait for the Sankey area, then read the &lt;p&gt; that contains "%" inside each node.
+     * @return [hiredPct, lostPct] in that order; -1 if not found
+     */
+    public double[] getTalentFlowSankeyHiredAndLostPercentages() {
+        double hired = -1;
+        double lost = -1;
+        try {
+            generic.waitForSelector(page, talentFlowSankeyGraph);
+            generic.waitForTimeout(page, 1500);
+            Locator nodes = page.locator("[data-testid='talent-flow-sankey'] [data-testid='sankey-target-node']");
+            if (nodes.count() == 0) nodes = page.locator("[data-testid='sankey-target-node']");
+            if (nodes.count() > 0) nodes.first().waitFor(new Locator.WaitForOptions().setTimeout(10000));
+            int count = nodes.count();
+            for (int i = 0; i < count; i++) {
+                Locator node = nodes.nth(i);
+                String fullText = node.innerText();
+                boolean isHired = fullText.toUpperCase().contains("HIRED TALENT");
+                boolean isLost = fullText.toUpperCase().contains("LOST TALENT");
+                Locator pElements = node.locator("p");
+                for (int j = 0; j < pElements.count(); j++) {
+                    String pText = pElements.nth(j).innerText().trim();
+                    if (pText.contains("%")) {
+                        double val = parsePercentFromText(pText);
+                        if (val >= 0) {
+                            if (isHired) hired = val;
+                            else if (isLost) lost = val;
+                        }
+                        break;
+                    }
+                }
+            }
+        } catch (Exception ignored) { }
+        return new double[]{hired, lost};
+    }
+
+    /** Compare API sums vs UI percentages with tolerance. */
+    public static boolean sankeyPercentagesMatch(double apiInSum, double apiOutSum, double uiHired, double uiLost, double tolerance) {
+        return Math.abs(apiInSum - uiHired) <= tolerance && Math.abs(apiOutSum - uiLost) <= tolerance;
+    }
+
+    public void waitForCompetitorInsightsVisible() {
+        page.waitForSelector(competitorInsightsHeading);
+    }
+
+    /** Open Competitor insights tab (call after remind-me later / landing). */
+    public void openCompetitorInsightsTab() {
+        waitForCompetitorInsightsVisible();
+        generic.waitForSelector(page, competitorInsightsHeading);
+        generic.click(page, competitorInsightsHeading);
+    }
+
+    public String getCompetitorInsightsHeading() {
+        return generic.getText(page, CVTitleCheck);
+    }
+
+    public boolean isAddCompetitorsLabelVisible() {
+        return generic.isVisible(page, addCompetitorsLabel);
+    }
+
+    public boolean isCompetitorsInputVisible() {
+        return generic.isVisible(page, competitorsInput);
+    }
+
+    public String getCompetitorsInputPlaceholder() {
+        return page.locator(competitorsInput).first().getAttribute("placeholder");
+    }
+
+    public boolean isContinueButtonVisible() {
+        return generic.isVisible(page, clickOnSubmitButtonPopUp);
+    }
+
+    public String getContinueButtonText() {
+        return generic.getText(page, clickOnSubmitButtonPopUp);
+    }
+
+    public void selectIndustryInPopUp(String industry) {
         generic.click(page, clickOnSelectIndustry);
         generic.fill(page, clickOnSelectIndustry, industry);
         generic.click(page, String.format(selectDepartmentFromList, industry));
     }
 
-    public String getTitleCVPopUp(){
-        return generic.getText(page,CVTitleCheck);
-    }
-
-    public String getCVSubtitlePopUp(){
-        return generic.getText(page, CVSubtitleCheck);
-    }
-
-    public boolean checkDisabledSubmitButton(){
-        return generic.isVisible(page, disabledSubmitButton);
-    }
-
-//    public void addCompetitorsInTheList(String list){
-//        String[] arr = list.split(",");
-//        //get the list of company and check if it is present or not.
-//        for(String company: arr){
-//            if(!page.isVisible(String.format(checkIfCompetitorVisible, company))){
-//                generic.fill(page, searchBoxCVPopUp, company);
-//                generic.click(page, String.format(selectCompetitorFromDropDown, company));
-//            }
-//        }
-//    }
-
-    public void addCompetitorsInTheList(String list){
-        String[] arr = list.split(",");
-        //get the list of company and check if it is present or not.
-        generic.waitForTimeout(page, 1000);
-        generic.waitForSelector(page, searchBoxCVPopUp);
-        List<String> l2 = page.locator(getCompetitorListDD).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
-
-        for(String company : arr){
-            if(!l2.contains(company)){
-                generic.fill(page, searchBoxCVPopUp, company);
-//                if(!generic.isVisible(page, String.format(checkIfCompetitorVisible, company))) {
-//                    generic.click(page, String.format(selectCompetitorFromDropDown, company));
-//                }else{
-//                    generic.clear(page,searchBoxCVPopUp);
-//                }
-                if(generic.isVisible(page, String.format(selectCompetitorFromDropDown, company))) {
-                    generic.click(page, String.format(selectCompetitorFromDropDown, company));
-                }else{
-                    generic.clear(page,searchBoxCVPopUp);
-                    generic.click(page,CVTitleCheck);
-                    generic.fill(page, searchBoxCVPopUp, company);
-                    if(generic.isVisible(page, String.format(selectCompetitorFromDropDown, company))) {
-                        generic.click(page, String.format(selectCompetitorFromDropDown, company));
-                    }
-                }
-
+    /** Remove anything in the field: chips first (click remove or Backspace), then clear the input. */
+    public void clearCompetitorsInput() {
+        generic.waitForSelector(page, competitorsInput);
+        generic.waitForTimeout(page, 500);
+        page.locator(competitorsInput).first().click();
+        // Remove chips: click remove/delete icon on each until none left
+        for (int i = 0; i < 20; i++) {
+            if (generic.isVisible(page, competitorChipRemove)) {
+                generic.click(page, competitorChipRemove);
+                generic.waitForTimeout(page, 300);
+            } else if (generic.isVisible(page, competitorChipDeleteIcon)) {
+                generic.click(page, competitorChipDeleteIcon);
+                generic.waitForTimeout(page, 300);
+            } else {
+                break;
             }
+        }
+        // Fallback: Backspace to remove chips (works in many multi-select UIs)
+        for (int i = 0; i < 10; i++) {
+            page.keyboard().press("Backspace");
+            generic.waitForTimeout(page, 100);
+        }
+        generic.clear(page, competitorsInput);
+    }
+
+    /** Enter companies one by one (comma-separated list from config). Select from dropdown if shown. */
+    public void enterCompanies(String list) {
+        String[] arr = list.split(",");
+        generic.waitForSelector(page, competitorsInput);
+        for (String company : arr) {
+            String name = company.trim();
+            if (name.isEmpty()) continue;
+            generic.fill(page, competitorsInput, name);
+            generic.waitForTimeout(page, 500);
+            if (generic.isVisible(page, String.format(selectCompetitorFromDropDown, name))) {
+                generic.click(page, String.format(selectCompetitorFromDropDown, name));
+            }
+            generic.waitForTimeout(page, 300);
         }
     }
 
-    public void clickOnSubmitButtonPopUp(){
+    /** Clear input and enter companies. Used by other tests (e.g. API automation). */
+    public void addCompetitorsInTheList(String list) {
+        clearCompetitorsInput();
+        enterCompanies(list);
+    }
+
+    /** Enter company name, wait for dropdown, and select the first matching option (adds it as chip). */
+    public void enterCompanyAndSelectFirst(String companyName) {
+        if (companyName == null || companyName.trim().isEmpty()) return;
+        generic.waitForSelector(page, competitorsInput);
+        generic.fill(page, competitorsInput, companyName.trim());
+        generic.waitForTimeout(page, 600);
+        if (generic.isVisible(page, String.format(selectCompetitorFromDropDown, companyName.trim()))) {
+            generic.click(page, String.format(selectCompetitorFromDropDown, companyName.trim()));
+        }
+        generic.waitForTimeout(page, 300);
+    }
+
+    /** Open competitor dropdown by focusing input and typing company name (to show duplicate option). */
+    public void openCompetitorDropdownWithSearch(String companyName) {
+        generic.waitForSelector(page, competitorsInput);
+        page.locator(competitorsInput).first().click();
+        generic.waitForTimeout(page, 200);
+        generic.fill(page, competitorsInput, companyName != null ? companyName.trim() : "");
+        generic.waitForTimeout(page, 600);
+    }
+
+    /**
+     * Verify that the duplicate (already selected) company option in dropdown is disabled.
+     * Expects dropdown to be open (e.g. after openCompetitorDropdownWithSearch(companyName)).
+     * The disabled option has class "opt inactive-opt".
+     */
+    public boolean isCompanyOptionDisabled(String companyName) {
+        String name = companyName != null ? companyName.trim() : "";
+        if (name.isEmpty()) return false;
+        String inactiveOptionWithCompany = "//div[contains(@class,'inactive-opt') and contains(.,'" + name + "')]";
+        Locator inactiveOpt = page.locator(inactiveOptionWithCompany).first();
+        if (inactiveOpt.count() == 0) return false;
+        if (!inactiveOpt.isVisible()) return false;
+        String cls = inactiveOpt.getAttribute("class");
+        return cls != null && cls.contains("inactive-opt");
+    }
+
+    public void clickOnSubmitButtonPopUp() {
         generic.click(page, clickOnSubmitButtonPopUp);
     }
 
-    public boolean checkCompetitorsInTheList(String list){
-        String[] arr = list.split(",");
-        for(String company: arr){
-            if(!generic.isVisible(page, String.format(checkIfCompetitorVisible, company))){
-                return false;
-            }
-        }
-        return true;
+    public void clickOnModifyButton(){
+        generic.click(page,modifyButton);
     }
 
-    public boolean checkExpDistributionCheck(){
-        /*return page.isVisible(expDistributionWidgetTitle);*/
-        //this return statement is not working
-        generic.waitForSelector(page, expDistributionWidgetTitle);
-        return generic.isVisible(page, expDistributionWidgetTitle);
+    /** Clear input, enter companies, submit, and wait for "Comparing with" to be visible. */
+    public void submitCompaniesAndWaitForComparingWith(String companies) {
+        clearCompetitorsInput();
+        enterCompanies(companies);
+        clickOnSubmitButtonPopUp();
+        waitForComparingWithCompaniesVisible();
     }
 
-    public boolean checkWrongSkill(String wrongSkill){
-        generic.fill(page, searchBoxCVPopUp, wrongSkill);
-        return generic.isVisible(page, wrongSkillCheck);
-    }
-    public boolean checkModifyButton(){
-        generic.waitForSelector(page, modifyButton);
-        generic.click(page, modifyButton);
-        boolean res1 = generic.isVisible(page,String.format(modifyFilterOptions, "a department"));
-        boolean res2 = generic.isVisible(page,String.format(modifyFilterOptions, "your competitors"));
-
-        return res1 && res2;
-    }
-
-    public boolean infoCardLengthCheck(){
-        generic.waitForSelector(page,infoCardTitle );
-        List<String> arr = page.locator(infoCardTitle).all().stream()
-                .map(Locator::innerText)
-                .collect(Collectors.toCollection(ArrayList::new));
-        return arr.size()==3;
-    }
-
-    public boolean infoCardContentCheck(String list){
-        List<String> contentList = new ArrayList<>(List.of(list.split(",")));
-
-        generic.waitForSelector(page,infoCardTitle );
-        List<String> arr = page.locator(infoCardTitle).all().stream()
-                .map(Locator::innerText)
-                .collect(Collectors.toCollection(ArrayList::new));
-
-        return contentList.equals(arr);
-
-    }
-
-    public void clickOnViewDetailButtonTF(){
-        generic.click(page,viewDetailsButtonTF);
-    }
-
-    public void clickOnViewDetailButtonCD(){
-        generic.click(page,viewDetailsButtonCD);
-    }
-
-
-    public boolean talentFlowContentCheck(){
-        generic.waitForSelector(page,tfYourCompanyButton );
-        boolean res1 = page.isVisible(tfYourCompanyButton);
-
-        generic.waitForSelector(page,tfYourCompetitorButton );
-        boolean res2 = page.isVisible(tfYourCompetitorButton);
-
-        return res1 && res2;
-    }
-
-
-    public boolean checkContentOfCTC(String list){
-        ArrayList<String> items = new ArrayList<>(List.of(list.split(",")));
-
-        generic.waitForSelector(page, CTCContents);
-        List<String> arr = page.locator(CTCContents).all().stream()
-                .map(Locator::innerText)
-                .collect(Collectors.toCollection(ArrayList::new));
-        return items.equals(arr);
-    }
-
-    public boolean checkCourseDistributionLength(){
-        generic.waitForSelector(page, listOfCourse);
-        List<String> list = page.locator(listOfCourse).all().stream()
-                .map(Locator::innerText)
-                .collect(Collectors.toCollection(ArrayList::new));
-        return list.size()==5;
-    }
-    public void clickOnLeftPaneOption(String options){
-        generic.click(page, String.format(leftPaneOptions,options));
-    }
-
-    public boolean talentFlowTitle(){
-        generic.waitForSelector(page,tfTitle );
+    public boolean talentFlowTitle() {
+        generic.waitForSelector(page, tfTitle);
         return generic.isVisible(page, tfTitle);
     }
 
-
-    public boolean checkDepartmentLengthLP(){
-        generic.waitForSelector(page, clickOnDepartmentDropDown);
-        generic.click(page,clickOnDepartmentDropDown);
-        List<String> list = page.locator(departmentList).all()
-                .stream().map(Locator::innerText)
-                .collect(Collectors.toCollection(ArrayList::new));
-        return list.size()==20;
-
+    public void waitForComparingWithCompaniesVisible() {
+        generic.waitForSelector(page, talentFlowSelectedCompaniesText);
     }
 
-    public boolean checkDepartmentName(String list){
-        List<String> arr = new ArrayList<>(List.of(list.split("\\|")));
-        generic.waitForSelector(page,clickOnDepartmentDropDown );
-        generic.click(page, clickOnDepartmentDropDown);
-        generic.waitForSelector(page,departmentList);
-        List<String> depart = page.locator(departmentList).all()
-                .stream().map(Locator::innerText)
-                .collect(Collectors.toCollection(ArrayList::new));
-        Collections.sort(depart);
-        Collections.sort(arr);
-        for(int i = 0; i< depart.size();i++){
-                System.out.println(depart.get(i) +" != "+ arr.get(i));
+    /** Verify department heading is visible in header. */
+    public boolean isDepartmentHeadingVisible() {
+        page.waitForTimeout(6000);
+        generic.waitForSelector(page,departmentDropdown);
+        return generic.isVisible(page, departmentDropdown);
+    }
+
+    /** Get department heading text (e.g. "Department"). */
+    public String getDepartmentHeadingText() {
+        return generic.getText(page, departmentDropdown);
+    }
+
+    /** Click department dropdown to open and show options. */
+    public void clickDepartmentDropdown() {
+        generic.waitForSelector(page, departmentDropdown);
+        generic.click(page, departmentDropdown);
+        generic.waitForTimeout(page, 500);
+    }
+
+    /** Get all department option texts from the open dropdown. Call after clickDepartmentDropdown(). */
+    public List<String> getDepartmentDropdownOptionTexts() {
+        generic.waitForSelector(page, departmentDropdownOptions);
+        List<String> options = page.locator(departmentDropdownOptions).all().stream()
+                .map(Locator::innerText)
+                .map(String::trim)
+                .collect(Collectors.toList());
+        return options;
+    }
+
+    /** Verify competitor average dropdown is disabled. */
+    public boolean isCompetitorAverageDropdownDisabled() {
+        generic.waitForSelector(page, competitorAverageDropdown);
+        return page.locator(competitorAverageDropdown).first().isDisabled();
+    }
+
+    /** Hover over competitor average dropdown to show tooltip. */
+    public void hoverCompetitorAverageDropdown() {
+        generic.waitForSelector(page, competitorAverageDropdown);
+        generic.hover(page, competitorAverageDropdown);
+        generic.waitForTimeout(page, 500);
+    }
+
+    /** Verify tooltip is visible with text like "Feature coming soon" after hover. */
+    public boolean isCompetitorAverageTooltipVisibleWithText(String expectedText) {
+        if (generic.isVisible(page, competitorAverageTooltip)) return true;
+        if (generic.isVisible(page, competitorAverageTooltipByText)) return true;
+        Locator tooltip = page.locator("//*[@role='tooltip']");
+        if (tooltip.count() > 0 && tooltip.first().isVisible()) {
+            String text = tooltip.first().innerText();
+            return text != null && text.contains(expectedText);
         }
-        System.out.println(String.join("|", depart));
-        return arr.equals(depart);
+        Locator byText = page.locator("//*[contains(.,'" + expectedText + "')]");
+        return byText.count() > 0 && byText.first().isVisible();
     }
 
-    public boolean checkAllTheCompanyInitialsLetterPresent(){
-        String comp ="HCL";
-        generic.fill(page, searchBoxCVPopUp, comp);
-        List<String> list = page.locator(companyList).all()
-                .stream().map(Locator::innerText)
-                .collect(Collectors.toCollection(ArrayList::new));
-
-        for(String company : list){
-            company = company.toLowerCase();
-            comp = comp.toLowerCase();
-            if(!comp.equals(company.substring(0,comp.length()))){
-                return false;
-            }
-        }
-        return true;
+    public static List<String> parseCompaniesListToSorted(String commaSeparated) {
+        if (commaSeparated == null || commaSeparated.isEmpty()) return Collections.emptyList();
+        List<String> list = Arrays.stream(commaSeparated.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .collect(Collectors.toList());
+        Collections.sort(list);
+        return list;
     }
 
-    public List<List<String>> getHomePageCompanyToFrom(){
-        List<List<String>> finalList = new ArrayList<>();
-        page.waitForCondition(()-> page.locator(fromCompainesListTF).all().get(0).isVisible());
-        List<String> l1 = page.locator(fromCompainesListTFContent).all().stream().map((locator -> locator.allTextContents().get(0))).collect(Collectors.toCollection(ArrayList::new));
-
-
-
-
-        page.waitForCondition(()-> page.locator(toCompainesListTF).all().get(0).isVisible());
-        List<String> l2 = page.locator(toCompainesListTFContent).all().stream().map((locator -> locator.allTextContents().get(0))).collect(Collectors.toCollection(ArrayList::new));
-
-        finalList.add(l1);
-        finalList.add(l2);
-        return finalList;
+    /** Get "Comparing with" companies list sorted. */
+    public List<String> getComparingWithCompaniesListSorted() {
+        List<String> list = new ArrayList<>(getComparingWithCompaniesList());
+        Collections.sort(list);
+        return list;
     }
 
-    public List<List<String>> getSubsectionCompanyToFrom(){
-        List<List<String>> finalList = new ArrayList<>();
-
-        generic.waitForSelector(page,String.format(getListFromSubSectionTF,"1") );
-        List<String> l1 = page.locator(String.format(getListFromSubSectionTF,"1")).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
-
-        generic.waitForSelector(page,String.format(getListFromSubSectionTF,"3") );
-        List<String> l2 = page.locator(String.format(getListFromSubSectionTF,"3")).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
-
-        finalList.add(l1);
-        finalList.add(l2);
-        return  finalList;
-
-    }
-
-    public boolean checkListEquals(List<List<String>> l1, List<List<String>> l2){
-        return l1.equals(l2);
-    }
-
-    public String getTFYCHeading1(){
-        return generic.getText(page, tfYCHeading1);
-    }
-
-    public boolean expDistributionSubtitleCheck(String list){
-        List<String> arr = new ArrayList<>(List.of(list.split(",")));
-        generic.waitForSelector(page,expDistrubutionSubtitle );
-        List<String> l1 = page.locator(expDistrubutionSubtitle).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
-        return l1.equals(arr);
-
-    }
-    public boolean checkPremierInstituteTitleVisible(){
-        return page.isVisible(premierInsTitle);
-    }
-
-    public boolean checkPremierInstituteSubtitleVisible(){
-        generic.waitForSelector(page,PISubtitle1 );
-        generic.waitForSelector(page, PISubtitle2);
-
-        return page.isVisible(PISubtitle1) && page.isVisible(PISubtitle2);
-    }
-
-    public String getCurrentFunctionName() {
-        // Get the stack trace
-        StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
-
-        // The calling method is at index 2
-        // (Index 0 is getStackTrace itself, index 1 is getCurrentFunctionName)
-        if (stackTrace.length > 2) {
-            return stackTrace[2].getMethodName();
-        }
-
-        return "Unknown";
-    }
-
-    // FAQ methods
-    public boolean checkHelpBtnVisibility(){
-        return generic.isVisible(page, TalentViewPage.faqHelpBtn);
-    }
-
-    public String getFaqHelpBtnTooltipContent(){
-        generic.hover(page, TalentViewPage.faqHelpBtn);
-        return generic.getText(page, TalentViewPage.faqHelpBtnTooltipContent);
-    }
-
-    // Competitor-Only View Methods
-
-    public String getCOVSubtitlePopup() {
-        return generic.getText(page, covSubtitlePopup);
-    }
-
-    // Subsidiary View Methods
-    public String getSubsidiaryLabel(){
-        return generic.getText(page, subsidiaryLabel);
-    }
-
-    public void selectSubsidiaryInPopup(String subsidiary){
-        generic.click(page, clickOnSubsidiaryDropdown);
-        generic.fill(page, clickOnSubsidiaryDropdown, subsidiary);
-        generic.click(page, String.format(selectSubsidiaryFromList, subsidiary));
-    }
-
-    public boolean checkInvalidSubsidiaryInPopup(String subsidiary){
-        generic.click(page, clickOnSubsidiaryDropdown);
-        generic.fill(page, clickOnSubsidiaryDropdown, subsidiary);
-        return generic.isVisible(page, notFoundListItem);
-    }
-
-    public String getCompetitorsLabel() {
-        return generic.getText(page, covSubtitlePopup);
-    }
-
-    public Locator getSubsidiaryList(){
-        return generic.locateByXpath(page, subsidiaryDropdownList);
-    }
-
-    public boolean checkSubsidiaryName(String list) {
-        List<String> arr = new ArrayList<>(List.of(list.split("\\|")));
-        generic.waitForSelector(page,clickOnSubsidiaryDropdown );
-        generic.click(page, clickOnSubsidiaryDropdown);
-        generic.waitForSelector(page,subsidiaryDropdownList);
-        List<String> subsidiaryList = getSubsidiaryList().allTextContents();
-        for(int i = 0; i< subsidiaryList.size();i++){
-            if(!subsidiaryList.get(i).trim().equals(arr.get(i).trim())){
-                System.out.println(subsidiaryList.get(i) + " != " + arr.get(i));
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public String getSubsidiaryDepartmentTitle(){
-        generic.waitForSelector(page, subsidiaryDepartmentTitle);
-        String title = generic.getText(page, subsidiaryDepartmentTitle);
-        return title.substring(0, title.length()-6);
-    }
-
-    public boolean checkCompetitorsVisibleOnInsightsPage(String expectedCompetitors){
-        List<String> list = generic.locateByXpath(page, competitorsListInsightsPage).allTextContents();
-        for (int i=0;i<list.size();i++){
-            String expectedCompetitor = expectedCompetitors.split(",")[i];
-            if(!Objects.equals(list.get(i), expectedCompetitor)){
-                System.out.println("Mismatch of competitor: " + expectedCompetitor + " as "  + list.get(i));
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public boolean checkDepartmentDropdownHidden() {
-        return generic.isHidden(page, departmentDropdownList);
-    }
-
-    public boolean validateSubsidiaryListWithAPI(Page page, String subsidiaryAPI, String key){
-        generic.click(page, clickOnSubsidiaryDropdown);
-        List<String> subsidiariesList = getSubsidiaryList().allTextContents();
-        AtomicBoolean isValidData = new AtomicBoolean(true);
-        try {
-            page.onResponse(response -> {
-                if (response.url().contains(subsidiaryAPI)) {
-                    System.out.println("subsidiary api response received...");
-                    String responseBody = response.text();
-                    JSONObject resObj = new JSONObject(responseBody);
-                    JSONArray res = resObj.getJSONArray(key);
-
-                    for (int i = 0; i < subsidiariesList.size(); i++) {
-                        JSONObject subsidiaryData = res.getJSONObject(i);
-                        String subsidiary = subsidiaryData.getString("label");
-
-                        System.out.println(subsidiary);
-                        System.out.println(subsidiariesList);
-                        if(!subsidiariesList.get(i).equals(subsidiary)){
-                            System.out.println("UI is missing expected subsidiary: " + subsidiary);
-                            isValidData.set(false);
-                            break;
+    /** Register a response listener that captures department labels from competitorview/farea (or farea) API. */
+    public void registerFareaLabelsCollector(AtomicReference<List<String>> apiLabelsRef) {
+        if (apiLabelsRef == null) return;
+        page.onResponse(response -> {
+            String url = response.url();
+            if ((url.contains("competitorview/farea") || url.contains("farea")) && response.status() == 200) {
+                try {
+                    String body = response.text();
+                    JSONObject json = new JSONObject(body);
+                    JSONArray arr = json.optJSONArray("data");
+                    if (arr == null) arr = json.optJSONArray("farea");
+                    if (arr == null) arr = json.optJSONArray("list");
+                    if (arr == null && json.has("label")) arr = new JSONArray().put(json);
+                    List<String> labels = new ArrayList<>();
+                    if (arr != null) {
+                        for (int i = 0; i < arr.length(); i++) {
+                            JSONObject ob = arr.optJSONObject(i);
+                            if (ob != null) {
+                                String label = ob.optString("label", ob.optString("name", ""));
+                                if (!label.isEmpty()) labels.add(label.trim());
+                            }
                         }
                     }
-                }
-            });
-        } catch (Exception e){
-            Assert.fail("API verification failed: " + e.getMessage());
-        }
-        return isValidData.get();
+                    if (!labels.isEmpty()) apiLabelsRef.set(labels);
+                } catch (Exception ignored) { }
+            }
+        });
     }
 
-//
-//    public boolean validateDepartmentListWithAPI(CompletableFuture<JSONObject> response, String departmentAPIKey) {
-//        List<String> departmentsList = generic.locateByXpath(page, departmentDropdownList).allTextContents();
-//        try{
-//            JSONObject resObj = response.get();
-//            JSONArray res = resObj.getJSONArray(departmentAPIKey);
-//
-//            for (int i = 0; i < res.length(); i++) {
-//                JSONObject departmentData = res.getJSONObject(i);
-//                String department = departmentData.getString("label");
-//
-//                if (departmentsList.get(i).equals(department)) {
-//                    System.out.println("UI is missing expected department: " + department);
-//                    return false;
-//                }
-//            }
-//        } catch (Exception e){
-//            Assert.fail("API Validation failed: " + e.getMessage());
-//        }
-//        return true;
-//    }
-//
-//    public CompletableFuture<JSONObject> getDepartmentAPIResponse(Page page, Properties prop) {
-//        try {
-//            page.onResponse(response -> {
-//                if (response.url().contains(prop.getProperty("departmentAPI"))) {
-//                    String responseBody = response.text();
-//                    JSONObject resObj = new JSONObject(responseBody);
-//                    future.complete(resObj);
-//                }
-//            });
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//            future.completeExceptionally(new RuntimeException("API verification failed: " + e.getMessage()));
-//        }
-//
-//        return future;
-//    }
+    /** Click Talent Flow, open department dropdown, wait for options, return option texts. */
+    public List<String> openTalentFlowAndDepartmentDropdownAndGetOptions() {
+        clickOnTalentFlow();
+        clickDepartmentDropdown();
+        generic.waitForTimeout(page, 2000);
+        return getDepartmentDropdownOptionTexts();
+    }
+
+    public String getComparingWithCompaniesText() {
+        return generic.getText(page, talentFlowSelectedCompaniesText);
+    }
+
+    public List<String> getComparingWithCompaniesList() {
+        String txt = getComparingWithCompaniesText();
+        if (txt == null) {
+            return Collections.emptyList();
+        }
+        return Arrays.stream(txt.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .collect(Collectors.toList());
+    }
+
+
+    public void clickOnTalentFlow() {
+        generic.click(page, clickOnTalentFlow);
+    }
+
+    // === Download report flow (click Download report → Preparing to download → Report downloaded) ===
+
+    public boolean isDownloadReportVisible() {
+        return page.locator(downloadReport).isVisible();
+    }
+
+    public boolean isDownloadReportEnabled() {
+        page.waitForTimeout(5000);
+        if (!page.locator(downloadReport).isVisible()) return false;
+        Locator button = page.locator("//button[.//span[text()='Download report']]").first();
+        if (button.count() > 0) return !button.isDisabled();
+        Locator link = page.locator("//a[.//span[text()='Download report']]").first();
+        return link.count() > 0;
+    }
+
+    public void clickOnDownloadReport() {
+        page.waitForTimeout(5000);
+        generic.waitForSelector(page, downloadReport);
+        generic.click(page, downloadReport);
+    }
+
+    /** Wait for "Download now" button (modal) and click it if present. */
+    public void waitForDownloadNowAndClickIfPresent() {
+        try {
+            page.locator(downloadNowButton).waitFor(new Locator.WaitForOptions().setTimeout(10000));
+            if (page.locator(downloadNowButton).isVisible()) {
+                generic.click(page, downloadNowButton);
+            }
+        } catch (Exception ignored) { /* modal may not appear */ }
+    }
+
+    public void waitForPreparingToDownloadMessage() {
+        page.locator(preparingToDownloadText).waitFor(new Locator.WaitForOptions().setTimeout(15000));
+    }
+
+    public boolean isPreparingToDownloadVisible() {
+        return page.locator(preparingToDownloadText).isVisible();
+    }
+
+    public void waitForReportDownloadedMessage() {
+        page.locator(reportDownloadedText).waitFor(new Locator.WaitForOptions().setTimeout(60000));
+    }
+
+    public boolean isReportDownloadedVisible() {
+        return page.locator(reportDownloadedText).isVisible();
+    }
 }

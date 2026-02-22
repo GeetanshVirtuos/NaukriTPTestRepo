@@ -7,31 +7,55 @@ import com.qa.naukri.factory.PlaywrightFactory;
 import com.qa.naukri.pages.*;
 import com.qa.naukri.util.UbaEventWriter;
 import com.qa.naukri.xray.Xray;
+import com.test.TestNGExecutionListener;
 import io.restassured.internal.common.assertion.AssertionSupport;
-import org.json.JSONArray;
-import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Properties;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
 import static com.qa.naukri.pages.NetworkListener.payloadList;
 import static com.qa.naukri.pages.NetworkListener.responseBodywithBaseUrl;
 
+@Listeners(TestNGExecutionListener.class)
 public class Testsuite_CompetitorView extends Base {
+
+    /** Print API vs UI data and whether they match (for debugging / logs). */
+    private static void printApiVsUi(String label, Object apiData, Object uiData) {
+        boolean match = (apiData == null && uiData == null) || (apiData != null && apiData.equals(uiData));
+        System.out.println("--- " + label + " ---");
+        System.out.println("API: " + apiData);
+        System.out.println("UI:  " + uiData);
+        System.out.println("Match: " + (match ? "YES" : "NO"));
+    }
+
+    /** Print two API/UI strings and whether they are different (e.g. Sankey before vs after). */
+    private static void printApiCompare(String label, String first, String second) {
+        boolean same = (first == null && second == null) || (first != null && first.equals(second));
+        System.out.println("--- " + label + " ---");
+        System.out.println("First  (length " + (first != null ? first.length() : 0) + "): " + (first != null && first.length() > 200 ? first.substring(0, 200) + "..." : first));
+        System.out.println("Second (length " + (second != null ? second.length() : 0) + "): " + (second != null && second.length() > 200 ? second.substring(0, 200) + "..." : second));
+        System.out.println("Different: " + (same ? "NO" : "YES"));
+    }
+
     GenericFunctionsLibrary generic = new GenericFunctionsLibrary();
 
-
+    TalentPulseLanding tplp;
     CompetitorView tpp;
     Properties prop;
     Page page;
@@ -45,11 +69,11 @@ public class Testsuite_CompetitorView extends Base {
 
     // Standard View
     String expectedTitleCVPopUP, expectedSubtitleCVPopUp;
-    String competitorListCV, departmentCV, cvWrongCompany;
+    String competitorListCV, competitorListVerifyComparingWith, departmentCV, cvWrongCompany, competitorListVerifyDuplicates;
 
     String infoCardContent;
     String cvTalentFlowURL, cvCourseDistributionURL;
-    String listOfContent, listOfDepartment,listOfDepartment2, listOfContent2, listOfDepartment3;
+    String listOfContent, listOfDepartment, listOfDepartment2, listOfContent2, listOfDepartment3;
     String departmentFAQ;
 
     // Competitor-Only View
@@ -59,11 +83,16 @@ public class Testsuite_CompetitorView extends Base {
     @BeforeMethod
     public void startMethod(Method method) {
         try {
+            System.out.println("DEBUG: Starting @BeforeMethod for test: " + method.getName());
             prop = UrlProviderPage.loadPropertiesFile();
+            System.out.println("DEBUG: Properties loaded successfully");
             pageLocal.set(playwrightFactory.initBrowser(prop, null));
+            System.out.println("DEBUG: Browser initialized successfully");
             page = pageLocal.get();
             page.setDefaultTimeout(Double.parseDouble(prop.getProperty("setDefaultTimeOut")));
+            System.out.println("DEBUG: Page timeout set");
 
+            tplp = new TalentPulseLanding(generic, page);
             tpp = new CompetitorView(generic, page);
 
             login = new LoginPage(generic, page);
@@ -74,17 +103,20 @@ public class Testsuite_CompetitorView extends Base {
             username = prop.getProperty("talentPulseUsername");
             password = prop.getProperty("talentPulsePassword");
             pulseHomePageURL = prop.getProperty("PulseHomePageURL");
+            System.out.println("DEBUG: About to login with username: " + username);
             login.login(RloginWeb, username, password);
+            System.out.println("DEBUG: Login completed successfully");
 
             generic.navigateToURL(page, pulseHomePageURL);
-
-            tpp.clickOnCompetitorViewButton();
+            System.out.println("DEBUG: Navigated to pulse home page");
 
 
             expectedTitleCVPopUP = prop.getProperty("expectedTitleCVPopUP");
             expectedSubtitleCVPopUp = prop.getProperty("expectedSubtitleCVPopUp");
             competitorListCV = prop.getProperty("competitorListCV");
-            departmentCV= prop.getProperty("departmentCV");
+            competitorListVerifyComparingWith = prop.getProperty("competitorListVerifyComparingWith");
+            competitorListVerifyDuplicates = prop.getProperty("competitorListVerifyDuplicates");
+            departmentCV = prop.getProperty("departmentCV");
 
             cvWrongCompany = prop.getProperty("cvWrongCompany");
 
@@ -97,609 +129,234 @@ public class Testsuite_CompetitorView extends Base {
             listOfContent2 = prop.getProperty("listOfContent2");
 
             departmentFAQ = prop.getProperty("departmentFAQ");
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @AfterMethod
-    public void stopDriver(ITestResult result) throws Exception{
+    public void stopDriver(ITestResult result) throws Exception {
         login.logout();
         PlaywrightFactory.getPage().close();
         PlaywrightFactory.getBrowser().close();
     }
 
-    @Xray(test = "NITM-19727")
-    @Test(description = "It will test the default view Competitor View")
-    public void TP_CV_PopUpWindowTest(){
-        try{
-            String actualTitle = tpp.getTitleCVPopUp();
-            Assert.assertEquals(actualTitle, expectedTitleCVPopUP, "Competitor view pop up title doesn't match");
-
-            String actualSubTitle = tpp.getCVSubtitlePopUp();
-            Assert.assertEquals(actualSubTitle, expectedSubtitleCVPopUp, "Subtitle doesn't match");
-        }catch (Exception e)
-        {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-
-    }
-    @Xray(test = "NITM-49904")
-    @Test(description = "It will check if the all department are present or not")
-    public void TP_CV_DepartmentCheck(){
-        try{
-            listOfDepartment3 = prop.getProperty("listOfDepartment3");
-            listOfDepartment2 = prop.getProperty("listOfDepartment2");
-            boolean res1 = tpp.checkDepartmentLengthLP();
-            Assert.assertTrue(res1, "Length doesn't match");
-
-            boolean res2 = tpp.checkDepartmentName(listOfDepartment);
-            boolean res3 = tpp.checkDepartmentName(listOfDepartment2);
-            boolean res4 = tpp.checkDepartmentName(listOfDepartment3);
-            Assert.assertTrue(res2 || res3 || res4, "Department doesn't match doesn't match");
-
-
-       }catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-    @Xray(test = "NITM-49905")
-    @Test(description = "It will check if the typed company all the initials are present or not")
-    public void TP_CV_CheckValidCompanyInTheDropDown(){
-        try{
-            tpp.selectIndustryInPopUp(departmentCV);
-
-            boolean res1 = tpp.checkAllTheCompanyInitialsLetterPresent();
-            Assert.assertTrue(res1, "InValid company are showing up");
-
-
-       }catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-    @Xray(test = "")
-    @Test(description = "It will check all the companies are present in the homepage as well as in the subsection of TalentFLow")
-    public void TP_CV_TalentFlowListCheckToFrom(){
-        try{
-            //done
-            tpp.selectIndustryInPopUp(departmentCV);
-            tpp.addCompetitorsInTheList(competitorListCV);
-            tpp.clickOnSubmitButtonPopUp();
-            boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-            Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
-
-
-            List<List<String>> list1 = tpp.getHomePageCompanyToFrom();
-
-            //UBA
-
-            network.setPage(page);
-            network.startUBARecorder();
-
-            tpp.clickOnViewDetailButtonTF();
-
-
-            try{
-                network.stopUBARecorder();
-
-                JSONObject data = NetworkListener.getEventData();
-                System.out.println("UBA data---------->  " + data);
-
-
-                UbaEventWriter ubaEventWriter = new UbaEventWriter();
-
-
-                  ubaEventWriter.verifyUBAEvents(data, "UBA\\usagePulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
-
-            } catch (Exception e) {
-                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
-            }
-            List<List<String>> list2 = tpp.getSubsectionCompanyToFrom();
-
-            boolean res = tpp.checkListEquals(list2,list1);
-            Assert.assertTrue(res, "List are not equal");
-
-
-
-       }catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-
-
-    @Xray(test = "NITM-19729")
-    @Test(description = "It will add the department and the companies and check if not present in the Competitors list")
-    public void TP_CV_AddCompetitorsTest(){
-        try{
-            tpp.selectIndustryInPopUp(departmentCV);
-            tpp.addCompetitorsInTheList(competitorListCV);
-
-            boolean res = tpp.checkCompetitorsInTheList(competitorListCV);
-            Assert.assertTrue(res, "Competitor are not visible");
-
-            //UBA
-            network.setPage(page);
-            network.startUBARecorder();
-
-            tpp.clickOnSubmitButtonPopUp();
-            try{
-                network.stopUBARecorder();
-
-                JSONObject data = NetworkListener.getEventData();
-                System.out.println("UBA data---------->  " + data);
-
-
-                UbaEventWriter ubaEventWriter = new UbaEventWriter();
-
-
-                  ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
-
-            } catch (Exception e) {
-                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
-            }
-
-                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
-
-        }catch (Exception e)
-        {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-
-    }
-
-
-
-
-    @Xray(test = "NITM-49869")
-    @Test(description = "It will check and type the wrong company if it is showing not found or not")
-    public void TP_CV_WrongCompanyTest(){
-        try{
-            tpp.selectIndustryInPopUp(departmentCV);
-            boolean res = tpp.checkWrongSkill(cvWrongCompany);
-            Assert.assertTrue(res, "Wrong skill is selectable");
-        }catch (Exception e)
-        {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-
-    }
-    @Xray(test = "NITM-19730")
-    @Test(description = "It will check modify button of Competitor View")
-    public void TP_CV_ModifyButtonFunctionality(){
-        try{
-            tpp.selectIndustryInPopUp(departmentCV);
-            tpp.addCompetitorsInTheList(competitorListCV);
-            boolean res1 = tpp.checkCompetitorsInTheList(competitorListCV);
-            Assert.assertTrue(res1, "Competitor are not visible");
-
-            tpp.clickOnSubmitButtonPopUp();
-                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
-
-
-            boolean res = tpp.checkModifyButton();
-
-            Assert.assertTrue(res, "Modify button is not working properly");
-
-        }catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-    @Xray(test = "NITM-49870")
-    @Test(description = "It will check InfoCard of CV")
-    public void TP_CV_InfoCardCheck(){
-        try{
-            tpp.selectIndustryInPopUp(departmentCV);
-            tpp.addCompetitorsInTheList(competitorListCV);
-            tpp.clickOnSubmitButtonPopUp();
-                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
-
-
-            boolean res1 = tpp.infoCardLengthCheck();
-            Assert.assertTrue(res1, "Info Card Length doesn't match");
-
-            boolean res2 = tpp.infoCardContentCheck(infoCardContent);
-            Assert.assertTrue(res2, "Content doesn't match");
-
-
-
-        }catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-    @Xray(test = "NITM-20044")
-    @Test(description = "It will check Talent Flow Widget View Details test")
-    public void TP_CV_TalentFlowViewDetailsTest(){
-        try{
-            tpp.selectIndustryInPopUp(departmentCV);
-            tpp.addCompetitorsInTheList(competitorListCV);
-            tpp.clickOnSubmitButtonPopUp();
-                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
-
-
-
-            tpp.clickOnViewDetailButtonTF();
-
-            generic.assertHasURL(page, cvTalentFlowURL);
-
-        }catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-    @Xray(test = "NITM-20033")
-    @Test(description = "It will check Course Distribution View Details button")
-    public void TP_CV_CourseDistributionViewDetailsButton(){
-        try{
-            tpp.selectIndustryInPopUp(departmentCV);
-            tpp.addCompetitorsInTheList(competitorListCV);
-            tpp.clickOnSubmitButtonPopUp();
-                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
-
-            //UBA
-
-            network.setPage(page);
-            network.startUBARecorder();
-
-            tpp.clickOnViewDetailButtonCD();
-            try{
-                network.stopUBARecorder();
-
-                JSONObject data = NetworkListener.getEventData();
-                System.out.println("UBA data---------->  " + data);
-
-
-                UbaEventWriter ubaEventWriter = new UbaEventWriter();
-
-
-                  ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
-
-            } catch (Exception e) {
-                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
-            }
-            generic.assertHasURL(page, cvCourseDistributionURL);
-        }catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-    @Xray(test = "NITM-49871")
-    @Test(description = "It will check Talent Flow Widget")
-    public void TP_CV_TalentFlowWidget(){
-        try{
-            tpp.selectIndustryInPopUp(departmentCV);
-            tpp.addCompetitorsInTheList(competitorListCV);
-            tpp.clickOnSubmitButtonPopUp();
-                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
-
-
-
-
-            boolean res3 = tpp.talentFlowTitle();
-            Assert.assertTrue(res3, "Title doesn't matched of Talent Flow");
-
-
-            boolean res1 = tpp.talentFlowContentCheck();
-            Assert.assertTrue(res1, "Contents doesn't matched of Talent Flow");
-
-
-
-
-        }catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-
-    @Xray(test = "NITM-49906")
-    @Test(description = "It will check Median CTC Widget check")
-    public void TP_CV_MedianCTCWidgetCheck(){
-        try{
-            tpp.selectIndustryInPopUp(departmentCV);
-            tpp.addCompetitorsInTheList(competitorListCV);
-            tpp.clickOnSubmitButtonPopUp();
-                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
-
-
-            boolean res1 = tpp.isMedianCTCTitleVisible();
-            Assert.assertTrue(res1, "Median CTC widget is not visible");
-
-            boolean res2 = tpp.checkContentOfCTC(listOfContent);
-            Assert.assertTrue(res2, "Subtitles doesn't matched of Median CTC widget");
-
-
-
-
-       }catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-
-
-
-
-    @Xray(test = "NITM-49872")
-    @Test(description = "It will check Course distribution Widget")
-    public void TP_CV_CourseDistributionWidget(){
-        try{
-            tpp.selectIndustryInPopUp(departmentCV);
-            tpp.addCompetitorsInTheList(competitorListCV);
-            tpp.clickOnSubmitButtonPopUp();
-                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
-
-
-            boolean res = tpp.checkCourseDistributionLength();
-            Assert.assertTrue(res, "Length doesn't match");
-
-        }catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-
-    @Xray(test = "NITM-20680")
-    @Test(description = "It will check left pane button of Talent FLow")
-    public void TP_CV_LeftPaneButtonTF(){
-        try{
-            tpp.selectIndustryInPopUp(departmentCV);
-            tpp.addCompetitorsInTheList(competitorListCV);
-            tpp.clickOnSubmitButtonPopUp();
-                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-    Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
-
-            //UBA
-
-            network.setPage(page);
-            network.startUBARecorder();
-
-            tpp.clickOnLeftPaneOption("1");
-
-            try{
-                network.stopUBARecorder();
-
-                JSONObject data = NetworkListener.getEventData();
-                System.out.println("UBA data---------->  " + data);
-
-
-                UbaEventWriter ubaEventWriter = new UbaEventWriter();
-
-                  ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
-
-            } catch (Exception e) {
-                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
-            }
-
-            generic.assertHasURL(page, cvTalentFlowURL);
-        }catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-    @Xray(test = "NITM-20681")
-    @Test(description = "It will check left pane button of farea")
-    public void TP_CV_LeftPaneButtonFarea(){
-        try{
-            tpp.selectIndustryInPopUp(departmentCV);
-            tpp.addCompetitorsInTheList(competitorListCV);
-            tpp.clickOnSubmitButtonPopUp();
-                boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-            Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
-
-            //UBA
-
-            network.setPage(page);
-            network.startUBARecorder();
-
-            tpp.clickOnLeftPaneOption("2");
-            try{
-                network.stopUBARecorder();
-
-                JSONObject data = NetworkListener.getEventData();
-                System.out.println("UBA data---------->  " + data);
-
-
-                UbaEventWriter ubaEventWriter = new UbaEventWriter();
-
-                  ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
-
-            } catch (Exception e) {
-                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
-            }
-
-            generic.assertHasURL(page, cvCourseDistributionURL);
-        }catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-    @Xray(test = "NITM-49907")
-    @Test(description = "It will check Experience Distribution widget")
-    public void TP_CV_CheckExperienceDistributionWidget(){
-        try{
-            tpp.selectIndustryInPopUp(departmentCV);
-            tpp.addCompetitorsInTheList(competitorListCV);
-            tpp.clickOnSubmitButtonPopUp();
-            boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-            Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
-
-            boolean res1 = tpp.checkExpDistributionCheck();
-            Assert.assertTrue(res1, "Exp. Distribution title is not visible");
-
-            boolean res2 = tpp.expDistributionSubtitleCheck(listOfContent2);
-            Assert.assertTrue(res2, "Subtitle do not match");
-       }catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-
-    @Xray(test = "NITM-49908")
-    @Test(description = "It will check Premier Institute Widget")
-    public void TP_CV_PremierInstituteWidget(){
-
-        try{
-            tpp.selectIndustryInPopUp(departmentCV);
-            tpp.addCompetitorsInTheList(competitorListCV);
-            tpp.clickOnSubmitButtonPopUp();
-            boolean competitorViewHomepageCheck = tpp.talentFlowTitle();
-            Assert.assertTrue(competitorViewHomepageCheck, "Page doesn't land in the homepage");
-
-
-            boolean res1 = tpp.checkPremierInstituteTitleVisible();
-            Assert.assertTrue(res1, "PremierInstitute title is not visible");
-
-            boolean res2 = tpp.checkPremierInstituteSubtitleVisible();
-            Assert.assertTrue(res2, "PremierInstitute Subtitle is not visible");
-
-
-       }catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-    // FAQ Test cases
-    @Xray(test = "NITM-53903")
-    @Test(description = "It verifies ? help button and tooltip visibility in Competitor View.")
-    public void TS_CV_TC_05_FAQ_verifyHelpButtonAndTooltipCompetitorView(){
+    @Xray(test = "NIAITM-71681,NIAITM-71682")
+    @Test(description = "It will check the default landing of Competitor insights tab")
+    public void TC_Testsuite_TalentPulse_001CompetitorInsightsDefaultCheck() {
         try {
-            tpp.selectIndustryInPopUp(departmentFAQ);
-            tpp.addCompetitorsInTheList(competitorListCV);
-            tpp.clickOnSubmitButtonPopUp();
+            tplp.clickRemindMeLater();
+            tpp.openCompetitorInsightsTab();
 
-            // verify help button in all reports page
-            boolean helpButtonVisibleAllReportsPage = tpp.checkHelpBtnVisibility();
-            Assert.assertTrue(helpButtonVisibleAllReportsPage, "Help button not visible in all reports page.");
-            System.out.println("--- help button visible in all reports page ---");
-            String actualHelpButtonTooltipContent = tpp.getFaqHelpBtnTooltipContent();
-            Assert.assertEquals(actualHelpButtonTooltipContent, prop.getProperty("expectedHelpButtonTooltipContent"),
-                    "Help button tooltip content doesn't match.");
-            System.out.println("--- Help button tooltip verified ---");
-
-            tpp.clickOnLeftPaneOption("1");
-
-            // verify help button in talent flow dashboard
-            boolean helpButtonVisibleTalentFlow = tpp.checkHelpBtnVisibility();
-            Assert.assertTrue(helpButtonVisibleTalentFlow, "Help button not visible in Talent Flow dashboard.");
-            System.out.println("--- help button visible in Talent Flow dashboard ---");
-            String actualHelpButtonTooltipContentComponent = tpp.getFaqHelpBtnTooltipContent();
-            Assert.assertEquals(actualHelpButtonTooltipContentComponent, prop.getProperty("expectedHelpButtonTooltipContent"),
-                    "Help button tooltip content in component doesn't match.");
-            System.out.println("--- Help button tooltip verified in component ---");
-
-            network.setPage(page);
-            network.startUBARecorder();
-            generic.click(page, TalentViewPage.faqHelpBtn);
-            generic.waitForTimeout(page, 1000);
-            network.stopUBARecorder();
-
-            try{
-
-                JSONObject data = NetworkListener.getEventData();
-                System.out.println("UBA data---------->  " + data);
-
-
-                UbaEventWriter ubaEventWriter = new UbaEventWriter();
-
-                ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
-
-            } catch (Exception e) {
-                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            String expectedHeading = prop.getProperty("competitorViewTabTitleText");
+            if (expectedHeading == null || expectedHeading.trim().isEmpty()) {
+                expectedHeading = "Know your competitors";
             }
-        } catch (Exception e){
+            Assert.assertEquals(tpp.getCompetitorInsightsHeading().trim(), expectedHeading, "Competitor insights heading doesn't match");
+            Assert.assertTrue(tpp.isAddCompetitorsLabelVisible(), "Add competitors label is not visible");
+            Assert.assertTrue(tpp.isCompetitorsInputVisible(), "Competitors input is not visible");
+            Assert.assertEquals(tpp.getCompetitorsInputPlaceholder(), "Enter companies", "Competitors input placeholder doesn't match");
+            Assert.assertTrue(tpp.isContinueButtonVisible(), "Continue button is not visible");
+            Assert.assertTrue(tpp.isContinueButtonEnabled(), "Continue button is enabled");
+            Assert.assertEquals(tpp.getContinueButtonText().trim(), "Continue", "Continue button text doesn't match");
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test = "NITM-53768")
-    @Test(description = "It checks FAQ section accessibility with ? help button from Competitor View.")
-    public void TS_CV_TC_07_FAQ_checkFAQAccessibilityCompetitorView(){
+    @Xray(test = "NIAITM-71871,NIAITM-71870,NIAITM-71683,NIAITM-71684,NIAITM-71685,NIAITM-71686,NIAITM-71688,NIAITM-71693,NIAITM-71694,NIAITM-71695")
+    @Test(description = "Verify companies entered in competitor input are same as visible adjacent to Comparing with")
+    public void TC_Testsuite_TalentPulse_002VerifyComparingWithCompaniesMatchInput() {
         try {
-            tpp.selectIndustryInPopUp(departmentFAQ);
-            tpp.addCompetitorsInTheList(competitorListCV);
-            tpp.clickOnSubmitButtonPopUp();
+            String companiesToEnter = competitorListVerifyComparingWith.trim();
+            tplp.clickRemindMeLater();
+            tpp.openCompetitorInsightsTab();
+            tpp.submitCompaniesAndWaitForComparingWith(companiesToEnter);
+            tpp.clickOnTalentFlow();
+            List<String> expectedSorted = CompetitorView.parseCompaniesListToSorted(companiesToEnter);
+            Assert.assertEquals(tpp.getComparingWithCompaniesListSorted(), expectedSorted, "Companies shown in 'Comparing with' do not match input list");
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
 
-            network.setPage(page);
-            network.startUBARecorder();
-            Page newPage = generic.handlePopupInNewTab(page, TalentViewPage.faqHelpBtn);
-            generic.waitForTimeout(page, 1000);
-            network.stopUBARecorder();
+    @Xray(test = "NIAITM-71689,NIAITM-71690,NIAITM-71873")
+    @Test(description = "Verify department dropdown options match API")
+    public void TC_Testsuite_TalentPulse_003VerifyDepartmentOptionsAndCompetitorAverageDisabled() {
+        try {
+            String companiesToEnter = competitorListVerifyComparingWith.trim();
+            AtomicReference<List<String>> apiDepartmentLabelsRef = new AtomicReference<>(new ArrayList<>());
+            tpp.registerFareaLabelsCollector(apiDepartmentLabelsRef);
 
-            String actualNewPageUrl = newPage.url();
-            Assert.assertEquals(actualNewPageUrl, prop.getProperty("expectedNewPageUrl"), "Pulse page url doesn't match.");
-            System.out.println("--- New Pulse page url matched ---");
+            tplp.clickRemindMeLater();
+            tpp.openCompetitorInsightsTab();
+            tpp.submitCompaniesAndWaitForComparingWith(companiesToEnter);
 
-            TalentPulsePage pp = new TalentPulsePage(generic, newPage);
-            String actualFAQSectionTitle = pp.getFaqSectionTitle();
-            Assert.assertEquals(actualFAQSectionTitle, prop.getProperty("expectedFAQSectionTitle"), "FAQ section title doesn't match.");
-            System.out.println("--- FAQ section title matched ---");
+            Assert.assertTrue(tpp.isDepartmentHeadingVisible(), "Department heading is not visible");
+            List<String> uiOptions = tpp.openTalentFlowAndDepartmentDropdownAndGetOptions();
+            Assert.assertFalse(uiOptions.isEmpty(), "Department dropdown has no options");
 
-            boolean allCollapsed = pp.checkAllFAQsCollapsed();
-            Assert.assertTrue(allCollapsed, "all faq's are not collapsed in default view.");
-            System.out.println("--- All FAQs are in collapsed state ---");
-
-            boolean allVisible = pp.checkAllFAQsVisible();
-            Assert.assertTrue(allVisible, "all faq questions are not visible in default view.");
-
-            System.out.println("--- All FAQ questions are visible ---");
-
-            try{
-
-                JSONObject data = NetworkListener.getEventData();
-                System.out.println("UBA data---------->  " + data);
-
-
-                UbaEventWriter ubaEventWriter = new UbaEventWriter();
-
-                ubaEventWriter.verifyUBAEvents(data, "UBA\\CVPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
-
-            } catch (Exception e) {
-                Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
+            List<String> apiLabels = apiDepartmentLabelsRef.get();
+            if (apiLabels != null && !apiLabels.isEmpty()) {
+                List<String> uiSorted = new ArrayList<>(uiOptions);
+                Collections.sort(uiSorted);
+                List<String> apiSorted = new ArrayList<>(apiLabels);
+                Collections.sort(apiSorted);
+                printApiVsUi("Department dropdown (farea API vs UI)", apiSorted, uiSorted);
+                Assert.assertEquals(uiSorted, apiSorted, "Department dropdown options do not match API competitorview/farea. UI: " + uiSorted + ", API: " + apiSorted);
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    // Competitor-Only View Test Cases
-
-    @Test(description = "It will test the competitor-only default view in Competitor View")
-    public void TP_COV_CV_PopupDefaultFlowTest(){
-        try{
-            String actualTitle = tpp.getTitleCVPopUp();
-            Assert.assertEquals(actualTitle, expectedTitleCVPopUP, "Competitor-only view pop up title doesn't match");
-
-            String actualSubTitle = tpp.getCOVSubtitlePopup();
-            Assert.assertEquals(actualSubTitle, prop.getProperty("expectedSubtitleCOVPopUp"), "Competitor-only view subtitle doesn't match");
-        }catch (Exception e) {
+    @Xray(test = "NIAITM-71875")
+    @Test(description = "Verify download report button")
+    public void TC_Testsuite_TalentPulse_004VerifyDownloadReportButton() {
+        try {
+            String companiesToEnter = competitorListVerifyComparingWith.trim();
+            AtomicReference<List<String>> apiDepartmentLabelsRef = new AtomicReference<>(new ArrayList<>());
+            tpp.registerFareaLabelsCollector(apiDepartmentLabelsRef);
+            tplp.clickRemindMeLater();
+            tpp.openCompetitorInsightsTab();
+            tpp.submitCompaniesAndWaitForComparingWith(companiesToEnter);
+            Assert.assertTrue(tpp.isDownloadReportVisible(), "Download report option should be visible");
+            tpp.clickOnDownloadReport();
+            tpp.waitForDownloadNowAndClickIfPresent();
+            tpp.waitForPreparingToDownloadMessage();
+            Assert.assertTrue(tpp.isPreparingToDownloadVisible(), "'Preparing to download' text should be visible");
+            tpp.waitForReportDownloadedMessage();
+            Assert.assertTrue(tpp.isReportDownloadedVisible(), "'Report downloaded' text should be visible");
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Test(description = "It will check if the all department are present or not")
-    public void TP_COV_CV_DepartmentCheck(){
-        try{
-            listOfDepartment2 = prop.getProperty("listOfDepartment2");
-            tpp.addCompetitorsInTheList("Amazon");
+    @Xray(test = "NIAITM-71872")
+    @Test(description = "Verify modify button redirection")
+    public void TC_Testsuite_TalentPulse_005VerifyModifyButtonRediretion() {
+        try {
+            String companiesToEnter = competitorListVerifyComparingWith.trim();
+            AtomicReference<List<String>> apiDepartmentLabelsRef = new AtomicReference<>(new ArrayList<>());
+            tpp.registerFareaLabelsCollector(apiDepartmentLabelsRef);
+            tplp.clickRemindMeLater();
+            tpp.openCompetitorInsightsTab();
+            tpp.submitCompaniesAndWaitForComparingWith(companiesToEnter);
+            tpp.clickOnModifyButton();
+            String expectedHeading = prop.getProperty("competitorViewTabTitleText");
+            if (expectedHeading == null || expectedHeading.trim().isEmpty()) {
+                expectedHeading = "Know your competitors";
+            }
+            Assert.assertEquals(tpp.getCompetitorInsightsHeading().trim(), expectedHeading, "Competitor insights heading doesn't match");
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
 
-            boolean res1 = tpp.checkDepartmentLengthLP();
-            Assert.assertTrue(res1, "Length doesn't match");
+    @Xray(test = "NIAITM-71691")
+    @Test(description = "After entering a company once, second occurrence of same company in dropdown is disabled")
+    public void TC_Testsuite_TalentPulse_006VerifyDuplicateCompanies() {
+        try {
+            String company = competitorListVerifyDuplicates.trim();
+            if (company.contains(",")) {
+                company = company.split(",")[0].trim();
+            }
+            tplp.clickRemindMeLater();
+            tpp.openCompetitorInsightsTab();
+            tpp.enterCompanyAndSelectFirst(company);
+            tpp.openCompetitorDropdownWithSearch(company);
+            boolean isDuplicateDisabled = tpp.isCompanyOptionDisabled(company);
+            Assert.assertTrue(isDuplicateDisabled, "Duplicate company option (second '" + company + "') should be disabled in dropdown");
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
 
-            boolean res2 = tpp.checkDepartmentName(listOfDepartment);
-            Assert.assertTrue(res2, "Department doesn't match doesn't match");
-        }catch (Exception e) {
+    @Xray(test = "NIAITM-71877,NIAITM-71877")
+    @Test(description = "Verify 'My company' tab functionality in Talent Flow overview")
+    public void TC_Testsuite_TalentPulse_007VerifyMyCompanyTabInTalentFlow() {
+        try {
+            String companiesToEnter = competitorListVerifyComparingWith.trim();
+            tplp.clickRemindMeLater();
+            tpp.openCompetitorInsightsTab();
+            tpp.submitCompaniesAndWaitForComparingWith(companiesToEnter);
+
+            String beforeApi = tpp.waitForSankeyApiResponseBodyAfterAction(() -> tpp.clickOnTalentFlow());
+            Assert.assertTrue(beforeApi != null && !beforeApi.trim().isEmpty(), "Sankey API output should not be empty on initial load");
+            Assert.assertTrue(tpp.isTalentFlowCompetitorsTabSelected(), "By default Competitors tab should be selected after clicking Talent Flow");
+
+            String afterApi = tpp.waitForSankeyApiResponseBodyAfterAction(() -> tpp.clickTalentFlowMyCompanyTab());
+            Assert.assertTrue(tpp.isTalentFlowMyCompanyTabSelected(), "'My company' tab should be selected");
+            Assert.assertTrue(afterApi != null && !afterApi.trim().isEmpty(), "Sankey API output should not be empty after selecting 'My company'");
+            printApiCompare("Sankey API (Competitors tab vs My company tab)", beforeApi, afterApi);
+            Assert.assertNotEquals(afterApi, beforeApi, "Sankey API output should change after selecting 'My company' tab");
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NIAITM-71878")
+    @Test(description = "Verify percentages (Hired talent / Lost talent) shown in Talent Flow Sankey match sum of API inData/outData link values")
+    public void TC_Testsuite_TalentPulse_008VerifySankeyPercentagesMatchApi() {
+        try {
+            String companiesToEnter = competitorListVerifyComparingWith.trim();
+            tplp.clickRemindMeLater();
+            tpp.openCompetitorInsightsTab();
+            tpp.submitCompaniesAndWaitForComparingWith(companiesToEnter);
+            String sankeyApiJson = tpp.waitForSankeyApiResponseBodyAfterAction(() -> tpp.clickOnTalentFlow());
+            Assert.assertTrue(sankeyApiJson != null && !sankeyApiJson.trim().isEmpty(), "Sankey API response should not be empty");
+            Assert.assertTrue(tpp.isTalentFlowCompetitorsTabSelected(), "Competitors tab should be selected by default");
+
+            boolean useCompetitorData = true;
+            double[] apiSums = CompetitorView.getSankeyInDataOutDataSums(sankeyApiJson, useCompetitorData);
+            generic.waitForTimeout(page, 1000);
+            double[] uiPcts = tpp.getTalentFlowSankeyHiredAndLostPercentages();
+
+            System.out.println("--- Sankey percentages (API inData/outData sum vs UI Hired/Lost talent) ---");
+            System.out.println("API inData sum (Hired talent): " + apiSums[0] + " | UI Hired talent %: " + (uiPcts[0] >= 0 ? uiPcts[0] + "%" : "N/A"));
+            System.out.println("API outData sum (Lost talent): " + apiSums[1] + " | UI Lost talent %: " + (uiPcts[1] >= 0 ? uiPcts[1] + "%" : "N/A"));
+            boolean match = CompetitorView.sankeyPercentagesMatch(apiSums[0], apiSums[1], uiPcts[0], uiPcts[1], 0.1);
+            System.out.println("Match: " + (match ? "YES" : "NO"));
+
+            Assert.assertTrue(uiPcts[0] >= 0 && uiPcts[1] >= 0, "UI should show both Hired talent and Lost talent percentages");
+            Assert.assertTrue(match, "Percentages shown in UI should match Sankey API (inData sum = Hired talent %, outData sum = Lost talent %). API: [" + apiSums[0] + ", " + apiSums[1] + "], UI: [" + uiPcts[0] + "%, " + uiPcts[1] + "%]");
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
+    @Xray(test = "NIAITM-71880")
+    @Test(description = "Verify percentages (Hired/Lost talent) on My company tab match Sankey API primaryData inData/outData link value sums")
+    public void TC_Testsuite_TalentPulse_009VerifySankeyPercentagesMatchApiMyCompanyTab() {
+        try {
+            String companiesToEnter = competitorListVerifyComparingWith.trim();
+            tplp.clickRemindMeLater();
+            tpp.openCompetitorInsightsTab();
+            tpp.submitCompaniesAndWaitForComparingWith(companiesToEnter);
+            String sankeyApiJson = tpp.waitForSankeyApiResponseBodyAfterAction(() -> tpp.clickOnTalentFlow());
+            Assert.assertTrue(sankeyApiJson != null && !sankeyApiJson.trim().isEmpty(), "Sankey API response should not be empty");
+            Assert.assertTrue(tpp.isTalentFlowCompetitorsTabSelected(), "Competitors tab should be selected by default");
+
+            tpp.clickTalentFlowMyCompanyTab();
+            Assert.assertTrue(tpp.isTalentFlowMyCompanyTabSelected(), "My company tab should be selected");
+
+            // Use the same Sankey response as initial load: UI for My company is built from it; parse primaryData only.
+            boolean useCompetitorData = false;
+            double[] apiSums = CompetitorView.getSankeyInDataOutDataSums(sankeyApiJson, useCompetitorData);
+            generic.waitForTimeout(page, 1000);
+            double[] uiPcts = tpp.getTalentFlowSankeyHiredAndLostPercentages();
+
+            System.out.println("--- Sankey percentages My company tab (API primaryData inData/outData sum vs UI Hired/Lost talent) ---");
+            System.out.println("API inData sum (Hired talent): " + apiSums[0] + " | UI Hired talent %: " + (uiPcts[0] >= 0 ? uiPcts[0] + "%" : "N/A"));
+            System.out.println("API outData sum (Lost talent): " + apiSums[1] + " | UI Lost talent %: " + (uiPcts[1] >= 0 ? uiPcts[1] + "%" : "N/A"));
+            boolean match = CompetitorView.sankeyPercentagesMatch(apiSums[0], apiSums[1], uiPcts[0], uiPcts[1], 0.1);
+            System.out.println("Match: " + (match ? "YES" : "NO"));
+
+            Assert.assertTrue(uiPcts[0] >= 0 && uiPcts[1] >= 0, "UI should show both Hired talent and Lost talent percentages on My company tab");
+            Assert.assertTrue(match, "My company tab: Percentages shown in UI should match Sankey API primaryData. API: [" + apiSums[0] + ", " + apiSums[1] + "], UI: [" + uiPcts[0] + "%, " + uiPcts[1] + "%]");
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 }
+

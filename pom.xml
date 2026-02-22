@@ -145,6 +145,11 @@
             <version>1.18.32</version>
             <scope>provided</scope>
         </dependency>
+        <dependency>
+            <groupId>naukri-qa.com.naukri.commons</groupId>
+            <artifactId>LocalExecution</artifactId>
+            <version>2.0</version>
+        </dependency>
 
     </dependencies>
     <build>
