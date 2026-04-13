@@ -150,6 +150,12 @@
             <artifactId>LocalExecution</artifactId>
             <version>2.0</version>
         </dependency>
+        <dependency>
+            <groupId>org.elasticsearch.client</groupId>
+            <artifactId>elasticsearch-rest-high-level-client</artifactId>
+            <version>7.17.16</version>
+        </dependency>
+
 
     </dependencies>
     <build>

@@ -1,11 +1,14 @@
 package com.qa.naukri.pages;
+
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Response;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.testng.Assert;
 
-import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.time.Duration;
@@ -37,30 +40,42 @@ public class TalentViewPage {
     private final String talentViewPopUpClearAll = "//button[text()='Clear all']";
     private final String talentViewButtonOption1 = "//div[@class='row-3']//label[text()='Search in entire resume']";
     private final String talentViewButtonOption2 = "//div[@class='row-3']//label[text()='Make all key skills mandatory']";//
-    private final String talentViewButtonPopUpSubmitButton = "//button[text()='Submit']";
+    private final String talentViewButtonPopUpSubmitButton = "//button[not(@disabled) and text()='Continue']";
 
     private final String booleanButtonOff = "//label[@class ='ts-switch boolean-toggle off']";
-
     private final String talentViewKeySkillsMandatoryChecked = "(//label[@class = '__left_label undefined checked'])[2]";
     private final String talentViewKeySkillsMandatoryChecked2 = "(//label[@class = '__left_label undefined checked'])[1]";
     private final String talentViewKeySkillsMandatoryUnChecked = "(//label[@class='__left_label undefined '])[2]";
     private final String talentViewKeySkillsMandatoryUnChecked2 = "(//label[@class='__left_label undefined '])[1]";
-    private final String talentViewSubmitButtonDisable = "//button[@disabled and text()='Submit']";
+
+    private final String workExperienceTitle = "//p[text()='Work experience']";
+    private final String talentViewSubmitButtonDisable = "//button[not(@disabled) and text()='Submit']";
     private final String talentViewAddKeySkills = "//input[@class = 'suggestor-input ']";
+    private final String designationSearch = "//input[@data-testid='designation-input']";
+    private final String talentViewAddLocations = "//input[@data-testid='landing-view-skills-location-input']";
+
+    private final String talentViewAddMinExperience = "//input[@data-testid='experience-min-select']";
+
+    private final String talentViewAddMaxExperience = "//input[@data-testid='experience-max-select']";
     private final String keyskillSelect = "//li/div[@title='%s']";//"//div[contains(@class,'suggestor-drop-layer')]//*[contains(text(),'%s')]";
-    //focusable suggestor-tag
+    private final String locationSelect = "//li[@title='%s']";
+
+    private final String minExpSelect = "//div[@id='sa-dd-scrollmin-exp']//span[text()='%s']";
+
+    private final String maxExpSelect = "//div[@id='sa-dd-scrollmax-exp']//span[text()='%s']";
     private final String typedSkillVisible = "//div//span[@title='%s']";
-
+    private final String typedLocationVisible = "//div[contains(@class, 'tag') and contains(text(), '%s')]";
+    private final String typedMinExpVisible = "//input[@data-testid = 'experience-min-select' and @value='%s']";
+    private final String typedMaxExpVisible = "//input[@data-testid = 'experience-max-select' and @value='%s']";
     private final String booleanButton = "//span[@class = 'ts-slider__button highlighter']";
-    private final String keySkillsOffBoolean = "//div[@class = 'disabled-checkbox naukri-input naukri-input-normal naukri-input-normal naukri-input-checkbox']";
-    private final String booleanSearchOption = "//div[@class = 'operators-wrap']//span[text()='%s']";
-    private final String booleanSearchOptionTitle = "//div[@class = 'operators-wrap']//span[1]";
+    private final String keySkillsOffBoolean = "//label[@data-testid='landing-view-skills-all-skills-mandatory-checkbox-label']//span[@data-value='false']";
+    private final String booleanSearchOption = "//span[text()='%s']";
+    private final String booleanSearchOptionTitle = "//span[text()='Boolean Opetator']";
     private final String booleanOptionVisibleSearch = "//div[@class='focusable suggestor-tag operator']//span[text()='%s']";
-    private final String notFoundResult = "//div[@class='row-2 ']//div[@class='message']";//custom-drop-layer-wrap no-suggestions direction-bottom
+    private final String notFoundResult = "//div[@class='custom-drop-layer-wrap no-suggestions direction-bottom']//b[text()='No result found,']";
     private final String booleanOperatorCheckSearch = "//div[@class='focusable suggestor-tag operator']//span[@title='%s']";
-
-    private final String entireResumeUnCheck = "(//label[@class='__left_label undefined '])[1]";
-    private final String entireResumeChecked="(//label[@class='__left_label undefined checked'])[1]";
+    private final String entireResumeUnCheck = "//label[@data-testid='landing-view-skills-search-entire-resume-checkbox-label']//span[@data-value='false']";
+    private final String entireResumeChecked="//label[@data-testid='landing-view-skills-search-entire-resume-checkbox-label']//span[@data-value='true']";
 
     //Here Tags for Talent View Home Page Starts
 
@@ -72,7 +87,7 @@ public class TalentViewPage {
 
     private final String talentViewLocationSelect = "//li[@title= '%s']";
     private final String talentViewLocationSubmitButton = "//button[text()='Apply filter']";
-    private final String talentViewSubmitButtonRange = "//button[text()='Apply filter']";//range-filter-apply-button naukri-btn-primary naukri-btn-regular
+    private final String talentViewSubmitButtonRange = "//button[text()='Apply filter']";
     private final String talentViewLocationList = "//div[@class= 'loc-distri-table']//li//span[@class='%s']";
     private final String talentViewIndustrySearch = "//input[@placeholder= 'Search for Industries']";
     private final String getListSubSectionInfo = "//li[@class='table-data-row list ']//div[@class='table-row-item'][%s]";
@@ -84,71 +99,56 @@ public class TalentViewPage {
 
     private final String industryHomePage = "//ul//div//span[@class = 'd-industry-small']";
     private final String industryHomePageCandidate = "//div/span[@class = 'd-candidates']";
-//    private final String industryHomePageCandidate2 = "//li[@id = 'industrywidget_112']//div/span[@class = 'd-candidates']";
     private final String industryHomePagePercentage = "//div/span[@class='d-candidates-dim']";
-//    private final String industryHomePagePercentage2 = "//li[@id = 'industrywidget_112']//div/span[@class='d-candidates-dim']";
+
     private final String industryHomePageCTC = "//div[@class='ctc has-exp-ctc']";
     private final String industryMedianSalary = "//div[@id='industry-widget']//div[@class='ctc has-exp-ctc']";
-
     private final String instituteSearchOption = "//input[@placeholder= 'Search for Institutes']";
     private final String instituteSearchList= "//ul[@class= 'rec-list list']//li[@title='%s']";
     private final String insituteNameHomePage = "//div[@id='institute-widget']//div[@class='name']";
-
     private final String moreFilterButton = "//div[@class='more-filters-badge ']";
     private final String companySearchButton = "//input[@placeholder= 'Search for %s']";
     private final String moreFilterSubmitButton = "//button[text()='Apply Filters']";
     private final String companyHomePageList = "//div[@id='company-widget']//div[@class='%s']";
 
     private final String roleSearchButton = "//input[@placeholder= 'Search for Designations']";
-
     private final String designationHomePageList = "//div[@id= 'designation-widget']//span[@class='%s']";
 
-    //div[@id='farea-widget']//span[@class='%s']
     private final String departmentHomePageList = "//div[@id='farea-widget']//span[@class='%s']";
 
     private final String dropDownListTalentView = "//div[@class='row-2 ']//ul[@class='layer-wrap']";
 
+    private final String DesignationdropDownListTalentView = "//div[@title='Java Developer']";
+    private final String dropDownListLocationsTalentView = "//div[@class='scroller ']//ul[@class='rec-list list']";
+    private final String dropdownListMinExpTalentView = "//div[@id='sa-dd-scrollmin-exp']//ul[@class='dropdown ']";
+    private final String dropdownListMaxExpTalentview = "//div[@id='sa-dd-scrollmax-exp']//ul[@class='dropdown ']";
     public final String infoCard = "//div[@class='info-cards-talent']//div[@class='col-md-3']";
-
     private final String infoCardContent = "//div[@class='info-cards-talent']//h3";
-
     private final String companyNameWidget = "//div[@id='company-widget']//div[@class='row-1']";
-
     private final String designationNameWidget = "//div[@id='designation-widget']//span[@class='name']";
-
     private final String noticePeriodWidget = "//div[@class='chart-container widget']//span[@class='label']";
-
     private final String widgetContent = "//div[@id='experience-widget']//p[@class='text']";
-
     private final String courseWidgetSubtitle = "//div[@id='course-widget']//span[@class='marker-text']";
     private final String courseWidgetSubtitletest = "(//div[@id='course-widget']//span[@class='marker-text'])[3]";
-
-
-
     private final String widgetTitle = "//h2[text()='%s Distribution']";
-
     private final String courseHomePage = "//div[@id='course-widget']//div[@class='row-1']";
-
     private final String experienceMinSearchDropDown = "//div[@class='range-filter-min-input-field']//li[text()='%s']";
     private final String experienceMaxSearchDropDown = "//div[@class='range-filter-max-input-field ']//div[text()='%s']";
 
+    private final String actualExperienceLabel = "//span[text()='Experience (1)']";
     private final String absoluteMinCTC = "//div[@class='range-filter-min-input-field']//li[text()='%s']";
     private final String absoluteMaxCTC = "//div[@class='range-filter-max-input-field ']//div[text()='%s']";
-
     private final String percentileCTCButton = "//div[@class='filter-list-panel']//div[text()='CTC percentile']";
-
     private final String percentileFrom = "//input[@id='fromPerc']";
     private final String percentileTo = "//input[@id='toPerc']";
-
     private final String skillCheckInSkillWidget = "//div[@id='skills-widget']//span[text()='%s']";
+    private final String skillLocationExpWidget = "//div[@data-testid='selected-skills-text']";
 
     private final String viewDetailsButton = "//div[@class='%s-distribution widget']//a[@class='view-details']";
 
     private final String viewDetailsButton2 = "//div[@id='%s-widget']//a[@class='view-details']";
 
     private final String candidateSortingCheck = "//ul[@class='TableComponent']//div[@class='table-row-item'][2]";
-    private final String candidateSortingCheckIndex = "(//ul[@class='TableComponent']//div[@class='table-row-item'][2])[%s]";
-
     private final String leftPaneButton = "//div[@id='sideBar']//span[text()='%s']";
 
     private final String expListOfContent = "//ul[@class='TableComponent']//div[@class='table-row-item'][1]";
@@ -156,7 +156,6 @@ public class TalentViewPage {
     private final String expListInRow= "//div[@class='cell']";
     private final String removeCallThisCandidateWidget= "//div[@id='gnb_reminders_parent']//a[2]";
     private final String getListInDropDown = "(//div[@class='wrap']//span[@class='label'])";
-    private final String getGetListInDropDownLast = "(//div[@class='wrap']//span[@class='label'])[%s]";
     public final String dropdownList = "//div[@class='wrap']";
     public final String dropdownListDynamic = "(//div[@class='wrap'])[%s]";
 
@@ -165,13 +164,10 @@ public class TalentViewPage {
     public final String supplyColumnHeading = "(//div[@class='colName'])[4]";
     public final String totalCandidatesCount = "(//div[@class='table-row-item'][2])";
     public final String columnHeading = "//div[@class='colName']//span[text()='%s']";
-    public final String detailsTableRowItem = "(//div[@class='table-row-item'][%d])";
     public final String supplyColumnData = "(//div[@class='table-row-item'][4])";
-    public final String downloadTalentReportButton = "//div[@class='download-pdf-chip ']";
     public final String firstColumnList = "(//div[@class='table-row-item'][1])";
     public final String demandList = "(//div[@class='table-row-item'][5])";
     public final String supplyList = "(//div[@class='table-row-item'][4])//div";
-    public final String supplyDownList = "(//div[@class='table-row-item'][4])//div[@class='supply down']";
     public final String searchInputField = "//input[@placeholder='Search %s']";
     public final String demandTooltip = "(//div[@class='info-tip']//i)[2]";
     public final String supplyTooltip = "(//div[@class='info-tip']//i)[1]";
@@ -203,11 +199,145 @@ public class TalentViewPage {
     private final String searchTime = "//div[@class='rsearch-date']";
     private final String searchedSkillString = "//p[@class='skills-selected-text']";
     private final String recentSearchList = "//div[@class='rsearch-query']";
+    private final String talentViewTabTitle = "//p[text()='Get talent trends']";
+    private final String toggleSwitch = "//button[@data-testid='toggle-button']";
+    private final String locationTitle = "//h2[text()='Location']";
+    private final String workExperience = "//p[text()='Work experience']";
+    private final String keySkills = "//div[text()='Key skills ']";
+    private final String booleanOn = "//button[@data-testid='toggle-button' and @aria-pressed='true']";
+    private final String aiSearchAssist = "//button[@data-testid = 'tab-1']//span[text()='AI search assist']";
+    private final String designationTitle = "//div[contains(@class,'designation-input-wrapper')]//div[contains(@class,'font-semibold') and text()='Designation']";
+    private final String searchCurrentDesignationLabel = "//label[@data-testid='landing-view-search-in-current-designation-checkbox-label']//span[contains(text(),'Search in current designation only')]";
+    private final String searchCurrentDesignationCheckbox = "//label[@data-testid='landing-view-search-in-current-designation-checkbox-label']//span[@data-value='false']";
+    private final String includeSimilarDesignationsLabel = "//label[@data-testid='landing-view-include-similar-designations-checkbox-label']//span[contains(text(),'Include similar designations')]";
+    private final String includeSimilarDesignationsCheckbox = "//label[@data-testid='landing-view-include-similar-designations-checkbox-label']//span[@data-value='true']";
+    private final String tryNowButton = "//button[@data-testid='try-now-btn' and normalize-space(text())='Try now']";
+    private final String designationTabLeftPane = "//span[text()='Designation']";
+    private final String remindMeLaterButton = "//button[@data-testid='remind-me-later-btn' and normalize-space(text())='Remind me later']";
+    private final String talentPulseText = "//a[text()='Talent Pulse']";
+    private final String talentViewText = "//span[text()='Talent insights']";
+    private final String switchView = "//div[text()='Switch view']";
+    private final String competitorView = "//a[text()='Competitor insights']";
+    private final String downloadReport = "//span[text()='Download report']";
+    private final String totalCandidates = "//p[contains(.,'Total candidates')]/following-sibling::p[1]";
+    private final String medianCTC = "//p[contains(.,'Median CTC')]/following-sibling::p[1]";
+    private final String mostCandidatesContainer = "//div[.//p[contains(.,'Most candidates')]]";
+    private final String mostCandidatesNumberDesc = ".//p[contains(@class,'text-display-m')]";
+    private final String mostCandidatesRole = "//div[p[contains(text(),'Most candidates')]]//p[@id='most-count-role-metric']";
+    private final String mostInDemand = "//p[contains(.,'Most in-demand')]/following-sibling::p[1]";
+
+    private final String lblTotalCandidates = "//p[contains(text(),'Total candidates')]";
+    private final String lblMedianCTC = "//p[contains(text(),'Median CTC')]";
+    private final String lblMostCandidates = "//p[contains(text(),'Most candidates')]";
+    private final String lblMostInDemand = "//p[contains(text(),'Most in-demand')]";
+
+    private final String candidatesColumnValues = "//li[contains(@class,'table-data-row')]//div[@class='table-row-item'][2]";
+    private final String sortIcon = "//img[@alt='sort']";
+
+
+    public void clickSortIcon() {
+        page.locator(sortIcon).first().click();
+    }
+    public void waitForSorting() {
+        page.waitForTimeout(6000);
+    }
+
+    public List<Integer> getCandidateCounts() {
+        page.waitForSelector(candidatesColumnValues, new Page.WaitForSelectorOptions().setTimeout(5000));
+        Locator candidatesLocator = page.locator(candidatesColumnValues);
+
+        return candidatesLocator.allTextContents()
+                .stream()
+                .map(text -> text.replaceAll("[^0-9]", "")) // keep only digits
+                .filter(s -> !s.isEmpty())
+                .map(Integer::parseInt)
+                .collect(Collectors.toList());
+    }
+
+    public boolean isTotalCandidatesLabelVisible() {
+        return page.locator("xpath=" + lblTotalCandidates).isVisible();
+    }
+
+    public boolean isMedianCTCLabelVisible() {
+        return page.locator("xpath=" + lblMedianCTC).isVisible();
+    }
+
+    public boolean isMostCandidatesLabelVisible() {
+        return page.locator("xpath=" + lblMostCandidates).isVisible();
+    }
+
+    public boolean isMostInDemandLabelVisible() {
+        return page.locator("xpath=" + lblMostInDemand).isVisible();
+    }
+
+    public String getTotalCandidates() {
+        return generic.getText(page, totalCandidates).trim();
+    }
+
+    public String getMedianCTC() {
+        return generic.getText(page, medianCTC).trim();
+    }
+
+    public String getMostCandidatesNumber() {
+        Locator container = page.locator("xpath=" + mostCandidatesContainer);
+        if (container.count() == 0) return "";
+        Locator number = container.locator("xpath=" + mostCandidatesNumberDesc);
+        return number.first().innerText().trim();
+    }
+
+    public String getMostCandidatesRole() {
+        return generic.getText(page, mostCandidatesRole).trim();
+    }
+
+    public String getMostInDemand() {
+        return generic.getText(page, mostInDemand).trim();
+    }
+
+    public void clickOnDownloadReport(){
+        generic.click(page, downloadReport);
+        page.waitForTimeout(5000);
+    }
+    public void clickOnCompetitorView(){
+        generic.click(page, competitorView);
+    }
+    public String getTalentPulseText(){
+        return generic.getText(page, talentPulseText);
+    }
+
+    public String getTalentViewText(){
+        return generic.getText(page, talentViewText);
+    }
+
+    public void clickOnSwitchView(){
+        generic.click(page, switchView);
+    }
+
+    public String getCompetitorViewText(){
+        return generic.getText(page, competitorView);
+    }
+    public void clickDesignationTabLeftPane(){
+        generic.click(page, designationTabLeftPane);
+    }
+
+    public void clickRemindMeLater() throws Exception {
+        String expectedText = "Remind me later";
+        String actualText = generic.getText(page, remindMeLaterButton).trim();
+        Assert.assertEquals(actualText, expectedText, "'Remind me later' button text mismatch");
+        generic.click(page, remindMeLaterButton);
+    }
 
     public String getTalentViewButton(){
         return generic.getText(page, talentViewButton);
     }
 
+    public String getSkillsLocationExp() {
+        String fullText = generic.getText(page, skillLocationExpWidget);
+        return fullText.replace("Modify", "").trim();
+    }
+
+    public boolean booleanOn(){
+        return generic.isVisible(page,booleanOn);
+    }
     public void clickOnViewDetailsButton(String filter){
         filter = filter.toLowerCase();
         generic.click(page, String.format(viewDetailsButton, filter));
@@ -218,6 +348,21 @@ public class TalentViewPage {
         generic.click(page, String.format(viewDetailsButton2, filter));
     }
 
+    public void clickOnToggleSwitch(){
+        generic.click(page,toggleSwitch);
+    }
+
+    public void clickOnCandidateLocation(){
+        generic.click(page,locationTitle);
+    }
+
+    public void clickOnWorkExperience(){
+        generic.click(page,workExperience);
+    }
+
+    public void clickOnKeySkills(){
+        generic.click(page,keySkills);
+    }
 
 
     public String getDropdownXpath(int i){
@@ -226,6 +371,10 @@ public class TalentViewPage {
 
     public String getTalentViewPopUpTitle() {
         return generic.getText(page, talentViewPopUpTitle);
+    }
+
+    public String getTalentViewTabTitle() throws Exception{
+        return generic.getText(page,talentViewTabTitle);
     }
 
 
@@ -290,6 +439,42 @@ public class TalentViewPage {
         return generic.isVisible(page, talentViewSubmitButtonDisable);
     }
 
+    public String getAiSearchAssist() throws Exception{
+        return generic.getText(page,aiSearchAssist);
+    }
+    public void clickOnAISearchAssist() throws Exception{
+        generic.click(page,aiSearchAssist);
+    }
+
+    public boolean isDesignationTitleVisible() {
+        return page.locator(designationTitle).isVisible();
+    }
+    public String getDesignationTitleText() {
+        return page.locator(designationTitle).textContent().trim();
+    }
+
+    public boolean isSearchCurrentDesignationLabelVisible() {
+        return page.locator(searchCurrentDesignationLabel).isVisible();
+    }
+    public String getSearchCurrentDesignationLabelText() {
+        return page.locator(searchCurrentDesignationLabel).textContent().trim();
+    }
+    public boolean isSearchCurrentDesignationCheckboxUnChecked() {
+        return page.locator(searchCurrentDesignationCheckbox).isVisible();
+    }
+
+    // === Include similar designations ===
+    public boolean isIncludeSimilarDesignationsLabelVisible() {
+        return page.locator(includeSimilarDesignationsLabel).isVisible();
+    }
+    public String getIncludeSimilarDesignationsLabelText() {
+        return page.locator(includeSimilarDesignationsLabel).textContent().trim();
+    }
+    public boolean isIncludeSimilarDesignationsCheckboxChecked() {
+        return page.locator(includeSimilarDesignationsCheckbox).isVisible();
+    }
+
+
     public void talentViewWriteSkills(String skills){
         generic.click(page, talentViewAddKeySkills);
         generic.fill(page, talentViewAddKeySkills, skills);
@@ -305,14 +490,110 @@ public class TalentViewPage {
 
         }
         generic.click(page, String.format(keyskillSelect,skills));
-
-
     }
+
+    public void talentViewWriteDesignation(String designation) {
+        generic.click(page, designationSearch);
+        generic.fill(page, designationSearch, designation);
+        generic.waitForSelector(page, DesignationdropDownListTalentView);
+
+        try {
+            generic.waitForSelector(page, String.format("//div[@title='%s']", designation));
+        } catch (Exception e) {
+            generic.clear(page, designationSearch);
+            generic.click(page, designationSearch);
+            generic.fill(page, designationSearch, designation);
+            generic.isVisible(page, String.format("//div[@title='%s']", designation));
+        }
+
+        // Select the option
+        generic.click(page, String.format("//div[@title='%s']", designation));
+    }
+
+
+    // ======= Location Actions =======
+    public void talentViewWriteLocation(String location) {
+        generic.click(page, talentViewAddLocations);
+        generic.fill(page, talentViewAddLocations, location);
+        generic.waitForSelector(page, dropDownListLocationsTalentView);
+        try {
+            generic.waitForSelector(page, String.format(locationSelect, location));
+        } catch (Exception e) {
+            // Retry logic if suggestion not loaded initially
+            generic.clear(page, talentViewAddLocations);
+            generic.click(page, talentViewAddLocations);
+            generic.fill(page, talentViewAddLocations, location);
+            generic.waitForSelector(page, String.format(locationSelect, location));
+        }
+
+        // Select the location from the dropdown
+        generic.click(page, String.format(locationSelect, location));
+    }
+
+    public void talentViewWriteMinExperience(String minExperience) {
+        generic.click(page, talentViewAddMinExperience);
+        generic.fill(page, talentViewAddMinExperience, minExperience);
+        generic.waitForSelector(page, dropdownListMinExpTalentView);
+        try {
+            generic.waitForSelector(page, String.format(minExpSelect, minExperience));
+        } catch (Exception e) {
+            // Retry logic if suggestion not loaded initially
+            generic.clear(page, talentViewAddMinExperience);
+            generic.click(page, talentViewAddMinExperience);
+            generic.fill(page, talentViewAddMinExperience, minExperience);
+            generic.waitForSelector(page, String.format(minExpSelect, minExperience));
+        }
+
+        // Select the location from the dropdown
+        generic.click(page, String.format(minExpSelect, minExperience));
+    }
+
+    public void talentViewWriteMaxExperience(String maxExperience) {
+        generic.click(page, talentViewAddMaxExperience);
+        generic.fill(page, talentViewAddMaxExperience, maxExperience);
+        generic.waitForSelector(page, dropdownListMaxExpTalentview);
+        try {
+            generic.waitForSelector(page, String.format(maxExpSelect, maxExperience));
+        } catch (Exception e) {
+            // Retry logic if suggestion not loaded initially
+            generic.clear(page, talentViewAddMaxExperience);
+            generic.click(page, talentViewAddMaxExperience);
+            generic.fill(page, talentViewAddMaxExperience, maxExperience);
+            generic.waitForSelector(page, String.format(maxExpSelect, maxExperience));
+        }
+
+        // Select the location from the dropdown
+        generic.click(page, String.format(maxExpSelect, maxExperience));
+    }
+
+    private boolean isSkillPayload(Response response) {
+        try {
+            String body = response.text();
+            return body.contains("\"name\""); // adjust if you have a better marker
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+
+
+
 
     public boolean isVisibleSkillPopUp(String skill){
         return generic.isVisible(page, String.format(typedSkillVisible, skill));
     }
 
+    public boolean isVisibleLocationPopUp(String location) {
+        return generic.isVisible(page, String.format(typedLocationVisible, location));
+    }
+
+    public boolean isVisibleMinExpPopUp(String location) {
+        return generic.isVisible(page, String.format(typedMinExpVisible, location));
+    }
+
+    public boolean isVisibleMaxExpPopUp(String location) {
+        return generic.isVisible(page, String.format(typedMaxExpVisible, location));
+    }
     public void clickOnClearAll(){
         generic.click(page, talentViewPopUpClearAll);
 
@@ -332,12 +613,16 @@ public class TalentViewPage {
         generic.click(page, talentViewAddKeySkills);
         generic.fill(page, talentViewAddKeySkills, "Python");
     }
-    public boolean checkBooleanOperators(String operators){
-//        generic.click(page, talentViewAddKeySkills);
-//        generic.fill(page, talentViewAddKeySkills, "Python");
-//        page.waitForLoadState();
-        return generic.isVisible(page, String.format(booleanSearchOption,operators));//generic.isVisible(page, String.format(booleanSearchOption,Boolean));
+    //    public boolean checkBooleanOperators(String operators){
+////        generic.click(page, talentViewAddKeySkills);
+////        generic.fill(page, talentViewAddKeySkills, "Python");
+////        page.waitForLoadState();
+//        return generic.isVisible(page, String.format(booleanSearchOption,operators));//generic.isVisible(page, String.format(booleanSearchOption,Boolean));
+//    }
+    public boolean checkBooleanOperators(String operatorText) {
+        return generic.isVisible(page, String.format(booleanSearchOption, operatorText));
     }
+
     public boolean checkBooleanSearchOptionTitle(){
         return generic.isVisible(page, booleanSearchOptionTitle);
     }
@@ -379,6 +664,12 @@ public class TalentViewPage {
     public void clickOnSubmitButton(){
         generic.click(page, talentViewButtonPopUpSubmitButton);
     }
+    public void clickTryNow() throws Exception {
+        String expectedText = "Try now";
+        String actualText = generic.getText(page, tryNowButton).trim();
+        Assert.assertEquals(actualText, expectedText, "'Try now' button text mismatch");
+        generic.click(page, tryNowButton);
+    }
 
 
     public boolean verifyKeySkillsInHomePage(String arr){
@@ -388,10 +679,49 @@ public class TalentViewPage {
             if(!generic.isVisible(page, String.format(skillCheckInSkillWidget,words[i]))){
                 return false;
             }
-
         }
         return true;
     }
+
+    public boolean verifyTagsInHomePage(String commaSeparatedValues) {
+        String[] tags = commaSeparatedValues.split(",");
+        String actualText = getSkillsLocationExp();
+        System.out.println(actualText);
+        for (String tag : tags) {
+            String trimmedTag = tag.trim();
+            if (!actualText.contains(trimmedTag)) {
+                System.out.println("❌ Tag not found on homepage: " + trimmedTag);
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private String normalizeExpression(String expression) {
+        return expression
+                .replaceAll("(?i)AND", " AND ")
+                .replaceAll("(?i)OR", " OR ")
+                .replaceAll("\\(", " ( ")
+                .replaceAll("\\)", " ) ")
+                .replaceAll("\\s+", " ") // clean extra spaces
+                .trim();
+    }
+
+    public boolean verifyTagsInHomePage2(String commaSeparatedValues) {
+        String[] tags = commaSeparatedValues.split(",");
+        String actualText = normalizeExpression(getSkillsLocationExp());
+        System.out.println("Final Text:" + actualText);
+        for (String tag : tags) {
+            String trimmedTag = tag.trim();
+            if (!actualText.contains(trimmedTag)) {
+                System.out.println("❌ Tag not found on homepage: " + trimmedTag);
+                return false;
+            }
+        }
+        return true;
+    }
+
+
 
     public String talentViewHomePageTitleCheck(){
         return generic.getText(page, talentViewHomePageTitle);
@@ -424,7 +754,7 @@ public class TalentViewPage {
 
     public boolean checkLocationFilter(String locations){
         try{
-            ArrayList<String> location = new ArrayList<>(List.of(locations.split(" ")));
+            ArrayList<String> location = new ArrayList<>(Arrays.asList(locations.split(" ")));
 
             generic.waitForSelector(page, String.format(talentViewLocationList, "city"));
             ArrayList<String> list = page.locator(String.format(talentViewLocationList, "city"))
@@ -579,7 +909,7 @@ public class TalentViewPage {
 
     public boolean checkIndustryFilter(String industry){
         try{
-            ArrayList<String> industries = new ArrayList<>(List.of(industry.split(",")));
+            ArrayList<String> industries = new ArrayList<>(Arrays.asList(industry.split(",")));
             Collections.sort(industries);
 
 
@@ -635,10 +965,6 @@ public class TalentViewPage {
     }
 
 
-
-
-
-
     public void searchForInstitutes(String institute){
         String[] institutes = institute.split(",");
 
@@ -652,7 +978,7 @@ public class TalentViewPage {
 
     public boolean checkInstituteFilter(String institutes){
         try{
-            ArrayList<String> institute = new ArrayList<>(List.of(institutes.split(",")));
+            ArrayList<String> institute = new ArrayList<>(Arrays.asList(institutes.split(",")));
             Collections.sort(institute);
 
 
@@ -741,7 +1067,7 @@ public class TalentViewPage {
     }
     public boolean checkCompanyFilter(String companies){
         try{
-            ArrayList<String> company = new ArrayList<>(List.of(companies.split(",")));
+            ArrayList<String> company = new ArrayList<>(Arrays.asList(companies.split(",")));
             Collections.sort(company);
 
             generic.waitForSelector(page, String.format(companyHomePageList, "row-1"));
@@ -787,7 +1113,7 @@ public class TalentViewPage {
     }
     public boolean checkDesignationFilter(String role){
         try{
-            ArrayList<String> company = new ArrayList<>(List.of(role.split(",")));
+            ArrayList<String> company = new ArrayList<>(Arrays.asList(role.split(",")));
             Collections.sort(company);
 
             generic.waitForSelector(page, String.format(designationHomePageList, "name"));
@@ -798,7 +1124,7 @@ public class TalentViewPage {
             Collections.sort(list);
             return company.equals(list);
         }catch (NullPointerException e) {
-throw new NullPointerException(e.getMessage());
+            throw new NullPointerException(e.getMessage());
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException(e.getMessage());
         }
@@ -834,7 +1160,7 @@ throw new NullPointerException(e.getMessage());
         }
     }
     public boolean checkDepartmentFilter(String Department){
-        ArrayList<String> depart = new ArrayList<>(List.of(Department.split(",")));
+        ArrayList<String> depart = new ArrayList<>(Arrays.asList(Department.split(",")));
         Collections.sort(depart);
 
         try{
@@ -869,7 +1195,7 @@ throw new NullPointerException(e.getMessage());
 
 
         try{
-            ArrayList<String> listOfExpectedContent = new ArrayList<>(List.of(listOfContent.split(",")));
+            ArrayList<String> listOfExpectedContent = new ArrayList<>(Arrays.asList(listOfContent.split(",")));
             generic.waitForSelector(page, infoCardContent);
             ArrayList<String> list = page.locator(infoCardContent)
                     .all().stream()
@@ -912,7 +1238,7 @@ throw new NullPointerException(e.getMessage());
     }
 
     public boolean noticePeriodContentCheck(String noticePeriodContent){
-        ArrayList<String> arr = new ArrayList<>(List.of(noticePeriodContent.split(",")));
+        ArrayList<String> arr = new ArrayList<>(Arrays.asList(noticePeriodContent.split(",")));
 
         try{
             generic.waitForSelector(page, noticePeriodWidget);
@@ -941,7 +1267,7 @@ throw new NullPointerException(e.getMessage());
     }
 
     public boolean widgetContentCheck(String listOfContent){
-        ArrayList<String> arr = new ArrayList<>(List.of(listOfContent.split(",")));
+        ArrayList<String> arr = new ArrayList<>(Arrays.asList(listOfContent.split(",")));
 
         try{
             generic.waitForSelector(page, widgetContent);
@@ -1017,7 +1343,7 @@ throw new NullPointerException(e.getMessage());
 
     public boolean checkCourseSubtitleWidget(String listOfContent){
 
-        ArrayList<String> arr = new ArrayList<>(List.of(listOfContent.split(",")));
+        ArrayList<String> arr = new ArrayList<>(Arrays.asList(listOfContent.split(",")));
 
         try
         {
@@ -1062,6 +1388,13 @@ throw new NullPointerException(e.getMessage());
         generic.fill(page, percentileTo, max);
     }
 
+    public String getVisibleExperienceFilterText() {
+        return page.locator("//div[@id='experienceFilter']//span").innerText().trim();
+    }
+
+
+
+
     public boolean checkNormalFlowOfPage(){
         return courseLengthCheck() && checkInfoCardLength() && checkLengthOfCompanyWidget() && checkLengthOfDesignationWidget();
     }
@@ -1093,7 +1426,10 @@ throw new NullPointerException(e.getMessage());
         InputStream input;
         prop = new Properties();
         try {
-            input = new FileInputStream("Config.properties");
+            input = TalentViewPage.class.getClassLoader().getResourceAsStream("Config.properties");
+            if (input == null) {
+                throw new FileNotFoundException("Config.properties not found in classpath");
+            }
             prop.load(input);
         } catch (IOException e) {
             e.printStackTrace();
@@ -1147,7 +1483,7 @@ throw new NullPointerException(e.getMessage());
         generic.waitForSelector(page, expListOfContent);
         List<String> actualList = page.locator(expListOfContent).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
 
-        List<String> expectedList = List.of(listOfContent.split(","));
+        List<String> expectedList = Arrays.asList(listOfContent.split(","));
 
         return Objects.equals(actualList,expectedList);
     }
@@ -1156,7 +1492,7 @@ throw new NullPointerException(e.getMessage());
         generic.waitForSelector(page, expListInRow);
         List<String> actualList = page.locator(expListInRow).all().stream().map(Locator::innerText).collect(Collectors.toCollection(ArrayList::new));
         actualList = actualList.subList(0,9);
-        List<String> expectedList = List.of(list.split(","));
+        List<String> expectedList = Arrays.asList(list.split(","));
 
         return Objects.equals(actualList,expectedList);
     }
@@ -1182,6 +1518,13 @@ throw new NullPointerException(e.getMessage());
         return !l2.contains("");
     }
 
+    public List<String> getLocationsInFilterDropdown() {
+        return page.locator(getListInDropDown)
+                .allTextContents()
+                .stream()
+                .map(String::trim)
+                .collect(Collectors.toList());
+    }
 
     public String getCurrentFunctionName() {
         // Get the stack trace
@@ -1266,7 +1609,6 @@ throw new NullPointerException(e.getMessage());
                 return true;
             }
         }
-
         return false;
     }
 
@@ -1473,7 +1815,7 @@ throw new NullPointerException(e.getMessage());
         try {
             generic.waitForSelector(page, totalCandidatesCount);
         } catch (Exception e){
-             throw new RuntimeException(e);
+            throw new RuntimeException(e);
         }
         generic.hover(page, supplyTooltip);
         String content = generic.getText(page, supplyTooltipContent);

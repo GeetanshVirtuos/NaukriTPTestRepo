@@ -26,7 +26,7 @@ import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
 import static com.qa.naukri.pages.NetworkListener.payloadList;
 
 
-public class Testsuite_TalentView extends Base{
+public class Testsuite_TalentView extends Base {
     GenericFunctionsLibrary generic = new GenericFunctionsLibrary();
 
 
@@ -56,7 +56,7 @@ public class Testsuite_TalentView extends Base{
     String companyHomePageTitle;
     String noticePeriodList, expWidgetList;
     String expWidgetTitle, expectedCourseTitleWidget;
-    String expectedInstituteWidgetTitle, expectedDepartmentWidgetTitle,expectedCompanyWidgetTitle,expectedLocationWidgetTitle,  expectedDesignationWidgetTitle, expectedExperienceWidgetTitle;
+    String expectedInstituteWidgetTitle, expectedDepartmentWidgetTitle, expectedCompanyWidgetTitle, expectedLocationWidgetTitle, expectedDesignationWidgetTitle, expectedExperienceWidgetTitle;
     String tppExperienceMinYear, tppExperienceMaxYear;
     String tppAbsoluteMinCTC, tppAbsoluteMaxCTC;
     String tppPercentileMin, tppPercentileMax, skillsList;
@@ -75,7 +75,7 @@ public class Testsuite_TalentView extends Base{
     String supplyLocationURI, supplyCompanyURI, supplyDesignationURI, supplyIndustryURI, supplyInstituteURI;
     String demandKey, supplyKey, locationKey, companyKey, industryKey, designationKey, instituteKey;
     String expectedSupplyTooltipContent;
-    String expectedDemandTooltipContent,expectedDemandTooltipContent2;
+    String expectedDemandTooltipContent, expectedDemandTooltipContent2;
     String tppAbsoluteMaxCTC2, locations2;
     String expectedSearch1, expectedSearch2, expectedSearch3, expectedSearch4, expectedSearch5, expectedSearch6, expectedSearch7, expectedSearch8;
     String expectedSkill7, expectedSkill8;
@@ -105,11 +105,9 @@ public class Testsuite_TalentView extends Base{
             password = prop.getProperty("talentPulsePassword");
 
 
-
-            login.login(RloginWeb, username,password);
+            login.login(RloginWeb, username, password);
             generic.navigateToURL(page, "https://recruit.naukri.com/pulse");
             tpp.clickOnTalentViewButton();
-
 
 
             expectedTalentViewPopUpTitle = prop.getProperty("expectedTalentViewPopUpTitle");
@@ -144,7 +142,7 @@ public class Testsuite_TalentView extends Base{
             expectedExperience = prop.getProperty("expectedExperience");
             expectedIndustry = prop.getProperty("expectedIndustry");
             expectedInstitute = prop.getProperty("expectedInstitute");
-            expectedMoreFilter= prop.getProperty("expectedMoreFilter");
+            expectedMoreFilter = prop.getProperty("expectedMoreFilter");
 
             locations = prop.getProperty("locations");
             location2 = prop.getProperty("location2");
@@ -156,10 +154,10 @@ public class Testsuite_TalentView extends Base{
             expectedCompanyFilter = prop.getProperty("expectedCompanyFilter");
             role = prop.getProperty("role");
             departmentSearch = prop.getProperty("departmentSearch");
-            companySearch= prop.getProperty("companySearch");
+            companySearch = prop.getProperty("companySearch");
             designationSearch = prop.getProperty("designationSearch");
 
-            expectedDepartmentFilter  = prop.getProperty("expectedDepartmentFilter");
+            expectedDepartmentFilter = prop.getProperty("expectedDepartmentFilter");
             expectedDesignationFilter = prop.getProperty("expectedDesignationFilter");
             departments = prop.getProperty("departments");
 
@@ -286,30 +284,22 @@ public class Testsuite_TalentView extends Base{
             designations2 = prop.getProperty("designations2");
             industry2 = prop.getProperty("industry2");
             institutes2 = prop.getProperty("institutes2");
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @AfterMethod
     public void stopDriver(ITestResult result) throws Exception {
-
-
         login.logout();
         playwrightFactory.getPage().close();
         playwrightFactory.getBrowser().close();
-
-
-
-
     }
 
-    @Xray (test= "NITM-49765")
-    @Test (description = "Talent Pulse --> Talent View Default view Option Test")
-    public void Testsuite_TalentPulse_001TalentViewTest(){
-        try
-        {
+    @Xray(test = "NITM-49765")
+    @Test(description = "Talent Pulse --> Talent View Default view Option Test")
+    public void Testsuite_TalentPulse_001TalentViewTest() {
+        try {
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             String actualTalentViewPopUpSubTitle = tpp.getTalentViewPopUpSubTitle();
             String actualTalentViewPopUpBooleanOption = tpp.getTalentViewPopUpBooleanOption();
@@ -325,19 +315,16 @@ public class Testsuite_TalentView extends Base{
             Assert.assertEquals(actualTalentViewButtonOption1, expectedTalentViewButtonOption1, "Talent View Button PopUp Option 1 doesn't found");
             Assert.assertEquals(actualTalentViewButtonOption2, expectedTalentViewButtonOption2, "Talent View Button PopUp Option 2 doesn't found");
             Assert.assertEquals(actualTalentViewButtonPopUpSubmitButton, expectedTalentViewButtonPopUpSubmitButton, "Talent View Button PopUp Submit button not found");
-//String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
-//Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
-
-        }catch (Exception e)
-        {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
-    @Xray(test= "NITM-49766")
+
+    @Xray(test = "NITM-49766")
     @Test(description = "It will test all the options are in the default state or not in the Talent View Pop Up window")
-    public void Testsuite_TalentPulse_002TalentViewDefaultButtonTest(){
-        try{
+    public void Testsuite_TalentPulse_002TalentViewDefaultButtonTest() {
+        try {
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
             boolean booleanDefaultButtonCheck = tpp.talentViewBooleanCheckOff();
@@ -346,16 +333,15 @@ public class Testsuite_TalentView extends Base{
             Assert.assertTrue(defaultMandatoryCheck2, "Default Check button is not checked");
             boolean defaultSubmitButton = tpp.talentViewSubmitButtonDisable();
             Assert.assertTrue(defaultSubmitButton, "Submit Option is showing");
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test= "NITM-49767")
+    @Xray(test = "NITM-49767")
     @Test(description = "Here It will add the Skills and check if they are visible or not")
-    public void Testsuite_TalentPulse_003TalentViewAddSkills(){
-        try{
+    public void Testsuite_TalentPulse_003TalentViewAddSkills() {
+        try {
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
 
@@ -366,21 +352,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isVisibleSkillName1, "Skill 1 name not visible");
             boolean isVisibleSkillName2 = tpp.isVisibleSkillPopUp(tpSkill2);
             Assert.assertTrue(isVisibleSkillName2, "Skill 2 name not visible");
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
 
-    @Xray(test= "NITM-49768")
-    @Test (description = "It will check clear All button")
-    public void Testsuite_TalentPulse_004TalentViewClearAllButton(){
-        try
-        {
+    @Xray(test = "NITM-49768")
+    @Test(description = "It will check clear All button")
+    public void Testsuite_TalentPulse_004TalentViewClearAllButton() {
+        try {
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
-
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnClearAll();
@@ -388,19 +371,17 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean checkSkill2Available = tpp.isVisibleSkillPopUp(tpSkill2);
             Assert.assertFalse(checkSkill1Available, "Skill 1 is visible");
             Assert.assertFalse(checkSkill2Available, "Skill 2 is visible");
-        }catch (Exception e)
-        {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
 
     }
 
-    @Xray(test= "NITM-49769")
-    @Test (description = "Now testing with boolean button on")
-    public void Testsuite_TalentPulse_005TalentViewBooleanOn(){
-        try
-        {
+    @Xray(test = "NITM-49769")
+    @Test(description = "Now testing with boolean button on")
+    public void Testsuite_TalentPulse_005TalentViewBooleanOn() {
+        try {
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
 
@@ -409,7 +390,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnBooleanButton();
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -430,18 +411,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isKeySkillMandatoryOff, "KeySkills Mandatory button is clickable");
             boolean checkSubmitButton = tpp.talentViewSubmitButtonDisable();
             Assert.assertTrue(checkSubmitButton, "Submit button is showing");
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test= "NITM-49770")
-    @Test (description = "It will check if boolean operators are visible or not")
-    public void Testsuite_TalentPulse_006TalentViewCheckBooleanOperators(){
-        try
-        {
+    @Xray(test = "NITM-49770")
+    @Test(description = "It will check if boolean operators are visible or not")
+    public void Testsuite_TalentPulse_006TalentViewCheckBooleanOperators() {
+        try {
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
 
@@ -463,20 +441,16 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(checkBooleanOptionsSearchOR, "OR not visible");
             Assert.assertTrue(checkBooleanOptionsSearchStartBracket, "Bracket Start not visible");
             Assert.assertTrue(checkBooleanOptionsSearchEndBracket, "Bracket End not visible");
-        }
-
-        catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
 
-    @Xray(test= "NITM-49771")
-    @Test (description = "It will check after writing various skills OR option visible or not after turing on Boolean button")
-        public void Testsuite_TalentPulse_007TalentViewBooleanOptionsCheckingInSearchBar(){
-        try
-        {
+    @Xray(test = "NITM-49771")
+    @Test(description = "It will check after writing various skills OR option visible or not after turing on Boolean button")
+    public void Testsuite_TalentPulse_007TalentViewBooleanOptionsCheckingInSearchBar() {
+        try {
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
 
@@ -487,35 +461,30 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isORVisibleInSearchBar, "Or Option is not visible");
             boolean submitButtonCheck = tpp.isSubmitButtonVisible();
             Assert.assertTrue(submitButtonCheck, "Submit is disabled");
-        }
-        catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
 
-    @Xray(test= "NITM-49772")
+    @Xray(test = "NITM-49772")
     @Test(description = "It will write a skill that doesn't exist and check if it is showing error")
-    public void Testsuite_TalentPulse_008TalentViewNotFoundSkill(){
-        try
-        {
+    public void Testsuite_TalentPulse_008TalentViewNotFoundSkill() {
+        try {
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
 
             boolean result = tpp.checkNotFoundButton(tpSkill2Wrong);
             Assert.assertTrue(result, "SKill found but it shouldn't be found");
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test= "NITM-49773")
+    @Xray(test = "NITM-49773")
     @Test(description = "It will check AND Operators btw two skills")
-    public void Testsuite_TalentPulse_009TalentViewAddANDBooleanInSearch(){
-        try
-        {
+    public void Testsuite_TalentPulse_009TalentViewAddANDBooleanInSearch() {
+        try {
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
 
@@ -531,18 +500,16 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(checkSkill1, "Skill 1 not visible");
             boolean submitButton = tpp.isSubmitButtonVisible();
             Assert.assertTrue(submitButton, "Submit button not showing");
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
 
-    @Xray(test= "NITM-49774")
+    @Xray(test = "NITM-49774")
     @Test(description = "It will check OR Operators btw two skills")
-    public void Testsuite_TalentPulse_010TalentViewAddORBooleanInSearch(){
-        try
-        {
+    public void Testsuite_TalentPulse_010TalentViewAddORBooleanInSearch() {
+        try {
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
 
@@ -558,17 +525,16 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(checkSkill1, "Skill 1 not visible");
             boolean submitButton = tpp.isSubmitButtonVisible();
             Assert.assertTrue(submitButton, "Submit button not showing");
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
-    @Xray(test= "NITM-49775")
+
+    @Xray(test = "NITM-49775")
     @Test(description = "It will check NOT Operators btw two skills")
-    public void Testsuite_TalentPulse_011TalentViewAddNOTBooleanInSearch(){
-        try
-        {
+    public void Testsuite_TalentPulse_011TalentViewAddNOTBooleanInSearch() {
+        try {
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
 
@@ -584,18 +550,16 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(checkSkill1, "Skill 1 not visible");
             boolean submitButton = tpp.isSubmitButtonVisible();
             Assert.assertTrue(submitButton, "Submit button not showing");
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
 
-    @Xray(test= "NITM-49776")
+    @Xray(test = "NITM-49776")
     @Test(description = "It will checked all the field like entire resume check and mandatory keySkills buttons")
-    public void Testsuite_TalentPulse_012TalentViewAddSkillsWithALLChecks()  {
-        try
-        {
+    public void Testsuite_TalentPulse_012TalentViewAddSkillsWithALLChecks() {
+        try {
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
 
@@ -611,18 +575,16 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(result, "Entire Resume is not checked");
             boolean submitButton = tpp.isSubmitButtonVisible();
             Assert.assertTrue(submitButton, "Submit button not showing");
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
 
-    @Xray(test= "NITM-49777")
+    @Xray(test = "NITM-49777")
     @Test(description = "It will checked all the field like entire resume check and mandatory keySkills buttons and will not input any skills")
-    public void Testsuite_TalentPulse_013TalentViewAllChecksButNoSKills(){
-        try
-        {
+    public void Testsuite_TalentPulse_013TalentViewAllChecksButNoSKills() {
+        try {
             String actualTalentViewPopUpTitle = tpp.getTalentViewPopUpTitle();
             Assert.assertEquals(actualTalentViewPopUpTitle, expectedTalentViewPopUpTitle, "Talent View Button PopUp Title doesn't match");
 
@@ -630,16 +592,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(result, "Entire Resume is not checked");
             boolean submitButton = tpp.talentViewSubmitButtonDisable();
             Assert.assertTrue(submitButton, "Submit button is showing");
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
-    @Xray(test= "NITM-49778")
+
+    @Xray(test = "NITM-49778")
     @Test(description = "It will check skills are visible or not in the Talent View Home Page")
-    public void Testsuite_TalentPulse_014TalentViewHomePageTest(){
-        try
-        {
+    public void Testsuite_TalentPulse_014TalentViewHomePageTest() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
 
@@ -650,7 +611,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnSubmitButton();
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -667,20 +628,17 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             }
 
 
-
             boolean res = tpp.verifyKeySkillsInHomePage(skillsList);
             Assert.assertTrue(res, "Skills doesn't match");
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test= "NITM-49780")
+    @Xray(test = "NITM-49780")
     @Test(description = "It will check HomePage title of Talent View")
-    public void Testsuite_TalentPulse_015TalentViewHomePageTitleCheck(){
-        try
-        {
+    public void Testsuite_TalentPulse_015TalentViewHomePageTitleCheck() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -689,16 +647,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             System.out.println(tpp.getCurrentTestCaseName());
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
-    @Xray(test= "NITM-49781")
+
+    @Xray(test = "NITM-49781")
     @Test(description = "It will check Filters of HomePage of Talent View")
-    public void Testsuite_TalentPulse_016TalentViewFilterCheck(){
-        try
-        {
+    public void Testsuite_TalentPulse_016TalentViewFilterCheck() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -719,18 +676,16 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualInstituteFilter, expectedInstitute, "Institute Filter is not showing");
             Assert.assertEquals(actualExperienceFilter, expectedExperience, "Experience Filter is not showing");
             Assert.assertEquals(actualMoreFilter, expectedMoreFilter, "More Filter is not showing");
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
 
     }
 
-    @Xray(test= "NITM-19507")
+    @Xray(test = "NITM-19507")
     @Test(description = "It will check Location Filter of Talent View")
-    public void Testsuite_TalentPulse_17TalentViewLocationFilterCheck(){
-        try
-        {
+    public void Testsuite_TalentPulse_17TalentViewLocationFilterCheck() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -748,7 +703,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnFilterSubmitButton();
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -774,21 +729,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             List<List<String>> listOfLocationSubSection = tpp.getListOfSubSectionInfo("Location");
             boolean res1 = tpp.checkListEqual(listOfLocationHome, listOfLocationSubSection);
             Assert.assertTrue(res1);
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
-
 
 
     }
 
 
-    @Xray(test= "NITM-49788")
+    @Xray(test = "NITM-49788")
     @Test(description = "It will check Institute Filter of Talent View")
     public void Testsuite_TalentPulse_018TalentViewInstituteFilterCheck() {
-        try
-        {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -807,7 +759,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.searchForInstitutes(institutes);
             tpp.clickOnFilterSubmitButton();
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -819,7 +771,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 //                    ubaEventWriter.writeUbaEvents("UBA\\TalentPulse.xls", NetworkListener.getEventData(), tpp.getCurrentFunctionName());
 //                }
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -832,21 +784,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             List<List<String>> subSectionInstituteName = tpp.getListOfSubSectionInfo(expectedInstitute);
 
             boolean res2 = tpp.compareInstituteLists(homePageInstituteName, subSectionInstituteName);
-            Assert.assertTrue(res2,"SubSection List and HomePage Institute list are not equal");
+            Assert.assertTrue(res2, "SubSection List and HomePage Institute list are not equal");
 
 
-
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-19510")
     @Test(description = "It will check Absolute CTC Filter of Talent View")
     public void Testsuite_TalentPulse_019TalentViewAbsoluteCTCFilterCheck() {
-        try
-        {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -860,11 +809,11 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             network.setPage(page);
             network.startUBARecorder();
 
-            tpp.searchOnAbsoluteCTCFilter(tppAbsoluteMinCTC,tppAbsoluteMaxCTC);
+            tpp.searchOnAbsoluteCTCFilter(tppAbsoluteMinCTC, tppAbsoluteMaxCTC);
 
             tpp.clickOnRangeSubmitButton();
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -876,7 +825,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 //                    ubaEventWriter.writeUbaEvents("UBA\\TalentPulse.xls", NetworkListener.getEventData(), tpp.getCurrentFunctionName());
 //                }
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -889,17 +838,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(result, "InfoCard is not available");
 
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-20663")
     @Test(description = "It will check Percentile CTC Filter of Talent View")
     public void Testsuite_TalentPulse_020TalentViewPercentileCTCFilterCheck() {
-        try
-        {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -920,7 +867,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnRangeSubmitButton();
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -932,7 +879,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 //                    ubaEventWriter.writeUbaEvents("UBA\\TalentPulse.xls", NetworkListener.getEventData(), tpp.getCurrentFunctionName());
 //                }
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -945,17 +892,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(result, "InfoCard is not available");
 
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test= "NITM-19509")
+    @Xray(test = "NITM-19509")
     @Test(description = "It will check Experience Filter of Talent View")
     public void Testsuite_TalentPulse_021TalentViewExperienceFilterCheck() {
-        try
-        {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -971,11 +916,11 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnFilter(expectedExperienceFilter);
 
 
-            tpp.searchOnExperienceFilter(tppExperienceMinYear,tppExperienceMaxYear);
+            tpp.searchOnExperienceFilter(tppExperienceMinYear, tppExperienceMaxYear);
 
             tpp.clickOnRangeSubmitButton();
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -985,7 +930,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -998,19 +943,16 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean result = tpp.checkInfoCardLength();
             Assert.assertTrue(result, "InfoCard is not available");
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
 
-
-    @Xray(test= "NITM-19512")
+    @Xray(test = "NITM-19512")
     @Test(description = "It will check Company Filter of Talent View")
     public void Testsuite_TalentPulse_022TalentViewCompanyFilterCheck() {
-        try
-        {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -1031,7 +973,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.searchInTheListMoreFilter(companies, companySearch);
             tpp.clickOnMoreFilterSubmitButton();
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -1041,7 +983,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -1056,16 +998,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(res, "Value doesn't match");
 
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
-    @Xray(test= "NITM-19511")
+
+    @Xray(test = "NITM-19511")
     @Test(description = "It will check Designation Filter of Talent View")
     public void Testsuite_TalentPulse_023TalentViewDesignationFilterCheck() {
-        try
-        {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -1073,7 +1014,6 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             String actualTalentViewHomePageTitle = tpp.talentViewHomePageTitleCheck();
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
-
 
 
             network.setPage(page);
@@ -1087,7 +1027,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnMoreFilterSubmitButton();
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -1097,7 +1037,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -1113,19 +1053,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(res, "Value doesn't match");
 
 
-
-
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test= "NITM-49789")
+    @Xray(test = "NITM-49789")
     @Test(description = "It will check Department Filter of Talent View")
     public void Testsuite_TalentPulse_024TalentViewDepartmentFilterCheck() {
-        try
-        {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -1145,7 +1081,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.searchInTheListMoreFilter(departments, departmentSearch);
             tpp.clickOnMoreFilterSubmitButton();
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -1155,7 +1091,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -1166,23 +1102,21 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(result, "Applied Department are not showing in the home Page");
 
 
-
             List<List<String>> homePageList = tpp.getDepartmentInfoHomePage();
             List<List<String>> SubSectionList = tpp.getListOfSubSectionInfo(expectedDepartmentFilter);
             boolean res = tpp.checkListEqual(homePageList, SubSectionList);
             Assert.assertTrue(res, "Value doesn't match");
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
 
-    @Xray(test= "NITM-49790")
+    @Xray(test = "NITM-49790")
     @Test(description = "It will check InfoCard Section of Talent View")
-    public void Testsuite_TalentPulse_025TalentViewInfoCardCheck(){
-        try{
+    public void Testsuite_TalentPulse_025TalentViewInfoCardCheck() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1193,7 +1127,6 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
 
-
             boolean checkInfoCardLength = tpp.checkInfoCardLength();
             Assert.assertTrue(checkInfoCardLength, "Info Card Length doesn't match");
 
@@ -1201,17 +1134,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(checkInfoCardContent, "InfoCard Content/Titles doesn't content match");
 
 
-
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test= "NITM-49791")
+    @Xray(test = "NITM-49791")
     @Test(description = "It will check Location Widget Section of Talent View")
-    public void Testsuite_TalentPulse_026TalentViewLocationWidgetCheck(){
-        try{
+    public void Testsuite_TalentPulse_026TalentViewLocationWidgetCheck() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1223,25 +1154,23 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             String actualTitle = tpp.widgetTitleCheck("Location");
-            Assert.assertEquals(actualTitle,expectedLocationWidgetTitle, "Title doesn't match");
+            Assert.assertEquals(actualTitle, expectedLocationWidgetTitle, "Title doesn't match");
 
 
             boolean res = tpp.checkCompanyLength();
             Assert.assertTrue(res, "Length doesn't match");
 
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
 
-
-    @Xray(test= "NITM-49792")
+    @Xray(test = "NITM-49792")
     @Test(description = "It will check Company Widget Section of Talent View")
-    public void Testsuite_TalentPulse_027TalentViewCompanyWidgetCheck(){
-        try{
+    public void Testsuite_TalentPulse_027TalentViewCompanyWidgetCheck() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1252,21 +1181,20 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             String actualTitle = tpp.widgetTitleCheck("Company");
-            Assert.assertEquals(actualTitle,expectedCompanyWidgetTitle, "Title doesn't match");
+            Assert.assertEquals(actualTitle, expectedCompanyWidgetTitle, "Title doesn't match");
 
             boolean res = tpp.checkLengthOfCompanyWidget();
             Assert.assertTrue(res, "Length doesn't match");
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test= "NITM-49793")
+    @Xray(test = "NITM-49793")
     @Test(description = "It will check Designation Widget Section of Talent View")
-    public void Testsuite_TalentPulse_028TalentViewDesignationWidgetCheck(){
-        try{
+    public void Testsuite_TalentPulse_028TalentViewDesignationWidgetCheck() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1278,24 +1206,23 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             String actualTitle = tpp.widgetTitleCheck("Designation");
-            Assert.assertEquals(actualTitle,expectedDesignationWidgetTitle, "Title doesn't match");
+            Assert.assertEquals(actualTitle, expectedDesignationWidgetTitle, "Title doesn't match");
 
 
             boolean res = tpp.checkLengthOfDesignationWidget();
             Assert.assertTrue(res, "Length doesn't match");
 
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
 
-    @Xray(test= "NITM-49794")
+    @Xray(test = "NITM-49794")
     @Test(description = "It will check Notice Period Widget Section of Talent View")
-    public void Testsuite_TalentPulse_029TalentViewNoticePeriodWidgetCheck(){
-        try{
+    public void Testsuite_TalentPulse_029TalentViewNoticePeriodWidgetCheck() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1307,23 +1234,21 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
 
-
             boolean res = tpp.noticePeriodContentCheck(noticePeriodList);
             Assert.assertTrue(res, "Content doesn't match");
 
             boolean res2 = tpp.noticePeriodLengthCheck();
             Assert.assertTrue(res2, "Length doesn't match");
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test= "NITM-49795")
+    @Xray(test = "NITM-49795")
     @Test(description = "It will check Experience Widget Section of Talent View")
-    public void Testsuite_TalentPulse_030TalentViewExperienceWidgetCheck(){
-        try{
+    public void Testsuite_TalentPulse_030TalentViewExperienceWidgetCheck() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1335,25 +1260,23 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             String actualTitle = tpp.widgetTitleCheck("Experience");
-            Assert.assertEquals(actualTitle,expectedExperienceWidgetTitle, "Title doesn't match");
+            Assert.assertEquals(actualTitle, expectedExperienceWidgetTitle, "Title doesn't match");
 
 
             boolean res = tpp.widgetContentCheck(expWidgetList);
             Assert.assertTrue(res, "Content doesn't match");
 
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
 
-
-    @Xray(test= "NITM-49796")
+    @Xray(test = "NITM-49796")
     @Test(description = "It will check Department Widget Section of Talent View")
-    public void Testsuite_TalentPulse_031TalentViewDepartmentWidgetCheck(){
-        try{
+    public void Testsuite_TalentPulse_031TalentViewDepartmentWidgetCheck() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1364,23 +1287,21 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             String actualTitle = tpp.widgetTitleCheck("Department");
-            Assert.assertEquals(actualTitle,expectedDepartmentWidgetTitle, "Title doesn't match");
+            Assert.assertEquals(actualTitle, expectedDepartmentWidgetTitle, "Title doesn't match");
 
             boolean res = tpp.departmentWidgetLengthCheck();
             Assert.assertTrue(res, "Length doesn't match");
 
 
-
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test= "NITM-49797")
+    @Xray(test = "NITM-49797")
     @Test(description = "It will check Industry Widget Section of Talent View")
-    public void Testsuite_TalentPulse_032TalentViewIndustryWidgetCheck(){
-        try{
+    public void Testsuite_TalentPulse_032TalentViewIndustryWidgetCheck() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1393,23 +1314,21 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             String actualTitle = tpp.widgetTitleCheck("Industry");
             String expectedTitle = expWidgetTitle;
-            Assert.assertEquals(actualTitle,expectedTitle, "Title doesn't match");
+            Assert.assertEquals(actualTitle, expectedTitle, "Title doesn't match");
             boolean res = tpp.industryWidgetLengthCheck();
             Assert.assertTrue(res, "Length doesn't match");
             //Arrays.asList(generic.locateByXpath(page, "//h2[text()='Industry Distribution']").innerText().split("\n")).get(0)
 
 
-
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test= "NITM-49798")
+    @Xray(test = "NITM-49798")
     @Test(description = "It will check Course Widget Section of Talent View")
-    public void Testsuite_TalentPulse_033TalentViewCourseWidgetCheck(){
-        try{
+    public void Testsuite_TalentPulse_033TalentViewCourseWidgetCheck() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1421,7 +1340,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
 
             String actualTitle = tpp.widgetTitleCheck("Course");
-            Assert.assertEquals(actualTitle,expectedCourseTitleWidget, "Title doesn't match");
+            Assert.assertEquals(actualTitle, expectedCourseTitleWidget, "Title doesn't match");
             generic.waitForLoadstate(page);
             //crosscheck with sumant
             boolean subtitleCheck = tpp.checkCourseSubtitleWidget(expWidgetList);
@@ -1431,17 +1350,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(res, "Length doesn't match");
 
 
-
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test= "NITM-49799")
+    @Xray(test = "NITM-49799")
     @Test(description = "It will check Institute Widget Section of Talent View")
-    public void Testsuite_TalentPulse_034TalentViewInstituteWidgetCheck(){
-        try{
+    public void Testsuite_TalentPulse_034TalentViewInstituteWidgetCheck() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1452,24 +1369,21 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualTalentViewHomePageTitle, expectedTalentViewHomePageTitle);
 
             String actualTitle = tpp.widgetTitleCheck("Institute");
-            Assert.assertEquals(actualTitle,expectedInstituteWidgetTitle, "Title doesn't match");
+            Assert.assertEquals(actualTitle, expectedInstituteWidgetTitle, "Title doesn't match");
 
             boolean res = tpp.instituteLengthCheck();
             Assert.assertTrue(res, "Length doesn't match");
 
 
-
-
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test= "NITM-49800")
+    @Xray(test = "NITM-49800")
     @Test(description = "It will check Home Section of Talent View after applying multiple filter i.e industry and location filter")
-    public void Testsuite_TalentPulse_035TalentViewMultipleFilterCheck1(){
-        try{
+    public void Testsuite_TalentPulse_035TalentViewMultipleFilterCheck1() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1496,15 +1410,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(res2, "Location doesn't match in the homePage");
 
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
-    @Xray(test= "NITM-20379")
+
+    @Xray(test = "NITM-20379")
     @Test(description = "It will check view details button of location widget")
-    public void Testsuite_TalentPulse_036TalentViewLocationViewDetailsButton(){
-        try{
+    public void Testsuite_TalentPulse_036TalentViewLocationViewDetailsButton() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1519,7 +1433,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnViewDetailsButton(expectedLocation);
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -1529,7 +1443,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -1537,15 +1451,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             generic.assertHasURL(page, locationViewDetailsURL);
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
-    @Xray(test= "NITM-19484")
+
+    @Xray(test = "NITM-19484")
     @Test(description = "It will check view details button of Company widget")
-    public void Testsuite_TalentPulse_037TalentViewCompanyViewDetailsButton(){
-        try{
+    public void Testsuite_TalentPulse_037TalentViewCompanyViewDetailsButton() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1560,7 +1474,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnViewDetailsButtonNormal(expectedCompanyFilter);
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -1570,7 +1484,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -1578,15 +1492,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             generic.assertHasURL(page, companyViewDetailsURL);
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
-    @Xray(test= "NITM-19469")
+
+    @Xray(test = "NITM-19469")
     @Test(description = "It will check view details button of Designation widget")
-    public void Testsuite_TalentPulse_038TalentViewDesignationViewDetailsButton(){
-        try{
+    public void Testsuite_TalentPulse_038TalentViewDesignationViewDetailsButton() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1600,7 +1514,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnViewDetailsButtonNormal(expectedDesignationFilter);
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -1610,7 +1524,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -1618,15 +1532,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             generic.assertHasURL(page, designationViewDetailsURL);
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
-    @Xray(test= "NITM-19658")
+
+    @Xray(test = "NITM-19658")
     @Test(description = "It will check view details button of Experience widget")
-    public void Testsuite_TalentPulse_039TalentViewExperienceViewDetailsButton(){
-        try{
+    public void Testsuite_TalentPulse_039TalentViewExperienceViewDetailsButton() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1640,7 +1554,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnViewDetailsButtonNormal(expectedExperience);
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -1650,7 +1564,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -1658,16 +1572,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             generic.assertHasURL(page, experienceViewDetailsURL);
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test= "NITM-19477")
+    @Xray(test = "NITM-19477")
     @Test(description = "It will check view details button of Department widget")
-    public void Testsuite_TalentPulse_040TalentViewDepartmentViewDetailsButton(){
-        try{
+    public void Testsuite_TalentPulse_040TalentViewDepartmentViewDetailsButton() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1681,7 +1594,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             network.startUBARecorder();
 
             tpp.clickOnViewDetailsButtonNormal(expectedDepartmentName);
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -1691,7 +1604,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -1699,16 +1612,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             generic.assertHasURL(page, departmentViewDetailsURL);
 
-        }catch (Exception e)
-        {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
-    @Xray(test= "NITM-19461")
+    @Xray(test = "NITM-19461")
     @Test(description = "It will check view details button of Industry widget")
-    public void Testsuite_TalentPulse_041TalentViewIndustryViewDetailsButton(){
-        try{
+    public void Testsuite_TalentPulse_041TalentViewIndustryViewDetailsButton() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1722,7 +1634,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnViewDetailsButtonNormal(expectedIndustry);
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -1732,7 +1644,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -1740,15 +1652,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             generic.assertHasURL(page, industryViewDetailsURL);
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
-    @Xray(test= "NITM-20058")
+
+    @Xray(test = "NITM-20058")
     @Test(description = "It will check view details button of Institute widget")
-    public void Testsuite_TalentPulse_042TalentViewInstituteViewDetailsButton(){
-        try{
+    public void Testsuite_TalentPulse_042TalentViewInstituteViewDetailsButton() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1762,7 +1674,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnViewDetailsButtonNormal(expectedInstitute);
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -1772,7 +1684,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -1780,18 +1692,16 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             generic.assertHasURL(page, instituteViewDetailsURL);
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
 
-
-    @Xray(test= "NITM-49801")
+    @Xray(test = "NITM-49801")
     @Test(description = "It will check Home Section of Talent View after applying multiple filter i.e location, industry and company filter")
-    public void Testsuite_TalentPulse_043TalentViewMultipleFilterCheck2(){
-        try{
+    public void Testsuite_TalentPulse_043TalentViewMultipleFilterCheck2() {
+        try {
 
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -1824,21 +1734,16 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(res2, "Location doesn't match in the homePage");
 
 
-        }catch (Exception e)
-        {
-Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
 
-
-
-
-    @Xray(test= "NITM-19508")
+    @Xray(test = "NITM-19508")
     @Test(description = "It will check Industry Filter of Talent View")
     public void Testsuite_TalentPulse_44TalentViewIndustryFilterCheck() {
-        try
-        {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -1857,7 +1762,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.searchIndustry(industry);
             tpp.clickOnFilterSubmitButton();
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -1867,7 +1772,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -1879,7 +1784,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             List<List<String>> listOfIndustries = tpp.getIndustriesInfoHomePage();
             List<List<String>> listFfIndustriesSubSection = tpp.getListOfSubSectionInfo("Industry");
-            boolean areTheyEqual = tpp.checkListEqual(listOfIndustries,listFfIndustriesSubSection);
+            boolean areTheyEqual = tpp.checkListEqual(listOfIndustries, listFfIndustriesSubSection);
             Assert.assertTrue(areTheyEqual, "SubSection List and HomePage Industry list are not equal");
 
 
@@ -1889,16 +1794,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 //            Assert.assertTrue(areTheyEqual, "SubSection List and HomePage Industry list are not equal");
 
 
-        }catch (Exception e)
-        {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-50657")
     @Test(description = "It will check sorting of location detailed page")
-    public void TP_UP_045_LocationFilterSortingCheck(){
-        try{
+    public void TP_UP_045_LocationFilterSortingCheck() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -1914,15 +1818,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the location detailed page");
 
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-50658")
     @Test(description = "It will check sorting of Company detailed page")
-    public void TP_UP_046_CompanyFilterSortingCheck(){
-        try{
+    public void TP_UP_046_CompanyFilterSortingCheck() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -1938,15 +1842,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the location detailed page");
 
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-50659")
     @Test(description = "It will check sorting of Designation detailed page")
-    public void TP_UP_047_DesignationFilterSortingCheck(){
-        try{
+    public void TP_UP_047_DesignationFilterSortingCheck() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -1962,15 +1866,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the location detailed page");
 
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-50660")
     @Test(description = "It will check sorting of Department detailed page")
-    public void TP_UP_048_DepartmentFilterSortingCheck(){
-        try{
+    public void TP_UP_048_DepartmentFilterSortingCheck() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -1986,15 +1890,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the location detailed page");
 
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-50661")
     @Test(description = "It will check sorting of Industry detailed page")
-    public void TP_UP_049_IndustryFilterSortingCheck(){
-        try{
+    public void TP_UP_049_IndustryFilterSortingCheck() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2010,15 +1914,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the location detailed page");
 
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-50663")
     @Test(description = "It will check sorting of Institute detailed page")
-    public void TP_UP_050_InstituteFilterSortingCheck(){
-        try{
+    public void TP_UP_050_InstituteFilterSortingCheck() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2034,15 +1938,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the location detailed page");
 
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-50662")
     @Test(description = "It will check sorting of Course detailed page")
-    public void TP_UP_051_CourseFilterSortingCheck(){
-        try{
+    public void TP_UP_051_CourseFilterSortingCheck() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2058,15 +1962,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the location detailed page");
 
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-50664")
     @Test(description = "It will check sorting of Skills detailed page")
-    public void TP_UP_062_SkillsFilterSortingCheck(){
-        try{
+    public void TP_UP_062_SkillsFilterSortingCheck() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2080,15 +1984,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(tpp.checkSortingInDetailedPage(), "Sorting is incorrect in the Skills detailed page");
 
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-50783")
     @Test(description = "It will check sorting of Experience detailed page")
-    public void TP_UP_063_ExperienceFilterSortingCheck(){
-        try{
+    public void TP_UP_063_ExperienceFilterSortingCheck() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2102,15 +2006,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(tpp.checkExpSorting(expContent), "Sorting is incorrect in the Skills detailed page");
 
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-50784")
     @Test(description = "It will check sorting of Talent Matrix detailed page")
-    public void TP_UP_064_TalentMatrixFilterSortingCheck(){
-        try{
+    public void TP_UP_064_TalentMatrixFilterSortingCheck() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2124,7 +2028,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(tpp.checkExpSortingRow(expContent), "Sorting is incorrect in the Skills detailed page");
 
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
@@ -2132,8 +2036,8 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-20670")
     @Test(description = "It will check left pane button of location")
-    public void TP_UP_052_LocationLeftPaneButton(){
-        try{
+    public void TP_UP_052_LocationLeftPaneButton() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2148,7 +2052,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnLeftPaneButton(expectedLocation);
 
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -2158,7 +2062,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
@@ -2167,15 +2071,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             generic.assertHasURL(page, locationViewDetailsURL);
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-20671")
     @Test(description = "It will check left pane button of Company")
-    public void TP_UP_053_CompanyLeftPaneButton(){
-        try{
+    public void TP_UP_053_CompanyLeftPaneButton() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2191,7 +2095,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnLeftPaneButton(expectedCompanyFilter);
 
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -2201,22 +2105,22 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
             generic.assertHasURL(page, companyViewDetailsURL);
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-20672")
     @Test(description = "It will check left pane button of Designation")
-    public void TP_UP_054_DesignationLeftPaneButton(){
-        try{
+    public void TP_UP_054_DesignationLeftPaneButton() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2232,7 +2136,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnLeftPaneButton(expectedDesignationFilter);
 
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -2242,22 +2146,22 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
             generic.assertHasURL(page, designationViewDetailsURL);
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-20674")
     @Test(description = "It will check left pane button of Experience")
-    public void TP_UP_055_ExperienceLeftPaneButton(){
-        try{
+    public void TP_UP_055_ExperienceLeftPaneButton() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2273,7 +2177,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnLeftPaneButton(expectedExperience);
 
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -2283,22 +2187,22 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
             generic.assertHasURL(page, experienceViewDetailsURL);
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-20675")
     @Test(description = "It will check left pane button of Department")
-    public void TP_UP_056_DepartmentLeftPaneButton(){
-        try{
+    public void TP_UP_056_DepartmentLeftPaneButton() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2314,7 +2218,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnLeftPaneButton(expectedDepartmentFilter);
 
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -2324,22 +2228,22 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
             generic.assertHasURL(page, departmentViewDetailsURL);
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-20676")
     @Test(description = "It will check left pane button of Industry")
-    public void TP_UP_057_IndustryLeftPaneButton(){
-        try{
+    public void TP_UP_057_IndustryLeftPaneButton() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2355,7 +2259,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnLeftPaneButton(expectedIndustry);
 
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -2365,22 +2269,22 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
             generic.assertHasURL(page, industryViewDetailsURL);
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-20677")
     @Test(description = "It will check left pane button of Institute")
-    public void TP_UP_058_InstituteLeftPaneButton(){
-        try{
+    public void TP_UP_058_InstituteLeftPaneButton() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2396,7 +2300,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnLeftPaneButton(expectedInstitute);
 
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -2406,21 +2310,22 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
             generic.assertHasURL(page, instituteViewDetailsURL);
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
+
     @Xray(test = "NITM-20678")
     @Test(description = "It will check left pane button of Course")
-    public void TP_UP_059_CourseLeftPaneButton(){
-        try{
+    public void TP_UP_059_CourseLeftPaneButton() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2436,7 +2341,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnLeftPaneButton(expectedCourse);
 
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -2446,22 +2351,22 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
             generic.assertHasURL(page, courseViewDetailsURL);
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-20673")
     @Test(description = "It will check left pane button of Skills")
-    public void TP_UP_060_SkillsLeftPaneButton(){
-        try{
+    public void TP_UP_060_SkillsLeftPaneButton() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2477,7 +2382,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnLeftPaneButton(expectedSkill);
 
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -2487,22 +2392,22 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
             generic.assertHasURL(page, skillViewDetailsURL);
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
 
     @Xray(test = "NITM-50665")
     @Test(description = "It will check left pane button of Talent Matrix")
-    public void TP_UP_061_TalentMatrixLeftPaneButton(){
-        try{
+    public void TP_UP_061_TalentMatrixLeftPaneButton() {
+        try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
             tpp.clickOnSubmitButton();
@@ -2518,7 +2423,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnLeftPaneButton(expectedTalentMatrix);
 
 
-            try{
+            try {
                 network.stopUBARecorder();
 
                 JSONObject data = NetworkListener.getEventData();
@@ -2528,14 +2433,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
 
-              ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentFunctionName(), false).assertAll();
 
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
             generic.assertHasURL(page, talentMatrixViewDetailsURL);
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }
     }
@@ -2545,7 +2450,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     // verifies location demand api data as well
     @Xray(test = "NITM-53513")
     @Test(description = "It will check if demand column is visible in location details page when total candidates >= 10,000")
-    public void TestSuite_TP_TC01_demandColumnVisibilityLocation(){
+    public void TestSuite_TP_TC01_demandColumnVisibilityLocation() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.clickOnSubmitButton();
@@ -2560,11 +2465,11 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualLocationPageUrl, expectedLocationPageURL, "Location page url doesn't match.");
             System.out.println("--- location page url matched ---");
 
-            Map<String,String> apiDataMap = new HashMap<>();
+            Map<String, String> apiDataMap = new HashMap<>();
 
             try {
                 page.onResponse(response -> {
-                    if(response.url().contains(demandLocationURI)){
+                    if (response.url().contains(demandLocationURI)) {
                         System.out.println("location demand api response received...");
                         String responseBody = response.text();
                         JSONObject resObj = new JSONObject(responseBody);
@@ -2572,26 +2477,26 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
                         for (int i = 0; i < primaryData.length(); i++) {
                             JSONObject data = primaryData.getJSONObject(i);
-                            if(data.has(locationKey)){
-                                if(data.get(locationKey) instanceof String){
+                            if (data.has(locationKey)) {
+                                if (data.get(locationKey) instanceof String) {
                                     String key = data.getString(locationKey);
                                     String value = data.getString(demandKey);
-                                    apiDataMap.put(key.toUpperCase().trim(),value);
-                                } else{
+                                    apiDataMap.put(key.toUpperCase().trim(), value);
+                                } else {
                                     System.out.println("Warning: The value for key '" + locationKey + "' is not a string. Skipping entry.");
                                 }
                             }
                         }
 
-                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(),tpp.getSupplyData())){
-                            Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap,tpp.getDemandData()),"empty data not matched");
+                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(), tpp.getSupplyData())) {
+                            Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap, tpp.getDemandData()), "empty data not matched");
                             System.out.println("**** data completely verified ****");
-                        } else{
+                        } else {
                             Assert.fail("child and parent data doesn't match");
                         }
                     }
                 });
-            } catch (Exception e){
+            } catch (Exception e) {
                 Assert.fail("API verification failed: " + e.getMessage());
             }
 
@@ -2617,7 +2522,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualSupplyColumnTitle, expectedSupplyColumnTitle, "Supply column heading is different.");
             System.out.println("--- supply column title matched ---");
 
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
@@ -2625,7 +2530,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     // verifies company demand api data as well
     @Xray(test = "NITM-53514")
     @Test(description = "It will check if demand column is visible in company details page when total candidates >= 10,000")
-    public void TestSuite_TP_TC02_demandColumnVisibilityCompany(){
+    public void TestSuite_TP_TC02_demandColumnVisibilityCompany() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.clickOnSubmitButton();
@@ -2640,11 +2545,11 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualCompanyPageURL, expectedCompanyPageURL, "Company page url doesn't match.");
             System.out.println("--- company page url matched ---");
 
-            Map<String,String> apiDataMap = new HashMap<>();
+            Map<String, String> apiDataMap = new HashMap<>();
 
             try {
                 page.onResponse(response -> {
-                    if(response.url().contains(demandCompanyURI)){
+                    if (response.url().contains(demandCompanyURI)) {
                         System.out.println("company demand api response received...");
                         String responseBody = response.text();
                         JSONObject resObj = new JSONObject(responseBody);
@@ -2652,26 +2557,26 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
                         for (int i = 0; i < primaryData.length(); i++) {
                             JSONObject data = primaryData.getJSONObject(i);
-                            if(data.has(companyKey)){
-                                if(data.get(companyKey) instanceof String){
+                            if (data.has(companyKey)) {
+                                if (data.get(companyKey) instanceof String) {
                                     String key = data.getString(companyKey);
                                     String value = data.getString(demandKey);
-                                    apiDataMap.put(key.toUpperCase().trim(),value);
-                                } else{
+                                    apiDataMap.put(key.toUpperCase().trim(), value);
+                                } else {
                                     System.out.println("Warning: The value for key '" + companyKey + "' is not a string. Skipping entry.");
                                 }
                             }
                         }
 
-                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(),tpp.getSupplyData())){
-                            Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap,tpp.getDemandData()),"empty data not matched");
+                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(), tpp.getSupplyData())) {
+                            Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap, tpp.getDemandData()), "empty data not matched");
                             System.out.println("**** data completely verified ****");
-                        } else{
+                        } else {
                             Assert.fail("child and parent data doesn't match");
                         }
                     }
                 });
-            } catch (Exception e){
+            } catch (Exception e) {
                 Assert.fail("API verification failed: " + e.getMessage());
             }
 
@@ -2697,7 +2602,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualSupplyColumnTitle, expectedSupplyColumnTitle, "Supply column heading is different.");
             System.out.println("--- supply column title matched ---");
 
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
@@ -2705,7 +2610,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     // verifies designation api data as well
     @Xray(test = "NITM-53515")
     @Test(description = "It will check if demand column is visible in designation details page when total candidates >= 10,000")
-    public void TestSuite_TP_TC03_demandColumnVisibilityDesignation(){
+    public void TestSuite_TP_TC03_demandColumnVisibilityDesignation() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.clickOnSubmitButton();
@@ -2720,11 +2625,11 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualDesignationPageURL, expectedDesignationPageURL, "Designation page url doesn't match.");
             System.out.println("--- designation page url matched ---");
 
-            Map<String,String> apiDataMap = new HashMap<>();
+            Map<String, String> apiDataMap = new HashMap<>();
 
             try {
                 page.onResponse(response -> {
-                    if(response.url().contains(demandDesignationURI)){
+                    if (response.url().contains(demandDesignationURI)) {
                         System.out.println("designation demand api response received...");
                         String responseBody = response.text();
                         JSONObject resObj = new JSONObject(responseBody);
@@ -2732,26 +2637,26 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
                         for (int i = 0; i < primaryData.length(); i++) {
                             JSONObject data = primaryData.getJSONObject(i);
-                            if(data.has(designationKey)){
-                                if(data.get(designationKey) instanceof String){
+                            if (data.has(designationKey)) {
+                                if (data.get(designationKey) instanceof String) {
                                     String key = data.getString(designationKey);
                                     String value = data.getString(demandKey);
-                                    apiDataMap.put(key.toUpperCase().trim(),value);
-                                } else{
+                                    apiDataMap.put(key.toUpperCase().trim(), value);
+                                } else {
                                     System.out.println("Warning: The value for key '" + designationKey + "' is not a string. Skipping entry.");
                                 }
                             }
                         }
 
-                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(),tpp.getSupplyData())){
-                            Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap,tpp.getDemandData()),"empty data not matched");
+                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(), tpp.getSupplyData())) {
+                            Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap, tpp.getDemandData()), "empty data not matched");
                             System.out.println("**** data completely verified ****");
-                        } else{
+                        } else {
                             Assert.fail("child and parent data doesn't match");
                         }
                     }
                 });
-            } catch (Exception e){
+            } catch (Exception e) {
                 Assert.fail("API verification failed: " + e.getMessage());
             }
 
@@ -2777,7 +2682,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualSupplyColumnTitle, expectedSupplyColumnTitle, "Supply column heading is different.");
             System.out.println("--- supply column title matched ---");
 
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
@@ -2800,11 +2705,11 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualIndustryPageURL, expectedIndustryPageURL, "Industry page url doesn't match.");
             System.out.println("--- industry page url matched ---");
 
-            Map<String,String> apiDataMap = new HashMap<>();
+            Map<String, String> apiDataMap = new HashMap<>();
 
             try {
                 page.onResponse(response -> {
-                    if(response.url().contains(demandIndustryURI)){
+                    if (response.url().contains(demandIndustryURI)) {
                         System.out.println("industry demand api response received...");
                         String responseBody = response.text();
                         JSONObject resObj = new JSONObject(responseBody);
@@ -2812,26 +2717,26 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
                         for (int i = 0; i < primaryData.length(); i++) {
                             JSONObject data = primaryData.getJSONObject(i);
-                            if(data.has(industryKey)){
-                                if(data.get(industryKey) instanceof String){
+                            if (data.has(industryKey)) {
+                                if (data.get(industryKey) instanceof String) {
                                     String key = data.getString(industryKey);
                                     String value = data.getString(demandKey);
-                                    apiDataMap.put(key.toUpperCase().trim(),value);
-                                } else{
+                                    apiDataMap.put(key.toUpperCase().trim(), value);
+                                } else {
                                     System.out.println("Warning: The value for key '" + industryKey + "' is not a string. Skipping entry.");
                                 }
                             }
                         }
 
-                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(),tpp.getSupplyData())){
-                            Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap,tpp.getDemandData()),"empty data not matched");
+                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(), tpp.getSupplyData())) {
+                            Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap, tpp.getDemandData()), "empty data not matched");
                             System.out.println("**** data completely verified ****");
-                        } else{
+                        } else {
                             Assert.fail("child and parent data doesn't match");
                         }
                     }
                 });
-            } catch (Exception e){
+            } catch (Exception e) {
                 Assert.fail("API verification failed: " + e.getMessage());
             }
 
@@ -2880,11 +2785,11 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualInstitutePageURL, expectedInstitutePageURL, "Institute page url doesn't match.");
             System.out.println("--- institute page url matched ---");
 
-            Map<String,String> apiDataMap = new HashMap<>();
+            Map<String, String> apiDataMap = new HashMap<>();
 
             try {
                 page.onResponse(response -> {
-                    if(response.url().contains(demandInstituteURI)){
+                    if (response.url().contains(demandInstituteURI)) {
                         System.out.println("institute demand api response received...");
                         String responseBody = response.text();
                         JSONObject resObj = new JSONObject(responseBody);
@@ -2892,26 +2797,26 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
                         for (int i = 0; i < primaryData.length(); i++) {
                             JSONObject data = primaryData.getJSONObject(i);
-                            if(data.has(instituteKey)){
-                                if(data.get(instituteKey) instanceof String){
+                            if (data.has(instituteKey)) {
+                                if (data.get(instituteKey) instanceof String) {
                                     String key = data.getString(instituteKey);
                                     String value = data.getString(demandKey);
-                                    apiDataMap.put(key.toUpperCase().trim(),value);
-                                } else{
+                                    apiDataMap.put(key.toUpperCase().trim(), value);
+                                } else {
                                     System.out.println("Warning: The value for key '" + instituteKey + "' is not a string. Skipping entry.");
                                 }
                             }
                         }
 
-                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(),tpp.getSupplyData())){
-                            Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap,tpp.getDemandData()),"empty data not matched");
+                        if (tpp.verifyChildData(apiDataMap, tpp.getDemandData(), tpp.getSupplyData())) {
+                            Assert.assertTrue(tpp.checkRemainingParentKeys(apiDataMap, tpp.getDemandData()), "empty data not matched");
                             System.out.println("**** data completely verified ****");
-                        } else{
+                        } else {
                             Assert.fail("child and parent data doesn't match");
                         }
                     }
                 });
-            } catch (Exception e){
+            } catch (Exception e) {
                 Assert.fail("API verification failed: " + e.getMessage());
             }
 
@@ -2963,7 +2868,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnFilterSubmitButton();
 
             tpp.clickOnFilter(expectedExperienceFilter);
-            tpp.searchOnExperienceFilter(tppExperienceMinYear,tppExperienceMaxYear);
+            tpp.searchOnExperienceFilter(tppExperienceMinYear, tppExperienceMaxYear);
             tpp.clickOnFilterSubmitButton();
 
             tpp.clickOnLeftPaneButton(expectedLocation);
@@ -3001,7 +2906,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnFilterSubmitButton();
 
             tpp.clickOnFilter(expectedExperienceFilter);
-            tpp.searchOnExperienceFilter(tppExperienceMinYear,tppExperienceMaxYear);
+            tpp.searchOnExperienceFilter(tppExperienceMinYear, tppExperienceMaxYear);
             tpp.clickOnFilterSubmitButton();
 
             tpp.clickOnLeftPaneButton(expectedCompanyFilter);
@@ -3039,7 +2944,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnFilterSubmitButton();
 
             tpp.clickOnFilter(expectedExperienceFilter);
-            tpp.searchOnExperienceFilter(tppExperienceMinYear,tppExperienceMaxYear);
+            tpp.searchOnExperienceFilter(tppExperienceMinYear, tppExperienceMaxYear);
             tpp.clickOnFilterSubmitButton();
 
             tpp.clickOnLeftPaneButton(expectedDesignationFilter);
@@ -3076,7 +2981,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnFilterSubmitButton();
 
             tpp.clickOnFilter(expectedExperienceFilter);
-            tpp.searchOnExperienceFilter(tppExperienceMinYear,tppExperienceMaxYear);
+            tpp.searchOnExperienceFilter(tppExperienceMinYear, tppExperienceMaxYear);
             tpp.clickOnFilterSubmitButton();
 
             tpp.clickOnLeftPaneButton(expectedIndustry);
@@ -3110,7 +3015,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             tpp.clickOnFilterSubmitButton();
 
             tpp.clickOnFilter(expectedExperienceFilter);
-            tpp.searchOnExperienceFilter(tppExperienceMinYear,tppExperienceMaxYear);
+            tpp.searchOnExperienceFilter(tppExperienceMinYear, tppExperienceMaxYear);
             tpp.clickOnFilterSubmitButton();
 
             tpp.clickOnFilter(expectedCTCFilter);
@@ -3134,7 +3039,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     // verifies location supply api data as well
     @Xray(test = "NITM-53525")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in location page.")
-    public void TestSuite_TP_TC13_checkSupplyGrowthDataVisibleLocation(){
+    public void TestSuite_TP_TC13_checkSupplyGrowthDataVisibleLocation() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -3150,11 +3055,11 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualLocationPageURL, locationViewDetailsURL, "Location page url doesn't match.");
             System.out.println("--- location page url matched ---");
 
-            Map<String,String> apiDataMap = new HashMap<>();
+            Map<String, String> apiDataMap = new HashMap<>();
 
             try {
                 page.onResponse(response -> {
-                    if(response.url().contains(supplyLocationURI)){
+                    if (response.url().contains(supplyLocationURI)) {
                         System.out.println("location supply api response received...");
                         String responseBody = response.text();
                         JSONObject resObj = new JSONObject(responseBody);
@@ -3162,25 +3067,25 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
                         for (int i = 0; i < primaryData.length(); i++) {
                             JSONObject data = primaryData.getJSONObject(i);
-                            if(data.has(locationKey)){
-                                if(data.get(locationKey) instanceof String){
+                            if (data.has(locationKey)) {
+                                if (data.get(locationKey) instanceof String) {
                                     String key = data.getString(locationKey);
                                     String value = data.getString(supplyKey);
-                                    if(value.startsWith("-") && value.endsWith(".0")){
-                                        value = value.replace("-","");
+                                    if (value.startsWith("-") && value.endsWith(".0")) {
+                                        value = value.replace("-", "");
                                     }
-                                    apiDataMap.put(key,value);
-                                } else{
+                                    apiDataMap.put(key, value);
+                                } else {
                                     System.out.println("Warning: The value for key '" + locationKey + "' is not a string. Skipping entry.");
                                 }
                             }
                         }
 
-                        Assert.assertTrue(tpp.verifySupplyChildData(apiDataMap, tpp.getSupplyData()),"supply data not matched");
+                        Assert.assertTrue(tpp.verifySupplyChildData(apiDataMap, tpp.getSupplyData()), "supply data not matched");
                         System.out.println("*** supply data verified ***");
                     }
                 });
-            } catch (Exception e){
+            } catch (Exception e) {
                 Assert.fail("API verification failed: " + e.getMessage());
             }
 
@@ -3191,7 +3096,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean checkSupplyGrowthData = tpp.verifySupplyDataCountVisible();
             Assert.assertTrue(checkSupplyGrowthData, "supply growth data is not visible.");
             System.out.println("--- supply data visible ---");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
@@ -3199,7 +3104,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     // verifies company supply api data as well
     @Xray(test = "NITM-53526")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in company page.")
-    public void TestSuite_TP_TC14_checkSupplyGrowthDataVisibleCompany(){
+    public void TestSuite_TP_TC14_checkSupplyGrowthDataVisibleCompany() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -3214,7 +3119,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             try {
                 page.onResponse(response -> {
-                    if(response.url().contains(supplyCompanyURI)){
+                    if (response.url().contains(supplyCompanyURI)) {
                         System.out.println("Company supply API response received...");
                         String responseBody = response.text();
                         JSONObject resObj = new JSONObject(responseBody);
@@ -3225,15 +3130,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                             for (int i = 0; i < primaryData.length(); i++) {
                                 JSONObject data = primaryData.getJSONObject(i);
 
-                                if(data.has(companyKey) && data.has(supplyKey)){
-                                    if(data.get(companyKey) instanceof String && data.get(supplyKey) instanceof String){
+                                if (data.has(companyKey) && data.has(supplyKey)) {
+                                    if (data.get(companyKey) instanceof String && data.get(supplyKey) instanceof String) {
                                         String key = data.getString(companyKey);
                                         String value = data.getString(supplyKey);
-                                        if(value.startsWith("-") && value.endsWith(".0")){
-                                            value = value.replace("-","");
+                                        if (value.startsWith("-") && value.endsWith(".0")) {
+                                            value = value.replace("-", "");
                                         }
-                                        apiDataMap.put(key,value);
-                                    } else{
+                                        apiDataMap.put(key, value);
+                                    } else {
                                         System.out.println("Warning: The value for key '" + companyKey + "' is not a string. Skipping entry.");
                                     }
                                 }
@@ -3257,7 +3162,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
             Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
             System.out.println("--- supply column visible ---");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
@@ -3265,7 +3170,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     // verifies designation supply api data as well
     @Xray(test = "NITM-53527")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in designation page.")
-    public void TestSuite_TP_TC15_checkSupplyGrowthDataVisibleDesignation(){
+    public void TestSuite_TP_TC15_checkSupplyGrowthDataVisibleDesignation() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -3277,11 +3182,11 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             tpp.clickOnLeftPaneButton(expectedDesignationFilter);
 
-            Map<String,String> apiDataMap = new HashMap<>();
+            Map<String, String> apiDataMap = new HashMap<>();
 
             try {
                 page.onResponse(response -> {
-                    if(response.url().contains(supplyDesignationURI)){
+                    if (response.url().contains(supplyDesignationURI)) {
                         System.out.println("Designation supply API response received...");
                         String responseBody = response.text();
                         JSONObject resObj = new JSONObject(responseBody);
@@ -3292,15 +3197,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                             for (int i = 0; i < primaryData.length(); i++) {
                                 JSONObject data = primaryData.getJSONObject(i);
 
-                                if(data.has(designationKey) && data.has(supplyKey)){
-                                    if(data.get(designationKey) instanceof String && data.get(supplyKey) instanceof String){
+                                if (data.has(designationKey) && data.has(supplyKey)) {
+                                    if (data.get(designationKey) instanceof String && data.get(supplyKey) instanceof String) {
                                         String key = data.getString(designationKey);
                                         String value = data.getString(supplyKey);
-                                        if(value.startsWith("-") && value.endsWith(".0")){
-                                            value = value.replace("-","");
+                                        if (value.startsWith("-") && value.endsWith(".0")) {
+                                            value = value.replace("-", "");
                                         }
-                                        apiDataMap.put(key,value);
-                                    } else{
+                                        apiDataMap.put(key, value);
+                                    } else {
                                         System.out.println("Warning: The value for key '" + designationKey + "' is not a string. Skipping entry.");
                                     }
                                 }
@@ -3324,7 +3229,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
             Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
             System.out.println("--- supply column visible ---");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
@@ -3332,7 +3237,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     // verifies industry supply api data as well
     @Xray(test = "NITM-53528")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in industry page.")
-    public void TestSuite_TP_TC16_checkSupplyGrowthDataVisibleIndustry(){
+    public void TestSuite_TP_TC16_checkSupplyGrowthDataVisibleIndustry() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -3348,7 +3253,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             try {
                 page.onResponse(response -> {
-                    if(response.url().contains(supplyIndustryURI)){
+                    if (response.url().contains(supplyIndustryURI)) {
                         System.out.println("Industry supply API response received...");
                         String responseBody = response.text();
                         JSONObject resObj = new JSONObject(responseBody);
@@ -3359,15 +3264,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                             for (int i = 0; i < primaryData.length(); i++) {
                                 JSONObject data = primaryData.getJSONObject(i);
 
-                                if(data.has(industryKey) && data.has(supplyKey)){
-                                    if(data.get(industryKey) instanceof String && data.get(supplyKey) instanceof String){
+                                if (data.has(industryKey) && data.has(supplyKey)) {
+                                    if (data.get(industryKey) instanceof String && data.get(supplyKey) instanceof String) {
                                         String key = data.getString(industryKey);
                                         String value = data.getString(supplyKey);
-                                        if(value.startsWith("-") && value.endsWith(".0")){
-                                            value = value.replace("-","");
+                                        if (value.startsWith("-") && value.endsWith(".0")) {
+                                            value = value.replace("-", "");
                                         }
-                                        apiDataMap.put(key,value);
-                                    } else{
+                                        apiDataMap.put(key, value);
+                                    } else {
                                         System.out.println("Warning: The value for key '" + industryKey + "' is not a string. Skipping entry.");
                                     }
                                 }
@@ -3391,7 +3296,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
             Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
             System.out.println("--- supply column visible ---");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
@@ -3399,7 +3304,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     // verifies institute supply api data as well
     @Xray(test = "NITM-53529")
     @Test(description = "It will check candidate growth data i.e supply data is visible where candidates >= 100 in institute page.")
-    public void TestSuite_TP_TC17_checkSupplyGrowthDataVisibleInstitute(){
+    public void TestSuite_TP_TC17_checkSupplyGrowthDataVisibleInstitute() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -3415,7 +3320,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             try {
                 page.onResponse(response -> {
-                    if(response.url().contains(supplyInstituteURI)){
+                    if (response.url().contains(supplyInstituteURI)) {
                         System.out.println("Institute supply API response received...");
                         String responseBody = response.text();
                         JSONObject resObj = new JSONObject(responseBody);
@@ -3426,15 +3331,15 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                             for (int i = 0; i < primaryData.length(); i++) {
                                 JSONObject data = primaryData.getJSONObject(i);
 
-                                if(data.has(instituteKey) && data.has(supplyKey)){
-                                    if(data.get(instituteKey) instanceof String && data.get(supplyKey) instanceof String){
+                                if (data.has(instituteKey) && data.has(supplyKey)) {
+                                    if (data.get(instituteKey) instanceof String && data.get(supplyKey) instanceof String) {
                                         String key = data.getString(instituteKey);
                                         String value = data.getString(supplyKey);
-                                        if(value.startsWith("-") && value.endsWith(".0")){
-                                            value = value.replace("-","");
+                                        if (value.startsWith("-") && value.endsWith(".0")) {
+                                            value = value.replace("-", "");
                                         }
-                                        apiDataMap.put(key.trim(),value);
-                                    } else{
+                                        apiDataMap.put(key.trim(), value);
+                                    } else {
                                         System.out.println("Warning: The value for key '" + instituteKey + "' is not a string. Skipping entry.");
                                     }
                                 }
@@ -3460,14 +3365,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean isSupplyColumnVisible = tpp.checkSupplyColumnHeadingVisibility();
             Assert.assertTrue(isSupplyColumnVisible, "supply column is not visible.");
             System.out.println("--- supply column visible ---");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-53530")
     @Test(description = "It will check that supply data is not visible where candidates < 100 in location page.")
-    public void TestSuite_TP_TC18_checkSupplyGrowthDataHiddenLocation(){
+    public void TestSuite_TP_TC18_checkSupplyGrowthDataHiddenLocation() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -3490,14 +3395,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean checkSupplyGrowthDataHidden = tpp.verifySupplyDataCountHidden();
             Assert.assertTrue(checkSupplyGrowthDataHidden, "supply growth data is visible.");
             System.out.println("--- trail (-) visible verified ---");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-53531")
     @Test(description = "It will check that supply data is not visible where candidates < 100 in company page.")
-    public void TestSuite_TP_TC19_checkSupplyGrowthDataHiddenCompany(){
+    public void TestSuite_TP_TC19_checkSupplyGrowthDataHiddenCompany() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -3520,14 +3425,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean checkSupplyGrowthDataHidden = tpp.verifySupplyDataCountHidden();
             Assert.assertTrue(checkSupplyGrowthDataHidden, "supply growth data is visible.");
             System.out.println("--- trail (-) visible verified ---");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-53532")
     @Test(description = "It will check that supply data is not visible where candidates < 100 in designation page.")
-    public void TestSuite_TP_TC20_checkSupplyGrowthDataHiddenDesignation(){
+    public void TestSuite_TP_TC20_checkSupplyGrowthDataHiddenDesignation() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -3550,14 +3455,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean checkSupplyGrowthDataHidden = tpp.verifySupplyDataCountHidden();
             Assert.assertTrue(checkSupplyGrowthDataHidden, "supply growth data is visible.");
             System.out.println("--- trail (-) visible verified ---");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-53533")
     @Test(description = "It will check that supply data is not visible where candidates < 100 in industry page.")
-    public void TestSuite_TP_TC21_checkSupplyGrowthDataHiddenIndustry(){
+    public void TestSuite_TP_TC21_checkSupplyGrowthDataHiddenIndustry() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -3580,14 +3485,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean checkSupplyGrowthDataHidden = tpp.verifySupplyDataCountHidden();
             Assert.assertTrue(checkSupplyGrowthDataHidden, "supply growth data is visible.");
             System.out.println("--- trail (-) visible verified ---");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-53534")
     @Test(description = "It will check that supply data is not visible where candidates < 100 in institute page.")
-    public void TestSuite_TP_TC22_checkSupplyGrowthDataHiddenInstitute(){
+    public void TestSuite_TP_TC22_checkSupplyGrowthDataHiddenInstitute() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -3610,14 +3515,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean checkSupplyGrowthDataHidden = tpp.verifySupplyDataCountHidden();
             Assert.assertTrue(checkSupplyGrowthDataHidden, "supply growth data is visible.");
             System.out.println("--- trail (-) visible verified ---");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-53537")
     @Test(description = "It will check that a single median ctc column is visible in institute details page.")
-    public void TestSuite_TP_TC25_instituteMedianCTCColumnVisible(){
+    public void TestSuite_TP_TC25_instituteMedianCTCColumnVisible() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -3641,14 +3546,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertEquals(actualMedianCTCColumnHeading, expectedMedianCTCColumnTitle, "Median CTC column title is different.");
             System.out.println("--- column title matched ---");
 
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-53659")
     @Test(description = "It will check demand and supply for particular location search")
-    public void TestSuite_TP_TC27_verifyDemandSupplyLocationSearch(){
+    public void TestSuite_TP_TC27_verifyDemandSupplyLocationSearch() {
         tpp.talentViewWriteSkills(tpSkill1);
         tpp.clickOnSubmitButton();
 
@@ -3670,7 +3575,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53660")
     @Test(description = "It will check demand and supply for particular company search")
-    public void TestSuite_TP_TC28_verifyDemandSupplyCompanySearch(){
+    public void TestSuite_TP_TC28_verifyDemandSupplyCompanySearch() {
         tpp.talentViewWriteSkills(tpSkill1);
         tpp.clickOnSubmitButton();
 
@@ -3692,7 +3597,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53661")
     @Test(description = "It will check demand and supply for particular designation search")
-    public void TestSuite_TP_TC29_verifyDemandSupplyDesignationSearch(){
+    public void TestSuite_TP_TC29_verifyDemandSupplyDesignationSearch() {
         tpp.talentViewWriteSkills(tpSkill1);
         tpp.clickOnSubmitButton();
 
@@ -3714,7 +3619,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53662")
     @Test(description = "It will check demand and supply for particular industry search")
-    public void TestSuite_TP_TC30_verifyDemandSupplyIndustrySearch(){
+    public void TestSuite_TP_TC30_verifyDemandSupplyIndustrySearch() {
         tpp.talentViewWriteSkills(tpSkill1);
         tpp.clickOnSubmitButton();
 
@@ -3736,7 +3641,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53663")
     @Test(description = "It will check demand and supply for particular institute search")
-    public void TestSuite_TP_TC31_verifyDemandSupplyInstituteSearch(){
+    public void TestSuite_TP_TC31_verifyDemandSupplyInstituteSearch() {
         tpp.talentViewWriteSkills(tpSkill1);
         tpp.clickOnSubmitButton();
 
@@ -3758,7 +3663,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
     @Xray(test = "NITM-53827")
     @Test(description = "It checks tooltip structure for demand and supply in location.")
-    public void TestSuite_TP_TC32_verifyDemandSupplyTooltipLocation(){
+    public void TestSuite_TP_TC32_verifyDemandSupplyTooltipLocation() {
         tpp.talentViewWriteSkills(tpSkill1);
         tpp.clickOnSubmitButton();
 
@@ -3769,13 +3674,13 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         System.out.println("--- supply tooltip verified ---");
 
         String actualDemandTooltipContent = tpp.getDemandTooltipContent();
-        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"location"), "Demand tooltip content doesn't match.");
+        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent, "location"), "Demand tooltip content doesn't match.");
         System.out.println("--- demand tooltip verified ---");
     }
 
     @Xray(test = "NITM-53828")
     @Test(description = "It checks tooltip structure for demand and supply in company.")
-    public void TestSuite_TP_TC33_verifyDemandSupplyTooltipCompany(){
+    public void TestSuite_TP_TC33_verifyDemandSupplyTooltipCompany() {
         tpp.talentViewWriteSkills(tpSkill1);
         tpp.clickOnSubmitButton();
 
@@ -3786,13 +3691,13 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         System.out.println("--- supply tooltip verified ---");
 
         String actualDemandTooltipContent = tpp.getDemandTooltipContent();
-        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"company"), "Demand tooltip content doesn't match.");
+        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent, "company"), "Demand tooltip content doesn't match.");
         System.out.println("--- demand tooltip verified ---");
     }
 
     @Xray(test = "NITM-53829")
     @Test(description = "It checks tooltip structure for demand and supply in designation.")
-    public void TestSuite_TP_TC34_verifyDemandSupplyTooltipDesignation(){
+    public void TestSuite_TP_TC34_verifyDemandSupplyTooltipDesignation() {
         tpp.talentViewWriteSkills(tpSkill1);
         tpp.clickOnSubmitButton();
 
@@ -3803,13 +3708,13 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         System.out.println("--- supply tooltip verified ---");
 
         String actualDemandTooltipContent = tpp.getDemandTooltipContent();
-        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent,"designation"), "Demand tooltip content doesn't match.");
+        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent, "designation"), "Demand tooltip content doesn't match.");
         System.out.println("--- demand tooltip verified ---");
     }
 
     @Xray(test = "NITM-53830")
     @Test(description = "It checks tooltip structure for demand and supply in industry.")
-    public void TestSuite_TP_TC35_verifyDemandSupplyTooltipIndustry(){
+    public void TestSuite_TP_TC35_verifyDemandSupplyTooltipIndustry() {
         tpp.talentViewWriteSkills(tpSkill1);
         tpp.clickOnSubmitButton();
 
@@ -3820,13 +3725,13 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         System.out.println("--- supply tooltip verified ---");
 
         String actualDemandTooltipContent = tpp.getDemandTooltipContent();
-        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent2,"industry"), "Demand tooltip content doesn't match.");
+        Assert.assertEquals(actualDemandTooltipContent, String.format(expectedDemandTooltipContent2, "industry"), "Demand tooltip content doesn't match.");
         System.out.println("--- demand tooltip verified ---");
     }
 
     @Xray(test = "NITM-53831")
     @Test(description = "It checks tooltip structure for demand and supply in institute.")
-    public void TestSuite_TP_TC36_verifyDemandSupplyTooltipInstitute(){
+    public void TestSuite_TP_TC36_verifyDemandSupplyTooltipInstitute() {
         tpp.talentViewWriteSkills(tpSkill1);
         tpp.clickOnSubmitButton();
 
@@ -3837,14 +3742,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
         System.out.println("--- supply tooltip verified ---");
 
         String actualDemandTooltipContent = tpp.getDemandTooltipContent();
-        Assert.assertEquals(actualDemandTooltipContent, String.format(prop.getProperty("expectedDemandTooltipContent3"),"institute"), "Demand tooltip content doesn't match.");
+        Assert.assertEquals(actualDemandTooltipContent, String.format(prop.getProperty("expectedDemandTooltipContent3"), "institute"), "Demand tooltip content doesn't match.");
         System.out.println("--- demand tooltip verified ---");
     }
 
     // Demand Column 3 rows check test cases
     @Xray(test = "NITM-54248")
     @Test(description = "It verifies the visibility of demand column as per 3 rows check in location.")
-    public void TestSuite_TP_TC37_verifyThreeRowCheckLocation(){
+    public void TestSuite_TP_TC37_verifyThreeRowCheckLocation() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.clickOnSubmitButton();
@@ -3869,14 +3774,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isDemandColumnVisibleMoreThan3, "Demand column is hidden.");
             System.out.println("--- check verified for more than 3 rows");
 
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54249")
     @Test(description = "It verifies the visibility of demand column as per 3 rows check in company.")
-    public void TestSuite_TP_TC38_verifyThreeRowCheckCompany(){
+    public void TestSuite_TP_TC38_verifyThreeRowCheckCompany() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.clickOnSubmitButton();
@@ -3902,14 +3807,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isDemandColumnVisibleMoreThan3, "Demand column is hidden.");
             System.out.println("--- check verified for more than 3 rows");
 
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54250")
     @Test(description = "It verifies the visibility of demand column as per 3 rows check in designation.")
-    public void TestSuite_TP_TC39_verifyThreeRowCheckDesignation(){
+    public void TestSuite_TP_TC39_verifyThreeRowCheckDesignation() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.clickOnSubmitButton();
@@ -3935,14 +3840,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isDemandColumnVisibleMoreThan3, "Demand column is hidden.");
             System.out.println("--- check verified for more than 3 rows");
 
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54251")
     @Test(description = "It verifies the visibility of demand column as per 3 rows check in industry.")
-    public void TestSuite_TP_TC40_verifyThreeRowCheckIndustry(){
+    public void TestSuite_TP_TC40_verifyThreeRowCheckIndustry() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.clickOnSubmitButton();
@@ -3967,14 +3872,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isDemandColumnVisibleMoreThan3, "Demand column is hidden.");
             System.out.println("--- check verified for more than 3 rows");
 
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54252")
     @Test(description = "It verifies the visibility of demand column as per 3 rows check in institute.")
-    public void TestSuite_TP_TC41_verifyThreeRowCheckInstitute(){
+    public void TestSuite_TP_TC41_verifyThreeRowCheckInstitute() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.clickOnSubmitButton();
@@ -3999,7 +3904,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isDemandColumnVisibleMoreThan3, "Demand column is hidden.");
             System.out.println("--- check verified for more than 3 rows");
 
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
@@ -4007,7 +3912,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     // FAQ Tooltip and Help Button Test Cases
     @Xray(test = "NITM-53766")
     @Test(description = "It verifies ? help button and tooltip visibility in Talent View.")
-    public void TestSuite_TalentPulse_TC_04_FAQ_verifyHelpButtonAndTooltipTalentView(){
+    public void TestSuite_TalentPulse_TC_04_FAQ_verifyHelpButtonAndTooltipTalentView() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -4038,7 +3943,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             generic.click(page, TalentViewPage.faqHelpBtn);
             network.stopUBARecorder();
 
-            try{
+            try {
 
                 JSONObject data = NetworkListener.getEventData();
                 System.out.println("UBA data---------->  " + data);
@@ -4051,14 +3956,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-53767")
     @Test(description = "It checks FAQ section accessibility with ? help button from Talent View.")
-    public void TestSuite_TalentPulse_TC_06_FAQ_checkFAQAccessibilityTalentView(){
+    public void TestSuite_TalentPulse_TC_06_FAQ_checkFAQAccessibilityTalentView() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(tpSkill2);
@@ -4087,7 +3992,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(allVisible, "all faq questions are not visible in default view.");
             System.out.println("--- All FAQ questions are visible ---");
 
-            try{
+            try {
 
                 JSONObject data = NetworkListener.getEventData();
                 System.out.println("UBA data---------->  " + data);
@@ -4100,14 +4005,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             } catch (Exception e) {
                 Assert.fail("UBA validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-53769")
     @Test(description = "It checks tooltip structure of Boolean off in Talent Insights form.")
-    public void TestSuite_TalentPulse_TC_08_FAQ_BooleanTooltipModel(){
+    public void TestSuite_TalentPulse_TC_08_FAQ_BooleanTooltipModel() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             network.setPage(page);
@@ -4143,18 +4048,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
 
-                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
-            } catch (Exception e){
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e) {
                 Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-53770")
     @Test(description = "It checks tooltip structure of Search in entire resume in Talent Insights form.")
-    public void TestSuite_TalentPulse_TC_09_FAQ_verifyToolTipSearchInEntireResume(){
+    public void TestSuite_TalentPulse_TC_09_FAQ_verifyToolTipSearchInEntireResume() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
 
@@ -4165,14 +4070,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTooltipContent = tpp.getSearchInEntireResumeTooltipContent();
             Assert.assertEquals(actualTooltipContent, prop.getProperty("expectedSearchInEntireResumeTooltipContent"), "Tooltip content doesn't match.");
             System.out.println("--- tooltip content verified ---");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-53773")
     @Test(description = "It checks tooltip structure of Expected Hike widget in Talent View.")
-    public void TestSuite_TalentPulse_TC_11_FAQ_verifyToolTipExpectedHike(){
+    public void TestSuite_TalentPulse_TC_11_FAQ_verifyToolTipExpectedHike() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.clickOnSubmitButton();
@@ -4184,7 +4089,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             String actualTooltipContent = tpp.getExpectedHikeTooltipContent();
             Assert.assertEquals(actualTooltipContent, prop.getProperty("expectedHikeTooltipContent"), "Expected Hike tooltip content doesn't match.");
             System.out.println("--- Expected Hike tooltip content verified ---");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
@@ -4192,7 +4097,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
     // Recent Search Story (NIR-45801) Test cases
     @Xray(test = "NITM-54028")
     @Test(description = "It checks the default search flow in the recent search dropdown.")
-    public void TestSuite_TP_TC_01_RecentSearch_checkDefaultSearchFlow(){
+    public void TestSuite_TP_TC_01_RecentSearch_checkDefaultSearchFlow() {
         try {
             tpp.talentViewWriteSkills(tpSkill1);
             tpp.talentViewWriteSkills(prop.getProperty("expectedSkill2"));
@@ -4209,7 +4114,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
 
             String actualSearch = tpp.getRecentSearchFromDropdown(1);
-            Assert.assertEquals(actualSearch,expectedSearch1, "Recent search doesn't match.");
+            Assert.assertEquals(actualSearch, expectedSearch1, "Recent search doesn't match.");
 
             network.setPage(page);
             network.startUBARecorder();
@@ -4226,18 +4131,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 System.out.println(data);
 
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
-                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
-            } catch (Exception e){
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e) {
                 Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54029")
     @Test(description = "It checks non-boolean strong search flow in recent search dropdown")
-    public void TestSuite_TP_TC_02_RecentSearch_checkNonBooleanStrongSearchFlow(){
+    public void TestSuite_TP_TC_02_RecentSearch_checkNonBooleanStrongSearchFlow() {
         try {
             tpp.talentViewWriteSkills(prop.getProperty("expectedSkill3"));
             tpp.clickOnEntireResumeSearch();
@@ -4251,7 +4156,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
 
             String actualSearch = tpp.getRecentSearchFromDropdown(1);
-            Assert.assertEquals(actualSearch,expectedSearch2, "Recent search doesn't match.");
+            Assert.assertEquals(actualSearch, expectedSearch2, "Recent search doesn't match.");
 
             network.setPage(page);
             network.startUBARecorder();
@@ -4268,18 +4173,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 System.out.println(data);
 
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
-                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
-            } catch (Exception e){
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e) {
                 Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54030")
     @Test(description = "It checks non-boolean weak search flow in recent search dropdown")
-    public void TestSuite_TP_TC_03_RecentSearch_checkNonBooleanWeakSearchFlow(){
+    public void TestSuite_TP_TC_03_RecentSearch_checkNonBooleanWeakSearchFlow() {
         try {
             tpp.talentViewWriteSkills(prop.getProperty("expectedSkill4"));
             tpp.uncheckMandatorySkillsCheckbox();
@@ -4293,7 +4198,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
 
             String actualSearch = tpp.getRecentSearchFromDropdown(1);
-            Assert.assertEquals(actualSearch,expectedSearch3, "Recent search doesn't match.");
+            Assert.assertEquals(actualSearch, expectedSearch3, "Recent search doesn't match.");
 
             network.setPage(page);
             network.startUBARecorder();
@@ -4310,18 +4215,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 System.out.println(data);
 
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
-                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
-            } catch (Exception e){
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e) {
                 Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54031")
     @Test(description = "It verifies the flow of non-boolean search (with both unchecked) in recent search dropdown")
-    public void TestSuite_TP_TC_04_RecentSearch_bothUncheckedNonBooleanSearchFlow(){
+    public void TestSuite_TP_TC_04_RecentSearch_bothUncheckedNonBooleanSearchFlow() {
         try {
             tpp.talentViewWriteSkills(prop.getProperty("expectedSkill5"));
             tpp.talentViewWriteSkills(prop.getProperty("expectedSkill6"));
@@ -4337,7 +4242,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
 
             String actualSearch = tpp.getRecentSearchFromDropdown(1);
-            Assert.assertEquals(actualSearch,expectedSearch4, "Recent search doesn't match.");
+            Assert.assertEquals(actualSearch, expectedSearch4, "Recent search doesn't match.");
 
             network.setPage(page);
             network.startUBARecorder();
@@ -4354,18 +4259,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 System.out.println(data);
 
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
-                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
-            } catch (Exception e){
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e) {
                 Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54032")
     @Test(description = "It checks strong boolean search flow in recent search dropdown")
-    public void TestSuite_TP_TC_05_RecentSearch_checkStrongBooleanSearchFlow(){
+    public void TestSuite_TP_TC_05_RecentSearch_checkStrongBooleanSearchFlow() {
         try {
             tpp.clickOnBooleanButton();
             tpp.talentViewWriteSkills(expectedSkill7);
@@ -4381,7 +4286,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
 
             String actualSearch = tpp.getRecentSearchFromDropdown(1);
-            Assert.assertEquals(actualSearch,expectedSearch5, "Recent search doesn't match.");
+            Assert.assertEquals(actualSearch, expectedSearch5, "Recent search doesn't match.");
 
             network.setPage(page);
             network.startUBARecorder();
@@ -4401,18 +4306,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 System.out.println(data);
 
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
-                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
-            } catch (Exception e){
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e) {
                 Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54033")
     @Test(description = "It checks weak boolean search flow in recent search dropdown")
-    public void TestSuite_TP_TC_06_RecentSearch_checkWeakBooleanSearchFlow(){
+    public void TestSuite_TP_TC_06_RecentSearch_checkWeakBooleanSearchFlow() {
         try {
             tpp.clickOnBooleanButton();
             tpp.talentViewWriteSkills(expectedSkill7);
@@ -4429,7 +4334,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
 
             String actualSearch = tpp.getRecentSearchFromDropdown(1);
-            Assert.assertEquals(actualSearch,expectedSearch6, "Recent search doesn't match.");
+            Assert.assertEquals(actualSearch, expectedSearch6, "Recent search doesn't match.");
 
             network.setPage(page);
             network.startUBARecorder();
@@ -4446,18 +4351,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 System.out.println(data);
 
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
-                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
-            } catch (Exception e){
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e) {
                 Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54037")
     @Test(description = "It checks that both boolean and non-boolean search appears in the recent searches dropdown.")
-    public void TestSuite_TP_TC_07_RecentSearch_verifyBothBooleanAndNonBooleanSearchFlow(){
+    public void TestSuite_TP_TC_07_RecentSearch_verifyBothBooleanAndNonBooleanSearchFlow() {
         try {
             // non-boolean search
             tpp.talentViewWriteSkills(prop.getProperty("expectedSkill9"));
@@ -4485,16 +4390,16 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
 
             String actualMostRecentSearch = tpp.getRecentSearchFromDropdown(1);
-            Assert.assertEquals(actualMostRecentSearch,expectedSearch8, "Most Recent search doesn't match with boolean search.");
+            Assert.assertEquals(actualMostRecentSearch, expectedSearch8, "Most Recent search doesn't match with boolean search.");
             System.out.println("--- most recent boolean search verified ---");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54038")
     @Test(description = "It verifies that a single skill search in both boolean and non-boolean mode is not repeated in the dropdown.")
-    public void TestSuite_TP_TC_08_RecentSearch_verifySingleSkillSearchInBothMode(){
+    public void TestSuite_TP_TC_08_RecentSearch_verifySingleSkillSearchInBothMode() {
         try {
             // non-boolean search
             tpp.talentViewWriteSkills(tpSkill1);
@@ -4535,18 +4440,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 System.out.println(data);
 
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
-                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
-            } catch (Exception e){
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e) {
                 Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54039")
     @Test(description = "It verifies the recent searches dropdown displays only the last 30 searches.")
-    public void TestSuite_TP_TC_09_RecentSearch_verifyOnlyLastThirtySearchesVisible(){
+    public void TestSuite_TP_TC_09_RecentSearch_verifyOnlyLastThirtySearchesVisible() {
         try {
             tpp.navigateToSearchDropdown2();
 
@@ -4555,14 +4460,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
 
             int beforeSearchesCount = tpp.getAllRecentSearchesList().count();
             Assert.assertTrue(beforeSearchesCount <= Integer.parseInt(prop.getProperty("expectedMostSearchesCount")), "Max searches count doesn't match");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54043")
     @Test(description = "It checks if refreshing the page maintains the recent searches dropdown and shows the latest searches.")
-    public void TestSuite_TP_TC_10_RecentSearch_checkSearchDropdownBehaviourOnRefresh(){
+    public void TestSuite_TP_TC_10_RecentSearch_checkSearchDropdownBehaviourOnRefresh() {
         try {
             tpp.navigateToSearchDropdown2();
             try {
@@ -4577,7 +4482,7 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                         System.out.println("--- Search API query data and time validated ---");
                     }
                 });
-            } catch (Exception e){
+            } catch (Exception e) {
                 Assert.fail("API verification failed: " + e.getMessage());
             }
 
@@ -4585,14 +4490,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertTrue(isDropdownVisible, "Dropdown isn't visible.");
 
             System.out.println("*** Search lists verified ***");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54045")
     @Test(description = "It checks if a search with invalid Boolean operators is handled correctly.")
-    public void TestSuite_TP_TC_11_RecentSearch_verifyInvalidBooleanSearchHandling(){
+    public void TestSuite_TP_TC_11_RecentSearch_verifyInvalidBooleanSearchHandling() {
         try {
             tpp.clickOnBooleanButton();
             tpp.talentViewWriteSkills(tpSkill1);
@@ -4612,14 +4517,14 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             Assert.assertNotEquals(actualMostRecentSearch, prop.getProperty("expectedInvalidSearch"), "Invalid search is visible in dropdown.");
             System.out.println("--- Recent search dropdown validated ---");
 
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54047")
     @Test(description = "It verifies that a user can modify the search after clicking on a recent non-boolean search.")
-    public void TestSuite_TP_TC_12_RecentSearch_verifyNonBooleanRecentSearchModification(){
+    public void TestSuite_TP_TC_12_RecentSearch_verifyNonBooleanRecentSearchModification() {
         try {
             tpp.navigateToSearchDropdown2();
             network.setPage(page);
@@ -4657,18 +4562,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 System.out.println(data);
 
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
-                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
-            } catch (Exception e){
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e) {
                 Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54048")
     @Test(description = "It verifies that a user can modify the search after clicking on a recent boolean search.")
-    public void TestSuite_TP_TC_13_RecentSearch_verifyBooleanRecentSearchModification(){
+    public void TestSuite_TP_TC_13_RecentSearch_verifyBooleanRecentSearchModification() {
         try {
             tpp.clickOnBooleanButton();
             tpp.talentViewWriteSkills(tpSkill1);
@@ -4712,18 +4617,18 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
                 System.out.println(data);
 
                 UbaEventWriter ubaEventWriter = new UbaEventWriter();
-                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls",tpp.getCurrentTestCaseName(), false).assertAll();
-            } catch (Exception e){
+                ubaEventWriter.verifyUBAEvents(data, "UBA\\TalentPulse.xls", tpp.getCurrentTestCaseName(), false).assertAll();
+            } catch (Exception e) {
                 Assert.fail("UBA Validation failed for testcase: " + tpp.getCurrentFunctionName() + " with error: " + e.getMessage());
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54049")
     @Test(description = "It checks that recent search dropdown appears only when skills field is empty.")
-    public void TestSuite_TP_TC_14_RecentSearch_verifyDefaultDropdownBehaviour(){
+    public void TestSuite_TP_TC_14_RecentSearch_verifyDefaultDropdownBehaviour() {
         try {
             tpp.navigateToSearchDropdown2();
             // suggester field is empty
@@ -4737,21 +4642,21 @@ Assert.fail(UrlProviderPage.printReasonForFailure(e));
             boolean isDropdownVisibleWhenFilled = tpp.checkRecentSearchDropdownVisible();
             Assert.assertFalse(isDropdownVisibleWhenFilled, "Dropdown is visible when suggester field is filled.");
             System.out.println("--- Dropdown hidden when suggester is filled ---");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
 
     @Xray(test = "NITM-54036")
     @Test(description = "It verifies that the time is correctly displayed in the recent searches dropdown.")
-    public void TestSuite_TP_TC_15_RecentSearch_verifySearchExecutionTimeDisplayed(){
+    public void TestSuite_TP_TC_15_RecentSearch_verifySearchExecutionTimeDisplayed() {
         try {
             tpp.navigateToSearchDropdown2();
 
             boolean isSearchExecutionExecutionValid = tpp.checkValidSearchExecutionTime();
             Assert.assertTrue(isSearchExecutionExecutionValid, "Search execution time doesn't match.");
             System.out.println("--- Search Query Execution time verified ---");
-        } catch (Exception e){
+        } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
