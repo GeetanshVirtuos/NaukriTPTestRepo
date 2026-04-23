@@ -45,8 +45,7 @@ public class TalentPulseLanding {
 
     private final String searchForm = "//button[@data-testid = 'tab-0' and text()='Search form']";
 
-    private final String aiSearchAssist = "//button[@data-testid = 'tab-1']//span[text()='AI assist']";
-
+    private final String aiSearchAssist = "//button[@data-testid = 'nlp-search-form']//span[text()='AI assist']";
 
     //Locators for Competitor View Tab on Talent pulse Landing page
     private final String competitorViewTab = "//button[text()='Competitor insights']";
@@ -66,7 +65,7 @@ public class TalentPulseLanding {
     private final String searchCurrentDesignationCheckbox = "//label[@data-testid='landing-view-search-in-current-designation-checkbox-label']//span[@data-value='true']";
     private final String includeSimilarDesignationsLabel = "//label[@data-testid='landing-view-include-similar-designations-checkbox-label']//span[contains(text(),'Include similar designations')]";
     private final String includeSimilarDesignationsCheckbox = "//label[@data-testid='landing-view-include-similar-designations-checkbox-label']//span[@data-value='false']";
-    private final String remindMeLaterButton = "//button[@data-testid='remind-me-later-btn' and normalize-space(text())='Remind me later']";
+    private final String remindMeLaterButton = "//button[@data-testid='search-education-modal-search-now-btn' and normalize-space(text())='Got it']";
     private final String tryNowButton = "//button[@data-testid='try-now-btn' and normalize-space(text())='Try now']";
     private final String aiSearchAssistTitle = "//span[text()='Planning made simple with AI']";
     private final String aiSearchAssistSubTitle = "//span[text()='Replace manual inputs with AI-powered insights to save time and plan better.']";
@@ -91,7 +90,7 @@ public class TalentPulseLanding {
     private final String suggestionContent = "//div[contains(@class,'suggestion-content')]";
 
     // === Download flow ===
-    private final String downloadNowButton = "//button[normalize-space(text())='Download now']";
+    private final String downloadNowButton = "//button[normalize-space(text())='Download']";
     private final String preparingToDownloadText = "//*[contains(text(),'Preparing to download')]";
     private final String reportDownloadedText = "//*[contains(text(),'Report downloaded')]";
 
@@ -261,10 +260,10 @@ public class TalentPulseLanding {
     }
 
     public void clickRemindMeLater() throws Exception {
-        String expectedText = "Remind me later";
+        String expectedText = "Got it";
         page.waitForSelector(remindMeLaterButton);
         String actualText = generic.getText(page, remindMeLaterButton).trim();
-        Assert.assertEquals(actualText, expectedText, "'Remind me later' button text mismatch");
+        Assert.assertEquals(actualText, expectedText, "'Got it' button text mismatch");
         generic.click(page, remindMeLaterButton);
     }
 

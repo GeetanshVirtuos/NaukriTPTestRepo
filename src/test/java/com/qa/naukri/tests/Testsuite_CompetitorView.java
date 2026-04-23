@@ -267,7 +267,7 @@ public class Testsuite_CompetitorView extends Base {
         }
     }
 
-    @Xray(test = "NIAITM-71877")
+    @Xray(test = "NIAITM-71877") // Failed
     @Test(description = "Verify 'My company' tab functionality in Talent Flow overview")
     public void TC_Testsuite_TalentPulse_007VerifyMyCompanyTabInTalentFlow() {
         try {
@@ -474,7 +474,7 @@ public class Testsuite_CompetitorView extends Base {
         }
     }
 
-    @Xray(test = "NIAITM-71886")
+    @Xray(test = "NIAITM-71886") //Failed
     @Test(description = "Verify next page functionality. By default user land on Page 1 click next button and check page 2 is selected or not")
     public void TC_Testsuite_TalentPulse_012VerifyNextPageFunctionality() {
         try {
@@ -500,7 +500,7 @@ public class Testsuite_CompetitorView extends Base {
         }
     }
 
-    @Xray(test = "NIAITM-71887")
+    @Xray(test = "NIAITM-71887") //Failed
     @Test(description = "Now go back to 1st page by click back button and check 1st page is selected or not")
     public void TC_Testsuite_TalentPulse_013VerifyBackToFirstPageFunctionality() {
         try {
