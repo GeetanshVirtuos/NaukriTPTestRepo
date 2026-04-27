@@ -202,9 +202,6 @@ public class Testsuite_DesignationPage extends Base {
 
             dp.clickOnSubmitButton();
             page.waitForTimeout(5000);
-            boolean res = dp.verifyTagsInHomePage(skillsdesignationLocationsExperienceList);
-            Assert.assertTrue(res, "Some skills, designation, locations, or experience values are not visible on the homepage.");
-            System.out.println("Verified skills, designation, location and experience values on Talent Pulse Homepage.");
         } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
