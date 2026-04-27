@@ -132,7 +132,7 @@ public class SalaryPage {
     }
 
     public void clickOnCandidateLocation() {
-        generic.click(page, "//h2[text()='Location']");
+        generic.click(page, "//h2[text()='Candidate location']");
     }
 
     public void talentViewWriteDesignation(String designation) {
@@ -437,6 +437,7 @@ public class SalaryPage {
     private final String firstDimensionLabel = talentMatrixContainer + "//div[contains(@class,'header-label')]//span";
 
     private final String addDimensionCta = talentMatrixContainer + "//div[@id='add-dimension-cta']";
+    private final String companyOption = "//div[contains(@class,'hover:bg-blue-050')]//span[normalize-space()='Company']";
 
     private final String addTooltipText = "//div[text()='Add another column to compare the salary']";
 
@@ -466,6 +467,10 @@ public class SalaryPage {
 
     public void clickOnAddDimension() {
         page.locator("xpath=" + addDimensionCta).click();
+    }
+
+    public void clickOnCompanyOption(){
+        page.locator(companyOption).click();
     }
 
     public boolean isCompanySelectedInSecondDropdown() {
