@@ -161,6 +161,7 @@ public class Testsuite_AIAssist extends Base {
             tplp.clickRemindMeLater();
             String aiSearchAssist = tplp.getAiSearchAssist();
             Assert.assertEquals(aiSearchAssist, aiSearchAssistTab, "AI Search Assist Tab is not present");
+            tplp.clickUseAIAssist();
             List<String> apiRecentSearches = new ArrayList<>();
             List<String> apiNlpSuggestions = new ArrayList<>();
             page.onResponse(response -> {
@@ -321,45 +322,23 @@ public class Testsuite_AIAssist extends Base {
             page.onResponse(response -> {
                 String url = response.url();
                 for (String endpoint : apiEndpoints) {
-
                     if (url.contains(endpoint) && !printedEndpoints.contains(endpoint)) {
-
                         printedEndpoints.add(endpoint);
-
                         int status = response.status();
-
-
                         String statusText = (status == 200) ? "PASS" : "FAIL";
-
                         String formattedLog = String.format(
-
                                 "%-10s | %-35s | Status: %-3d",
-
                                 statusText,
-
                                 endpoint,
-
                                 status,
-
                                 url
-
                         );
-
-
                         System.out.println(formattedLog);
-
                     }
-
                 }
-
             });
-
-
             page.waitForTimeout(5000);
-
-
             boolean isNlpQueryVisible = tplp.verifyNlpQueryVisible(nlpquery);
-
             Assert.assertTrue(isNlpQueryVisible, "Entered NLP query is not visible on All Reports page");
         } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));

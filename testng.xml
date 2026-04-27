@@ -3,7 +3,7 @@
 
     <!-- Register your execution listener -->
     <listeners>
-        <listener class-name="com.test.TestNGExecutionListener"/>
+        <listener class-name="com.qa.naukri.listeners.ExtentReportListeners"/>
     </listeners>
 
 
