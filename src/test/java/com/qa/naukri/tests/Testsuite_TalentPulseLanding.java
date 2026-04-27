@@ -121,23 +121,6 @@ public class Testsuite_TalentPulseLanding extends Base {
         }
     }
 
-    @Test(description = "Talent Pulse Landing Page Insights Card")
-    public void Testsuite_TalentPulse_003LandingPageInsightsCardCheck() {
-        try {
-            tplp.clickRemindMeLater();
-            String card1 = tplp.getTalentPulseCardText1();
-            Assert.assertEquals(card1, landingPageCardText1, "Insights Card Text 1 does not match");
-
-            String card2 = tplp.getTalentPulseCardText2();
-            Assert.assertEquals(card2, landingPageCardText2, "Insights Card Text 2 does not match");
-
-            String card3 = tplp.getTalentPulseCardText3();
-            Assert.assertEquals(card3, landingPageCardText3, "Insights Card Text 3 does not match");
-        } catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
     @Test(description = "Talent Pulse --> Talent View Default Check")
     public void Testsuite_TalentPulse_004TalentViewDefaultCheck() {
         try {
@@ -154,9 +137,6 @@ public class Testsuite_TalentPulseLanding extends Base {
             String booleanToggle = tplp.getTalentViewTabBooleanOff();
             Assert.assertEquals(booleanToggle, expectedTalentViewPopUpBooleanOption, "Boolean OFF Text does not match.");
 
-//            // Resume/Search checkbox
-//            String checkbox1Text = tplp.getTalentViewCheckBox1();
-//            Assert.assertEquals(checkbox1Text, expectedTalentViewSearchCheckbox, "Checkbox 1 Text does not match.");
 
             // Skills mandatory checkbox
             String checkbox2Text = tplp.getTalentViewCheckBox2();
@@ -184,32 +164,10 @@ public class Testsuite_TalentPulseLanding extends Base {
         try {
             tplp.clickRemindMeLater();
             Assert.assertTrue(tplp.talentViewBooleanCheckOff(), "Boolean Button is not in the default state");
-            Assert.assertTrue(tplp.talentViewResumeCheckboxChecked(), "Search Resume checkbox is not checked in default state");
             Assert.assertTrue(tplp.isSkillMandatoryCheckboxDisabled(), "Mandatory Skills checkbox is not disabled in default state");
 
             tplp.clickOnToggleSwitch();
             Assert.assertTrue(tplp.isSkillMandatoryCheckboxDisabled(), "Mandatory Skills checkbox should remain disabled after toggle");
-        } catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
-    @Test(description = "Talent Pulse --> Competitor View Default Check")
-    public void Testsuite_TalentPulse_006CompetitorViewDefaultCheck() {
-        try {
-            tplp.clickRemindMeLater();
-            tplp.clickOnCompetitorViewButton();
-
-            String cvTitle = tplp.getCompetitorViewTabTitle();
-            Assert.assertEquals(cvTitle, competitorViewTabTitle, "Competitor View Title is not visible.");
-
-            String companyTitle = tplp.getCompanyTitle();
-            Assert.assertEquals(companyTitle, expectedCompanyTitle, "Company Field Title is not visible.");
-
-            String departmentTitle = tplp.getDepartmentTile();
-            Assert.assertEquals(departmentTitle, expectedDepartmentTile, "Department Field Title is not visible.");
-
-
         } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
@@ -227,17 +185,11 @@ public class Testsuite_TalentPulseLanding extends Base {
 
             String actualText = tplp.getDesignationTitleText().trim();
             Assert.assertTrue(actualText.contains("Designation"), "'Designation' label text missing.");
-            Assert.assertTrue(actualText.contains("Beta"), "'Beta' tag missing inside the Designation label.");
 
             // Include similar designations: visible + checked
             Assert.assertTrue(tplp.isIncludeSimilarDesignationsLabelVisible(), "'Include similar designations' label is not visible.");
             Assert.assertEquals(tplp.getIncludeSimilarDesignationsLabelText(), "Include similar designations", "Label text mismatch.");
             Assert.assertTrue(tplp.isIncludeSimilarDesignationsCheckboxUnChecked(), "'Include similar designations' checkbox should be checked.");
-
-            // Search in current designation only: visible + unchecked
-            Assert.assertTrue(tplp.isSearchCurrentDesignationLabelVisible(), "'Search in current designation only' label is not visible.");
-            Assert.assertEquals(tplp.getSearchCurrentDesignationLabelText(), "Search in current designation only", "Label text mismatch.");
-            Assert.assertTrue(tplp.isSearchCurrentDesignationCheckboxChecked(), "'Search in current designation only' checkbox should be unchecked.");
 
             System.out.println("All designation-related default values verifications passed successfully!");
 

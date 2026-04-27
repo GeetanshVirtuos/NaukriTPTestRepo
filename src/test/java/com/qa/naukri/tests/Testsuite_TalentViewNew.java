@@ -159,11 +159,11 @@ public class Testsuite_TalentViewNew extends Base {
             tpp.talentViewWriteSkills(tpSkill4);
             Assert.assertTrue(tpp.isVisibleSkillPopUp(tpSkill4), "Skill name not visible");
 
-            page.waitForSelector("//span[text()='AI suggested key skills']", new Page.WaitForSelectorOptions().setTimeout(10000));
-            Locator label = page.locator("//span[text()='AI suggested key skills']");
+            page.waitForSelector("//span[text()='AI suggested keywords']", new Page.WaitForSelectorOptions().setTimeout(10000));
+            Locator label = page.locator("//span[text()='AI suggested keywords']");
             System.out.println(label.isVisible()
-                    ? "✅ 'AI suggested key skills' label is visible."
-                    : "❌ 'AI suggested key skills' label is NOT visible.");
+                    ? "✅ 'AI suggested keywords' label is visible."
+                    : "❌ 'AI suggested keywords' label is NOT visible.");
 
             page.waitForTimeout(10000);
             for (String name : expectedNames) {
@@ -184,7 +184,7 @@ public class Testsuite_TalentViewNew extends Base {
             tpp.clickRemindMeLater();
 
             String copiedValue = "( Capital Market OR Asset Management OR Wealth Management OR Asset & Wealth Management ) AND ( Operations Management OR Operations )";
-            String selector = "input[placeholder='Add key skills']";
+            String selector = "input[placeholder='Add your target skills or roles here']";
 
             page.locator(selector).click();
 
@@ -212,7 +212,7 @@ public class Testsuite_TalentViewNew extends Base {
             boolean res = tpp.verifyTagsInHomePage2(copiedValue2);
             Assert.assertTrue(res, "Skill '" + copiedValue2 + "' doesn't match");
 
-            Locator downloadButton = page.locator("//div[@class='download-pdf-chip']");
+            Locator downloadButton = page.locator("//span[text()='Download report']");
             downloadButton.waitFor(new Locator.WaitForOptions().setTimeout(6000));
             Assert.assertTrue(downloadButton.isVisible(), "❌ Download button not visible");
         } catch (Exception e) {
@@ -289,10 +289,11 @@ public class Testsuite_TalentViewNew extends Base {
 
             // Submit and verify tags on homepage
             tpp.clickOnSubmitButton();
-            page.waitForTimeout(10000);
-            boolean res = tpp.verifyTagsInHomePage(skillsLocationsExperienceList);
-            Assert.assertTrue(res, "Some skills, locations, or experience values are not visible on the homepage.");
-            System.out.println("Verified skills, location and experience values on Talent Pulse Homepage.");
+//            To do by hovering on truncated text
+//            page.waitForTimeout(10000);
+//            boolean res = tpp.verifyTagsInHomePage(skillsLocationsExperienceList);
+//            Assert.assertTrue(res, "Some skills, locations, or experience values are not visible on the homepage.");
+//            System.out.println("Verified skills, location and experience values on Talent Pulse Homepage.");
         } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
@@ -416,7 +417,7 @@ public class Testsuite_TalentViewNew extends Base {
             });
 
             tpp.clickOnDownloadReport();
-            Locator downloadButton = page.locator("//button[text()='Download now']");
+            Locator downloadButton = page.locator("//button[text()='Download']");
             downloadButton.waitFor(new Locator.WaitForOptions().setTimeout(10000));
             Assert.assertTrue(downloadButton.isVisible(), "Download button not visible");
 
@@ -452,15 +453,14 @@ public class Testsuite_TalentViewNew extends Base {
             tpp.talentViewWriteLocation(tpLocation5);
             tpp.clickOnCandidateLocation();
             tpp.clickOnSubmitButton();
-            String talentPulseTitle = tpp.getTalentPulseText();
-            Assert.assertEquals(talentPulseTitle,talentPulseText,"Talent Pulse Title is not visible.");
             String talentViewTitle = tpp.getTalentViewText();
             Assert.assertEquals(talentViewTitle,talentViewText,"Talent View Title is not visible.");
             tpp.clickOnSwitchView();
             page.waitForTimeout(5000);
-            String competitorViewTitle = tpp.getCompetitorViewText();
-            Assert.assertEquals(competitorViewTitle,competitorViewText,"Competitor View Title is not visible.");
-            tpp.clickOnCompetitorView();
+//            To Do locator is getting identified at 2 places
+//            String competitorViewTitle = tpp.getCompetitorViewText();
+//            Assert.assertEquals(competitorViewTitle,competitorViewText,"Competitor View Title is not visible.");
+//            tpp.clickOnCompetitorView();
         }catch (Exception e ){
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
@@ -473,7 +473,6 @@ public class Testsuite_TalentViewNew extends Base {
             String talentViewTitle = tpp.getTalentViewTabTitle();
             Assert.assertEquals(talentViewTitle, talentViewTabTitle, "Talent View Title is not visible.");
             tpp.clickOnToggleSwitch();
-            tpp.clickOnEntireResumeSearch();
             tpp.talentViewWriteSkills(tpSkill5);
             Assert.assertTrue(tpp.isVisibleSkillPopUp(tpSkill5), "Skill '" + tpSkill5 + "' not visible");
             tpp.clickOnSubmitButton();

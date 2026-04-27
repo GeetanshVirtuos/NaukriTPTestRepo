@@ -201,7 +201,7 @@ public class TalentViewPage {
     private final String recentSearchList = "//div[@class='rsearch-query']";
     private final String talentViewTabTitle = "//p[text()='Get talent trends']";
     private final String toggleSwitch = "//button[@data-testid='toggle-button']";
-    private final String locationTitle = "//h2[text()='Location']";
+    private final String locationTitle = "//h2[text()='Candidate location']";
     private final String workExperience = "//p[text()='Work experience']";
     private final String keySkills = "//div[text()='Key skills ']";
     private final String booleanOn = "//button[@data-testid='toggle-button' and @aria-pressed='true']";
@@ -213,7 +213,7 @@ public class TalentViewPage {
     private final String includeSimilarDesignationsCheckbox = "//label[@data-testid='landing-view-include-similar-designations-checkbox-label']//span[@data-value='true']";
     private final String tryNowButton = "//button[@data-testid='try-now-btn' and normalize-space(text())='Try now']";
     private final String designationTabLeftPane = "//span[text()='Designation']";
-    private final String remindMeLaterButton = "//button[@data-testid='remind-me-later-btn' and normalize-space(text())='Remind me later']";
+    private final String remindMeLaterButton = "//button[@data-testid='search-education-modal-search-now-btn' and normalize-space(text())='Got it']";
     private final String talentPulseText = "//a[text()='Talent Pulse']";
     private final String talentViewText = "//span[text()='Talent insights']";
     private final String switchView = "//div[text()='Switch view']";
@@ -320,9 +320,9 @@ public class TalentViewPage {
     }
 
     public void clickRemindMeLater() throws Exception {
-        String expectedText = "Remind me later";
+        String expectedText = "Got it";
         String actualText = generic.getText(page, remindMeLaterButton).trim();
-        Assert.assertEquals(actualText, expectedText, "'Remind me later' button text mismatch");
+        Assert.assertEquals(actualText, expectedText, "'Got it' button text mismatch");
         generic.click(page, remindMeLaterButton);
     }
 
@@ -478,16 +478,14 @@ public class TalentViewPage {
     public void talentViewWriteSkills(String skills){
         generic.click(page, talentViewAddKeySkills);
         generic.fill(page, talentViewAddKeySkills, skills);
-        generic.waitForSelector(page, dropDownListTalentView);
+        generic.waitForSelector(page, "//div[@class='drop-layer suggestor-drop-layer  direction-bottom ']//ul[@class='layer-wrap']"); // original dropdown container
         try{
             generic.waitForSelector(page, String.format(keyskillSelect,skills));
-//            generic.isVisible(page, String.format(keyskillSelect,skills));
         }catch(Exception e){
             generic.clear(page,talentViewAddKeySkills);
             generic.click(page, talentViewAddKeySkills);
             generic.fill(page, talentViewAddKeySkills, skills);
             generic.isVisible(page, String.format(keyskillSelect,skills));
-
         }
         generic.click(page, String.format(keyskillSelect,skills));
     }

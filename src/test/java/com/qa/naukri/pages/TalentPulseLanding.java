@@ -23,7 +23,7 @@ public class TalentPulseLanding {
     //Locators for Talent View Tab on Talent Pulse landing page
     private final String talentViewTab = "//button[text()='Talent insights']";
     private final String talentViewTabTitle = "//p[text()='Get talent trends']";
-    private final String keySkillsTitle = "//div[@class='skills-title-text']";
+    private final String keySkillsTitle = "//div[text()='Keywords ']";
     private final String booleanOff = "//span[@data-testid='skills-boolean-toggle' and text()='Boolean off']";
     private final String toggleSwitch = "//button[@data-testid='toggle-button']";
     private final String talentViewTabBooleanOff = "//span[text()='Boolean off']";
@@ -31,7 +31,7 @@ public class TalentPulseLanding {
     private final String talentViewCheckBox1 = "//span[text()='Search entire resume']";
     private final String talentViewCheckBox1Checked = "//label[@data-testid='landing-view-skills-search-entire-resume-checkbox-label']//span[@data-value='true']";
     private final String talentViewCheckBox1UnChecked = "label[@data-testid='landing-view-skills-search-entire-resume-checkbox-label']//span[@data-value='false']";
-    private final String talentViewCheckBox2 = "//span[text()='Make all skills mandatory']";
+    private final String talentViewCheckBox2 = "//span[text()='Make all keywords mandatory']";
     private final String talentViewCheckBox2Checked = "//label[@data-testid='landing-view-skills-all-skills-mandatory-checkbox-label']//span[@data-value='true']";
     private final String talentViewCheckBox2UnChecked = "//label[@data-testid='landing-view-skills-all-skills-mandatory-checkbox-label']//span[@data-value='false']";
 
