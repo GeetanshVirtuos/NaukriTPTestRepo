@@ -7,105 +7,105 @@
     </listeners>
 
 
-    <!--    <test name ="Talent Pulse Landing Page">-->
-    <!--        <classes>-->
-    <!--            <class name="com.qa.naukri.tests.Testsuite_TalentPulseLanding">-->
-    <!--                <methods>-->
-    <!--                    <include name="Testsuite_TalentPulse_001LandingPageTalentViewTabCheck"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_002LandingPageCompetitorViewTabCheck"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_003LandingPageInsightsCardCheck"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_004TalentViewDefaultCheck"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_005TalentViewDefaultStateCheck"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_006CompetitorViewDefaultCheck"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_007_DesignationSearch"/>-->
-    <!--                </methods>-->
-    <!--            </class>-->
-    <!--        </classes>-->
-    <!--    </test>-->
-    <!--    <test name="Talent View New Features">-->
-    <!--        <classes>-->
-    <!--            <class name ="com.qa.naukri.tests.Testsuite_TalentViewNew">-->
-    <!--                <methods>-->
-    <!--                    <include name="Testsuite_TalentPulse_001AutoSuggesterConceptBooleanOff"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_002CopyPasteSkillBooleanOff"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_002CopyPasteSkillBooleanOn"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_003TalentViewAddSkillsAndLocations"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_004TalentViewAllReportsPage"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_005TalentViewLocationFilter"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_006TalentViewExperienceFilter"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_007AssetAndWealthManagement"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_008_ToggleSwitch"/>-->
-    <!--                </methods>-->
-    <!--            </class>-->
-    <!--        </classes>-->
-    <!--    </test>-->
-    <!--    <test name="Talent Pulse AI Assist">-->
-    <!--        <classes>-->
-    <!--            <class name="com.qa.naukri.tests.Testsuite_AIAssist">-->
-    <!--                <methods>-->
-    <!--                    <include name="Testsuite_TalentPulse_001_AIAssistViaRemindMeLater"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_002_AIAssistViaTryNow"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_003_SuggestionAndRecentSearchAPICheck"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_004_AIAssistInputForm"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_005_AIAssist_PopularQueries"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_006_AIAssist_EntitiesAPICheck"/>-->
-    <!--                </methods>-->
-    <!--            </class>-->
-    <!--        </classes>-->
-    <!--    </test>-->
-    <!--    <test name="Talent View Designation Page">-->
-    <!--        <classes>-->
-    <!--            <class name="com.qa.naukri.tests.Testsuite_DesignationPage">-->
-    <!--                <methods>-->
-    <!--                    <include name="Testsuite_TalentPulse_001AutoConceptDesignationBooleanOff"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_002_DesignationSearch"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_003_DesignationSearchSorting"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_004_DesignationPage"/>-->
-    <!--                    <include name="Testsuite_TalentPulse_005_ExcludeDesignation"/>-->
-    <!--                </methods>-->
-    <!--            </class>-->
-    <!--        </classes>-->
-    <!--    </test>-->
+        <test name ="Talent Pulse Landing Page">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_TalentPulseLanding">
+                    <methods>
+                        <include name="Testsuite_TalentPulse_001LandingPageTalentViewTabCheck"/>
+                        <include name="Testsuite_TalentPulse_002LandingPageCompetitorViewTabCheck"/>
+                        <include name="Testsuite_TalentPulse_003LandingPageInsightsCardCheck"/>
+                        <include name="Testsuite_TalentPulse_004TalentViewDefaultCheck"/>
+                        <include name="Testsuite_TalentPulse_005TalentViewDefaultStateCheck"/>
+                        <include name="Testsuite_TalentPulse_006CompetitorViewDefaultCheck"/>
+                        <include name="Testsuite_TalentPulse_007_DesignationSearch"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name="Talent View New Features">
+            <classes>
+                <class name ="com.qa.naukri.tests.Testsuite_TalentViewNew">
+                    <methods>
+                        <include name="Testsuite_TalentPulse_001AutoSuggesterConceptBooleanOff"/>
+                        <include name="Testsuite_TalentPulse_002CopyPasteSkillBooleanOff"/>
+                        <include name="Testsuite_TalentPulse_002CopyPasteSkillBooleanOn"/>
+                        <include name="Testsuite_TalentPulse_003TalentViewAddSkillsAndLocations"/>
+                        <include name="Testsuite_TalentPulse_004TalentViewAllReportsPage"/>
+                        <include name="Testsuite_TalentPulse_005TalentViewLocationFilter"/>
+                        <include name="Testsuite_TalentPulse_006TalentViewExperienceFilter"/>
+                        <include name="Testsuite_TalentPulse_007AssetAndWealthManagement"/>
+                        <include name="Testsuite_TalentPulse_008_ToggleSwitch"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name="Talent Pulse AI Assist">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_AIAssist">
+                    <methods>
+                        <include name="Testsuite_TalentPulse_001_AIAssistViaRemindMeLater"/>
+                        <include name="Testsuite_TalentPulse_002_AIAssistViaTryNow"/>
+                        <include name="Testsuite_TalentPulse_003_SuggestionAndRecentSearchAPICheck"/>
+                        <include name="Testsuite_TalentPulse_004_AIAssistInputForm"/>
+                        <include name="Testsuite_TalentPulse_005_AIAssist_PopularQueries"/>
+                        <include name="Testsuite_TalentPulse_006_AIAssist_EntitiesAPICheck"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name="Talent View Designation Page">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_DesignationPage">
+                    <methods>
+                        <include name="Testsuite_TalentPulse_001AutoConceptDesignationBooleanOff"/>
+                        <include name="Testsuite_TalentPulse_002_DesignationSearch"/>
+                        <include name="Testsuite_TalentPulse_003_DesignationSearchSorting"/>
+                        <include name="Testsuite_TalentPulse_004_DesignationPage"/>
+                        <include name="Testsuite_TalentPulse_005_ExcludeDesignation"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
     <test name="Talent View Salary page">
         <classes>
             <class name="com.qa.naukri.tests.Testsuite_SalaryPage">
                 <methods>
                     <include name="Testsuite_TalentPulse_001_SalaryPageTopInsights"/>
-<!--                    <include name="Testsuite_TalentPulse_002_TrendsExpectedGraph"/>-->
-<!--                    <include name="Testsuite_TalentPulse_003_ExpectedGraphAndSalaryCurveGuardrails"/>-->
-<!--                    <include name="Testsuite_TalentPulse_004_TrendDistributionGraph"/>-->
-<!--                    <include name="Testsuite_TalentPulse_005_DistributionGraphGuardrails"/>-->
-<!--                    <include name="Testsuite_TalentPulse_006_SalaryCurveGraph"/>-->
-<!--                    <include name="Testsuite_TalentPulse_007_TalentMatrix"/>-->
-<!--                    <include name="Testsuite_TalentPulse_008_Sorting"/>-->
-<!--                    <include name="Testsuite_TalentPulse_009_DimensionCombinations"/>-->
+                    <include name="Testsuite_TalentPulse_002_TrendsExpectedGraph"/>
+                    <include name="Testsuite_TalentPulse_003_ExpectedGraphAndSalaryCurveGuardrails"/>
+                    <include name="Testsuite_TalentPulse_004_TrendDistributionGraph"/>
+                    <include name="Testsuite_TalentPulse_005_DistributionGraphGuardrails"/>
+                    <include name="Testsuite_TalentPulse_006_SalaryCurveGraph"/>
+                    <include name="Testsuite_TalentPulse_007_TalentMatrix"/>
+                    <include name="Testsuite_TalentPulse_008_Sorting"/>
+                    <include name="Testsuite_TalentPulse_009_DimensionCombinations"/>
                 </methods>
             </class>
         </classes>
     </test>
-    <!--    <test name="Competitor View">-->
-    <!--        <classes>-->
-    <!--            <class name="com.qa.naukri.tests.Testsuite_CompetitorView">-->
-    <!--                <methods>-->
-    <!--                    <include name="TP_CV_TabCheck"/>-->
-    <!--                    <include name="TP_CV_DepartmentCheck"/>-->
-    <!--                    <include name="TP_CV_CheckValidCompanyInTheDropDown"/>-->
-    <!--                    <include name="TP_CV_AddCompetitorsTest"/>-->
-    <!--                    <include name="TP_CV_WrongCompanyTest"/>-->
-    <!--                    <include name="TP_CV_ModifyButtonFunctionality"/>-->
-    <!--                    <include name="TP_CV_InfoCardCheck"/>-->
-    <!--                    <include name="TP_CV_TalentFlowViewDetailsTest"/>-->
-    <!--                    <include name="TP_CV_CourseDistributionViewDetailsButton"/>-->
-    <!--                    <include name="TP_CV_TalentFlowWidget"/>-->
-    <!--                    <include name="TP_CV_MedianCTCWidgetCheck"/>-->
-    <!--                    <include name="TP_CV_CourseDistributionWidget"/>-->
-    <!--                    <include name="TP_CV_LeftPaneButtonTF"/>-->
-    <!--                    <include name="TP_CV_LeftPaneButtonFarea"/>-->
-    <!--                    <include name="TP_CV_CheckExperienceDistributionWidget"/>-->
-    <!--                    <include name="TP_CV_PremierInstituteWidget"/>-->
-    <!--                    <include name="TP_COV_CV_DepartmentCheck"/>-->
-    <!--                </methods>-->
-    <!--            </class>-->
-    <!--        </classes>-->
-    <!--    </test>-->
+        <test name="Competitor View">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_CompetitorView">
+                    <methods>
+                        <include name="TP_CV_TabCheck"/>
+                        <include name="TP_CV_DepartmentCheck"/>
+                        <include name="TP_CV_CheckValidCompanyInTheDropDown"/>
+                        <include name="TP_CV_AddCompetitorsTest"/>
+                        <include name="TP_CV_WrongCompanyTest"/>
+                        <include name="TP_CV_ModifyButtonFunctionality"/>
+                        <include name="TP_CV_InfoCardCheck"/>
+                        <include name="TP_CV_TalentFlowViewDetailsTest"/>
+                        <include name="TP_CV_CourseDistributionViewDetailsButton"/>
+                        <include name="TP_CV_TalentFlowWidget"/>
+                        <include name="TP_CV_MedianCTCWidgetCheck"/>
+                        <include name="TP_CV_CourseDistributionWidget"/>
+                        <include name="TP_CV_LeftPaneButtonTF"/>
+                        <include name="TP_CV_LeftPaneButtonFarea"/>
+                        <include name="TP_CV_CheckExperienceDistributionWidget"/>
+                        <include name="TP_CV_PremierInstituteWidget"/>
+                        <include name="TP_COV_CV_DepartmentCheck"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
 </suite>
