@@ -29,6 +29,14 @@ public class InsightLedSearchPage {
     private final String orOperatorButton = "//span[@data-testid='operator-OR']";
     private final String notOperatorButton = "//span[@data-testid='operator-NOT']";
 
+    // Recent Searches Section
+    private final String recentSearchItems = "//div[contains(@class,'recent-searches')]//ul/li";
+    private final String recentSearchText = "xpath=.//p";
+
+    // Buttons inside each recent search item
+    private final String fillSearchButton = "xpath=.//button[contains(text(),'Fill this search')]";
+    private final String searchProfilesButton = "xpath=.//button[contains(text(),'Search profiles')]";
+
     // Overview Page Locators
     private final String totalCandidateCount = "//h3[text()=\"Total Candidates\"]/following-sibling::h1";
 
@@ -115,6 +123,51 @@ public class InsightLedSearchPage {
 
         // Enter second keyword
         enterKeyword("Javascript");
+    }
+
+    // Check if at least one recent search exists
+    public boolean isRecentSearchAvailable(){
+        int count = page.locator(recentSearchItems).count();
+        return count > 0;
+    }
+
+    // Validate structure of each recent search item
+    public boolean validateRecentSearchStructure(){
+        int count = page.locator(recentSearchItems).count();
+
+        if(count == 0){
+            System.out.println("No recent searches found.");
+            return false;
+        }
+
+        for(int i = 0; i < count; i++){
+            // Get nth item
+            var item = page.locator(recentSearchItems).nth(i);
+
+            // Validate text exists
+            boolean hasText = item.locator(recentSearchText).count() > 0;
+
+            // Validate buttons
+            boolean hasFillBtn = item.locator(fillSearchButton).count() > 0;
+            boolean hasSearchBtn = item.locator(searchProfilesButton).count() > 0;
+
+            if(!(hasText && hasFillBtn && hasSearchBtn)){
+                System.out.println("Structure issue in recent search index: " + i);
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public void clickSearchProfilesFromRecent(int index){
+        String dynamicSearchBtn = "(" + recentSearchItems + ")[" + (index + 1) + "]" + "//button[contains(text(),'Search profiles')]";
+        generic.click(page, dynamicSearchBtn);
+    }
+
+    public void clickFillSearchFromRecent(int index){
+        String dynamicFillBtn = "(" + recentSearchItems + ")[" + (index + 1) + "]" + "//button[contains(text(),'Fill this search')]";
+        generic.click(page, dynamicFillBtn);
     }
 
 }

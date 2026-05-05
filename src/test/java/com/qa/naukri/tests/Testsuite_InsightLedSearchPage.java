@@ -154,6 +154,41 @@ public class Testsuite_InsightLedSearchPage extends Base {
         }
     }
 
+    @Test(description = "Verify Recent Searches functionality with Search Profiles action")
+    public void Testsuite_Premiumx_003RecentSearchesValidation() {
+        try{
+
+            // Step 1: Precondition
+            boolean isAvailable = ilsp.isRecentSearchAvailable();
+
+            if(!isAvailable){
+                throw new AssertionError("Unable to test: No previous recent searches available.");
+            }
+
+            // Step 2: Structure validation (baseline)
+            boolean isValidStructure = ilsp.validateRecentSearchStructure();
+
+            if(!isValidStructure){
+                throw new AssertionError("Recent Searches structure is invalid!");
+            }
+
+            // Step 3: Click "Search profiles" on first recent search
+            ilsp.clickSearchProfilesFromRecent(0);
+
+            // Step 4: Validate candidate count again (same as main search flow)
+            boolean isValid = ilsp.isCandidateCountValid();
+
+            if(!isValid){
+                throw new AssertionError("Candidate count not displayed after clicking Search Profiles from Recent Searches!");
+            }
+
+            System.out.println("Test Passed: Recent Search -> Search Profiles flow works correctly.");
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
 
 }
 
