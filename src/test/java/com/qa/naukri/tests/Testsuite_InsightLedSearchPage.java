@@ -129,7 +129,30 @@ public class Testsuite_InsightLedSearchPage extends Base {
         }
     }
 
+    @Test(description = "Verify Boolean AND operator functionality in Keywords field")
+    public void Testsuite_Premiumx_002BooleanAndOperatorCheck() {
+        try{
 
+            // Perform Boolean AND Search
+            ilsp.performBooleanAndSearch();
+
+            // Click Search
+            ilsp.clickSearch();
+
+            // Validate result
+            boolean isValid = ilsp.isCandidateCountValid();
+
+            if(!isValid){
+                throw new AssertionError("Candidate count is not valid or not loaded for Boolean AND search!");
+            }
+
+            System.out.println("Test Passed: Boolean AND operator works correctly and results are displayed.");
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
 
 
 }

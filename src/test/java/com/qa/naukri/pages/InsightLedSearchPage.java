@@ -13,17 +13,26 @@ public class InsightLedSearchPage {
         generic.page = page;
     }
 
-    // Locators for Insight Led Search Form
+    // Locators for Insight Led Search Form : Non-boolean
     private final String keywordsInputBox = "//input[@data-testid=\"keyword-suggestor-input\"]";
     private final String minExperienceInput  = "//input[@data-testid=\"experience-min-select\"]";
     private final String maxExperienceInput  = "//input[@data-testid=\"experience-max-select\"]";
     private final String locationInput = "//input[@data-testid=\"landing-view-skills-location-input\"]";
     private final String searchProfilesBtn = "//button[@data-testid=\"keyword-suggestor-submit-button\"]";
 
+    // Locators for Insight Led Search Form : Boolean
+    // Boolean Toggle
+    private final String booleanToggleButton = "//button[@data-testid='toggle-button']";
+
+    // Boolean Operators
+    private final String andOperatorButton = "//span[@data-testid='operator-AND']";
+    private final String orOperatorButton = "//span[@data-testid='operator-OR']";
+    private final String notOperatorButton = "//span[@data-testid='operator-NOT']";
+
     // Overview Page Locators
     private final String totalCandidateCount = "//h3[text()=\"Total Candidates\"]/following-sibling::h1";
 
-    // Actions
+    // Actions : Non-boolean
     public void fillForm(){
         // We have our own generic class in which we have written our own click, fill, press Enter methods.
         // Where needed, you can also use playwrights built-in methods!
@@ -69,6 +78,43 @@ public class InsightLedSearchPage {
     public boolean isCandidateCountValid(){
         String text = getTotalCandidateCount();
         return text.matches(".*\\d+.*"); // checks if any digit exists
+    }
+
+    // Actions : Boolean
+    public void enableBooleanSearch(){
+        generic.click(page, booleanToggleButton);
+    }
+
+    public void enterKeyword(String keyword){
+        generic.click(page, keywordsInputBox);
+        generic.fill(page, keywordsInputBox, keyword);
+        generic.pressEnter(page);
+    }
+
+    public void clickAndOperator(){
+        generic.click(page, andOperatorButton);
+    }
+
+    public void clickOrOperator(){
+        generic.click(page, orOperatorButton);
+    }
+
+    public void clickNotOperator(){
+        generic.click(page, notOperatorButton);
+    }
+
+    public void performBooleanAndSearch(){
+        // Ensure Boolean is ON
+        enableBooleanSearch();
+
+        // Enter first keyword
+        enterKeyword("Java");
+
+        // Click AND
+        clickAndOperator();
+
+        // Enter second keyword
+        enterKeyword("Javascript");
     }
 
 }
