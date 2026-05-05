@@ -37,13 +37,6 @@ public class Testsuite_InsightLedSearchPage extends Base {
     @BeforeMethod
     public void startMethod() {
         try{
-            // Resdex Another user logged in Page Locators
-            String quotaUtilDialogCloseBtn = "//button[text()=\"OK\"]";
-            String quotaUtilResetUserTab = "//span[text()=\"Reset Subuser\"]";
-            String quotaUtilResetLoginBtn = "//input[@value=\"Reset & Login\"]";
-
-            // Go to Insight Led Search from the Premium
-//            "//span[contains(text(), \"Insight-led search\")]"
 
             prop = UrlProviderPage.loadPropertiesFile();
             pageLocal.set(playwrightFactory.initBrowser(prop, null));
@@ -60,10 +53,46 @@ public class Testsuite_InsightLedSearchPage extends Base {
 
             // Navigate to Insight Led Search
             generic.navigateToURL(page, "https://resdex.naukri.com/v3/premiumx?activeTab=insights");
-            generic.click(page, quotaUtilDialogCloseBtn);
-            generic.click(page, quotaUtilResetUserTab);
-            generic.click(page, quotaUtilResetLoginBtn);
-            generic.navigateToURL(page, "https://resdex.naukri.com/v3/premiumx?activeTab=insights");
+
+            // New Subscription Enabled modal
+            String newSubModalHeading = "//span[text()=\"Activation enabled!\"]";
+            String newSubModalCloseBtn = "//button[text()=\"Okay, got it\"]";
+
+            // Wait a moment for the page to stabilize/modal to appear
+            page.waitForTimeout(5000);
+
+            // Check if the modal heading is visible on the page
+            if (page.locator(newSubModalHeading).isVisible()) {
+                // If found, click the 'Okay' button to close the modal
+                page.locator(newSubModalCloseBtn).click();
+                System.out.println("New Subscription Enabled modal found");
+            } else {
+                System.out.println("New Subscription Enabled modal not found");
+            }
+
+            // Resdex Quota Utilisation Policy Modal
+            String quotaUtilisationModalHeading = "//div[text()=\"Resdex Quota Utilisation Policy\"]";
+            String closequotaUtilisationModal = "//span[text()=\"Okay\"]";
+
+            // Wait a moment for the page to stabilize/modal to appear
+            page.waitForTimeout(3000);
+
+            // Check if the modal heading is visible on the page
+            if (page.locator(quotaUtilisationModalHeading).isVisible()) {
+                // If found, click the 'Okay' button to close the modal
+                page.locator(closequotaUtilisationModal).click();
+                System.out.println("Resdex Quota Utilisation Policy Modal found");
+            } else {
+                System.out.println("Resdex Quota Utilisation Policy Modal not found");
+            }
+
+            // Resdex Another user logged in Page Locators : Disabled on test account so should not be required
+//            String quotaUtilDialogCloseBtn = "//button[text()=\"OK\"]";
+//            String quotaUtilResetUserTab = "//span[text()=\"Reset Subuser\"]";
+//            String quotaUtilResetLoginBtn = "//input[@value=\"Reset & Login\"]";
+//            generic.click(page, quotaUtilDialogCloseBtn);
+//            generic.click(page, quotaUtilResetUserTab);
+//            generic.click(page, quotaUtilResetLoginBtn);
         } catch (Exception e){
             System.out.println("Test Failed with exception: " + e);
         }
@@ -75,7 +104,6 @@ public class Testsuite_InsightLedSearchPage extends Base {
         PlaywrightFactory.getPage().close();
         PlaywrightFactory.getBrowser().close();
     }
-
 
     @Test(description = "Insight Led Search Form Check")
     public void Testsuite_Premiumx_001InsightLedSearchFormCheck() {

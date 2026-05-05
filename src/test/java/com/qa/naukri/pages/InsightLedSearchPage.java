@@ -23,14 +23,6 @@ public class InsightLedSearchPage {
     // Overview Page Locators
     private final String totalCandidateCount = "//h3[text()=\"Total Candidates\"]/following-sibling::h1";
 
-
-    /*
-     * 1) fill keyword Java and hit Enter, repeat for python
-     * 2) fill min experience 5 and hit enter, for max: 12
-     * 3) fill location Bengaluru and hit enter, repeat for Mumbai
-     * 4) Click "Search premium profiles"
-     * */
-
     // Actions
     public void fillForm(){
         // We have our own generic class in which we have written our own click, fill, press Enter methods.
@@ -65,6 +57,7 @@ public class InsightLedSearchPage {
     }
 
     public void clickSearch(){
+        generic.click(page, keywordsInputBox); // Click top of the form to make sure Submit button is not overlayed by some dropdown
         generic.click(page, searchProfilesBtn);
     }
 
