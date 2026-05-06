@@ -1,0 +1,148 @@
+package com.qa.naukri.tests;
+
+import com.microsoft.playwright.Page;
+import com.qa.naukri.base.Base;
+import com.qa.naukri.factory.PlaywrightFactory;
+import com.qa.naukri.pages.*;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+
+import java.util.Properties;
+
+import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
+
+public class Testsuite_PremiumX_OverviewToResdex extends Base {
+
+    GenericFunctionsLibrary generic = new GenericFunctionsLibrary();
+
+    PremiumXOverviewPage overviewPage;
+    ResdexSRPPage resdexPage;
+    InsightLedSearchPage ilsp;
+    Properties prop;
+    LoginPage login;
+
+    ThreadLocal<Page> pageLocal = new ThreadLocal<>();
+
+    @BeforeMethod
+    public void startMethod() {
+        try{
+
+            prop = UrlProviderPage.loadPropertiesFile();
+            pageLocal.set(playwrightFactory.initBrowser(prop, null));
+            page = pageLocal.get();
+            page.setDefaultTimeout(Double.parseDouble(prop.getProperty("setDefaultTimeOut")));
+
+            ilsp = new InsightLedSearchPage(generic, page);
+            login = new LoginPage(generic, page);
+
+            // Auth
+            String username = prop.getProperty("talentPulseUsername");
+            String password = prop.getProperty("talentPulsePassword");
+            login.login(RloginWeb, username, password);
+
+            // Resdex Another user logged in Page Locators : Disabled on test account so should not be required
+//            String quotaUtilDialogCloseBtn = "//button[text()=\"OK\"]";
+//            String quotaUtilResetUserTab = "//span[text()=\"Reset Subuser\"]";
+//            String quotaUtilResetLoginBtn = "//input[@value=\"Reset & Login\"]";
+//            generic.click(page, quotaUtilDialogCloseBtn);
+//            generic.click(page, quotaUtilResetUserTab);
+//            generic.click(page, quotaUtilResetLoginBtn);
+
+            // Navigate to Insight Led Search
+            generic.navigateToURL(page, "https://resdex.naukri.com/v3/premiumx?activeTab=insights");
+
+            // New Subscription Enabled modal
+            String newSubModalHeading = "//span[text()=\"Activation enabled!\"]";
+            String newSubModalCloseBtn = "//button[text()=\"Okay, got it\"]";
+
+            // Wait a moment for the page to stabilize/modal to appear
+            page.waitForTimeout(5000);
+
+            // Check if the modal heading is visible on the page
+            if (page.locator(newSubModalHeading).isVisible()) {
+                // If found, click the 'Okay' button to close the modal
+                page.locator(newSubModalCloseBtn).click();
+                System.out.println("New Subscription Enabled modal found");
+            } else {
+                System.out.println("New Subscription Enabled modal not found");
+            }
+
+            // Resdex Quota Utilisation Policy Modal
+            String quotaUtilisationModalHeading = "//div[text()=\"Resdex Quota Utilisation Policy\"]";
+            String closequotaUtilisationModal = "//span[text()=\"Okay\"]";
+
+            // Wait a moment for the page to stabilize/modal to appear
+            page.waitForTimeout(3000);
+
+            // Check if the modal heading is visible on the page
+            if (page.locator(quotaUtilisationModalHeading).isVisible()) {
+                // If found, click the 'Okay' button to close the modal
+                page.locator(closequotaUtilisationModal).click();
+                System.out.println("Resdex Quota Utilisation Policy Modal found");
+            } else {
+                System.out.println("Resdex Quota Utilisation Policy Modal not found");
+            }
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+        }
+    }
+
+    @AfterMethod
+    public void stopDriver() {
+        login.logout();
+        PlaywrightFactory.getPage().close();
+        PlaywrightFactory.getBrowser().close();
+    }
+
+    @Test(description = "Verify Location Distribution click redirects to Resdex SRP and count matches")
+    public void Testsuite_Premiumx_004_LocationDistribution_Bengaluru() {
+
+        try{
+            // Fill form
+            ilsp.fillForm();
+
+            // Click search
+            ilsp.clickSearch();
+
+            overviewPage = new PremiumXOverviewPage(generic, pageLocal.get());
+
+            // Step 1: Capture PremiumX Overview Count
+            int overviewCount = overviewPage.getOverviewCandidateCount();
+
+            // Step 2: Click Bengaluru and capture new tab
+            Page newPage = pageLocal.get().context().waitForPage(() -> {
+                overviewPage.clickBengaluruLocation();
+            });
+
+            // Switch context to new tab
+            pageLocal.set(newPage);
+
+            // Reinitialize page object with new tab
+            resdexPage = new ResdexSRPPage(generic, newPage);
+
+            // Step 3: Wait for SRP load
+            resdexPage.waitForSRPLoad();
+
+            // Step 4: Remove Bengaluru filter
+            resdexPage.removeBengaluruFilterIfPresent();
+
+            // Optional wait after filter removal
+            generic.waitForLoadstate(pageLocal.get());
+
+            // Step 5: Get Resdex Count
+            int resdexCount = resdexPage.getResdexCount();
+
+            // Step 6: Compare
+            if(overviewCount != resdexCount){
+                throw new AssertionError("Count mismatch! PremiumX: " + overviewCount + " | Resdex: " + resdexCount);
+            }
+
+            System.out.println("Test Passed: Overview → Resdex flow working and counts match.");
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+}

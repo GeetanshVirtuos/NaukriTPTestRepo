@@ -16,4 +16,13 @@
                 </class>
             </classes>
         </test>
+        <test name ="Testsuite_Premiumx_004_LocationDistribution_Bengaluru">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_004_LocationDistribution_Bengaluru"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
 </suite>
