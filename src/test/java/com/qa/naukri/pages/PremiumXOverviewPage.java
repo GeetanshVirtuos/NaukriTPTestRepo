@@ -24,6 +24,13 @@ public class PremiumXOverviewPage {
     private final String firstCompanyPercentage = firstCompanyRow + "//div[contains(@class,'candidates-bar')]//div[@class='value']";
     private final String firstCompanyCandidatesBar = firstCompanyRow;
 
+    // Industry distribution widget (#industry-widget): table rows are li.tuple; header row uses heading__
+    private final String industryDistributionWidget = "//div[@id='industry-widget']";
+    private final String firstIndustryDataRow = "(" + industryDistributionWidget + "//ul[contains(@class,'data')]/li[contains(@class,'tuple') and not(contains(@class,'heading'))])[1]";
+    private final String firstIndustryName = firstIndustryDataRow + "//div[contains(@class,'left')]";
+    private final String firstIndustryCandidatesPct = firstIndustryDataRow
+            + "//div[contains(@class,'right')]/div[contains(@class,'has-exp-ctc')][1]//span[@class=\"d-candidates\"]";
+
     // Action: Click Bengaluru
     public void clickBengaluruLocation(){
         generic.click(page, bengaluruRow);
@@ -57,6 +64,22 @@ public class PremiumXOverviewPage {
     public void clickFirstCompanyDistributionCandidatesBar(){
         page.waitForSelector(firstCompanyCandidatesBar);
         generic.click(page, firstCompanyCandidatesBar);
+    }
+
+    public String getFirstIndustryDistributionName(){
+        page.waitForSelector(firstIndustryName);
+        return page.locator(firstIndustryName).textContent().trim();
+    }
+
+    public double getFirstIndustryDistributionPercentage(){
+        page.waitForSelector(firstIndustryCandidatesPct);
+        String text = page.locator(firstIndustryCandidatesPct).textContent();
+        return extractPercentage(text);
+    }
+
+    public void clickFirstIndustryDistributionRow(){
+        page.waitForSelector(firstIndustryDataRow);
+        generic.click(page, firstIndustryDataRow);
     }
 
     // Utility to extract number

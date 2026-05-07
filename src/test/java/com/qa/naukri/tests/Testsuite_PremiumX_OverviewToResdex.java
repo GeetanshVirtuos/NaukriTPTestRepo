@@ -192,6 +192,45 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Test(description = "Verify Industry Distribution click redirects to Resdex SRP with matching count")
+    public void Testsuite_Premiumx_006_IndustryDistribution_ToResdex() {
+
+        try{
+            ilsp.fillForm();
+            ilsp.clickSearch();
+
+            overviewPage = new PremiumXOverviewPage(generic, pageLocal.get());
+
+            int overviewTotalCount = overviewPage.getOverviewCandidateCount();
+            String selectedIndustry = overviewPage.getFirstIndustryDistributionName();
+            double selectedIndustryPercentage = overviewPage.getFirstIndustryDistributionPercentage();
+            int expectedIndustryCount = overviewPage.getExpectedCountFromPercentage(overviewTotalCount, selectedIndustryPercentage);
+
+            Page newPage = pageLocal.get().context().waitForPage(() -> {
+                overviewPage.clickFirstIndustryDistributionRow();
+            });
+
+            pageLocal.set(newPage);
+            resdexPage = new ResdexSRPPage(generic, newPage);
+
+            resdexPage.waitForSRPLoad();
+
+            int resdexCount = resdexPage.getResdexCount();
+            assertCountsWithinTolerance(
+                    expectedIndustryCount,
+                    resdexCount,
+                    "Industry Distribution - " + selectedIndustry + " (" + selectedIndustryPercentage + "% of " + overviewTotalCount + ")"
+            );
+
+            System.out.println("Test Passed: Industry Distribution -> Resdex flow working and counts match.\nIndustry expected count: "
+                    + expectedIndustryCount + "\nResdex count: " + resdexCount);
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
     private void assertCountsWithinTolerance(int expectedCount, int actualCount, String context) {
         final double allowedDeltaPercentage = 3.0;
         int absoluteDelta = Math.abs(expectedCount - actualCount);
