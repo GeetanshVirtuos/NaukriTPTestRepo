@@ -57,7 +57,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             String newSubModalCloseBtn = "//button[text()=\"Okay, got it\"]";
 
             // Wait a moment for the page to stabilize/modal to appear
-            page.waitForTimeout(5000);
+            page.waitForTimeout(1000);
 
             // Check if the modal heading is visible on the page
             if (page.locator(newSubModalHeading).isVisible()) {
@@ -73,7 +73,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             String closequotaUtilisationModal = "//span[text()=\"Okay\"]";
 
             // Wait a moment for the page to stabilize/modal to appear
-            page.waitForTimeout(3000);
+            page.waitForTimeout(1000);
 
             // Check if the modal heading is visible on the page
             if (page.locator(quotaUtilisationModalHeading).isVisible()) {
@@ -139,6 +139,56 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             }
 
             System.out.println("Test Passed: Overview → Resdex flow working and counts match.");
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
+    @Test(description = "Verify Company Distribution click redirects to Resdex SRP with company filter and matching count")
+    public void Testsuite_Premiumx_005_CompanyDistribution_ToResdex() {
+
+        try{
+            // Fill form
+            ilsp.fillForm();
+
+            // Click search
+            ilsp.clickSearch();
+
+            overviewPage = new PremiumXOverviewPage(generic, pageLocal.get());
+
+            // Step 1: Capture total candidates, selected company and its percentage
+            int overviewTotalCount = overviewPage.getOverviewCandidateCount();
+            String selectedCompany = overviewPage.getFirstCompanyDistributionName();
+            double selectedCompanyPercentage = overviewPage.getFirstCompanyDistributionPercentage();
+            int expectedCompanyCount = overviewPage.getExpectedCountFromPercentage(overviewTotalCount, selectedCompanyPercentage);
+
+            // Step 2: Click company candidate bar and capture new tab
+            Page newPage = pageLocal.get().context().waitForPage(() -> {
+                overviewPage.clickFirstCompanyDistributionCandidatesBar();
+            });
+
+            // Switch context to new tab
+            pageLocal.set(newPage);
+
+            // Reinitialize page object with new tab
+            resdexPage = new ResdexSRPPage(generic, newPage);
+
+            // Step 3: Wait for SRP load and verify redirection
+            resdexPage.waitForSRPLoad();
+
+            // Step 4: Validate SRP count matches expected count from company distribution percentage
+            int resdexCount = resdexPage.getResdexCount();
+            int allowedDelta = 1; // percentage based counts can differ by +/-1 due to rounding
+
+            if(Math.abs(expectedCompanyCount - resdexCount) > allowedDelta){
+                throw new AssertionError("Count mismatch! Overview expected: " + expectedCompanyCount +
+                        " (" + selectedCompanyPercentage + "% of " + overviewTotalCount + ")" +
+                        " | Resdex: " + resdexCount);
+            }
+
+            System.out.println("Test Passed: Company Distribution -> Resdex flow working and counts match.");
 
         } catch (Exception e){
             System.out.println("Test Failed with exception: " + e);

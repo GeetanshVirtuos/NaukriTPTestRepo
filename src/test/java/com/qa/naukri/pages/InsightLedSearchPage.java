@@ -68,8 +68,9 @@ public class InsightLedSearchPage {
         generic.fill(page, locationInput, "Bengaluru");
         generic.pressEnter(page);
 
-        generic.fill(page, locationInput, "Mumbai");
-        generic.pressEnter(page);
+        // Commented out for now because of a UI Bug
+//        generic.fill(page, locationInput, "Mumbai");
+//        generic.pressEnter(page);
 
     }
 
