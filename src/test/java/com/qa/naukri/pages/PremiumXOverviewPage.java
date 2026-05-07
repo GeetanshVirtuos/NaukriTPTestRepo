@@ -60,7 +60,17 @@ public class PremiumXOverviewPage {
     }
 
     // Utility to extract number
-    private int extractNumber(String text){
+    private int extractNumber(String text) {
+        text = text.trim().toUpperCase();
+
+        // Handle lakh format like "2.40 L+"
+        if (text.contains("L")) {
+            String numberPart = text.replaceAll("[^0-9.]", "");
+            double value = Double.parseDouble(numberPart);
+            return (int) (value * 100000);
+        }
+
+        // Handle normal numeric format like "37,000+"
         return Integer.parseInt(text.replaceAll("[^0-9]", ""));
     }
 

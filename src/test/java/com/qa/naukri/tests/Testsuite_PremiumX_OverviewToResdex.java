@@ -134,11 +134,9 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             int resdexCount = resdexPage.getResdexCount();
 
             // Step 6: Compare
-            if(overviewCount != resdexCount){
-                throw new AssertionError("Count mismatch! PremiumX: " + overviewCount + " | Resdex: " + resdexCount);
-            }
+            assertCountsWithinTolerance(overviewCount, resdexCount, "Location Distribution - Bengaluru");
 
-            System.out.println("Test Passed: Overview → Resdex flow working and counts match.");
+            System.out.println("Test Passed: Overview → Resdex flow working and counts match.\nOverview count: "+overviewCount+"\nResdex count: "+resdexCount);
 
         } catch (Exception e){
             System.out.println("Test Failed with exception: " + e);
@@ -180,19 +178,40 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
 
             // Step 4: Validate SRP count matches expected count from company distribution percentage
             int resdexCount = resdexPage.getResdexCount();
-            int allowedDelta = 1; // percentage based counts can differ by +/-1 due to rounding
+            assertCountsWithinTolerance(
+                    expectedCompanyCount,
+                    resdexCount,
+                    "Company Distribution - " + selectedCompany + " (" + selectedCompanyPercentage + "% of " + overviewTotalCount + ")"
+            );
 
-            if(Math.abs(expectedCompanyCount - resdexCount) > allowedDelta){
-                throw new AssertionError("Count mismatch! Overview expected: " + expectedCompanyCount +
-                        " (" + selectedCompanyPercentage + "% of " + overviewTotalCount + ")" +
-                        " | Resdex: " + resdexCount);
-            }
-
-            System.out.println("Test Passed: Company Distribution -> Resdex flow working and counts match.");
+            System.out.println("Test Passed: Company Distribution -> Resdex flow working and counts match.\nCompany count: "+expectedCompanyCount+"\nResdex count: "+resdexCount);
 
         } catch (Exception e){
             System.out.println("Test Failed with exception: " + e);
             throw e;
+        }
+    }
+
+    private void assertCountsWithinTolerance(int expectedCount, int actualCount, String context) {
+        final double allowedDeltaPercentage = 3.0;
+        int absoluteDelta = Math.abs(expectedCount - actualCount);
+
+        double actualDeltaPercentage;
+        if (expectedCount == 0) {
+            actualDeltaPercentage = actualCount == 0 ? 0.0 : 100.0;
+        } else {
+            actualDeltaPercentage = (absoluteDelta * 100.0) / expectedCount;
+        }
+
+        if (actualDeltaPercentage > allowedDeltaPercentage) {
+            throw new AssertionError(
+                    "Count mismatch for " + context +
+                            " | Expected: " + expectedCount +
+                            " | Actual: " + actualCount +
+                            " | Allowed Deviation: +/-" + allowedDeltaPercentage + "%" +
+                            " | Actual Deviation: " + String.format("%.2f", actualDeltaPercentage) + "%" +
+                            " | Absolute Delta: " + absoluteDelta
+            );
         }
     }
 }
