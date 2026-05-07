@@ -1,6 +1,10 @@
 package com.qa.naukri.pages;
 
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class PremiumXOverviewPage {
 
@@ -30,6 +34,19 @@ public class PremiumXOverviewPage {
     private final String firstIndustryName = firstIndustryDataRow + "//div[contains(@class,'left')]";
     private final String firstIndustryCandidatesPct = firstIndustryDataRow
             + "//div[contains(@class,'right')]/div[contains(@class,'has-exp-ctc')][1]//span[@class=\"d-candidates\"]";
+
+    // Notice Period / Availability (#np-card-heading): legend rows use span.label + span.per
+    private final String npHeading = "//h1[@id='np-card-heading']";
+    private final String npFirstRow = npHeading + "/following::ul[1]/li[1]";
+    private final String npLastRow = npHeading + "/following::ul[1]/li[last()]";
+    private final String npFirstLabel = npFirstRow + "//span[@class='label']";
+    private final String npFirstPct = npFirstRow + "//span[@class='per']";
+    private final String npLastLabel = npLastRow + "//span[@class='label']";
+    private final String npLastPct = npLastRow + "//span[@class='per']";
+
+    // Salary distribution matrix (Recharts): hover dot shows tooltip "X% candidates"
+    private final String salaryMatrixFirstExpectedDot = "(//div[contains(@class,'salary-matrix-recharts-wrapper')]//svg//circle[@name='Expected CTC'])[1]";
+    private final String salaryTooltipCandidatesLine = "//div[contains(@class,'recharts-tooltip-wrapper')]//p[contains(.,'candidates')]";
 
     // Action: Click Bengaluru
     public void clickBengaluruLocation(){
@@ -82,6 +99,59 @@ public class PremiumXOverviewPage {
         generic.click(page, firstIndustryDataRow);
     }
 
+    public String getNoticePeriodFirstOptionLabel(){
+        page.waitForSelector(npFirstLabel);
+        return page.locator(npFirstLabel).textContent().trim();
+    }
+
+    public double getNoticePeriodFirstOptionPercentage(){
+        page.waitForSelector(npFirstPct);
+        String text = page.locator(npFirstPct).textContent();
+        return extractPercentageFlexible(text);
+    }
+
+    public void clickNoticePeriodFirstOption(){
+        page.waitForSelector(npFirstRow);
+        generic.click(page, npFirstRow);
+    }
+
+    public String getNoticePeriodLastOptionLabel(){
+        page.waitForSelector(npLastLabel);
+        return page.locator(npLastLabel).textContent().trim();
+    }
+
+    public double getNoticePeriodLastOptionPercentage(){
+        page.waitForSelector(npLastPct);
+        String text = page.locator(npLastPct).textContent();
+        return extractPercentageFlexible(text);
+    }
+
+    public void clickNoticePeriodLastOption(){
+        page.waitForSelector(npLastRow);
+        generic.click(page, npLastRow);
+    }
+
+    /** Hover first Expected CTC dot so tooltip shows candidate % (e.g. "8% candidates"). */
+    public void hoverSalaryDistributionFirstExpectedCtcDot(){
+        Locator dot = page.locator(salaryMatrixFirstExpectedDot);
+        dot.scrollIntoViewIfNeeded();
+        dot.hover();
+        page.waitForTimeout(500);
+    }
+
+    /** Call after {@link #hoverSalaryDistributionFirstExpectedCtcDot()}. Parses tooltip line containing '% candidates'. */
+    public double getSalaryDistributionTooltipCandidatePercentage(){
+        page.waitForSelector(salaryTooltipCandidatesLine);
+        String text = page.locator(salaryTooltipCandidatesLine).first().textContent();
+        return extractPercentageFlexible(text);
+    }
+
+    public void clickSalaryDistributionFirstExpectedCtcDot(){
+        Locator dot = page.locator(salaryMatrixFirstExpectedDot);
+        dot.scrollIntoViewIfNeeded();
+        dot.click();
+    }
+
     // Utility to extract number
     private int extractNumber(String text) {
         text = text.trim().toUpperCase();
@@ -98,7 +168,29 @@ public class PremiumXOverviewPage {
     }
 
     private double extractPercentage(String text){
-        return Double.parseDouble(text.replace("%", "").replace(",", "").trim());
+        return extractPercentageFlexible(text);
+    }
+
+    /**
+     * Parses percentages from overview labels, tooltips, or {@code <1%} style values.
+     */
+    private double extractPercentageFlexible(String raw){
+        if (raw == null || raw.isBlank()) {
+            throw new IllegalArgumentException("Empty percentage text");
+        }
+        String text = raw.trim().replace(",", "");
+        if (text.contains("<") && text.contains("%")) {
+            Matcher lt = Pattern.compile("<\\s*(\\d+(\\.\\d+)?)\\s*%").matcher(text);
+            if (lt.find()) {
+                return Double.parseDouble(lt.group(1));
+            }
+            return 0.5;
+        }
+        Matcher m = Pattern.compile("(\\d+(\\.\\d+)?)\\s*%").matcher(text);
+        if (m.find()) {
+            return Double.parseDouble(m.group(1));
+        }
+        throw new IllegalArgumentException("Could not parse percentage from: " + raw);
     }
 }
 

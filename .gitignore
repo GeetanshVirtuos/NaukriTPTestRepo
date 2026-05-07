@@ -4,4 +4,6 @@
 /.metadata/
 /.classpath
 .idea
+.playwright-mcp/
+tmp_pw/
 

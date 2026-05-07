@@ -231,6 +231,119 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Test(description = "Notice Period distribution: first option opens Resdex SRP with matching count")
+    public void Testsuite_Premiumx_007_NoticePeriod_FirstOption_ToResdex() {
+
+        try{
+            ilsp.fillForm();
+            ilsp.clickSearch();
+
+            overviewPage = new PremiumXOverviewPage(generic, pageLocal.get());
+
+            int overviewTotalCount = overviewPage.getOverviewCandidateCount();
+            String label = overviewPage.getNoticePeriodFirstOptionLabel();
+            double pct = overviewPage.getNoticePeriodFirstOptionPercentage();
+            int expectedCount = overviewPage.getExpectedCountFromPercentage(overviewTotalCount, pct);
+
+            Page newPage = pageLocal.get().context().waitForPage(() -> {
+                overviewPage.clickNoticePeriodFirstOption();
+            });
+
+            pageLocal.set(newPage);
+            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage.waitForSRPLoad();
+
+            int resdexCount = resdexPage.getResdexCount();
+            assertCountsWithinTolerance(
+                    expectedCount,
+                    resdexCount,
+                    "Notice Period (first) - " + label + " (" + pct + "% of " + overviewTotalCount + ")"
+            );
+
+            System.out.println("Test Passed: Notice Period first option -> Resdex.\nExpected: " + expectedCount + "\nResdex: " + resdexCount);
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
+    @Test(description = "Notice Period distribution: last option opens Resdex SRP with matching count")
+    public void Testsuite_Premiumx_008_NoticePeriod_LastOption_ToResdex() {
+
+        try{
+            ilsp.fillForm();
+            ilsp.clickSearch();
+
+            overviewPage = new PremiumXOverviewPage(generic, pageLocal.get());
+
+            int overviewTotalCount = overviewPage.getOverviewCandidateCount();
+            String label = overviewPage.getNoticePeriodLastOptionLabel();
+            double pct = overviewPage.getNoticePeriodLastOptionPercentage();
+            int expectedCount = overviewPage.getExpectedCountFromPercentage(overviewTotalCount, pct);
+
+            Page newPage = pageLocal.get().context().waitForPage(() -> {
+                overviewPage.clickNoticePeriodLastOption();
+            });
+
+            pageLocal.set(newPage);
+            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage.waitForSRPLoad();
+
+            int resdexCount = resdexPage.getResdexCount();
+            assertCountsWithinTolerance(
+                    expectedCount,
+                    resdexCount,
+                    "Notice Period (last) - " + label + " (" + pct + "% of " + overviewTotalCount + ")"
+            );
+
+            System.out.println("Test Passed: Notice Period last option -> Resdex.\nExpected: " + expectedCount + "\nResdex: " + resdexCount);
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
+    // TODO : this FT not working as Salary graph requires a hover to get the percentage.
+    @Test(description = "Salary distribution: hover Expected CTC dot for %, click dot opens Resdex SRP with matching count")
+    public void Testsuite_Premiumx_009_SalaryDistribution_FirstExpectedCtcDot_ToResdex() {
+
+        try{
+            ilsp.fillForm();
+            ilsp.clickSearch();
+
+            overviewPage = new PremiumXOverviewPage(generic, pageLocal.get());
+
+            int overviewTotalCount = overviewPage.getOverviewCandidateCount();
+
+            overviewPage.hoverSalaryDistributionFirstExpectedCtcDot();
+            double pct = overviewPage.getSalaryDistributionTooltipCandidatePercentage();
+            int expectedCount = overviewPage.getExpectedCountFromPercentage(overviewTotalCount, pct);
+
+            Page newPage = pageLocal.get().context().waitForPage(() -> {
+                overviewPage.clickSalaryDistributionFirstExpectedCtcDot();
+            });
+
+            pageLocal.set(newPage);
+            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage.waitForSRPLoad();
+
+            int resdexCount = resdexPage.getResdexCount();
+            assertCountsWithinTolerance(
+                    expectedCount,
+                    resdexCount,
+                    "Salary distribution - Expected CTC first dot (" + pct + "% of " + overviewTotalCount + ")"
+            );
+
+            System.out.println("Test Passed: Salary distribution -> Resdex.\nExpected: " + expectedCount + "\nResdex: " + resdexCount);
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
     private void assertCountsWithinTolerance(int expectedCount, int actualCount, String context) {
         final double allowedDeltaPercentage = 3.0;
         int absoluteDelta = Math.abs(expectedCount - actualCount);
