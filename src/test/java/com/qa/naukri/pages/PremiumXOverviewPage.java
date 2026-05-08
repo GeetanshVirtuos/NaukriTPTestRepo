@@ -72,6 +72,22 @@ public class PremiumXOverviewPage {
     private final String departmentRowNameRel = "//span[contains(@class,'name')]";
     private final String departmentRowCandidatePctRel = "//span[contains(@class,'perc')]";
 
+    // Institute distribution #institute-widget: grid of div.cursor-pointer.group boxes
+    private final String instituteWidget = "//div[@id='institute-widget']";
+    private final String instituteFirstBox = "(" + instituteWidget
+            + "//div[contains(@class,'cursor-pointer') and contains(@class,'group')])[1]";
+    private final String instituteFirstBoxName = instituteFirstBox + "//div[contains(@class,'name')]";
+    private final String instituteFirstBoxCandidatePct = instituteFirstBox
+            + "//p[contains(@class,'text')][contains(.,'Candidates')]/preceding-sibling::p[contains(@class,'value')]";
+
+    // Course distribution #course-widget: same list pattern as company; % in div.value-count
+    private final String courseWidgetData = "//div[@id='course-widget']//div[@class='data'][.//span[@class='marker-text' and normalize-space()='Candidates']"
+            + " and .//span[@class='marker-text' and normalize-space()='Median CTC'] and .//span[@class='marker-text' and normalize-space()='Expected CTC']]";
+    private final String courseFirstRow = "(" + courseWidgetData + "//ul/li[contains(@class,'cursor-pointer')])[1]";
+    private final String courseLastRow = "(" + courseWidgetData + "//ul/li[contains(@class,'cursor-pointer')])[last()]";
+    private final String courseRowNameRel = "//div[contains(@class,'row-1')]";
+    private final String courseRowCandidatePctRel = "//div[contains(@class,'candidates-bar')]//div[contains(@class,'value-count')]";
+
     // Action: Click Bengaluru
     public void clickBengaluruLocation(){
         generic.click(page, bengaluruRow);
@@ -258,6 +274,53 @@ public class PremiumXOverviewPage {
     public void clickDepartmentLastRow(){
         page.waitForSelector(departmentLastInfoRow);
         generic.click(page, departmentLastInfoRow);
+    }
+
+    /** First institute tile (e.g. VTU on overview); layout differs from list widgets. */
+    public String getInstituteFirstBoxName(){
+        page.waitForSelector(instituteFirstBoxName);
+        return page.locator(instituteFirstBoxName).first().textContent().trim();
+    }
+
+    public double getInstituteFirstBoxCandidatePercentage(){
+        page.waitForSelector(instituteFirstBoxCandidatePct);
+        return extractPercentageFlexible(page.locator(instituteFirstBoxCandidatePct).first().textContent());
+    }
+
+    public void clickInstituteFirstBox(){
+        Locator box = page.locator(instituteFirstBox);
+        box.scrollIntoViewIfNeeded();
+        box.click();
+    }
+
+    public String getCourseFirstRowName(){
+        page.waitForSelector(courseFirstRow + courseRowNameRel);
+        return page.locator(courseFirstRow + courseRowNameRel).first().textContent().trim();
+    }
+
+    public double getCourseFirstRowPercentage(){
+        page.waitForSelector(courseFirstRow + courseRowCandidatePctRel);
+        return extractPercentageFlexible(page.locator(courseFirstRow + courseRowCandidatePctRel).first().textContent());
+    }
+
+    public void clickCourseFirstRow(){
+        page.waitForSelector(courseFirstRow);
+        generic.click(page, courseFirstRow);
+    }
+
+    public String getCourseLastRowName(){
+        page.waitForSelector(courseLastRow + courseRowNameRel);
+        return page.locator(courseLastRow + courseRowNameRel).first().textContent().trim();
+    }
+
+    public double getCourseLastRowPercentage(){
+        page.waitForSelector(courseLastRow + courseRowCandidatePctRel);
+        return extractPercentageFlexible(page.locator(courseLastRow + courseRowCandidatePctRel).first().textContent());
+    }
+
+    public void clickCourseLastRow(){
+        page.waitForSelector(courseLastRow);
+        generic.click(page, courseLastRow);
     }
 
     // Utility to extract number

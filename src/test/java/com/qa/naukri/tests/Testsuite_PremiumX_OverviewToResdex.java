@@ -564,6 +564,117 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Test(description = "Institute distribution: first institute tile opens Resdex SRP with matching count")
+    public void Testsuite_Premiumx_016_Institute_FirstBox_ToResdex() {
+
+        try{
+            ilsp.fillForm();
+            ilsp.clickSearch();
+
+            overviewPage = new PremiumXOverviewPage(generic, pageLocal.get());
+
+            int overviewTotalCount = overviewPage.getOverviewCandidateCount();
+            String instituteName = overviewPage.getInstituteFirstBoxName();
+            double pct = overviewPage.getInstituteFirstBoxCandidatePercentage();
+            int expectedCount = overviewPage.getExpectedCountFromPercentage(overviewTotalCount, pct);
+
+            Page newPage = pageLocal.get().context().waitForPage(() -> {
+                overviewPage.clickInstituteFirstBox();
+            });
+
+            pageLocal.set(newPage);
+            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage.waitForSRPLoad();
+
+            int resdexCount = resdexPage.getResdexCount();
+            assertCountsWithinTolerance(
+                    expectedCount,
+                    resdexCount,
+                    "Institute (first tile) - " + instituteName + " (" + pct + "% of " + overviewTotalCount + ")"
+            );
+
+            System.out.println("Test Passed: Institute first tile -> Resdex.\nExpected: " + expectedCount + "\nResdex: " + resdexCount);
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
+    @Test(description = "Course distribution: first row opens Resdex SRP with matching count")
+    public void Testsuite_Premiumx_017_Course_FirstRow_ToResdex() {
+
+        try{
+            ilsp.fillForm();
+            ilsp.clickSearch();
+
+            overviewPage = new PremiumXOverviewPage(generic, pageLocal.get());
+
+            int overviewTotalCount = overviewPage.getOverviewCandidateCount();
+            String courseName = overviewPage.getCourseFirstRowName();
+            double pct = overviewPage.getCourseFirstRowPercentage();
+            int expectedCount = overviewPage.getExpectedCountFromPercentage(overviewTotalCount, pct);
+
+            Page newPage = pageLocal.get().context().waitForPage(() -> {
+                overviewPage.clickCourseFirstRow();
+            });
+
+            pageLocal.set(newPage);
+            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage.waitForSRPLoad();
+
+            int resdexCount = resdexPage.getResdexCount();
+            assertCountsWithinTolerance(
+                    expectedCount,
+                    resdexCount,
+                    "Course (first) - " + courseName + " (" + pct + "% of " + overviewTotalCount + ")"
+            );
+
+            System.out.println("Test Passed: Course first row -> Resdex.\nExpected: " + expectedCount + "\nResdex: " + resdexCount);
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
+    @Test(description = "Course distribution: last row opens Resdex SRP with matching count")
+    public void Testsuite_Premiumx_018_Course_LastRow_ToResdex() {
+
+        try{
+            ilsp.fillForm();
+            ilsp.clickSearch();
+
+            overviewPage = new PremiumXOverviewPage(generic, pageLocal.get());
+
+            int overviewTotalCount = overviewPage.getOverviewCandidateCount();
+            String courseName = overviewPage.getCourseLastRowName();
+            double pct = overviewPage.getCourseLastRowPercentage();
+            int expectedCount = overviewPage.getExpectedCountFromPercentage(overviewTotalCount, pct);
+
+            Page newPage = pageLocal.get().context().waitForPage(() -> {
+                overviewPage.clickCourseLastRow();
+            });
+
+            pageLocal.set(newPage);
+            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage.waitForSRPLoad();
+
+            int resdexCount = resdexPage.getResdexCount();
+            assertCountsWithinTolerance(
+                    expectedCount,
+                    resdexCount,
+                    "Course (last) - " + courseName + " (" + pct + "% of " + overviewTotalCount + ")"
+            );
+
+            System.out.println("Test Passed: Course last row -> Resdex.\nExpected: " + expectedCount + "\nResdex: " + resdexCount);
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
     private void assertCountsWithinTolerance(int expectedCount, int actualCount, String context) {
         final double allowedDeltaPercentage = 3.0;
         int absoluteDelta = Math.abs(expectedCount - actualCount);
