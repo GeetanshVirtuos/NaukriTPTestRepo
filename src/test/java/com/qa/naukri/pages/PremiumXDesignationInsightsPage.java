@@ -42,7 +42,6 @@ public class PremiumXDesignationInsightsPage {
                 totalCandidatesSummary
         );
         String text = page.locator(totalCandidatesSummary).first().textContent();
-        System.out.println("48: "+text);
         return extractNumber(text);
     }
 
