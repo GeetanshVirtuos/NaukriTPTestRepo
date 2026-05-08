@@ -355,7 +355,7 @@ public class PremiumXOverviewPage {
             if (lt.find()) {
                 return Double.parseDouble(lt.group(1));
             }
-            return 0.5;
+            return 0.5; // Assumption: if "<" exists & "%" exists but parsing fails then assume "<1%" ≈ "0.5%"
         }
         Matcher m = Pattern.compile("(\\d+(\\.\\d+)?)\\s*%").matcher(text);
         if (m.find()) {
