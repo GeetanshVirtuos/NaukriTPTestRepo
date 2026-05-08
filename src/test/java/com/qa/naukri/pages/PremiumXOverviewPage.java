@@ -48,6 +48,30 @@ public class PremiumXOverviewPage {
     private final String salaryMatrixFirstExpectedDot = "(//div[contains(@class,'salary-matrix-recharts-wrapper')]//svg//circle[@name='Expected CTC'])[1]";
     private final String salaryTooltipCandidatesLine = "//div[contains(@class,'recharts-tooltip-wrapper')]//p[contains(.,'candidates')]";
 
+    // Talent matrix (heat map under #talent-matrix-card-heading): #talentMatrix-widget .data-cell
+    private final String talentMatrixWidget = "//div[@id='talentMatrix-widget']";
+    private final String talentMatrixFirstDataCell = "(" + talentMatrixWidget + "//div[contains(@class,'data-cell')])[1]";
+    private final String talentMatrixLastDataCell = "(" + talentMatrixWidget + "//div[contains(@class,'data-cell')])[last()]";
+    private final String dataCellCandidatePctSpan = "xpath=.//span[contains(.,'%')]";
+
+    // Designation distribution #designation-widget (same row shape as company: li.tuple.info)
+    private final String designationWidget = "//div[@id='designation-widget']";
+    private final String designationFirstInfoRow = "(" + designationWidget
+            + "//ul[@class='data']/li[contains(@class,'tuple') and contains(@class,'info')])[1]";
+    private final String designationLastInfoRow = "(" + designationWidget
+            + "//ul[@class='data']/li[contains(@class,'tuple') and contains(@class,'info')])[last()]";
+    private final String designationRowNameRel = "//div[contains(@class,'name')]";
+    private final String designationRowCandidatePctRel = "//div[contains(@class,'bar')]//span[contains(.,'%')]";
+
+    // Department distribution #farea-widget: li.tuple.info, span.perc
+    private final String fareaWidget = "//div[@id='farea-widget']";
+    private final String departmentFirstInfoRow = "(" + fareaWidget
+            + "//ul[@class='data']/li[contains(@class,'tuple') and contains(@class,'info')])[1]";
+    private final String departmentLastInfoRow = "(" + fareaWidget
+            + "//ul[@class='data']/li[contains(@class,'tuple') and contains(@class,'info')])[last()]";
+    private final String departmentRowNameRel = "//span[contains(@class,'name')]";
+    private final String departmentRowCandidatePctRel = "//span[contains(@class,'perc')]";
+
     // Action: Click Bengaluru
     public void clickBengaluruLocation(){
         generic.click(page, bengaluruRow);
@@ -150,6 +174,90 @@ public class PremiumXOverviewPage {
         Locator dot = page.locator(salaryMatrixFirstExpectedDot);
         dot.scrollIntoViewIfNeeded();
         dot.click();
+    }
+
+    public double getTalentMatrixFirstCellCandidatePercentage(){
+        page.waitForSelector(talentMatrixFirstDataCell);
+        Locator pct = page.locator(talentMatrixFirstDataCell).locator(dataCellCandidatePctSpan).first();
+        return extractPercentageFlexible(pct.textContent());
+    }
+
+    public void clickTalentMatrixFirstDataCell(){
+        Locator cell = page.locator(talentMatrixFirstDataCell);
+        cell.scrollIntoViewIfNeeded();
+        cell.click();
+    }
+
+    public double getTalentMatrixLastCellCandidatePercentage(){
+        page.waitForSelector(talentMatrixLastDataCell);
+        Locator pct = page.locator(talentMatrixLastDataCell).locator(dataCellCandidatePctSpan).first();
+        return extractPercentageFlexible(pct.textContent());
+    }
+
+    public void clickTalentMatrixLastDataCell(){
+        Locator cell = page.locator(talentMatrixLastDataCell);
+        cell.scrollIntoViewIfNeeded();
+        cell.click();
+    }
+
+    public String getDesignationFirstRowName(){
+        page.waitForSelector(designationFirstInfoRow + designationRowNameRel);
+        return page.locator(designationFirstInfoRow + designationRowNameRel).first().textContent().trim();
+    }
+
+    public double getDesignationFirstRowPercentage(){
+        page.waitForSelector(designationFirstInfoRow + designationRowCandidatePctRel);
+        return extractPercentageFlexible(page.locator(designationFirstInfoRow + designationRowCandidatePctRel).first().textContent());
+    }
+
+    public void clickDesignationFirstRow(){
+        page.waitForSelector(designationFirstInfoRow);
+        generic.click(page, designationFirstInfoRow);
+    }
+
+    public String getDesignationLastRowName(){
+        page.waitForSelector(designationLastInfoRow + designationRowNameRel);
+        return page.locator(designationLastInfoRow + designationRowNameRel).first().textContent().trim();
+    }
+
+    public double getDesignationLastRowPercentage(){
+        page.waitForSelector(designationLastInfoRow + designationRowCandidatePctRel);
+        return extractPercentageFlexible(page.locator(designationLastInfoRow + designationRowCandidatePctRel).first().textContent());
+    }
+
+    public void clickDesignationLastRow(){
+        page.waitForSelector(designationLastInfoRow);
+        generic.click(page, designationLastInfoRow);
+    }
+
+    public String getDepartmentFirstRowName(){
+        page.waitForSelector(departmentFirstInfoRow + departmentRowNameRel);
+        return page.locator(departmentFirstInfoRow + departmentRowNameRel).first().textContent().trim();
+    }
+
+    public double getDepartmentFirstRowPercentage(){
+        page.waitForSelector(departmentFirstInfoRow + departmentRowCandidatePctRel);
+        return extractPercentageFlexible(page.locator(departmentFirstInfoRow + departmentRowCandidatePctRel).first().textContent());
+    }
+
+    public void clickDepartmentFirstRow(){
+        page.waitForSelector(departmentFirstInfoRow);
+        generic.click(page, departmentFirstInfoRow);
+    }
+
+    public String getDepartmentLastRowName(){
+        page.waitForSelector(departmentLastInfoRow + departmentRowNameRel);
+        return page.locator(departmentLastInfoRow + departmentRowNameRel).first().textContent().trim();
+    }
+
+    public double getDepartmentLastRowPercentage(){
+        page.waitForSelector(departmentLastInfoRow + departmentRowCandidatePctRel);
+        return extractPercentageFlexible(page.locator(departmentLastInfoRow + departmentRowCandidatePctRel).first().textContent());
+    }
+
+    public void clickDepartmentLastRow(){
+        page.waitForSelector(departmentLastInfoRow);
+        generic.click(page, departmentLastInfoRow);
     }
 
     // Utility to extract number

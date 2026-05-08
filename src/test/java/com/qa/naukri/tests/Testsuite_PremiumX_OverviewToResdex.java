@@ -344,6 +344,226 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Test(description = "Talent matrix: first data cell opens Resdex SRP with matching count")
+    public void Testsuite_Premiumx_010_TalentMatrix_FirstCell_ToResdex() {
+
+        try{
+            ilsp.fillForm();
+            ilsp.clickSearch();
+
+            overviewPage = new PremiumXOverviewPage(generic, pageLocal.get());
+
+            int overviewTotalCount = overviewPage.getOverviewCandidateCount();
+            double pct = overviewPage.getTalentMatrixFirstCellCandidatePercentage();
+            int expectedCount = overviewPage.getExpectedCountFromPercentage(overviewTotalCount, pct);
+
+            Page newPage = pageLocal.get().context().waitForPage(() -> {
+                overviewPage.clickTalentMatrixFirstDataCell();
+            });
+
+            pageLocal.set(newPage);
+            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage.waitForSRPLoad();
+
+            int resdexCount = resdexPage.getResdexCount();
+            assertCountsWithinTolerance(
+                    expectedCount,
+                    resdexCount,
+                    "Talent matrix - first cell (" + pct + "% of " + overviewTotalCount + ")"
+            );
+
+            System.out.println("Test Passed: Talent matrix first cell -> Resdex.\nExpected: " + expectedCount + "\nResdex: " + resdexCount);
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
+    @Test(description = "Talent matrix: last data cell opens Resdex SRP with matching count")
+    public void Testsuite_Premiumx_011_TalentMatrix_LastCell_ToResdex() {
+
+        try{
+            ilsp.fillForm();
+            ilsp.clickSearch();
+
+            overviewPage = new PremiumXOverviewPage(generic, pageLocal.get());
+
+            int overviewTotalCount = overviewPage.getOverviewCandidateCount();
+            double pct = overviewPage.getTalentMatrixLastCellCandidatePercentage();
+            int expectedCount = overviewPage.getExpectedCountFromPercentage(overviewTotalCount, pct);
+
+            Page newPage = pageLocal.get().context().waitForPage(() -> {
+                overviewPage.clickTalentMatrixLastDataCell();
+            });
+
+            pageLocal.set(newPage);
+            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage.waitForSRPLoad();
+
+            int resdexCount = resdexPage.getResdexCount();
+            assertCountsWithinTolerance(
+                    expectedCount,
+                    resdexCount,
+                    "Talent matrix - last cell (" + pct + "% of " + overviewTotalCount + ")"
+            );
+
+            System.out.println("Test Passed: Talent matrix last cell -> Resdex.\nExpected: " + expectedCount + "\nResdex: " + resdexCount);
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
+    @Test(description = "Designation distribution: first row opens Resdex SRP with matching count")
+    public void Testsuite_Premiumx_012_Designation_FirstRow_ToResdex() {
+
+        try{
+            ilsp.fillForm();
+            ilsp.clickSearch();
+
+            overviewPage = new PremiumXOverviewPage(generic, pageLocal.get());
+
+            int overviewTotalCount = overviewPage.getOverviewCandidateCount();
+            String name = overviewPage.getDesignationFirstRowName();
+            double pct = overviewPage.getDesignationFirstRowPercentage();
+            int expectedCount = overviewPage.getExpectedCountFromPercentage(overviewTotalCount, pct);
+
+            Page newPage = pageLocal.get().context().waitForPage(() -> {
+                overviewPage.clickDesignationFirstRow();
+            });
+
+            pageLocal.set(newPage);
+            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage.waitForSRPLoad();
+
+            int resdexCount = resdexPage.getResdexCount();
+            assertCountsWithinTolerance(
+                    expectedCount,
+                    resdexCount,
+                    "Designation (first) - " + name + " (" + pct + "% of " + overviewTotalCount + ")"
+            );
+
+            System.out.println("Test Passed: Designation first row -> Resdex.\nExpected: " + expectedCount + "\nResdex: " + resdexCount);
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
+    @Test(description = "Designation distribution: last row opens Resdex SRP with matching count")
+    public void Testsuite_Premiumx_013_Designation_LastRow_ToResdex() {
+
+        try{
+            ilsp.fillForm();
+            ilsp.clickSearch();
+
+            overviewPage = new PremiumXOverviewPage(generic, pageLocal.get());
+
+            int overviewTotalCount = overviewPage.getOverviewCandidateCount();
+            String name = overviewPage.getDesignationLastRowName();
+            double pct = overviewPage.getDesignationLastRowPercentage();
+            int expectedCount = overviewPage.getExpectedCountFromPercentage(overviewTotalCount, pct);
+
+            Page newPage = pageLocal.get().context().waitForPage(() -> {
+                overviewPage.clickDesignationLastRow();
+            });
+
+            pageLocal.set(newPage);
+            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage.waitForSRPLoad();
+
+            int resdexCount = resdexPage.getResdexCount();
+            assertCountsWithinTolerance(
+                    expectedCount,
+                    resdexCount,
+                    "Designation (last) - " + name + " (" + pct + "% of " + overviewTotalCount + ")"
+            );
+
+            System.out.println("Test Passed: Designation last row -> Resdex.\nExpected: " + expectedCount + "\nResdex: " + resdexCount);
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
+    @Test(description = "Department distribution: first row opens Resdex SRP with matching count")
+    public void Testsuite_Premiumx_014_Department_FirstRow_ToResdex() {
+
+        try{
+            ilsp.fillForm();
+            ilsp.clickSearch();
+
+            overviewPage = new PremiumXOverviewPage(generic, pageLocal.get());
+
+            int overviewTotalCount = overviewPage.getOverviewCandidateCount();
+            String name = overviewPage.getDepartmentFirstRowName();
+            double pct = overviewPage.getDepartmentFirstRowPercentage();
+            int expectedCount = overviewPage.getExpectedCountFromPercentage(overviewTotalCount, pct);
+
+            Page newPage = pageLocal.get().context().waitForPage(() -> {
+                overviewPage.clickDepartmentFirstRow();
+            });
+
+            pageLocal.set(newPage);
+            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage.waitForSRPLoad();
+
+            int resdexCount = resdexPage.getResdexCount();
+            assertCountsWithinTolerance(
+                    expectedCount,
+                    resdexCount,
+                    "Department (first) - " + name + " (" + pct + "% of " + overviewTotalCount + ")"
+            );
+
+            System.out.println("Test Passed: Department first row -> Resdex.\nExpected: " + expectedCount + "\nResdex: " + resdexCount);
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
+    @Test(description = "Department distribution: last row opens Resdex SRP with matching count")
+    public void Testsuite_Premiumx_015_Department_LastRow_ToResdex() {
+
+        try{
+            ilsp.fillForm();
+            ilsp.clickSearch();
+
+            overviewPage = new PremiumXOverviewPage(generic, pageLocal.get());
+
+            int overviewTotalCount = overviewPage.getOverviewCandidateCount();
+            String name = overviewPage.getDepartmentLastRowName();
+            double pct = overviewPage.getDepartmentLastRowPercentage();
+            int expectedCount = overviewPage.getExpectedCountFromPercentage(overviewTotalCount, pct);
+
+            Page newPage = pageLocal.get().context().waitForPage(() -> {
+                overviewPage.clickDepartmentLastRow();
+            });
+
+            pageLocal.set(newPage);
+            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage.waitForSRPLoad();
+
+            int resdexCount = resdexPage.getResdexCount();
+            assertCountsWithinTolerance(
+                    expectedCount,
+                    resdexCount,
+                    "Department (last) - " + name + " (" + pct + "% of " + overviewTotalCount + ")"
+            );
+
+            System.out.println("Test Passed: Department last row -> Resdex.\nExpected: " + expectedCount + "\nResdex: " + resdexCount);
+
+        } catch (Exception e){
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
     private void assertCountsWithinTolerance(int expectedCount, int actualCount, String context) {
         final double allowedDeltaPercentage = 3.0;
         int absoluteDelta = Math.abs(expectedCount - actualCount);
