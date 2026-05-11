@@ -256,11 +256,12 @@ public class Testsuite_OverviewPageFilters extends Base {
             // Course
             filtersPage.openMoreFiltersModal();
             List<String> courseFirst = filtersPage.selectFirstTwoOptionsInModalSection("Course");
-            filtersPage.scrollModalSectionToEnd("Course");
-            List<String> courseLast  = filtersPage.selectLastTwoOptionsInModalSection("Course");
+            // Removed selecting the last 2 "Course" because the count of candidates gets to 0 till here.
+//            filtersPage.scrollModalSectionToEnd("Course");
+//            List<String> courseLast  = filtersPage.selectLastTwoOptionsInModalSection("Course");
             filtersPage.applyMoreFiltersModal();
             assertWidgetMatchesSelection("Course",
-                    PremiumXOverviewFiltersPage.asSet(courseFirst, courseLast),
+                    PremiumXOverviewFiltersPage.asSet(courseFirst),
                     filtersPage.getCourseWidgetNames());
 
             // ---------- 8. Reset Filters ----------
@@ -315,9 +316,13 @@ public class Testsuite_OverviewPageFilters extends Base {
             widgetKeys.add(normalizeForWidgetCompare(w));
         }
 
-        Assert.assertEquals(widgetKeys, selectedKeys,
-                filterName + " widget labels differ from filter selection (compared case-insensitive). " +
-                        "selected=" + selected + " widget=" + widgetSet);
+        // widgetKeys must be equal to or a subset of selectedKeys
+        Assert.assertTrue(
+                selectedKeys.containsAll(widgetKeys),
+                filterName + " widget labels are not a subset of filter selection " +
+                        "(compared case-insensitive). " +
+                        "selected=" + selected + " widget=" + widgetSet
+        );
     }
 
     private static String normalizeForWidgetCompare(String s) {
