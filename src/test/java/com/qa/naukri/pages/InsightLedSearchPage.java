@@ -74,6 +74,25 @@ public class InsightLedSearchPage {
 
     }
 
+    public void fillForm_Sparse(){
+        // Keywords
+        generic.click(page, keywordsInputBox);
+        generic.fill(page, keywordsInputBox, "Golang");
+        generic.pressEnter(page);
+
+        generic.fill(page, keywordsInputBox, "Golang");
+        generic.pressEnter(page);
+
+        generic.fill(page, keywordsInputBox, "Company Secretary");
+        generic.pressEnter(page);
+
+        generic.fill(page, keywordsInputBox, "Chief Executive Officer");
+        generic.pressEnter(page);
+
+        generic.fill(page, keywordsInputBox, "Chief Financial Officer");
+        generic.pressEnter(page);
+    }
+
     public void clickSearch(){
         generic.click(page, keywordsInputBox); // Click top of the form to make sure Submit button is not overlayed by some dropdown
         generic.click(page, searchProfilesBtn);
