@@ -17,8 +17,8 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     GenericFunctionsLibrary generic = new GenericFunctionsLibrary();
 
     PremiumXOverviewPage overviewPage;
-    ResdexSRPPage resdexPage;
-    InsightLedSearchPage ilsp;
+    PremiumXResdexSRPPage resdexPage;
+    PremiumXInsightLedSearchPage ilsp;
     Properties prop;
     LoginPage login;
 
@@ -33,7 +33,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             page = pageLocal.get();
             page.setDefaultTimeout(Double.parseDouble(prop.getProperty("setDefaultTimeOut")));
 
-            ilsp = new InsightLedSearchPage(generic, page);
+            ilsp = new PremiumXInsightLedSearchPage(generic, page);
             login = new LoginPage(generic, page);
 
             // Auth
@@ -96,7 +96,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     }
 
     @Test(description = "Verify Location Distribution click redirects to Resdex SRP and count matches")
-    public void Testsuite_Premiumx_004_LocationDistribution_Bengaluru() {
+    public void Testsuite_Premiumx_001_LocationDistribution_Bengaluru() {
 
         try{
             // Fill form
@@ -119,7 +119,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             pageLocal.set(newPage);
 
             // Reinitialize page object with new tab
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
 
             // Step 3: Wait for SRP load
             resdexPage.waitForSRPLoad();
@@ -145,7 +145,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     }
 
     @Test(description = "Verify Company Distribution click redirects to Resdex SRP with company filter and matching count")
-    public void Testsuite_Premiumx_005_CompanyDistribution_ToResdex() {
+    public void Testsuite_Premiumx_002_CompanyDistribution_ToResdex() {
 
         try{
             // Fill form
@@ -171,7 +171,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             pageLocal.set(newPage);
 
             // Reinitialize page object with new tab
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
 
             // Step 3: Wait for SRP load and verify redirection
             resdexPage.waitForSRPLoad();
@@ -193,7 +193,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     }
 
     @Test(description = "Verify Industry Distribution click redirects to Resdex SRP with matching count")
-    public void Testsuite_Premiumx_006_IndustryDistribution_ToResdex() {
+    public void Testsuite_Premiumx_003_IndustryDistribution_ToResdex() {
 
         try{
             ilsp.fillForm();
@@ -211,7 +211,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             });
 
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
 
             resdexPage.waitForSRPLoad();
 
@@ -232,7 +232,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     }
 
     @Test(description = "Notice Period distribution: first option opens Resdex SRP with matching count")
-    public void Testsuite_Premiumx_007_NoticePeriod_FirstOption_ToResdex() {
+    public void Testsuite_Premiumx_004_NoticePeriod_FirstOption_ToResdex() {
 
         try{
             ilsp.fillForm();
@@ -250,7 +250,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             });
 
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();
@@ -269,7 +269,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     }
 
     @Test(description = "Notice Period distribution: last option opens Resdex SRP with matching count")
-    public void Testsuite_Premiumx_008_NoticePeriod_LastOption_ToResdex() {
+    public void Testsuite_Premiumx_005_NoticePeriod_LastOption_ToResdex() {
 
         try{
             ilsp.fillForm();
@@ -287,7 +287,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             });
 
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();
@@ -305,9 +305,8 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
-    // TODO : this FT not working as Salary graph requires a hover to get the percentage.
     @Test(description = "Salary distribution: hover Expected CTC dot for %, click dot opens Resdex SRP with matching count")
-    public void Testsuite_Premiumx_009_SalaryDistribution_FirstExpectedCtcDot_ToResdex() {
+    public void Testsuite_Premiumx_006_SalaryDistribution_FirstExpectedCtcDot_ToResdex() {
 
         try{
             ilsp.fillForm();
@@ -326,7 +325,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             });
 
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();
@@ -345,7 +344,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     }
 
     @Test(description = "Talent matrix: first data cell opens Resdex SRP with matching count")
-    public void Testsuite_Premiumx_010_TalentMatrix_FirstCell_ToResdex() {
+    public void Testsuite_Premiumx_007_TalentMatrix_FirstCell_ToResdex() {
 
         try{
             ilsp.fillForm();
@@ -362,7 +361,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             });
 
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();
@@ -381,7 +380,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     }
 
     @Test(description = "Talent matrix: last data cell opens Resdex SRP with matching count")
-    public void Testsuite_Premiumx_011_TalentMatrix_LastCell_ToResdex() {
+    public void Testsuite_Premiumx_008_TalentMatrix_LastCell_ToResdex() {
 
         try{
             ilsp.fillForm();
@@ -398,7 +397,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             });
 
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();
@@ -417,7 +416,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     }
 
     @Test(description = "Designation distribution: first row opens Resdex SRP with matching count")
-    public void Testsuite_Premiumx_012_Designation_FirstRow_ToResdex() {
+    public void Testsuite_Premiumx_009_Designation_FirstRow_ToResdex() {
 
         try{
             ilsp.fillForm();
@@ -435,7 +434,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             });
 
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();
@@ -454,7 +453,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     }
 
     @Test(description = "Designation distribution: last row opens Resdex SRP with matching count")
-    public void Testsuite_Premiumx_013_Designation_LastRow_ToResdex() {
+    public void Testsuite_Premiumx_010_Designation_LastRow_ToResdex() {
 
         try{
             ilsp.fillForm();
@@ -472,7 +471,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             });
 
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();
@@ -491,7 +490,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     }
 
     @Test(description = "Department distribution: first row opens Resdex SRP with matching count")
-    public void Testsuite_Premiumx_014_Department_FirstRow_ToResdex() {
+    public void Testsuite_Premiumx_011_Department_FirstRow_ToResdex() {
 
         try{
             ilsp.fillForm();
@@ -509,7 +508,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             });
 
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();
@@ -528,7 +527,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     }
 
     @Test(description = "Department distribution: last row opens Resdex SRP with matching count")
-    public void Testsuite_Premiumx_015_Department_LastRow_ToResdex() {
+    public void Testsuite_Premiumx_012_Department_LastRow_ToResdex() {
 
         try{
             ilsp.fillForm();
@@ -546,7 +545,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             });
 
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();
@@ -565,7 +564,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     }
 
     @Test(description = "Institute distribution: first institute tile opens Resdex SRP with matching count")
-    public void Testsuite_Premiumx_016_Institute_FirstBox_ToResdex() {
+    public void Testsuite_Premiumx_013_Institute_FirstBox_ToResdex() {
 
         try{
             ilsp.fillForm();
@@ -583,7 +582,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             });
 
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();
@@ -602,7 +601,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     }
 
     @Test(description = "Course distribution: first row opens Resdex SRP with matching count")
-    public void Testsuite_Premiumx_017_Course_FirstRow_ToResdex() {
+    public void Testsuite_Premiumx_014_Course_FirstRow_ToResdex() {
 
         try{
             ilsp.fillForm();
@@ -620,7 +619,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             });
 
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();
@@ -639,7 +638,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     }
 
     @Test(description = "Course distribution: last row opens Resdex SRP with matching count")
-    public void Testsuite_Premiumx_018_Course_LastRow_ToResdex() {
+    public void Testsuite_Premiumx_015_Course_LastRow_ToResdex() {
 
         try{
             ilsp.fillForm();
@@ -657,7 +656,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             });
 
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();

@@ -21,8 +21,8 @@ public class Testsuite_PremiumX_SalaryInsights extends Base {
     GenericFunctionsLibrary generic = new GenericFunctionsLibrary();
 
     PremiumXSalaryInsightsPage salaryPage;
-    ResdexSRPPage resdexPage;
-    InsightLedSearchPage ilsp;
+    PremiumXResdexSRPPage resdexPage;
+    PremiumXInsightLedSearchPage ilsp;
     Properties prop;
     LoginPage login;
 
@@ -37,7 +37,7 @@ public class Testsuite_PremiumX_SalaryInsights extends Base {
             page = pageLocal.get();
             page.setDefaultTimeout(Double.parseDouble(prop.getProperty("setDefaultTimeOut")));
 
-            ilsp = new InsightLedSearchPage(generic, page);
+            ilsp = new PremiumXInsightLedSearchPage(generic, page);
             login = new LoginPage(generic, page);
 
             String username = prop.getProperty("talentPulseUsername");
@@ -117,7 +117,7 @@ public class Testsuite_PremiumX_SalaryInsights extends Base {
             Page newPage = pageLocal.get().context()
                     .waitForPage(salaryPage::clickSalaryCurveViewCandidates);
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();
@@ -160,7 +160,7 @@ public class Testsuite_PremiumX_SalaryInsights extends Base {
             Page newPage = pageLocal.get().context()
                     .waitForPage(salaryPage::clickTrendsViewCandidates);
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();
@@ -200,7 +200,7 @@ public class Testsuite_PremiumX_SalaryInsights extends Base {
             Page newPage = pageLocal.get().context()
                     .waitForPage(salaryPage::clickTrendsViewCandidates);
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();
@@ -267,7 +267,7 @@ public class Testsuite_PremiumX_SalaryInsights extends Base {
             Page newPage = pageLocal.get().context()
                     .waitForPage(salaryPage::clickTalentMatrixFirstDataCell);
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();
@@ -307,7 +307,7 @@ public class Testsuite_PremiumX_SalaryInsights extends Base {
             Page newPage = pageLocal.get().context()
                     .waitForPage(salaryPage::clickTalentMatrixLastDataCell);
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             int resdexCount = resdexPage.getResdexCount();

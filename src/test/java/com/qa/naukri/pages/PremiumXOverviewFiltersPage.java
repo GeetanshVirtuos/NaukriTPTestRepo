@@ -14,25 +14,6 @@ import java.util.stream.Collectors;
  * PremiumX Overview — top filter strip (Location, Industry, Company, …) and the
  * "More Filters" modal (Department, Current designation, Institute, Course),
  * plus verification helpers for individual distribution widgets after a filter is applied.
- *
- * <p>Common DOM patterns observed for every multi-select filter (top-strip and modal):
- * <ul>
- *   <li>Options live in {@code ul.rec-list li.option[title=...]} (sentinel rows {@code li.topmost-marker /
- *   li.top-marker / li.bottom-marker} are intentionally excluded by the {@code li.option} class).</li>
- *   <li>The actual scroll container is the {@code div.wrap} parent of the {@code ul} (not the {@code ul} itself).</li>
- *   <li>The list lazy-loads ~5 more rows each time the {@code div.wrap} is scrolled to its bottom; the
- *   list is exhausted when the option count remains unchanged for several consecutive scrolls.</li>
- * </ul>
- *
- * <p>Differences between filter types:
- * <ul>
- *   <li>Top-strip (Location/Industry/Company): the wrapper has a stable id ({@code #locationFilter},
- *   {@code #industryFilter}, {@code #compFilter}); each filter has its own per-filter Apply button
- *   ({@code button.filter-badge-apply-button}).</li>
- *   <li>"More Filters" modal: every section is wrapped in {@code div.multi-sel-panel.filter-xl} and
- *   identified by an {@code h2} text; a single bottom-of-modal {@code button.apply-but} commits and
- *   closes the modal.</li>
- * </ul>
  */
 public class PremiumXOverviewFiltersPage {
 
@@ -63,11 +44,6 @@ public class PremiumXOverviewFiltersPage {
     private static final String LOCATION_WIDGET_NAMES =
             "//div[contains(@class,'location-distribution') and contains(@class,'widget')]"
                     + "//ul[contains(@class,'tab-data')]//span[contains(@class,'city')]";
-    /**
-     * Scoped to {@code div#industry-widget}. Use {@code d-industry-small}: the large label span is
-     * present in DOM but not displayed (responsive layout); {@code scrollIntoViewIfNeeded} on the
-     * large span times out. Small span is visible and carries the same {@code title} as the filter option.
-     */
     private static final String INDUSTRY_WIDGET_NAMES =
             "//div[@id='industry-widget']//ul[contains(@class,'data')]"
                     + "//li[contains(@class,'tuple') and contains(@class,'info__')]"
@@ -240,7 +216,7 @@ public class PremiumXOverviewFiltersPage {
      * waits ~250ms for new rows to lazy-load. Stops once the option count remains unchanged for
      * several consecutive iterations (or after a hard cap).
      *
-     * <p>Hard cap of 500 iterations safely covers the large lists (e.g. Company has 996,
+     * Hard cap of 500 iterations safely covers the large lists (e.g. Company has 996,
      * Current designation caps at 1,000 server-side).
      */
     private void scrollListToEnd(String ulSelector) {

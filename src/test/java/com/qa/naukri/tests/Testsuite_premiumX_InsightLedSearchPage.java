@@ -4,7 +4,7 @@ import com.microsoft.playwright.Page;
 import com.qa.naukri.base.Base;
 import com.qa.naukri.factory.PlaywrightFactory;
 import com.qa.naukri.pages.GenericFunctionsLibrary;
-import com.qa.naukri.pages.InsightLedSearchPage;
+import com.qa.naukri.pages.PremiumXInsightLedSearchPage;
 import com.qa.naukri.pages.LoginPage;
 import com.qa.naukri.pages.UrlProviderPage;
 import org.testng.annotations.AfterMethod;
@@ -15,22 +15,12 @@ import java.util.Properties;
 
 import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
 
-public class Testsuite_InsightLedSearchPage extends Base {
+public class Testsuite_premiumX_InsightLedSearchPage extends Base {
     GenericFunctionsLibrary generic = new GenericFunctionsLibrary();
 
-    InsightLedSearchPage ilsp;
+    PremiumXInsightLedSearchPage ilsp;
     Properties prop;
     LoginPage login;
-
-    /*
-    * 1) fill keyword Java and hit Enter, repeat for python
-    * 2) fill min experience 5 and hit enter, for max: 12
-    * 3) fill location Bengaluru and hit enter, repeat for Mumbai
-    * 4) Click "Search premium profiles"
-    * 5) wait for API to resolve or page to load
-    * 5) Verify that totalCandidate Count has loaded and has any digit in the text that it contains
-    *       Eg: "<h1>41,762+</h1>"
-    * */
 
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
 
@@ -43,7 +33,7 @@ public class Testsuite_InsightLedSearchPage extends Base {
             page = pageLocal.get();
             page.setDefaultTimeout(Double.parseDouble(prop.getProperty("setDefaultTimeOut")));
 
-            ilsp = new InsightLedSearchPage(generic, page);
+            ilsp = new PremiumXInsightLedSearchPage(generic, page);
             login = new LoginPage(generic, page);
 
             // Auth

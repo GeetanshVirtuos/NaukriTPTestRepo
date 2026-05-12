@@ -20,8 +20,8 @@ public class Testsuite_PremiumX_DesignationInsights extends Base {
     GenericFunctionsLibrary generic = new GenericFunctionsLibrary();
 
     PremiumXDesignationInsightsPage designationPage;
-    ResdexSRPPage resdexPage;
-    InsightLedSearchPage ilsp;
+    PremiumXResdexSRPPage resdexPage;
+    PremiumXInsightLedSearchPage ilsp;
     Properties prop;
     LoginPage login;
 
@@ -36,7 +36,7 @@ public class Testsuite_PremiumX_DesignationInsights extends Base {
             page = pageLocal.get();
             page.setDefaultTimeout(Double.parseDouble(prop.getProperty("setDefaultTimeOut")));
 
-            ilsp = new InsightLedSearchPage(generic, page);
+            ilsp = new PremiumXInsightLedSearchPage(generic, page);
             login = new LoginPage(generic, page);
 
             // Auth
@@ -118,7 +118,7 @@ public class Testsuite_PremiumX_DesignationInsights extends Base {
 
             Page newPage = pageLocal.get().context().waitForPage(designationPage::clickFirstTopDesignationsBar);
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             assertCountsWithinTolerance(expected, resdexPage.getResdexCount(),
@@ -145,7 +145,7 @@ public class Testsuite_PremiumX_DesignationInsights extends Base {
 
             Page newPage = pageLocal.get().context().waitForPage(designationPage::clickFirstTopDesignationsBar);
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             assertCountsWithinTolerance(expected, resdexPage.getResdexCount(),
@@ -168,7 +168,7 @@ public class Testsuite_PremiumX_DesignationInsights extends Base {
 
             Page newPage = pageLocal.get().context().waitForPage(designationPage::clickDistributionTableFirstDataRow);
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             assertCountsWithinTolerance(expected, resdexPage.getResdexCount(),
@@ -191,7 +191,7 @@ public class Testsuite_PremiumX_DesignationInsights extends Base {
 
             Page newPage = pageLocal.get().context().waitForPage(designationPage::clickDistributionTableLastDataRowOnCurrentPage);
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             assertCountsWithinTolerance(expected, resdexPage.getResdexCount(),
@@ -216,7 +216,7 @@ public class Testsuite_PremiumX_DesignationInsights extends Base {
 
             Page newPage = pageLocal.get().context().waitForPage(designationPage::clickDistributionTableFirstDataRow);
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             assertCountsWithinTolerance(expected, resdexPage.getResdexCount(),
@@ -241,7 +241,7 @@ public class Testsuite_PremiumX_DesignationInsights extends Base {
 
             Page newPage = pageLocal.get().context().waitForPage(designationPage::clickDistributionTableLastDataRowOnCurrentPage);
             pageLocal.set(newPage);
-            resdexPage = new ResdexSRPPage(generic, newPage);
+            resdexPage = new PremiumXResdexSRPPage(generic, newPage);
             resdexPage.waitForSRPLoad();
 
             assertCountsWithinTolerance(expected, resdexPage.getResdexCount(),

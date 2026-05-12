@@ -2,12 +2,12 @@ package com.qa.naukri.pages;
 
 import com.microsoft.playwright.Page;
 
-public class ResdexSRPPage {
+public class PremiumXResdexSRPPage {
 
     GenericFunctionsLibrary generic;
     Page page;
 
-    public ResdexSRPPage(GenericFunctionsLibrary generic, Page page){
+    public PremiumXResdexSRPPage(GenericFunctionsLibrary generic, Page page){
         this.generic = generic;
         this.page = page;
         generic.page = page;

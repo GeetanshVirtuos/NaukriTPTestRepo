@@ -18,13 +18,13 @@ import java.util.Set;
 
 import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
 
-public class Testsuite_OverviewPageFilters extends Base {
+public class Testsuite_PremiumX_OverviewPageFilters extends Base {
     GenericFunctionsLibrary generic = new GenericFunctionsLibrary();
 
     PremiumXOverviewPage overviewPage;
     PremiumXOverviewFiltersPage filtersPage;
-    ResdexSRPPage resdexPage;
-    InsightLedSearchPage ilsp;
+    PremiumXResdexSRPPage resdexPage;
+    PremiumXInsightLedSearchPage ilsp;
     Properties prop;
     LoginPage login;
 
@@ -39,7 +39,7 @@ public class Testsuite_OverviewPageFilters extends Base {
             page = pageLocal.get();
             page.setDefaultTimeout(Double.parseDouble(prop.getProperty("setDefaultTimeOut")));
 
-            ilsp = new InsightLedSearchPage(generic, page);
+            ilsp = new PremiumXInsightLedSearchPage(generic, page);
             login = new LoginPage(generic, page);
 
             // Auth

@@ -45,7 +45,7 @@ public class PremiumXOverviewPage {
     private final String npLastPct = npLastRow + "//span[@class='per']";
 
     // Salary distribution matrix (Recharts): hover dot shows tooltip "X% candidates"
-    private final String salaryMatrixFirstExpectedDot = "(//div[contains(@class,'salary-matrix-recharts-wrapper')]//svg//circle[@name='Expected CTC'])[1]";
+    private final String salaryMatrixFirstExpectedDot = "(//div[contains(@class,'salary-matrix-recharts-wrapper')]//*[name()='g'][contains(@class,'recharts-area-dots')]//*[name()='circle' and @r='8'])[1]";
     private final String salaryTooltipCandidatesLine = "//div[contains(@class,'recharts-tooltip-wrapper')]//p[contains(.,'candidates')]";
 
     // Talent matrix (heat map under #talent-matrix-card-heading): #talentMatrix-widget .data-cell

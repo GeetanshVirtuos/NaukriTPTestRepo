@@ -2,12 +2,12 @@ package com.qa.naukri.pages;
 
 import com.microsoft.playwright.Page;
 
-public class InsightLedSearchPage {
+public class PremiumXInsightLedSearchPage {
     GenericFunctionsLibrary generic;
     Page page;
 
 
-    public InsightLedSearchPage (GenericFunctionsLibrary generic, Page page){
+    public PremiumXInsightLedSearchPage(GenericFunctionsLibrary generic, Page page){
         this.generic = generic;
         this.page = page;
         generic.page = page;
