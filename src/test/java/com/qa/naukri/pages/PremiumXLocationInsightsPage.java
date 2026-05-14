@@ -98,18 +98,18 @@ public class PremiumXLocationInsightsPage {
         return (int) Math.round((totalCandidates * percentage) / 100.0);
     }
 
-    // Utility to extract number
-    private int extractNumber(String text) {
+    static int extractNumber(String text) {
         text = text.trim().toUpperCase();
 
-        // Handle lakh format like "2.40 L+"
+        // Keep only meaningful prefix like "2.4L+" or "37000+"
+        text = text.split("\\+")[0];  // removes "+ Premium profiles"
+
         if (text.contains("L")) {
             String numberPart = text.replaceAll("[^0-9.]", "");
             double value = Double.parseDouble(numberPart);
             return (int) (value * 100000);
         }
 
-        // Handle normal numeric format like "37,000+"
         return Integer.parseInt(text.replaceAll("[^0-9]", ""));
     }
 
