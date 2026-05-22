@@ -11,6 +11,8 @@ import com.qa.naukri.pages.GenericFunctionsLibrary;
 import com.qa.naukri.pages.LoginPage;
 import com.qa.naukri.pages.TalentViewPage;
 import com.qa.naukri.pages.UrlProviderPage;
+import com.qa.naukri.util.TalentPulseQuotaUtil;
+import com.qa.naukri.util.TalentPulseQuotaUtil.TalentPulseQuota;
 import org.testng.Assert;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
@@ -28,6 +30,8 @@ public class Testsuite_SKU_Overview extends Base {
     TalentViewPage tpp;
     Properties prop;
     LoginPage login;
+
+    String _did, unid;
 
     ThreadLocal<Page> pageLocal = new ThreadLocal<>();
 
@@ -51,10 +55,8 @@ public class Testsuite_SKU_Overview extends Base {
             generic.navigateToURL(page, "https://recruit.naukri.com/pulse");
 
             // Properties used in tests
-            String _did = prop.getProperty("_did");
-            System.out.println(_did);
-            String unid = prop.getProperty("UNID");
-            System.out.println(unid);
+            _did = prop.getProperty("_did");
+            unid = prop.getProperty("UNID");
 
         } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
@@ -68,11 +70,19 @@ public class Testsuite_SKU_Overview extends Base {
         playwrightFactory.getBrowser().close();
     }
 
+    private TalentPulseQuota getTalentPulseQuota() throws Exception {
+        return TalentPulseQuotaUtil.fetchTalentPulseQuota(_did, unid);
+    }
+
     @Test(description = "Key skills -> Auto Concept with Boolean off")
     public void Testsuite_TalentPulse_001AutoSuggesterConceptBooleanOff() {
         try {
+            TalentPulseQuota before = getTalentPulseQuota();
+            System.out.println("Quota Before Test: " + before.getReportDownload().getCreditAvailable());
+            System.out.println("Quota Before Test: " + before.getReportViews().getCreditAvailable());
+
             tpp.clickRemindMeLater();
-            tpp.talentViewWriteSkills("Java");
+            tpp.talentViewWriteSkills("Moment Js");
             tpp.pressEscape();
 
             tpp.talentViewWriteMinExperience("2");
@@ -83,6 +93,10 @@ public class Testsuite_SKU_Overview extends Base {
 
             tpp.clickOnSubmitButton();
             page.waitForTimeout(10000);
+
+            TalentPulseQuota after = getTalentPulseQuota();
+            System.out.println("Quota Before Test: " + after.getReportDownload().getCreditAvailable());
+            System.out.println("Quota Before Test: " + after.getReportViews().getCreditAvailable());
         } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
