@@ -40,7 +40,7 @@ public class TalentViewPage {
     private final String talentViewPopUpClearAll = "//button[text()='Clear all']";
     private final String talentViewButtonOption1 = "//div[@class='row-3']//label[text()='Search in entire resume']";
     private final String talentViewButtonOption2 = "//div[@class='row-3']//label[text()='Make all key skills mandatory']";//
-    private final String talentViewButtonPopUpSubmitButton = "//button[not(@disabled) and text()='Continue']";
+    private final String talentViewButtonPopUpSubmitButton = "//button[not(@disabled) and text()='Generate report']";
 
     private final String booleanButtonOff = "//label[@class ='ts-switch boolean-toggle off']";
     private final String talentViewKeySkillsMandatoryChecked = "(//label[@class = '__left_label undefined checked'])[2]";
@@ -203,7 +203,7 @@ public class TalentViewPage {
     private final String toggleSwitch = "//button[@data-testid='toggle-button']";
     private final String locationTitle = "//h2[text()='Candidate location']";
     private final String workExperience = "//p[text()='Work experience']";
-    private final String keySkills = "//div[text()='Key skills ']";
+    private final String keySkills = "//div[text()='Keywords ']";
     private final String booleanOn = "//button[@data-testid='toggle-button' and @aria-pressed='true']";
     private final String aiSearchAssist = "//button[@data-testid = 'tab-1']//span[text()='AI search assist']";
     private final String designationTitle = "//div[contains(@class,'designation-input-wrapper')]//div[contains(@class,'font-semibold') and text()='Designation']";
@@ -234,6 +234,9 @@ public class TalentViewPage {
     private final String candidatesColumnValues = "//li[contains(@class,'table-data-row')]//div[@class='table-row-item'][2]";
     private final String sortIcon = "//img[@alt='sort']";
 
+    public void pressEscape(){
+        generic.pressEscape(page);
+    }
 
     public void clickSortIcon() {
         page.locator(sortIcon).first().click();
