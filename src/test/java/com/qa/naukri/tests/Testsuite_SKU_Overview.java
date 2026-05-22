@@ -74,7 +74,7 @@ public class Testsuite_SKU_Overview extends Base {
         return TalentPulseQuotaUtil.fetchTalentPulseQuota(_did, unid);
     }
 
-    @Test(description = "Key skills -> Auto Concept with Boolean off")
+    @Test(description = "Keywords")
     public void Testsuite_TalentPulse_001AutoSuggesterConceptBooleanOff() {
         try {
             TalentPulseQuota before = getTalentPulseQuota();
@@ -95,8 +95,8 @@ public class Testsuite_SKU_Overview extends Base {
             page.waitForTimeout(10000);
 
             TalentPulseQuota after = getTalentPulseQuota();
-            System.out.println("Quota Before Test: " + after.getReportDownload().getCreditAvailable());
-            System.out.println("Quota Before Test: " + after.getReportViews().getCreditAvailable());
+            System.out.println("Quota After Test: " + after.getReportDownload().getCreditAvailable());
+            System.out.println("Quota After Test: " + after.getReportViews().getCreditAvailable());
         } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
