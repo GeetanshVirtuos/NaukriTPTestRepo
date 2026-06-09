@@ -1,16 +1,23 @@
 package com.qa.naukri.tests;
 
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.Cookie;
+import com.microsoft.playwright.options.SameSiteAttribute;
 import com.qa.naukri.base.Base;
 import com.qa.naukri.factory.PlaywrightFactory;
 import com.qa.naukri.pages.GenericFunctionsLibrary;
 import com.qa.naukri.pages.PremiumXInsightLedSearchPage;
 import com.qa.naukri.pages.LoginPage;
 import com.qa.naukri.pages.UrlProviderPage;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 import java.util.Properties;
 
 import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
@@ -37,11 +44,19 @@ public class Testsuite_premiumX_InsightLedSearchPage extends Base {
             login = new LoginPage(generic, page);
 
             // Auth
-            String username = prop.getProperty("talentPulseUsername");
-            String password = prop.getProperty("talentPulsePassword");
-            login.login(RloginWeb, username, password);
+            // String username = prop.getProperty("talentPulseUsername");
+            // String password = prop.getProperty("talentPulsePassword");
+            // login.login(RloginWeb, username, password);
+
+            // For Speed : Insert Premium Cookie
+            // generic.navigateToURL(page, "https://www.naukri.com/recruit/login");
+            // generic.navigateToURL(page, "https://fast.com/");
+            String premiumCookie = prop.getProperty("premiumCookie");
+            // System.out.println(premiumCookie);
+            addCookiesFromJson(premiumCookie);
 
             // Navigate to Insight Led Search
+            System.out.println("58: Redirecting now to Insight Led Search");
             generic.navigateToURL(page, "https://resdex.naukri.com/v3/premiumx?activeTab=insights");
 
             // New Subscription Enabled modal
@@ -65,7 +80,7 @@ public class Testsuite_premiumX_InsightLedSearchPage extends Base {
             String closequotaUtilisationModal = "//span[text()=\"Okay\"]";
 
             // Wait a moment for the page to stabilize/modal to appear
-            page.waitForTimeout(3000);
+            page.waitForTimeout(1000);
 
             // Check if the modal heading is visible on the page
             if (page.locator(quotaUtilisationModalHeading).isVisible()) {
@@ -93,6 +108,49 @@ public class Testsuite_premiumX_InsightLedSearchPage extends Base {
         login.logout();
         PlaywrightFactory.getPage().close();
         PlaywrightFactory.getBrowser().close();
+    }
+
+    private void addCookiesFromJson(String cookieJson) {
+        if (cookieJson == null || cookieJson.trim().isEmpty()) {
+            throw new IllegalArgumentException("premiumCookie is not configured in Config.properties");
+        }
+
+        // Properties file stores the value as "[{...}]" with wrapping quotes — strip them
+        String json = cookieJson.trim();
+        if (json.startsWith("\"") && json.endsWith("\"")) {
+            json = json.substring(1, json.length() - 1);
+        }
+
+        JSONArray arr = new JSONArray(json);
+        List<Cookie> cookies = new ArrayList<>();
+
+        for (int i = 0; i < arr.length(); i++) {
+            JSONObject c = arr.getJSONObject(i);
+            Cookie cookie = new Cookie(c.getString("name"), c.optString("value", ""))
+                    .setDomain(c.optString("domain", ".naukri.com"))
+                    .setPath(c.optString("path", "/"))
+                    .setExpires(c.optDouble("expirationDate", -1))
+                    .setHttpOnly(c.optBoolean("httpOnly", false))
+                    .setSecure(c.optBoolean("secure", false));
+
+            if (!c.isNull("sameSite")) {
+                try {
+                    cookie.setSameSite(SameSiteAttribute.valueOf(c.getString("sameSite").toUpperCase(Locale.ENGLISH)));
+                } catch (IllegalArgumentException ignored) {
+                    // Unknown sameSite value from Chrome (e.g. "no_restriction") — skip it
+                }
+            }
+
+            cookies.add(cookie);
+        }
+
+        try{
+            page.context().addCookies(cookies);
+            cookies.forEach(c -> System.out.println("  " + c.name + "=" + c.value + " [domain=" + c.domain + "]"));
+            System.out.println("Cookies added successfully: " + cookies.size() + " cookies");
+        } catch (Exception e){
+            System.out.println("Error adding cookies: " + e);
+        }
     }
 
     @Test(description = "Insight Led Search Form Check")

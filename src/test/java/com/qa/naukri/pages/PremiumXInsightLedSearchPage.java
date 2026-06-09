@@ -42,9 +42,6 @@ public class PremiumXInsightLedSearchPage {
 
     // Actions : Non-boolean
     public void fillForm(){
-        // We have our own generic class in which we have written our own click, fill, press Enter methods.
-        // Where needed, you can also use playwrights built-in methods!
-
         // Keywords
         generic.click(page, keywordsInputBox);
         generic.fill(page, keywordsInputBox, "Java");
@@ -56,21 +53,19 @@ public class PremiumXInsightLedSearchPage {
         // Min Experience
         generic.click(page, minExperienceInput);
         generic.fill(page, minExperienceInput, "5");
-        generic.pressEnter(page);
-
         // Max Experience
         generic.click(page, maxExperienceInput);
         generic.fill(page, maxExperienceInput, "12");
-        generic.pressEnter(page);
 
         // Location
         generic.click(page, locationInput);
         generic.fill(page, locationInput, "Bengaluru");
+        generic.pressArrowDown(page);
         generic.pressEnter(page);
-
-        // Commented out for now because of a UI Bug
-//        generic.fill(page, locationInput, "Mumbai");
-//        generic.pressEnter(page);
+        
+        generic.fill(page, locationInput, "Mumbai");
+        generic.pressArrowDown(page);
+        generic.pressEnter(page);
 
     }
 
