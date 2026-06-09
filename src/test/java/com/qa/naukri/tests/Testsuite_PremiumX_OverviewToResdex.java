@@ -37,27 +37,26 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             login = new LoginPage(generic, page);
 
             // Auth
-            String username = prop.getProperty("talentPulseUsername");
-            String password = prop.getProperty("talentPulsePassword");
-            login.login(RloginWeb, username, password);
-
-            // Resdex Another user logged in Page Locators : Disabled on test account so should not be required
-//            String quotaUtilDialogCloseBtn = "//button[text()=\"OK\"]";
-//            String quotaUtilResetUserTab = "//span[text()=\"Reset Subuser\"]";
-//            String quotaUtilResetLoginBtn = "//input[@value=\"Reset & Login\"]";
-//            generic.click(page, quotaUtilDialogCloseBtn);
-//            generic.click(page, quotaUtilResetUserTab);
-//            generic.click(page, quotaUtilResetLoginBtn);
-
+            if(!fastLogin){
+                String username = prop.getProperty("talentPulseUsername");
+                String password = prop.getProperty("talentPulsePassword");
+                login.login(RloginWeb, username, password);
+            }
+            else{   
+                // For Speed : Insert Premium Cookie
+                String premiumCookie = prop.getProperty("premiumCookie");
+                addCookiesFromJson(premiumCookie, page);
+            }
+                
             // Navigate to Insight Led Search
             generic.navigateToURL(page, "https://resdex.naukri.com/v3/premiumx?activeTab=insights");
-
+                
             // New Subscription Enabled modal
             String newSubModalHeading = "//span[text()=\"Activation enabled!\"]";
             String newSubModalCloseBtn = "//button[text()=\"Okay, got it\"]";
 
             // Wait a moment for the page to stabilize/modal to appear
-            page.waitForTimeout(1000);
+            page.waitForTimeout(5000);
 
             // Check if the modal heading is visible on the page
             if (page.locator(newSubModalHeading).isVisible()) {
@@ -83,6 +82,14 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
             } else {
                 System.out.println("Resdex Quota Utilisation Policy Modal not found");
             }
+
+            // Resdex Another user logged in Page Locators : Disabled on test account so should not be required
+            // String quotaUtilDialogCloseBtn = "//button[text()=\"OK\"]";
+            // String quotaUtilResetUserTab = "//span[text()=\"Reset Subuser\"]";
+            // String quotaUtilResetLoginBtn = "//input[@value=\"Reset & Login\"]";
+            // generic.click(page, quotaUtilDialogCloseBtn);
+            // generic.click(page, quotaUtilResetUserTab);
+            // generic.click(page, quotaUtilResetLoginBtn);
         } catch (Exception e){
             System.out.println("Test Failed with exception: " + e);
         }
@@ -90,10 +97,13 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
 
     @AfterMethod
     public void stopDriver() {
-        login.logout();
+        if(!fastLogin){
+            login.logout(); 
+        }
         PlaywrightFactory.getPage().close();
         PlaywrightFactory.getBrowser().close();
     }
+
 
     @Test(description = "Verify Location Distribution click redirects to Resdex SRP and count matches")
     public void Testsuite_Premiumx_001_LocationDistribution_Bengaluru() {

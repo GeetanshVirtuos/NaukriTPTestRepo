@@ -1,5 +1,5 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="ParallelTestSuites" verbose="1" parallel="tests" thread-count="6">
+<suite name="ParallelTestSuites" verbose="1" parallel="tests" thread-count="10">
 
     <!-- Register your execution listener -->
     <listeners>

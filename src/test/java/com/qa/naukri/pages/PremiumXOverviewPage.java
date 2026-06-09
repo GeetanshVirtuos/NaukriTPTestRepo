@@ -46,7 +46,7 @@ public class PremiumXOverviewPage {
 
     // Salary distribution matrix (Recharts): hover dot shows tooltip "X% candidates"
     private final String salaryMatrixFirstExpectedDot = "(//div[contains(@class,'salary-matrix-recharts-wrapper')]//*[name()='g'][contains(@class,'recharts-area-dots')]//*[name()='circle' and @r='8'])[1]";
-    private final String salaryTooltipCandidatesLine = "//div[contains(@class,'recharts-tooltip-wrapper')]//p[contains(.,'candidates')]";
+    private final String salaryTooltipCandidatesLine = "//div[contains(@class,'recharts-tooltip-wrapper')]//span[contains(.,'%')]";
 
     // Talent matrix (heat map under #talent-matrix-card-heading): #talentMatrix-widget .data-cell
     private final String talentMatrixWidget = "//div[@id='talentMatrix-widget']";
