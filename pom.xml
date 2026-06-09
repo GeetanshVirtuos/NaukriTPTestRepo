@@ -185,7 +185,8 @@
                 <executions>
                     <execution>
                         <id>generate-resources-2</id>
-                        <phase>generate-test-resources</phase>
+                        <!-- <phase>generate-test-resources</phase> -->
+                        <phase>none</phase> <!-- none is used to avoid the execution of this plugin -->
                         <goals>
                             <goal>java</goal>
                         </goals>
@@ -207,7 +208,7 @@
                         </configuration>
                     </execution>
                 </executions>
-            </plugin>
+            </plugin> 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>

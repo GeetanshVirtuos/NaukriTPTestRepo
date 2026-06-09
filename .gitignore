@@ -6,4 +6,4 @@
 .idea
 .playwright-mcp/
 tmp_pw/
-
+settings.*
