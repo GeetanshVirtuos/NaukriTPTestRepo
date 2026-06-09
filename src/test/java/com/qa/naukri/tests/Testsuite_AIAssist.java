@@ -43,36 +43,19 @@ import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
 
 
 public class Testsuite_AIAssist extends Base {
-
-
-    GenericFunctionsLibrary generic = new GenericFunctionsLibrary();
-
-
-    TalentPulseLanding tplp;
-
-    Properties prop;
-
-    Page page;
-
-    String MNRLoginUrl;
-
-    String MNRLogoutUrl;
-
-    String username;
-
-    String password;
-
-    LoginPage login;
-
-
-    String talentViewTab, fillManuallyTab, aiSearchAssistTab;
-
-    String talentViewTabTitle, nlpquery;
-
-
-    String aiSearchAssistTitle, aiSearchAssistSubTitle;
-
-    ThreadLocal<Page> pageLocal = new ThreadLocal<>();
+ GenericFunctionsLibrary generic = new GenericFunctionsLibrary();
+TalentPulseLanding tplp;
+ Properties prop;
+ Page page;
+ String MNRLoginUrl;
+ String MNRLogoutUrl;
+ String username;
+ String password;
+ LoginPage login;
+ String talentViewTab, fillManuallyTab, aiSearchAssistTab;
+ String talentViewTabTitle, nlpquery;
+ String aiSearchAssistTitle, aiSearchAssistSubTitle;
+ ThreadLocal<Page> pageLocal = new ThreadLocal<>();
 
 
     @BeforeMethod

@@ -22,7 +22,7 @@ public class TalentPulseLanding {
 
     //Locators for Talent View Tab on Talent Pulse landing page
     private final String talentViewTab = "//button[text()='Talent insights']";
-    private final String talentViewTabTitle = "//p[text()='Get talent trends']";
+    private final String talentViewTabTitle = "//p[text()='Get talent insights']";
     private final String keySkillsTitle = "//div[text()='Keywords ']";
     private final String booleanOff = "//span[@data-testid='skills-boolean-toggle' and text()='Boolean off']";
     private final String toggleSwitch = "//button[@data-testid='toggle-button']";
@@ -90,8 +90,8 @@ public class TalentPulseLanding {
     private final String suggestionContent = "//div[contains(@class,'suggestion-content')]";
 
     // === Download flow ===
-    private final String downloadNowButton = "//button[normalize-space(text())='Download']";
-    private final String preparingToDownloadText = "//*[contains(text(),'Preparing to download')]";
+    private final String downloadNowButton = "//button[normalize-space(text())='Download now']";
+    private final String preparingToDownloadText = "//*[contains(text(),'Report downloaded!')]";
     private final String reportDownloadedText = "//*[contains(text(),'Report downloaded')]";
 
     public void clickOnDownloadReport(){
