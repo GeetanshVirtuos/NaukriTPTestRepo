@@ -83,12 +83,17 @@ TalentPulseLanding tplp;
 
             MNRLogoutUrl = prop.getProperty("MNRLogoutURL");
 
-            username = prop.getProperty("talentPulseUsername");
-
-            password = prop.getProperty("talentPulsePassword");
-
-
-            login.login(RloginWeb, username, password);
+            // Auth
+            if(!fastLogin){
+                String username = prop.getProperty("talentPulseUsername");
+                String password = prop.getProperty("talentPulsePassword");
+                login.login(RloginWeb, username, password);
+            }
+            else{   
+                // For Speed : Insert Premium Cookie
+                String premiumCookie = prop.getProperty("premiumCookie");
+                addCookiesFromJson(premiumCookie, page);
+            }
 
             generic.navigateToURL(page, "https://recruit.naukri.com/pulse");
 
@@ -118,7 +123,9 @@ TalentPulseLanding tplp;
 
     @AfterMethod
     public void stopDriver() {
-        login.logout();
+        if(!fastLogin){
+            login.logout(); 
+        }
         PlaywrightFactory.getPage().close();
         PlaywrightFactory.getBrowser().close();
     }

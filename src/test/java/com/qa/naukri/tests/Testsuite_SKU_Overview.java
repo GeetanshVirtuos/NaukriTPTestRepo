@@ -46,10 +46,17 @@ public class Testsuite_SKU_Overview extends Base {
             tpp = new TalentViewPage(generic, page);
             login = new LoginPage(generic, page);
 
-            // Login
-            String username = prop.getProperty("talentPulseUsername");
-            String password = prop.getProperty("talentPulsePassword");
-            login.login(RloginWeb, username, password);
+            // Auth
+            if(!fastLogin){
+                String username = prop.getProperty("talentPulseUsername");
+                String password = prop.getProperty("talentPulsePassword");
+                login.login(RloginWeb, username, password);
+            }
+            else{   
+                // For Speed : Insert Premium Cookie
+                String premiumCookie = prop.getProperty("premiumCookie");
+                addCookiesFromJson(premiumCookie, page);
+            }
 
             // Navigate to Pulse
             generic.navigateToURL(page, "https://recruit.naukri.com/pulse");
@@ -65,7 +72,9 @@ public class Testsuite_SKU_Overview extends Base {
 
     @AfterMethod
     public void stopDriver(ITestResult result) throws Exception {
-        login.logout();
+        if(!fastLogin){
+            login.logout(); 
+        }
         playwrightFactory.getPage().close();
         playwrightFactory.getBrowser().close();
     }

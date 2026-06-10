@@ -97,10 +97,19 @@ public class Testsuite_CompetitorView extends Base {
 
             MNRLoginUrl = prop.getProperty("MNRLoginURL");
             MNRLogoutUrl = prop.getProperty("MNRLogoutURL");
-            username = prop.getProperty("talentPulseUsername");
-            password = prop.getProperty("talentPulsePassword");
-            pulseHomePageURL = prop.getProperty("PulseHomePageURL");
-            login.login(RloginWeb, username, password);
+
+            // Auth
+            if(!fastLogin){
+                String username = prop.getProperty("talentPulseUsername");
+                String password = prop.getProperty("talentPulsePassword");
+                login.login(RloginWeb, username, password);
+            }
+            else{   
+                // For Speed : Insert Premium Cookie
+                String premiumCookie = prop.getProperty("premiumCookie");
+                addCookiesFromJson(premiumCookie, page);
+            }
+            
             generic.navigateToURL(page, pulseHomePageURL);
 
 
@@ -129,7 +138,9 @@ public class Testsuite_CompetitorView extends Base {
 
     @AfterMethod
     public void stopDriver(ITestResult result) throws Exception {
-        login.logout();
+        if(!fastLogin){
+            login.logout(); 
+        }
         PlaywrightFactory.getPage().close();
         PlaywrightFactory.getBrowser().close();
     }
