@@ -125,22 +125,46 @@ public class Testsuite_OverviewPageFilters extends Base {
         PlaywrightFactory.getBrowser().close();
     }
 
-    // FT Verified: works
-    @Test(description = "Experience Filter Histogram view Test")
+    @Test(description = "Experience Filter Histogram test : click on histogram and verify the experience filter is applied correctly")
     public void Testsuite_OverviewPageFilters_001_ExperienceFilterHistogramViewTest() {
         try {
             tpp.clickRemindMeLater();
             tpp.talentViewWriteSkills("Moment Js");
             tpp.pressEscape();
 
-            tpp.talentViewWriteMinExperience("2");
-            tpp.talentViewWriteMaxExperience("25");
-
             tpp.talentViewWriteLocation("Bengaluru");
             tpp.clickOnKeySkills();
 
             tpp.clickOnSubmitButton();
-            page.waitForTimeout(10000);
+            // page.waitForTimeout(2000);
+
+            TalentViewPage overViewPage = new TalentViewPage(generic, page);
+            int[][] experienceFilters = {
+                    {0, 0, 2},
+                    {1, 2, 4},
+                    {2, 4, 6},
+                    {3, 6, 8},
+                    {4, 8, 14}
+            };
+
+            for (int[] experienceFilter : experienceFilters) {
+                String histogramNumber = String.valueOf(experienceFilter[0]);
+                int expectedMinExperience = experienceFilter[1];
+                int expectedMaxExperience = experienceFilter[2];
+
+                overViewPage.clickOnFilter(expectedExperienceFilter);
+                overViewPage.clickOnExperienceFilterHistogram(histogramNumber);
+
+                try {
+                    int minExperienceFromTalentMatrix = overViewPage.getMinExperienceFromTalentMatrix();
+                    int maxExperienceFromTalentMatrix = overViewPage.getMaxExperienceFromTalentMatrix();
+
+                    Assert.assertEquals(minExperienceFromTalentMatrix, expectedMinExperience, "Min experience from talent matrix is not equal to min filter experience");
+                    Assert.assertEquals(maxExperienceFromTalentMatrix, expectedMaxExperience, "Max experience from talent matrix is not equal to max filter experience");
+                } finally {
+                    overViewPage.clickOnResetFiltersButton();
+                }
+            }
         } catch (Exception e){
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }

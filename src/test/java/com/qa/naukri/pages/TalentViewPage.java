@@ -84,6 +84,11 @@ public class TalentViewPage {
     private final String talentViewHomePageMoreFIlter ="//div[@class ='more-filters-badge ']";
     private final String talentViewLocationSearch = "//input[@placeholder= 'Search for Locations']";
 
+    // Filters locators
+    private final String talentViewExperienceFilterHistogram = "//div[@data-testid ='%s-absolute-bar']";
+    
+    // Talent Matrix locators
+    private final String talentMatrixFirstRow = "//div[text()='Location']/parent::*/div";
 
     private final String talentViewLocationSelect = "//li[@title= '%s']";
     private final String talentViewLocationSubmitButton = "//button[text()='Apply filter']";
@@ -1379,6 +1384,10 @@ public class TalentViewPage {
         generic.click(page, String.format(experienceMaxSearchDropDown,max));
     }
 
+    public void clickOnExperienceFilterHistogram(String histogramNumber){
+        generic.click(page, String.format(talentViewExperienceFilterHistogram, histogramNumber));
+    }
+
     public void searchOnAbsoluteCTCFilter(String min, String max){
         generic.click(page, String.format(absoluteMinCTC, min));
         generic.click(page, String.format(absoluteMaxCTC,max));
@@ -2151,4 +2160,31 @@ public class TalentViewPage {
             navigateToSearchDropdown();
         }
     }
+
+    // Talent Matrix Actions
+    public int getMinExperienceFromTalentMatrix() throws Exception {
+        Locator leftMostCol = page.locator(talentMatrixFirstRow).nth(1);
+        String text = leftMostCol.textContent(); // e.g., "14 - 16 yrs"
+        String[] parts = text.split("-");
+        if (parts.length > 0) {
+            String leftValue = parts[0].replaceAll("\\D", ""); // remove non-digits
+            if (!leftValue.isEmpty()) {
+                return Integer.parseInt(leftValue);
+            }
+        }
+        throw new RuntimeException("Unable to extract min experience from: " + text);
+    }
+
+    public int getMaxExperienceFromTalentMatrix() throws Exception {
+        Locator rightMostCol = page.locator(talentMatrixFirstRow).last();
+        String text = rightMostCol.textContent(); // e.g., "14 - 16 yrs"
+        String[] parts = text.split("-");
+        if (parts.length > 0) {
+            String rightValue = parts[1].replaceAll("\\D", ""); // remove non-digits
+            if (!rightValue.isEmpty()) {
+                return Integer.parseInt(rightValue);
+            }
+        }
+        throw new RuntimeException("Unable to extract max experience from: " + text);
+    }    
 }

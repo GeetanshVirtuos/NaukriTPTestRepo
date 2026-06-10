@@ -22,6 +22,15 @@
                 </class>
             </classes>
         </test>
+        <test name="Overview Page Filters">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_OverviewPageFilters">
+                    <methods>
+                        <include name="Testsuite_OverviewPageFilters_001_ExperienceFilterHistogramViewTest"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
         <test name="Talent View New Features">
             <classes>
                 <class name ="com.qa.naukri.tests.Testsuite_TalentViewNew">
