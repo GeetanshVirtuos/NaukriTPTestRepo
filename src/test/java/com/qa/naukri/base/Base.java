@@ -28,7 +28,7 @@ public class Base {
     Browser.NewContextOptions newContextOptions;
     protected PlaywrightFactory playwrightFactory;
     static Properties prop;
-    protected Boolean fastLogin = false; // Skips normal login and uses premium cookie
+    protected Boolean fastLogin = true; // Skips normal login and uses premium cookie
 
     public Base(){
         newContextOptions = new Browser.NewContextOptions();

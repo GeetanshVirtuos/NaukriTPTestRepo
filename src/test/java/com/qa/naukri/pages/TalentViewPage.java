@@ -40,7 +40,7 @@ public class TalentViewPage {
     private final String talentViewPopUpClearAll = "//button[text()='Clear all']";
     private final String talentViewButtonOption1 = "//div[@class='row-3']//label[text()='Search in entire resume']";
     private final String talentViewButtonOption2 = "//div[@class='row-3']//label[text()='Make all key skills mandatory']";//
-    private final String talentViewButtonPopUpSubmitButton = "//button[not(@disabled) and text()='Generate report']";
+    private final String talentViewButtonPopUpSubmitButton = "//button[not(@disabled) and (text()='Generate report' or text()='Continue')]";
 
     private final String booleanButtonOff = "//label[@class ='ts-switch boolean-toggle off']";
     private final String talentViewKeySkillsMandatoryChecked = "(//label[@class = '__left_label undefined checked'])[2]";
