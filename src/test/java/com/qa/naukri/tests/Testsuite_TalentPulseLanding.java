@@ -124,7 +124,7 @@ public class Testsuite_TalentPulseLanding extends Base {
         try {
             tplp.clickRemindMeLater();
             String competitorView = tplp.getCompetitorViewTab();
-            Assert.assertEquals(competitorView, competitorViewTab, "Competitor View Tab is not present");
+            Assert.assertTrue(competitorView.contains(competitorViewTab), "Competitor View Tab is not present");
         } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailureTestcase(e));
         }

@@ -22,7 +22,7 @@ public class SalaryPage {
 
     // --- Locators used in the test suite ---
     private final String remindMeLaterButton = "//button[@data-testid='search-education-modal-search-now-btn' and normalize-space(text())='Got it']";
-    private final String talentViewTabTitle = "//p[text()='Get talent trends']";
+    private final String talentViewTabTitle = "//p[text()='Get talent insights']";
 
     private final String talentViewAddKeySkills = "//input[@class = 'suggestor-input ']";
     private final String keyskillSelect = "//li/div[@title='%s']";

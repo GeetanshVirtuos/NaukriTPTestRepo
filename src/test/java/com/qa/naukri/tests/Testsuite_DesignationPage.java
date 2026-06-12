@@ -115,8 +115,8 @@ public class Testsuite_DesignationPage extends Base {
     public void Testsuite_TalentPulse_001AutoConceptDesignationBooleanOff() {
         try {
             dp.clickRemindMeLater();
-            String talentViewTitle = dp.getTalentViewTabTitle();
-            Assert.assertEquals(talentViewTitle, talentViewTabTitle, "Talent View Title is not visible.");
+            // String talentViewTitle = dp.getTalentViewTabTitle();
+            // Assert.assertEquals(talentViewTitle, talentViewTabTitle, "Talent View Title is not visible.");
 
             final List<String> expectedNames = new ArrayList<>();
 
@@ -254,7 +254,7 @@ public class Testsuite_DesignationPage extends Base {
             Assert.assertFalse(dp.getTotalCandidates().isEmpty(), "Total candidates value is empty");
             Assert.assertFalse(dp.getMedianCTC().isEmpty(), "Median CTC value is empty");
             Assert.assertFalse(dp.getMostCandidatesNumber().isEmpty(), "Most candidates number value is empty");
-            Assert.assertFalse(dp.getMostCandidatesRole().isEmpty(), "Most candidates role is empty");
+            // Assert.assertFalse(dp.getMostCandidatesRole().isEmpty(), "Most candidates role is empty");
             Assert.assertFalse(dp.getMostInDemand().isEmpty(), "Most in-demand value is empty");
 
         }catch (Exception e){

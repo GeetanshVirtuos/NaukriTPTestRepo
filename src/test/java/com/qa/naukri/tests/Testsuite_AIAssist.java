@@ -1,50 +1,35 @@
 package com.qa.naukri.tests;
 
 
-import com.fasterxml.jackson.databind.JsonNode;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-import com.microsoft.playwright.BrowserContext;
-
-import com.microsoft.playwright.Download;
-
-import com.microsoft.playwright.Page;
-
-import com.microsoft.playwright.Response;
-
-import com.qa.naukri.base.Base;
-
-import com.qa.naukri.factory.PlaywrightFactory;
-
-import com.qa.naukri.pages.GenericFunctionsLibrary;
-
-import com.qa.naukri.pages.LoginPage;
-
-import com.qa.naukri.pages.TalentPulseLanding;
-
-import com.qa.naukri.pages.UrlProviderPage;
-
-import com.qa.naukri.xray.Xray;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Properties;
+import java.util.Set;
 
 import org.testng.Assert;
-
 import org.testng.annotations.AfterMethod;
-
 import org.testng.annotations.BeforeMethod;
-
 import org.testng.annotations.Test;
 
-
-import java.util.*;
-
-
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Response;
+import com.qa.naukri.base.Base;
+import com.qa.naukri.factory.PlaywrightFactory;
+import com.qa.naukri.pages.GenericFunctionsLibrary;
+import com.qa.naukri.pages.LoginPage;
 import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
+import com.qa.naukri.pages.TalentPulseLanding;
+import com.qa.naukri.pages.UrlProviderPage;
+import com.qa.naukri.xray.Xray;
 
 
 public class Testsuite_AIAssist extends Base {
  GenericFunctionsLibrary generic = new GenericFunctionsLibrary();
-TalentPulseLanding tplp;
+ TalentPulseLanding tplp;
  Properties prop;
  Page page;
  String MNRLoginUrl;
@@ -151,11 +136,12 @@ TalentPulseLanding tplp;
             tplp.clickRemindMeLater();
             String aiSearchAssist = tplp.getAiSearchAssist();
             Assert.assertEquals(aiSearchAssist, aiSearchAssistTab, "AI Search Assist Tab is not present");
-            tplp.clickUseAIAssist();
+            
             List<String> apiRecentSearches = new ArrayList<>();
             List<String> apiNlpSuggestions = new ArrayList<>();
             page.onResponse(response -> {
-                if (response.url().contains("/search/v2?type=NLP_SEARCH_TYPE") && response.status() == 200) {
+                boolean x = response.url().contains("/search/v4?type=NLP_SEARCH_TYPE");
+                if (x && response.status() == 200) {
                     try {
                         String body = response.text();
                         // Parse JSON
@@ -179,7 +165,9 @@ TalentPulseLanding tplp;
                 }
             });
 
+            tplp.clickUseAIAssist();
             tplp.waitForRecentSearchesVisible();
+
             List<String> uiRecentSearches = tplp.getRecentSearchesTexts();
             tplp.waitForNlpSuggestionsVisible();
             List<String> uiNlpSuggestions = tplp.getNlpSuggestionsTexts();
@@ -215,30 +203,32 @@ TalentPulseLanding tplp;
             tplp.waitForDownloadNowVisible();
             Assert.assertTrue(tplp.isDownloadNowVisible(), "Download button not visible");
             final String targetEndpoint = "/insights/html/pdf";
-            java.util.concurrent.atomic.AtomicReference<Response> pdfResponseRef = new java.util.concurrent.atomic.AtomicReference<>();
-            // Response listener
-            BrowserContext ctx = page.context();
-            ctx.onResponse(response -> {
-                if (response.url().contains(targetEndpoint) && pdfResponseRef.get() == null) {
-                    pdfResponseRef.set(response);
+
+            // Register listener first, then click to avoid missing the response before
+            // waitForResponse sets up its internal handler.
+            // Explicit 20 s timeout to wait for the response.
+            Response pdfResp = page.waitForResponse(
+                response -> response.url().contains(targetEndpoint),
+                new Page.WaitForResponseOptions().setTimeout(20000),
+                () -> {
+                    tplp.clickDownloadNow();
+            
+                    tplp.waitForPreparingToDownloadMessage();
+                    Assert.assertTrue(tplp.isPreparingToDownloadVisible(),
+                            "'Preparing to download' not visible");
                 }
-            });
-            // 1. Click download button & wait for download
-            Download download = page.waitForDownload(() -> tplp.clickDownloadNow());
-            // 2. Wait for "Preparing to download"
-            tplp.waitForPreparingToDownloadMessage();
-            Assert.assertTrue(tplp.isPreparingToDownloadVisible(), "'Preparing to download' not visible");
+            );
 
-            // 3. Wait for "Report downloaded"
+            // 4. Assert API returned 200; throw on any other status so catch block handles it
+            if (pdfResp.status() != 200) {
+                throw new RuntimeException("PDF API returned unexpected status " + pdfResp.status()
+                        + " for " + targetEndpoint);
+            }
+            System.out.println("API call to " + targetEndpoint + " returned 200");
 
+            // 5. Assert toast messages after confirmed 200 response
             tplp.waitForReportDownloadedMessage();
             Assert.assertTrue(tplp.isReportDownloadedVisible(), "'Report downloaded' message not visible");
-
-            // 4. Assert API status after toast
-            Response pdfResp = pdfResponseRef.get();
-            Assert.assertNotNull(pdfResp, "Expected a call to " + targetEndpoint + " but none was captured");
-            Assert.assertEquals(pdfResp.status(), 200, "PDF API did not return 200");
-            System.out.println("API call to " + targetEndpoint + " returned 200");
             tplp.clickOnModifyButton();
 
             // === Verify same query is visible in input box again ===

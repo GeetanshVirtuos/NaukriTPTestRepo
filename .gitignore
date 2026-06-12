@@ -8,3 +8,4 @@
 tmp_pw/
 settings.*
 *.png
+.settings/

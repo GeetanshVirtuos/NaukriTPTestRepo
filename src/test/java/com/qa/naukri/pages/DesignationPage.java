@@ -22,7 +22,7 @@ public class DesignationPage {
 
     // --- Locators used in the test suite ---
     private final String remindMeLaterButton = "//button[@data-testid='search-education-modal-search-now-btn' and normalize-space(text())='Got it']";
-    private final String talentViewTabTitle = "//p[text()='Get talent trends']";
+    private final String talentViewTabTitle = "//p[text()='Get talent insights']";
 
     private final String talentViewAddKeySkills = "//input[@class = 'suggestor-input ']";
     private final String keyskillSelect = "//li/div[@title='%s']";
@@ -60,8 +60,8 @@ public class DesignationPage {
 
     private final String totalCandidates = "//p[contains(.,'Total candidates')]/following-sibling::p[1]";
     private final String medianCTC = "//p[contains(.,'Median CTC')]/following-sibling::p[1]";
-    private final String mostCandidatesContainer = "//div[.//p[contains(.,'Most candidates')]]";
-    private final String mostCandidatesNumberDesc = ".//p[contains(@class,'text-display-m')]";
+    private final String mostCandidatesContainer = ".//div[@data-testid=\"chart-up-tile-designation-most-candidates\"]";
+    private final String mostCandidatesNumberDesc = ".//p[contains(@class,'text-neutral-900')]";
     private final String mostCandidatesRole = "//div[p[contains(text(),'Most candidates')]]//p[@id='most-count-role-metric']";
     private final String mostInDemand = "//p[contains(.,'Most in-demand')]/following-sibling::p[1]";
 

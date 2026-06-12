@@ -69,8 +69,8 @@ public class TalentPulseLanding {
     private final String tryNowButton = "//button[@data-testid='try-now-btn' and normalize-space(text())='Try now']";
     private final String aiSearchAssistTitle = "//span[text()='Planning made simple with AI']";
     private final String aiSearchAssistSubTitle = "//span[text()='Replace manual inputs with AI-powered insights to save time and plan better.']";
-    private final String continueButtonDisable = "//button[@data-testid='prompt-ai-input-submit' and @disabled and normalize-space(text())='Continue']\n";
-    private final String continueButtonEnable = "//button[@data-testid='prompt-ai-input-submit' and not(@disabled) and normalize-space(text())='Continue']\n";
+    private final String continueButtonDisable = "//button[@data-testid='prompt-ai-input-submit' and @disabled and (normalize-space(text())='Continue' or normalize-space(text())='Generate report')]\n";
+    private final String continueButtonEnable = "//button[@data-testid='prompt-ai-input-submit' and not(@disabled) and (normalize-space(text())='Continue' or normalize-space(text())='Generate report')]\n";
     private final String nlpInputField = "//textarea[@data-testid='prompt-ai-input']";
 
     private final String nlpQueryLocator = "//span[@data-testid='nlp-query-text']";
@@ -91,7 +91,7 @@ public class TalentPulseLanding {
 
     // === Download flow ===
     private final String downloadNowButton = "//button[normalize-space(text())='Download now']";
-    private final String preparingToDownloadText = "//*[contains(text(),'Report downloaded!')]";
+    private final String preparingToDownloadText = "//*[contains(text(),'Preparing download...')]";
     private final String reportDownloadedText = "//*[contains(text(),'Report downloaded')]";
 
     public void clickOnDownloadReport(){
@@ -296,10 +296,11 @@ public class TalentPulseLanding {
     }
 
     public boolean isContinueButtonEnabledWithText() throws Exception {
-        String expectedText = "Continue";
+        String expectedText1 = "Continue";
+        String expectedText2 = "Generate report";
         String actualText = generic.getText(page, continueButtonEnable).trim();
         boolean isEnabled = page.locator(continueButtonEnable).isEnabled();
-        return isEnabled && expectedText.equals(actualText);
+        return isEnabled && (expectedText1.equals(actualText) || expectedText2.equals(actualText));
     }
 
 

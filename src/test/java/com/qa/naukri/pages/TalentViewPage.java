@@ -204,7 +204,7 @@ public class TalentViewPage {
     private final String searchTime = "//div[@class='rsearch-date']";
     private final String searchedSkillString = "//p[@class='skills-selected-text']";
     private final String recentSearchList = "//div[@class='rsearch-query']";
-    private final String talentViewTabTitle = "//p[text()='Get talent trends']";
+    private final String talentViewTabTitle = "//p[text()='Get talent insights']";
     private final String toggleSwitch = "//button[@data-testid='toggle-button']";
     private final String locationTitle = "//h2[text()='Candidate location']";
     private final String workExperience = "//p[text()='Work experience']";

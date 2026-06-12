@@ -1,5 +1,7 @@
 package com.qa.naukri.tests;
 
+import com.microsoft.playwright.Response;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.microsoft.playwright.*;
@@ -8,6 +10,7 @@ import com.qa.naukri.pages.GenericFunctionsLibrary;
 import com.qa.naukri.pages.LoginPage;
 import com.qa.naukri.pages.TalentViewPage;
 import com.qa.naukri.pages.UrlProviderPage;
+import com.qa.naukri.pages.TalentPulseLanding;
 import org.testng.Assert;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
@@ -415,35 +418,41 @@ public class Testsuite_TalentViewNew extends Base {
             Assert.assertTrue(tpp.isVisibleSkillPopUp(tpSkill3), "Skill '" + tpSkill3 + "' not visible");
             tpp.clickOnSubmitButton();
             Assert.assertTrue(tpp.verifyTagsInHomePage(tpSkill3), "Skill '" + tpSkill3 + "' doesn't match");
-
+            
+            TalentPulseLanding tplp = new TalentPulseLanding(generic, page);
+            
+            tplp.clickOnDownloadReport();
+            tplp.waitForDownloadNowVisible();
+            Assert.assertTrue(tplp.isDownloadNowVisible(), "Download button not visible");
             final String targetEndpoint = "/insights/html/pdf";
-            AtomicReference<Response> pdfResponseRef = new AtomicReference<>();
-            BrowserContext ctx = page.context();
-            ctx.onResponse(response -> {
-                if (response.url().contains(targetEndpoint) && pdfResponseRef.get() == null) {
-                    pdfResponseRef.set(response);
+
+
+            // Register listener first, then click to avoid missing the response before
+            // waitForResponse sets up its internal handler.
+            // Explicit 20 s timeout to wait for the response.
+            Response pdfResp = page.waitForResponse(
+                response -> response.url().contains(targetEndpoint),
+                new Page.WaitForResponseOptions().setTimeout(20000),
+                () -> {
+                    tplp.clickDownloadNow();
+            
+                    tplp.waitForPreparingToDownloadMessage();
+                    Assert.assertTrue(tplp.isPreparingToDownloadVisible(),
+                            "'Preparing to download' not visible");
                 }
-            });
+            );
 
-            tpp.clickOnDownloadReport();
-            Locator downloadButton = page.locator("//button[text()='Download']");
-            downloadButton.waitFor(new Locator.WaitForOptions().setTimeout(10000));
-            Assert.assertTrue(downloadButton.isVisible(), "Download button not visible");
-
-            page.waitForDownload(downloadButton::click);
-
-            Locator preparingMsg = page.locator("text=Preparing to download");
-            preparingMsg.waitFor(new Locator.WaitForOptions().setTimeout(10000));
-            Assert.assertTrue(preparingMsg.isVisible(), "'Preparing to download' not visible");
-
-            Locator doneMsg = page.locator("text=Report downloaded");
-            doneMsg.waitFor(new Locator.WaitForOptions().setTimeout(10000));
-            Assert.assertTrue(doneMsg.isVisible(), "'Report downloaded' message not visible");
-
-            Response pdfResp = pdfResponseRef.get();
-            Assert.assertNotNull(pdfResp, "Expected a call to " + targetEndpoint + " but none was captured");
-            Assert.assertEquals(pdfResp.status(), 200, "PDF API did not return 200");
+            // 4. Assert API returned 200; throw on any other status so catch block handles it
+            if (pdfResp.status() != 200) {
+                throw new RuntimeException("PDF API returned unexpected status " + pdfResp.status()
+                        + " for " + targetEndpoint);
+            }
             System.out.println("API call to " + targetEndpoint + " returned 200");
+
+            // 5. Assert toast messages after confirmed 200 response
+            tplp.waitForReportDownloadedMessage();
+            Assert.assertTrue(tplp.isReportDownloadedVisible(), "'Report downloaded' message not visible");
+            tplp.clickOnModifyButton();
         } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
