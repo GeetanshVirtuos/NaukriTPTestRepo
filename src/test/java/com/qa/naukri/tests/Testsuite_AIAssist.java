@@ -26,7 +26,6 @@ import com.qa.naukri.pages.TalentPulseLanding;
 import com.qa.naukri.pages.UrlProviderPage;
 import com.qa.naukri.xray.Xray;
 
-
 public class Testsuite_AIAssist extends Base {
  GenericFunctionsLibrary generic = new GenericFunctionsLibrary();
  TalentPulseLanding tplp;
@@ -115,9 +114,7 @@ public class Testsuite_AIAssist extends Base {
         PlaywrightFactory.getBrowser().close();
     }
 
-
-    @Xray(test = "NIAITM-85285")
-    @Test(description = "AI Assist via Remind me Later")
+    @Test(description = "Talent View Tab Text Check")
     public void Testsuite_TalentPulse_001_AIAssistViaRemindMeLater() {
         try {
             tplp.clickRemindMeLater();
@@ -129,7 +126,6 @@ public class Testsuite_AIAssist extends Base {
         }
     }
 
-    @Xray(test = "NIAITM-85287")
     @Test(description = "Suggestions & API check")
     public void Testsuite_TalentPulse_003_SuggestionAndRecentSearchAPICheck() {
         try {
@@ -180,8 +176,6 @@ public class Testsuite_AIAssist extends Base {
         }
     }
 
-
-    @Xray(test = "NIAITM-85288")
     @Test(description = "AI Assist -> Continue -> Report Download -> Modify")
     public void Testsuite_TalentPulse_004_AIAssistInputForm() {
         try {
@@ -239,8 +233,6 @@ public class Testsuite_AIAssist extends Base {
         }
     }
 
-
-    @Xray(test = "NIAITM-85289")
     @Test(description = "AI Assist Popular Queries")
     public void Testsuite_TalentPulse_005_AIAssist_PopularQueries() {
         try {
@@ -265,8 +257,6 @@ public class Testsuite_AIAssist extends Base {
         }
     }
 
-
-    @Xray(test = "NIAITM-85289")
     @Test(description = "Entities API Check")
     public void Testsuite_TalentPulse_006_AIAssist_EntitiesAPICheck() {
         try {

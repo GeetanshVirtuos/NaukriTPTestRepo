@@ -97,6 +97,9 @@ public class Testsuite_CompetitorView extends Base {
 
             MNRLoginUrl = prop.getProperty("MNRLoginURL");
             MNRLogoutUrl = prop.getProperty("MNRLogoutURL");
+            username = prop.getProperty("talentPulseUsername");
+            password = prop.getProperty("talentPulsePassword");
+            pulseHomePageURL = prop.getProperty("PulseHomePageURL");
 
             // Auth
             if(!fastLogin){

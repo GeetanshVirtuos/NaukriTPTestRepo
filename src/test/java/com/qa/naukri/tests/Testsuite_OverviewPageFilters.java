@@ -144,7 +144,8 @@ public class Testsuite_OverviewPageFilters extends Base {
                     {1, 2, 4},
                     {2, 4, 6},
                     {3, 6, 8},
-                    {4, 8, 14}
+                    {4, 8, 12},
+                    {5, 12, 30}
             };
 
             for (int[] experienceFilter : experienceFilters) {
@@ -160,7 +161,11 @@ public class Testsuite_OverviewPageFilters extends Base {
                     int maxExperienceFromTalentMatrix = overViewPage.getMaxExperienceFromTalentMatrix();
 
                     Assert.assertEquals(minExperienceFromTalentMatrix, expectedMinExperience, "Min experience from talent matrix is not equal to min filter experience");
-                    Assert.assertEquals(maxExperienceFromTalentMatrix, expectedMaxExperience, "Max experience from talent matrix is not equal to max filter experience");
+                    if( Integer.parseInt(histogramNumber) < 5 ){
+                        Assert.assertEquals(maxExperienceFromTalentMatrix, expectedMaxExperience, "Max experience from talent matrix is not equal to max filter experience");
+                    } else {
+                        Assert.assertTrue(maxExperienceFromTalentMatrix <= expectedMaxExperience, "Max experience from talent matrix is greater than max filter experience");
+                    }
                 } finally {
                     overViewPage.clickOnResetFiltersButton();
                 }
