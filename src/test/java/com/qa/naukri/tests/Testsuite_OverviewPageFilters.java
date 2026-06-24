@@ -287,6 +287,75 @@ public class Testsuite_OverviewPageFilters extends Base {
                                     + maxCTC + "L (segment " + segmentTestIds[i] + ")");
                 }
 
+            // Reset CTC filter before next iteration
+            tpp.clickOnCTCMultiModeFilterButton();
+            tpp.clickClearAllCTCFilter();
+            tpp.clickApplyCTCFilter();
+        }
+    } catch (Exception e) {
+        Assert.fail(UrlProviderPage.printReasonForFailure(e));
+    }
+}
+
+    @Test(description = "CTC Percentile Dropdown Range: select min/max from dropdowns, verify Current CTC in Trends is within range")
+    public void Testsuite_OverviewPageFilters_004_CTCPercentileDropdownRangeTrendsTest() {
+        try {
+            tpp.clickRemindMeLater();
+            tpp.talentViewWriteSkills("Node.Js");
+            tpp.talentViewWriteSkills("Javascript");
+            tpp.pressEscape();
+
+            tpp.clickOnSubmitButton();
+            page.waitForTimeout(1000);
+
+            tpp.clickOnSalaryTab();
+
+            // Open panel, switch to Percentile mode, read the 5 boundary values once
+            tpp.clickOnCTCMultiModeFilterButton();
+            tpp.clickPercentileCTCToggle();
+            double[] boundaries = tpp.getPercentileSalaryBoundaries();
+            // boundaries[0..4] = P10, P25, P50, P75, P90 salary in Lakhs
+
+            // {minBoundaryIdx, maxBoundaryIdx}
+            int[][] filterCases = {
+                    {0, 2},  // 10th – 50th
+                    {0, 3},  // 10th – 75th
+                    {1, 3}   // 25th – 75th
+            };
+            String[][] labelCases = {
+                    {"10", "50"},
+                    {"10", "75"},
+                    {"25", "75"}
+            };
+            int numTrendsDots = 6;
+
+            for (int i = 0; i < filterCases.length; i++) {
+                // For i > 0 the panel was closed by the previous clear; re-open and re-select Percentile
+                if (i > 0) {
+                    tpp.clickOnCTCMultiModeFilterButton();
+                    tpp.clickPercentileCTCToggle();
+                }
+
+                double minCTC = boundaries[filterCases[i][0]];
+                double maxCTC = boundaries[filterCases[i][1]];
+
+                tpp.selectCTCMinPercentile(labelCases[i][0]);
+                tpp.selectCTCMaxPercentile(labelCases[i][1]);
+                tpp.clickApplyCTCFilter();
+
+                for (int dot = 0; dot < numTrendsDots; dot++) {
+                    tpp.hoverCurrentCTCTrendsDot(dot);
+                    String ctcText  = tpp.getCurrentCTCFromTrendsTooltip();
+                    double ctcValue = tpp.parseCTCInLakhs(ctcText);
+
+                    Assert.assertTrue(ctcValue >= minCTC,
+                            "Dot " + dot + " Current CTC " + ctcValue + "L is below min "
+                                    + minCTC + "L (case " + labelCases[i][0] + "-" + labelCases[i][1] + ")");
+                    Assert.assertTrue(ctcValue <= maxCTC,
+                            "Dot " + dot + " Current CTC " + ctcValue + "L exceeds max "
+                                    + maxCTC + "L (case " + labelCases[i][0] + "-" + labelCases[i][1] + ")");
+                }
+
                 // Reset CTC filter before next iteration
                 tpp.clickOnCTCMultiModeFilterButton();
                 tpp.clickClearAllCTCFilter();

@@ -97,6 +97,17 @@ public class TalentViewPage {
             "//div[contains(@class,'shadow-filterListPanel')]"
                     + "//div[contains(@class,'text-text-xs') and contains(@class,'font-semibold')"
                     + " and contains(text(),'₹')]";
+    // Percentile mode min/max dropdown inputs and scoped option locators
+    private final String ctcMinPercentileInput = "[data-testid='ctc-min-select']";
+    private final String ctcMaxPercentileInput = "[data-testid='experience-max-select']";
+    private final String ctcMinDropdownOption  =
+            "//input[@data-testid='ctc-min-select']"
+                    + "/following-sibling::div[contains(@class,'dropDownPrimaryContainer')]"
+                    + "//li[normalize-space()='%s percentile']";
+    private final String ctcMaxDropdownOption  =
+            "//input[@data-testid='experience-max-select']"
+                    + "/following-sibling::div[contains(@class,'dropDownPrimaryContainer')]"
+                    + "//li[normalize-space()='%s percentile']";
     private final String ctcFilterClearAllBtn  = "//button[@datatestid='ctc-filter-clear']";
     private final String ctcFilterApplyBtn     = "//button[@datatestid='ctc-filter-apply']";
 
@@ -2335,5 +2346,34 @@ public class TalentViewPage {
         segment.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
         segment.click();
         page.waitForTimeout(800);
+    }
+
+    /**
+     * Opens the min-percentile dropdown and selects the option matching
+     * {@code percentileLabel} (e.g. {@code "10th"}, {@code "25th"}).
+     */
+    public void selectCTCMinPercentile(String percentileLabel) {
+        page.locator(ctcMinPercentileInput).first().click();
+        page.waitForTimeout(300);
+        Locator option = page.locator("xpath=" + String.format(ctcMinDropdownOption, percentileLabel));
+        option.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        option.first().click();
+        page.waitForTimeout(200);
+    }
+
+    /**
+     * Opens the max-percentile dropdown and selects the option matching
+     * {@code percentileLabel} (e.g. {@code "50th"}, {@code "75th"}).
+     *
+     * Note: the max input's actual {@code data-testid} in the DOM is
+     * {@code "experience-max-select"}, not {@code "ctc-max-select"}.
+     */
+    public void selectCTCMaxPercentile(String percentileLabel) {
+        page.locator(ctcMaxPercentileInput).first().click();
+        page.waitForTimeout(300);
+        Locator option = page.locator("xpath=" + String.format(ctcMaxDropdownOption, percentileLabel));
+        option.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        option.first().click();
+        page.waitForTimeout(200);
     }
 }
