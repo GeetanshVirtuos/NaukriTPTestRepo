@@ -234,4 +234,67 @@ public class Testsuite_OverviewPageFilters extends Base {
         }
     }
 
+    @Test(description = "CTC Percentile Filter: read boundaries, click each segment, verify Current CTC in Trends is within percentile range")
+    public void Testsuite_OverviewPageFilters_003_CTCPercentileFilterHistogramTrendsTest() {
+        try {
+            tpp.clickRemindMeLater();
+            tpp.talentViewWriteSkills("Node.Js");
+            tpp.talentViewWriteSkills("Javascript");
+            tpp.pressEscape();
+
+            tpp.clickOnSubmitButton();
+            page.waitForTimeout(1000);
+
+            tpp.clickOnSalaryTab();
+
+            // Open panel, switch to Percentile mode, read the 5 boundary values once
+            tpp.clickOnCTCMultiModeFilterButton();
+            tpp.clickPercentileCTCToggle();
+            double[] boundaries = tpp.getPercentileSalaryBoundaries();
+            // boundaries[0..4] = P10, P25, P50, P75, P90 salary in Lakhs
+
+            // 4 clickable segments; first (0th-10th) and last (90th-100th) are disabled
+            String[] segmentTestIds = {
+                    "10th-percentile",  // range: [P10, P25]
+                    "25th-percentile",  // range: [P25, P50]
+                    "50th-percentile",  // range: [P50, P75]
+                    "75th-percentile"   // range: [P75, P90]
+            };
+            int numTrendsDots = 6;
+
+            for (int i = 0; i < segmentTestIds.length; i++) {
+                // For i > 0 the panel was closed by the previous clear; re-open and re-select Percentile
+                if (i > 0) {
+                    tpp.clickOnCTCMultiModeFilterButton();
+                    tpp.clickPercentileCTCToggle();
+                }
+
+                double minCTC = boundaries[i];
+                double maxCTC = boundaries[i + 1];
+
+                tpp.clickPercentileSegment(segmentTestIds[i]);
+
+                for (int dot = 0; dot < numTrendsDots; dot++) {
+                    tpp.hoverCurrentCTCTrendsDot(dot);
+                    String ctcText  = tpp.getCurrentCTCFromTrendsTooltip();
+                    double ctcValue = tpp.parseCTCInLakhs(ctcText);
+
+                    Assert.assertTrue(ctcValue >= minCTC,
+                            "Dot " + dot + " Current CTC " + ctcValue + "L is below min "
+                                    + minCTC + "L (segment " + segmentTestIds[i] + ")");
+                    Assert.assertTrue(ctcValue <= maxCTC,
+                            "Dot " + dot + " Current CTC " + ctcValue + "L exceeds max "
+                                    + maxCTC + "L (segment " + segmentTestIds[i] + ")");
+                }
+
+                // Reset CTC filter before next iteration
+                tpp.clickOnCTCMultiModeFilterButton();
+                tpp.clickClearAllCTCFilter();
+                tpp.clickApplyCTCFilter();
+            }
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
 }

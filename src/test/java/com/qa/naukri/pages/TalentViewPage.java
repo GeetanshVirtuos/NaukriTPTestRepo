@@ -91,7 +91,12 @@ public class TalentViewPage {
 
     // CTC filter panel locators (Salary section on overview page)
     private final String ctcMultiModeFilterBtn = "[data-testid='ctc-multi-mode-filter']";
-    private final String ctcModeAbsoluteToggle = "[data-testid='ctc-mode-absolute']";
+    private final String ctcModeAbsoluteToggle  = "[data-testid='ctc-mode-absolute']";
+    private final String ctcModePercentileToggle = "[data-testid='ctc-mode-percentile']";
+    private final String ctcFilterPanelSalaryLabel =
+            "//div[contains(@class,'shadow-filterListPanel')]"
+                    + "//div[contains(@class,'text-text-xs') and contains(@class,'font-semibold')"
+                    + " and contains(text(),'₹')]";
     private final String ctcFilterClearAllBtn  = "//button[@datatestid='ctc-filter-clear']";
     private final String ctcFilterApplyBtn     = "//button[@datatestid='ctc-filter-apply']";
 
@@ -2278,14 +2283,57 @@ public class TalentViewPage {
     }
 
     /**
-     * Parses a CTC string such as {@code "₹ 3.6 Lakhs"} or {@code "₹ 5 Lakhs"}
-     * and returns the numeric value in Lakhs.
+     * Parses a CTC string such as {@code "₹ 3.6 Lakhs"}, {@code "₹ 5 Lakhs"}, or
+     * the short panel-label form {@code "₹2.5L"} and returns the numeric value in Lakhs.
      */
     public double parseCTCInLakhs(String ctcText) {
-        Matcher m = Pattern.compile("([\\d.]+)\\s*Lakhs?", Pattern.CASE_INSENSITIVE).matcher(ctcText);
+        Matcher m = Pattern.compile("([\\d.]+)\\s*L(?:akhs?)?", Pattern.CASE_INSENSITIVE).matcher(ctcText);
         if (m.find()) {
             return Double.parseDouble(m.group(1));
         }
         throw new IllegalArgumentException("Cannot parse CTC value from: " + ctcText);
+    }
+
+    // ============================================================
+    // CTC Percentile Filter (Salary section, overview page)
+    // ============================================================
+
+    /** Selects the "Percentile" radio toggle inside the CTC filter panel. */
+    public void clickPercentileCTCToggle() {
+        page.locator(ctcModePercentileToggle).first()
+                .waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        page.locator(ctcModePercentileToggle).first().click();
+        page.waitForTimeout(400);
+    }
+
+    /**
+     * Reads the five salary-boundary labels (10th, 25th, 50th, 75th, 90th percentile)
+     * from the open CTC filter panel in Percentile mode.
+     *
+     * @return double[5] in Lakhs — e.g. {2.5, 4.0, 10.0, 16.4, 28.6}
+     */
+    public double[] getPercentileSalaryBoundaries() {
+        Locator labels = page.locator("xpath=" + ctcFilterPanelSalaryLabel);
+        labels.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        int count = labels.count();
+        double[] boundaries = new double[count];
+        for (int i = 0; i < count; i++) {
+            boundaries[i] = parseCTCInLakhs(labels.nth(i).textContent().trim());
+        }
+        return boundaries;
+    }
+
+    /**
+     * Clicks a percentile segment box inside the CTC filter panel, applying the filter.
+     * The panel closes automatically after the click.
+     *
+     * @param percentileTestId e.g. {@code "10th-percentile"}, {@code "25th-percentile"},
+     *                         {@code "50th-percentile"}, or {@code "75th-percentile"}.
+     */
+    public void clickPercentileSegment(String percentileTestId) {
+        Locator segment = page.locator("[data-testid='" + percentileTestId + "']").first();
+        segment.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        segment.click();
+        page.waitForTimeout(800);
     }
 }
