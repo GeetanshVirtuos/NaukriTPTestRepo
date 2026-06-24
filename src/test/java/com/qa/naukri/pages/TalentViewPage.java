@@ -1,8 +1,10 @@
 package com.qa.naukri.pages;
 
 import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Mouse;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Response;
+import com.microsoft.playwright.options.BoundingBox;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -86,6 +88,16 @@ public class TalentViewPage {
 
     // Filters locators
     private final String talentViewExperienceFilterHistogram = "//div[@data-testid ='%s-absolute-bar']";
+
+    // CTC filter panel locators (Salary section on overview page)
+    private final String ctcMultiModeFilterBtn = "[data-testid='ctc-multi-mode-filter']";
+    private final String ctcModeAbsoluteToggle = "[data-testid='ctc-mode-absolute']";
+    private final String ctcFilterClearAllBtn  = "//button[@datatestid='ctc-filter-clear']";
+    private final String ctcFilterApplyBtn     = "//button[@datatestid='ctc-filter-apply']";
+
+    // Salary section Trends graph container (same pattern as PremiumXSalaryInsightsPage)
+    private final String salarySectionTrendsContainerXpath =
+            "//div[contains(@class,'graph-container')][.//span[normalize-space()='Trends']]";
     
     // Talent Matrix locators
     private final String talentMatrixFirstRow = "//div[text()='Location']/parent::*/div";
@@ -142,10 +154,8 @@ public class TalentViewPage {
 
     private final String actualExperienceLabel = "//span[text()='Experience (1)']";
     private final String absoluteMinCTC = "//div[@class='range-filter-min-input-field']//li[text()='%s']";
-    private final String absoluteMaxCTC = "//div[@class='range-filter-max-input-field ']//div[text()='%s']";
-    private final String percentileCTCButton = "//div[@class='filter-list-panel']//div[text()='CTC percentile']";
-    private final String percentileFrom = "//input[@id='fromPerc']";
-    private final String percentileTo = "//input[@id='toPerc']";
+    private final String absoluteMaxCTC = "//div[@class='range-filter-max-input-field ']//div[text()='%s']";    
+
     private final String skillCheckInSkillWidget = "//div[@id='skills-widget']//span[text()='%s']";
     private final String skillLocationExpWidget = "//div[@data-testid='selected-skills-text']";
 
@@ -1017,10 +1027,6 @@ public class TalentViewPage {
         }
     }
 
-    public void clickOnPercentileCTCButton(){
-        generic.click(page, percentileCTCButton);
-    }
-
     public boolean compareInstituteLists(List<String> homePage, List<List<String>> SubSectionPage){
         return homePage.equals(SubSectionPage.get(0));
     }
@@ -1391,11 +1397,6 @@ public class TalentViewPage {
     public void searchOnAbsoluteCTCFilter(String min, String max){
         generic.click(page, String.format(absoluteMinCTC, min));
         generic.click(page, String.format(absoluteMaxCTC,max));
-    }
-    public void searchOnPercentileCTCFilter(String min, String max){
-
-        generic.fill(page, percentileFrom, min);
-        generic.fill(page, percentileTo, max);
     }
 
     public String getVisibleExperienceFilterText() {
@@ -2186,5 +2187,105 @@ public class TalentViewPage {
             }
         }
         throw new RuntimeException("Unable to extract max experience from: " + text);
-    }    
+    }
+
+    // ============================================================
+    // CTC Absolute Filter + Trends graph (Salary section, overview page)
+    // ============================================================
+
+    /** Clicks the "Salary" left-pane navigation item (first occurrence). */
+    public void clickOnSalaryTab() {
+        generic.click(page, "(//span[text()='Salary'])[1]");
+        page.waitForTimeout(1000);
+    }
+
+    /** Opens the CTC multi-mode filter panel. */
+    public void clickOnCTCMultiModeFilterButton() {
+        page.locator(ctcMultiModeFilterBtn).first()
+                .waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        page.locator(ctcMultiModeFilterBtn).first().click();
+        page.waitForTimeout(300);
+    }
+
+    /** Selects the "Absolute" radio toggle inside the CTC filter panel. */
+    public void clickAbsoluteCTCToggle() {
+        page.locator(ctcModeAbsoluteToggle).first()
+                .waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        page.locator(ctcModeAbsoluteToggle).first().click();
+        page.waitForTimeout(200);
+    }
+
+    /** Clicks "Clear all" inside the CTC filter panel. */
+    public void clickClearAllCTCFilter() {
+        page.locator(ctcFilterClearAllBtn).first()
+                .waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        page.locator(ctcFilterClearAllBtn).first().click();
+        page.waitForTimeout(200);
+    }
+
+    /** Clicks "Apply filter" inside the CTC filter panel and waits for the page to settle. */
+    public void clickApplyCTCFilter() {
+        page.locator(ctcFilterApplyBtn).first()
+                .waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        page.locator(ctcFilterApplyBtn).first().click();
+        page.waitForTimeout(800);
+    }
+
+    /** The Current CTC (blue) dots inside the Salary section's Trends recharts widget. */
+    private Locator salarySectionCurrentCTCTrendsDots() {
+        return page.locator("xpath=" + salarySectionTrendsContainerXpath).locator(
+                "xpath=.//*[name()='g'][contains(@class,'recharts-area-dots')]"
+                        + "//*[name()='circle' and @r='8' and @name='Current CTC']");
+    }
+
+    /**
+     * Hovers the nth Current CTC dot in the Salary section Trends graph using a real
+     * mouse move so that Recharts fires its mousemove handler and reveals the tooltip.
+     *
+     * @param dotIndex 0-based index into the six experience-bucket dots.
+     */
+    public void hoverCurrentCTCTrendsDot(int dotIndex) {
+        Locator dots = salarySectionCurrentCTCTrendsDots();
+        dots.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.ATTACHED));
+        Locator dot = dots.nth(dotIndex);
+        dot.scrollIntoViewIfNeeded();
+        BoundingBox box = dot.boundingBox();
+        if (box == null) {
+            throw new IllegalStateException("No bounding box for Trends dot at index " + dotIndex);
+        }
+        double cx = box.x + box.width / 2.0;
+        double cy = box.y + box.height / 2.0;
+        page.mouse().move(cx - 30, cy - 30);
+        page.mouse().move(cx, cy, new Mouse.MoveOptions().setSteps(5));
+        page.waitForTimeout(400);
+    }
+
+    /**
+     * Reads the "Current CTC" value from the visible Recharts tooltip inside the
+     * Salary section Trends graph (e.g. {@code "₹ 3.6 Lakhs"}).
+     */
+    public String getCurrentCTCFromTrendsTooltip() {
+        String visibleTooltipXpath =
+                "xpath=" + salarySectionTrendsContainerXpath
+                        + "//*[contains(@class,'recharts-tooltip-wrapper')"
+                        + " and contains(@style,'visibility: visible')]";
+        Locator tooltip = page.locator(visibleTooltipXpath).first();
+        tooltip.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        Locator ctcValue = tooltip.locator(
+                "xpath=.//span[text()='Current CTC']"
+                        + "/following-sibling::span[contains(@class,'font-bold')]");
+        return ctcValue.first().textContent().trim();
+    }
+
+    /**
+     * Parses a CTC string such as {@code "₹ 3.6 Lakhs"} or {@code "₹ 5 Lakhs"}
+     * and returns the numeric value in Lakhs.
+     */
+    public double parseCTCInLakhs(String ctcText) {
+        Matcher m = Pattern.compile("([\\d.]+)\\s*Lakhs?", Pattern.CASE_INSENSITIVE).matcher(ctcText);
+        if (m.find()) {
+            return Double.parseDouble(m.group(1));
+        }
+        throw new IllegalArgumentException("Cannot parse CTC value from: " + ctcText);
+    }
 }

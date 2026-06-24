@@ -136,7 +136,7 @@ public class Testsuite_OverviewPageFilters extends Base {
             tpp.clickOnKeySkills();
 
             tpp.clickOnSubmitButton();
-            // page.waitForTimeout(2000);
+            page.waitForTimeout(1000);
 
             TalentViewPage overViewPage = new TalentViewPage(generic, page);
             int[][] experienceFilters = {
@@ -174,4 +174,64 @@ public class Testsuite_OverviewPageFilters extends Base {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
     }
+
+    @Test(description = "CTC Absolute Filter Histogram: apply each bucket, hover all Trends dots, verify Current CTC is within bucket range")
+    public void Testsuite_OverviewPageFilters_002_CTCAbsoluteFilterHistogramTrendsTest() {
+        try {
+            tpp.clickRemindMeLater();
+            tpp.talentViewWriteSkills("Node.Js");
+            tpp.talentViewWriteSkills("Javascript");
+            tpp.pressEscape();
+
+            tpp.clickOnSubmitButton();
+            page.waitForTimeout(1000);
+
+            tpp.clickOnSalaryTab();
+
+            // {barIndex, minLacs, maxLacs}  — maxLacs == -1 means no upper bound (25+)
+            int[][] ctcBuckets = {
+                    {0,  0,  5},
+                    {1,  5, 10},
+                    {2, 10, 15},
+                    {3, 15, 20},
+                    {4, 20, 25},
+                    {5, 25, -1}
+            };
+            int numTrendsDots = 6; // one dot per experience bucket in the Trends graph
+
+            for (int[] bucket : ctcBuckets) {
+                int barIndex = bucket[0];
+                double minCTC = bucket[1];
+                double maxCTC = bucket[2];
+
+                tpp.clickOnCTCMultiModeFilterButton();
+                tpp.clickAbsoluteCTCToggle();
+                tpp.clickOnExperienceFilterHistogram(String.valueOf(barIndex));
+
+                for (int dot = 0; dot < numTrendsDots; dot++) {
+                    tpp.hoverCurrentCTCTrendsDot(dot);
+                    String ctcText  = tpp.getCurrentCTCFromTrendsTooltip();
+                    double ctcValue = tpp.parseCTCInLakhs(ctcText);
+
+                    Assert.assertTrue(ctcValue >= minCTC,
+                            "Dot " + dot + " Current CTC " + ctcValue + "L is below min "
+                                    + minCTC + "L (bar " + barIndex + ")");
+                    if (maxCTC >= 0) {
+                        Assert.assertTrue(ctcValue <= maxCTC,
+                                "Dot " + dot + " Current CTC " + ctcValue + "L exceeds max "
+                                        + maxCTC + "L (bar " + barIndex + ")");
+                    }
+                }
+
+                // Clear the applied filter before the next iteration
+                // (histogram bars are only visible when no CTC filter is active)
+                tpp.clickOnCTCMultiModeFilterButton();
+                tpp.clickClearAllCTCFilter();
+                tpp.clickApplyCTCFilter();
+            }
+        } catch (Exception e) {
+            Assert.fail(UrlProviderPage.printReasonForFailure(e));
+        }
+    }
+
 }
