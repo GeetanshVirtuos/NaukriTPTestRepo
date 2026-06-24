@@ -57,9 +57,10 @@ public class CompetitorView {
     private final String paginationDropdown = "//button[@data-testid='pagination-menu-dropdown-button']";
     private final String paginationDropdownOptions = "//div[@role='listbox']//li[@role='option']";
     private final String paginationText = "//div[@data-testid='pagination-text']";
-    private final String paginationLeftButton = "//button[@data-testid='pagination-left' and @disabled]";
+    private final String paginationLeftButton = "//button[@data-testid='pagination-left']";
     private final String paginationLeftButtonEnabled = "//button[@data-testid='pagination-right' and not(@disabled)]";
-    private final String paginationRightButton = "//button[@data-testid='pagination-right' and @disabled]";
+    private final String paginationRightButton = "//button[@data-testid='pagination-right']";
+    private final String paginationRightButtonEnabled = "//button[@data-testid='pagination-right' and not(@disabled)]";
     private final String paginationPageButton = "//button[@data-testid='pagination-%s']";
 
     // === Talent DNA section locators ===
@@ -81,8 +82,8 @@ public class CompetitorView {
     // === Download report flow ===
     private final String downloadReport = "//span[text()='Download report']";
     private final String downloadNowButton = "//button[normalize-space(text())='Download report']";
-    private final String preparingToDownloadText = "//*[contains(text(),'Preparing to download')]";
-    private final String reportDownloadedText = "//*[contains(text(),'Report downloaded')]";
+    private final String preparingToDownloadText = "//*[contains(text(),'Preparing download...')]";
+    private final String reportDownloadedText = "//*[contains(text(),'Report downloaded!')]";
 
     private final String continueButton = "//button[@data-testid='submit-competitor-query']";
 
@@ -772,19 +773,9 @@ public class CompetitorView {
 
     /** Select pagination option by value (e.g., "20", "40", "50") */
     public void selectPaginationOption(String value) {
-        clickPaginationDropdown();
-        page.waitForTimeout(2000);
         // Use normalize-space() to handle whitespace and use contains() for more flexible matching
         String optionLocator = String.format("//div[@role='listbox']//li[@role='option' and normalize-space(text())='%s']", value);
-        if (generic.isVisible(page, optionLocator)) {
-            generic.click(page, optionLocator);
-        } else {
-            // Fallback: try with contains() if exact match doesn't work
-            String fallbackLocator = String.format("//div[@role='listbox']//li[@role='option' and contains(text(),'%s')]", value);
-            if (generic.isVisible(page, fallbackLocator)) {
-                generic.click(page, fallbackLocator);
-            }
-        }
+        generic.click(page, optionLocator);
         generic.waitForTimeout(page, 1000);
     }
 
@@ -809,7 +800,7 @@ public class CompetitorView {
 
     /** Check if pagination right button is visible */
     public boolean isPaginationRightButtonVisible() {
-        return generic.isVisible(page, paginationRightButton);
+        return generic.isVisible(page, paginationRightButtonEnabled);
     }
 
     /** Click pagination left button */
@@ -849,7 +840,6 @@ public class CompetitorView {
         String pageButtonLocator = String.format(paginationPageButton, pageNumber);
         if (generic.isVisible(page, pageButtonLocator)) {
             generic.click(page, pageButtonLocator);
-            generic.waitForTimeout(page, 1000);
         }
     }
 

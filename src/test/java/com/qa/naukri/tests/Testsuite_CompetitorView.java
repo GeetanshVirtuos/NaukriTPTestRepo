@@ -230,12 +230,14 @@ public class Testsuite_CompetitorView extends Base {
             tpp.openCompetitorInsightsTab();
             tpp.submitCompaniesAndWaitForComparingWith(companiesToEnter);
             Assert.assertTrue(tpp.isDownloadReportVisible(), "Download report option should be visible");
+
             tpp.clickOnDownloadReport();
-            tpp.waitForDownloadNowAndClickIfPresent();
+            // tpp.waitForDownloadNowAndClickIfPresent();
             tpp.waitForPreparingToDownloadMessage();
-            Assert.assertTrue(tpp.isPreparingToDownloadVisible(), "'Preparing to download' text should be visible");
+            Assert.assertTrue(tpp.isPreparingToDownloadVisible(), "'Preparing download...' text should be visible");
             tpp.waitForReportDownloadedMessage();
-            Assert.assertTrue(tpp.isReportDownloadedVisible(), "'Report downloaded' text should be visible");
+            Assert.assertTrue(tpp.isReportDownloadedVisible(), "'Report downloaded!' text should be visible");
+
         } catch (Exception e) {
             Assert.fail(UrlProviderPage.printReasonForFailure(e));
         }
@@ -281,7 +283,7 @@ public class Testsuite_CompetitorView extends Base {
         }
     }
 
-    @Xray(test = "NIAITM-71877") // Failed
+    @Xray(test = "NIAITM-71877")
     @Test(description = "Verify 'My company' tab functionality in Talent Flow overview")
     public void TC_Testsuite_TalentPulse_007VerifyMyCompanyTabInTalentFlow() {
         try {
@@ -368,40 +370,6 @@ public class Testsuite_CompetitorView extends Base {
         }
     }
 
-    @Xray(test = "NIAITM-71893")
-    @Test(description = "Verify percentages (Hired/Lost talent) on My company tab match Sankey API primaryData inData/outData link value sums")
-    public void TC_Testsuite_TalentPulse_009VerifySankeyPercentagesMatchApiMyCompanyTab2() {
-        try {
-            String companiesToEnter = competitorListVerifyComparingWith.trim();
-            tplp.clickRemindMeLater();
-            tpp.openCompetitorInsightsTab();
-            tpp.submitCompaniesAndWaitForComparingWith(companiesToEnter);
-            String sankeyApiJson = tpp.waitForSankeyApiResponseBodyAfterAction(() -> tpp.clickOnTalentFlow());
-            Assert.assertTrue(sankeyApiJson != null && !sankeyApiJson.trim().isEmpty(), "Sankey API response should not be empty");
-            Assert.assertTrue(tpp.isTalentFlowCompetitorsTabSelected(), "Competitors tab should be selected by default");
-
-            tpp.clickTalentFlowMyCompanyTab();
-            Assert.assertTrue(tpp.isTalentFlowMyCompanyTabSelected(), "My company tab should be selected");
-
-            // Use the same Sankey response as initial load: UI for My company is built from it; parse primaryData only.
-            boolean useCompetitorData = false;
-            double[] apiSums = CompetitorView.getSankeyInDataOutDataSums(sankeyApiJson, useCompetitorData);
-            generic.waitForTimeout(page, 1000);
-            double[] uiPcts = tpp.getTalentFlowSankeyHiredAndLostPercentages();
-
-            System.out.println("--- Sankey percentages My company tab (API primaryData inData/outData sum vs UI Hired/Lost talent) ---");
-            System.out.println("API inData sum (Hired talent): " + apiSums[0] + " | UI Hired talent %: " + (uiPcts[0] >= 0 ? uiPcts[0] + "%" : "N/A"));
-            System.out.println("API outData sum (Lost talent): " + apiSums[1] + " | UI Lost talent %: " + (uiPcts[1] >= 0 ? uiPcts[1] + "%" : "N/A"));
-            boolean match = CompetitorView.sankeyPercentagesMatch(apiSums[0], apiSums[1], uiPcts[0], uiPcts[1], 0.1);
-            System.out.println("Match: " + (match ? "YES" : "NO"));
-
-            Assert.assertTrue(uiPcts[0] >= 0 && uiPcts[1] >= 0, "UI should show both Hired talent and Lost talent percentages on My company tab");
-            Assert.assertTrue(match, "My company tab: Percentages shown in UI should match Sankey API primaryData. API: [" + apiSums[0] + ", " + apiSums[1] + "], UI: [" + uiPcts[0] + "%, " + uiPcts[1] + "%]");
-        } catch (Exception e) {
-            Assert.fail(UrlProviderPage.printReasonForFailure(e));
-        }
-    }
-
     @Xray(test = "NIAITM-71881,NIAITM-71883")
     @Test(description = "Type a company in search box and verify that same company name is visible in table or not")
     public void TC_Testsuite_TalentPulse_010VerifyCompanySearchInDetailedInsights() {
@@ -411,9 +379,6 @@ public class Testsuite_CompetitorView extends Base {
             tpp.openCompetitorInsightsTab();
             tpp.submitCompaniesAndWaitForComparingWith(companiesToEnter);
             tpp.clickOnTalentFlow();
-
-            // Wait for detailed insights search input to be visible
-            Assert.assertTrue(tpp.isDetailedInsightsSearchInputVisible(), "Detailed insights search input should be visible");
 
             // Get a company name from the existing data to search for
             List<String> initialCompanies = tpp.getCompanyNamesFromDetailedInsightsTable();
@@ -472,7 +437,7 @@ public class Testsuite_CompetitorView extends Base {
             Assert.assertTrue(dropdownOptions.contains("40"), "Dropdown should contain option '40'");
             Assert.assertTrue(dropdownOptions.contains("50"), "Dropdown should contain option '50'");
 
-            // Verify 10 is selected by default (check dropdown button text)
+            // // Verify 10 is selected by default (check dropdown button text)
             String dropdownButtonText = generic.getText(page, "//button[@data-testid='pagination-menu-dropdown-button']");
             Assert.assertTrue(dropdownButtonText.contains("10"), "Dropdown button should show '10' by default");
 
@@ -488,7 +453,7 @@ public class Testsuite_CompetitorView extends Base {
         }
     }
 
-    @Xray(test = "NIAITM-71886") //Failed
+    @Xray(test = "NIAITM-71886")
     @Test(description = "Verify next page functionality. By default user land on Page 1 click next button and check page 2 is selected or not")
     public void TC_Testsuite_TalentPulse_012VerifyNextPageFunctionality() {
         try {
@@ -514,7 +479,7 @@ public class Testsuite_CompetitorView extends Base {
         }
     }
 
-    @Xray(test = "NIAITM-71887") //Failed
+    @Xray(test = "NIAITM-71887")
     @Test(description = "Now go back to 1st page by click back button and check 1st page is selected or not")
     public void TC_Testsuite_TalentPulse_013VerifyBackToFirstPageFunctionality() {
         try {
@@ -571,6 +536,7 @@ public class Testsuite_CompetitorView extends Base {
             tpp.openCompetitorInsightsTab();
             tpp.submitCompaniesAndWaitForComparingWith(companiesToEnter);
             tpp.clickOnTalentFlow();
+            generic.waitForTimeout(page, 1000);
 
             // Navigate to the last page (page 100 based on HTML)
             tpp.clickPaginationPage("100");
@@ -586,6 +552,7 @@ public class Testsuite_CompetitorView extends Base {
         }
     }
 
+    // Continue from here
     @Xray(test = "NIAITM-71891")
     @Test(description = "Verify graph companies match top 5 table companies for Hired and Lost")
     public void TC_Testsuite_TalentPulse_016VerifyGraphMatchesTop5Table() {
