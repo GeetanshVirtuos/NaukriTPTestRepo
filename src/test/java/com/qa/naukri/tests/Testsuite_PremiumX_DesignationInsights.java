@@ -7,6 +7,7 @@ import com.qa.naukri.pages.*;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import com.qa.naukri.xray.Xray;
 
 import java.util.Properties;
 
@@ -115,6 +116,7 @@ public class Testsuite_PremiumX_DesignationInsights extends Base {
         designationPage.clickTalentInsightsDesignationNav();
     }
 
+    @Xray(test = "NIAITM-91433")
     @Test(description = "Top designations chart (Candidates axis): hover first bar for %, click bar → Resdex count match")
     public void Testsuite_Premiumx_DI_001_TopDesignations_CandidatesAxis_BarToResdex() {
         try {
@@ -140,6 +142,7 @@ public class Testsuite_PremiumX_DesignationInsights extends Base {
     }
 
     // FT on hold: Bug on Salary View, candidate % not visible (present in Figma though)
+    @Xray(test = "NIAITM-91434")
     @Test(description = "Top designations chart (Salary axis): use Candidates-axis % for same bar, click Salary bar → Resdex count match")
     public void Testsuite_Premiumx_DI_002_TopDesignations_SalaryAxis_BarToResdex() {
         try {
@@ -166,6 +169,7 @@ public class Testsuite_PremiumX_DesignationInsights extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91435")
     @Test(description = "Designation distribution table: first data row → Resdex")
     public void Testsuite_Premiumx_DI_003_Table_FirstRow_ToResdex() {
         try {
@@ -189,6 +193,7 @@ public class Testsuite_PremiumX_DesignationInsights extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91436")
     @Test(description = "Designation distribution table: last row on page 1 → Resdex")
     public void Testsuite_Premiumx_DI_004_Table_LastRow_Page1_ToResdex() {
         try {
@@ -212,6 +217,7 @@ public class Testsuite_PremiumX_DesignationInsights extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91437")
     @Test(description = "Designation distribution table: go to last page, first row → Resdex")
     public void Testsuite_Premiumx_DI_005_Table_LastPage_FirstRow_ToResdex() {
         try {
@@ -237,6 +243,7 @@ public class Testsuite_PremiumX_DesignationInsights extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91438")
     @Test(description = "Designation distribution table: go to last page, last row → Resdex")
     public void Testsuite_Premiumx_DI_006_Table_LastPage_LastRow_ToResdex() {
         try {

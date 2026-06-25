@@ -8,6 +8,7 @@ import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import com.qa.naukri.xray.Xray;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -119,6 +120,7 @@ public class Testsuite_PremiumX_OverviewPageFilters extends Base {
     }
 
     // FT Verified: works
+    @Xray(test = "NIAITM-91407")
     @Test(description = "Overview Location filter: select first 2 + last 2 (after lazy-load), apply, verify Location distribution widget contains only those 4")
     public void Testsuite_Premiumx_OvFilter_001_LocationFilter_Reflects_In_LocationWidget() {
 
@@ -195,6 +197,7 @@ public class Testsuite_PremiumX_OverviewPageFilters extends Base {
      * applied, click "Reset Filters" and verify the top-strip chip text returns to its plain
      * label (e.g. "Location (4)" → "Location") and the Reset button itself disappears.
      */
+    @Xray(test = "NIAITM-91408")
     @Test(description = "Overview filters: apply Location, Industry, Company + Department, Current designation, Institute, Course (More Filters modal); verify each widget reflects its filter; then Reset returns chips to plain labels")
     public void Testsuite_Premiumx_OvFilter_002_AllFilters_SequentialApplyAndReset() {
 

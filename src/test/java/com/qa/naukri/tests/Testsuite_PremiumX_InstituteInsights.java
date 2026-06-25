@@ -7,6 +7,7 @@ import com.qa.naukri.pages.*;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import com.qa.naukri.xray.Xray;
 
 import java.util.Properties;
 
@@ -115,6 +116,7 @@ public class Testsuite_PremiumX_InstituteInsights extends Base {
         institutePage.clickTalentInsightsInstituteNav();
     }
 
+    @Xray(test = "NIAITM-91429")
     @Test(description = "Institute distribution table: first data row (page 1) → Resdex")
     public void Testsuite_Premiumx_Inst_001_Table_FirstRow_Page1_ToResdex() {
         try {
@@ -139,6 +141,7 @@ public class Testsuite_PremiumX_InstituteInsights extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91430")
     @Test(description = "Institute distribution table: last row on page 1 → Resdex")
     public void Testsuite_Premiumx_Inst_002_Table_LastRow_Page1_ToResdex() {
         try {
@@ -163,6 +166,7 @@ public class Testsuite_PremiumX_InstituteInsights extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91431")
     @Test(description = "Institute distribution table: last pagination page, first row → Resdex")
     public void Testsuite_Premiumx_Inst_003_Table_LastPage_FirstRow_ToResdex() {
         try {
@@ -189,6 +193,7 @@ public class Testsuite_PremiumX_InstituteInsights extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91432")
     @Test(description = "Institute distribution table: last pagination page, last row → Resdex")
     public void Testsuite_Premiumx_Inst_004_Table_LastPage_LastRow_ToResdex() {
         try {

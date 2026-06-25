@@ -7,6 +7,7 @@ import com.qa.naukri.pages.*;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import com.qa.naukri.xray.Xray;
 
 import java.util.Properties;
 
@@ -105,6 +106,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
     }
 
 
+    @Xray(test = "NIAITM-91392")
     @Test(description = "Verify Location Distribution click redirects to Resdex SRP and count matches")
     public void Testsuite_Premiumx_001_LocationDistribution_Bengaluru() {
 
@@ -154,6 +156,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91393")
     @Test(description = "Verify Company Distribution click redirects to Resdex SRP with company filter and matching count")
     public void Testsuite_Premiumx_002_CompanyDistribution_ToResdex() {
 
@@ -202,6 +205,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91394")
     @Test(description = "Verify Industry Distribution click redirects to Resdex SRP with matching count")
     public void Testsuite_Premiumx_003_IndustryDistribution_ToResdex() {
 
@@ -241,6 +245,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91395")
     @Test(description = "Notice Period distribution: first option opens Resdex SRP with matching count")
     public void Testsuite_Premiumx_004_NoticePeriod_FirstOption_ToResdex() {
 
@@ -278,6 +283,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91396")
     @Test(description = "Notice Period distribution: last option opens Resdex SRP with matching count")
     public void Testsuite_Premiumx_005_NoticePeriod_LastOption_ToResdex() {
 
@@ -315,6 +321,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91397")
     @Test(description = "Salary distribution: hover Expected CTC dot for %, click dot opens Resdex SRP with matching count")
     public void Testsuite_Premiumx_006_SalaryDistribution_FirstExpectedCtcDot_ToResdex() {
 
@@ -353,6 +360,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91398")
     @Test(description = "Talent matrix: first data cell opens Resdex SRP with matching count")
     public void Testsuite_Premiumx_007_TalentMatrix_FirstCell_ToResdex() {
 
@@ -389,6 +397,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91399")
     @Test(description = "Talent matrix: last data cell opens Resdex SRP with matching count")
     public void Testsuite_Premiumx_008_TalentMatrix_LastCell_ToResdex() {
 
@@ -425,6 +434,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91400")
     @Test(description = "Designation distribution: first row opens Resdex SRP with matching count")
     public void Testsuite_Premiumx_009_Designation_FirstRow_ToResdex() {
 
@@ -462,6 +472,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91401")
     @Test(description = "Designation distribution: last row opens Resdex SRP with matching count")
     public void Testsuite_Premiumx_010_Designation_LastRow_ToResdex() {
 
@@ -499,6 +510,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91402")
     @Test(description = "Department distribution: first row opens Resdex SRP with matching count")
     public void Testsuite_Premiumx_011_Department_FirstRow_ToResdex() {
 
@@ -536,6 +548,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91403")
     @Test(description = "Department distribution: last row opens Resdex SRP with matching count")
     public void Testsuite_Premiumx_012_Department_LastRow_ToResdex() {
 
@@ -573,6 +586,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91404")
     @Test(description = "Institute distribution: first institute tile opens Resdex SRP with matching count")
     public void Testsuite_Premiumx_013_Institute_FirstBox_ToResdex() {
 
@@ -610,6 +624,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91405")
     @Test(description = "Course distribution: first row opens Resdex SRP with matching count")
     public void Testsuite_Premiumx_014_Course_FirstRow_ToResdex() {
 
@@ -647,6 +662,7 @@ public class Testsuite_PremiumX_OverviewToResdex extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91406")
     @Test(description = "Course distribution: last row opens Resdex SRP with matching count")
     public void Testsuite_Premiumx_015_Course_LastRow_ToResdex() {
 

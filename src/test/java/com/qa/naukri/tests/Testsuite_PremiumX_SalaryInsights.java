@@ -8,6 +8,7 @@ import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import com.qa.naukri.xray.Xray;
 
 import java.util.Properties;
 
@@ -120,6 +121,7 @@ public class Testsuite_PremiumX_SalaryInsights extends Base {
      * Salary curve: hover one of the percentile dots, assert the tooltip exposes
      * "X.X% of candidates earn less than ₹ Y Lakhs" and the View Candidates CTA opens Resdex.
      */
+    @Xray(test = "NIAITM-91409")
     @Test(description = "Salary curve: hover percentile dot → tooltip text valid → View Candidates → Resdex SRP")
     public void Testsuite_Premiumx_Sal_001_SalaryCurve_DotTooltip_ToResdex() {
         try {
@@ -161,6 +163,7 @@ public class Testsuite_PremiumX_SalaryInsights extends Base {
      * Trends — Median CTC view: hover a dot, then
      * "View Candidates" opens the Resdex SRP.
      */
+    @Xray(test = "NIAITM-91410")
     @Test(description = "Trends (Median CTC): hover dot → tooltip text valid → View Candidates → Resdex SRP")
     public void Testsuite_Premiumx_Sal_002_Trends_MedianCTC_ToResdex() {
         try {
@@ -203,6 +206,7 @@ public class Testsuite_PremiumX_SalaryInsights extends Base {
      * Trends — Distribution view: switch to the Distribution sub-tab, hover a dot,
      * assert tooltip is valid, then "View Candidates" opens the Resdex SRP.
      */
+    @Xray(test = "NIAITM-91411")
     @Test(description = "Trends (Distribution): switch tab → hover dot → tooltip valid → View Candidates → Resdex SRP")
     public void Testsuite_Premiumx_Sal_003_Trends_Distribution_ToResdex() {
         try {
@@ -243,30 +247,35 @@ public class Testsuite_PremiumX_SalaryInsights extends Base {
     // ============================================================
 
     /** Talent matrix (Company column added) — first cell click opens Resdex SRP with matching count. */
+    @Xray(test = "NIAITM-91412")
     @Test(description = "Talent matrix (Add Company column): first cell → Resdex SRP with matching count")
     public void Testsuite_Premiumx_Sal_004_TalentMatrix_AddCompany_FirstCell_ToResdex() {
         runTalentMatrixAddColumnFirstCellTest("Company", "Sal_004");
     }
 
     /** Talent matrix (Company column added) — last cell click opens Resdex SRP with matching count. */
+    @Xray(test = "NIAITM-91413")
     @Test(description = "Talent matrix (Add Company column): last cell → Resdex SRP with matching count")
     public void Testsuite_Premiumx_Sal_005_TalentMatrix_AddCompany_LastCell_ToResdex() {
         runTalentMatrixAddColumnLastCellTest("Company", "Sal_005");
     }
 
     /** Talent matrix (Industry column added) — first cell click opens Resdex SRP with matching count. */
+    @Xray(test = "NIAITM-91414")
     @Test(description = "Talent matrix (Add Industry column): first cell → Resdex SRP with matching count")
     public void Testsuite_Premiumx_Sal_006_TalentMatrix_AddIndustry_FirstCell_ToResdex() {
         runTalentMatrixAddColumnFirstCellTest("Industry", "Sal_006");
     }
 
     /** Talent matrix (Department column added) — first cell click opens Resdex SRP with matching count. */
+    @Xray(test = "NIAITM-91415")
     @Test(description = "Talent matrix (Add Department column): first cell → Resdex SRP with matching count")
     public void Testsuite_Premiumx_Sal_007_TalentMatrix_AddDepartment_FirstCell_ToResdex() {
         runTalentMatrixAddColumnFirstCellTest("Department", "Sal_007");
     }
 
     /** Talent matrix (Designation column added) — first cell click opens Resdex SRP with matching count. */
+    @Xray(test = "NIAITM-91416")
     @Test(description = "Talent matrix (Add Designation column): first cell → Resdex SRP with matching count")
     public void Testsuite_Premiumx_Sal_008_TalentMatrix_AddDesignation_FirstCell_ToResdex() {
         runTalentMatrixAddColumnFirstCellTest("Designation", "Sal_008");

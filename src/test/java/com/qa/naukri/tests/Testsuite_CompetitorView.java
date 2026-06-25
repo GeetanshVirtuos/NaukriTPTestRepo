@@ -149,7 +149,6 @@ public class Testsuite_CompetitorView extends Base {
     }
 
     // Talent Flow
-
     @Xray(test = "NIAITM-71681,NIAITM-71682")
     @Test(description = "It will check the default landing of Competitor insights tab")
     public void TC_Testsuite_TalentPulse_001CompetitorInsightsDefaultCheck() {
@@ -552,7 +551,6 @@ public class Testsuite_CompetitorView extends Base {
         }
     }
 
-    // Continue from here
     @Xray(test = "NIAITM-71891")
     @Test(description = "Verify graph companies match top 5 table companies for Hired and Lost")
     public void TC_Testsuite_TalentPulse_016VerifyGraphMatchesTop5Table() {
@@ -601,7 +599,6 @@ public class Testsuite_CompetitorView extends Base {
     }
 
     // Talent DNA
-
     @Xray(test = "NIAITM-81458")
     @Test(description = "Verify 'Talent DNA' header and description are displayed correctly")
     public void TC_Testsuite_TalentPulse_017VerifyTalentDNAHeaderAndDescription() {

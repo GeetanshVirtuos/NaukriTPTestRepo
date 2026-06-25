@@ -27,6 +27,9 @@
                 <class name="com.qa.naukri.tests.Testsuite_OverviewPageFilters">
                     <methods>
                         <include name="Testsuite_OverviewPageFilters_001_ExperienceFilterHistogramViewTest"/>
+                        <include name="Testsuite_OverviewPageFilters_002_CTCAbsoluteFilterHistogramTrendsTest"/>
+                        <include name="Testsuite_OverviewPageFilters_003_CTCPercentileFilterHistogramTrendsTest"/>
+                        <include name="Testsuite_OverviewPageFilters_004_CTCPercentileDropdownRangeTrendsTest"/>
                     </methods>
                 </class>
             </classes>
@@ -96,23 +99,27 @@
             <classes>
                 <class name="com.qa.naukri.tests.Testsuite_CompetitorView">
                     <methods>
-                        <include name="TP_CV_TabCheck"/>
-                        <include name="TP_CV_DepartmentCheck"/>
-                        <include name="TP_CV_CheckValidCompanyInTheDropDown"/>
-                        <include name="TP_CV_AddCompetitorsTest"/>
-                        <include name="TP_CV_WrongCompanyTest"/>
-                        <include name="TP_CV_ModifyButtonFunctionality"/>
-                        <include name="TP_CV_InfoCardCheck"/>
-                        <include name="TP_CV_TalentFlowViewDetailsTest"/>
-                        <include name="TP_CV_CourseDistributionViewDetailsButton"/>
-                        <include name="TP_CV_TalentFlowWidget"/>
-                        <include name="TP_CV_MedianCTCWidgetCheck"/>
-                        <include name="TP_CV_CourseDistributionWidget"/>
-                        <include name="TP_CV_LeftPaneButtonTF"/>
-                        <include name="TP_CV_LeftPaneButtonFarea"/>
-                        <include name="TP_CV_CheckExperienceDistributionWidget"/>
-                        <include name="TP_CV_PremierInstituteWidget"/>
-                        <include name="TP_COV_CV_DepartmentCheck"/>
+                        <include name="TC_Testsuite_TalentPulse_001CompetitorInsightsDefaultCheck"/>
+                        <include name="TC_Testsuite_TalentPulse_002VerifyComparingWithCompaniesMatchInput"/>
+                        <include name="TC_Testsuite_TalentPulse_003VerifyDepartmentOptionsAndCompetitorAverageDisabled"/>
+                        <include name="TC_Testsuite_TalentPulse_004VerifyDownloadReportButton"/>
+                        <include name="TC_Testsuite_TalentPulse_005VerifyModifyButtonRediretion"/>
+                        <include name="TC_Testsuite_TalentPulse_006VerifyDuplicateCompanies"/>
+                        <include name="TC_Testsuite_TalentPulse_007VerifyMyCompanyTabInTalentFlow"/>
+                        <include name="TC_Testsuite_TalentPulse_008VerifySankeyPercentagesMatchApi"/>
+                        <include name="TC_Testsuite_TalentPulse_009VerifySankeyPercentagesMatchApiMyCompanyTab"/>
+                        <include name="TC_Testsuite_TalentPulse_010VerifyCompanySearchInDetailedInsights"/>
+                        <include name="TC_Testsuite_TalentPulse_011VerifyPaginationDropdownFunctionality"/>
+                        <include name="TC_Testsuite_TalentPulse_012VerifyNextPageFunctionality"/>
+                        <include name="TC_Testsuite_TalentPulse_013VerifyBackToFirstPageFunctionality"/>
+                        <include name="TC_Testsuite_TalentPulse_014VerifyPreviousButtonNotVisibleOnFirstPage"/>
+                        <include name="TC_Testsuite_TalentPulse_015VerifyNextButtonNotVisibleOnLastPage"/>
+                        <include name="TC_Testsuite_TalentPulse_016VerifyGraphMatchesTop5Table"/>
+                        <include name="TC_Testsuite_TalentPulse_017VerifyTalentDNAHeaderAndDescription"/>
+                        <include name="TC_Testsuite_TalentPulse_018VerifyTotalEmployeesCard"/>
+                        <include name="TC_Testsuite_TalentPulse_019VerifyMedianTenureCard"/>
+                        <include name="TC_Testsuite_TalentPulse_020VerifyMedianCTCCard"/>
+                        <include name="TC_Testsuite_TalentPulse_021VerifyFemalePercentageCard"/>
                     </methods>
                 </class>
             </classes>

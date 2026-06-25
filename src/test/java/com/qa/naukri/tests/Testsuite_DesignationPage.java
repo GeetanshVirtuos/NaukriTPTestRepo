@@ -254,7 +254,7 @@ public class Testsuite_DesignationPage extends Base {
             Assert.assertFalse(dp.getTotalCandidates().isEmpty(), "Total candidates value is empty");
             Assert.assertFalse(dp.getMedianCTC().isEmpty(), "Median CTC value is empty");
             Assert.assertFalse(dp.getMostCandidatesNumber().isEmpty(), "Most candidates number value is empty");
-            // Assert.assertFalse(dp.getMostCandidatesRole().isEmpty(), "Most candidates role is empty");
+            Assert.assertFalse(dp.getMostCandidatesRole().isEmpty(), "Most candidates role is empty");
             Assert.assertFalse(dp.getMostInDemand().isEmpty(), "Most in-demand value is empty");
 
         }catch (Exception e){
@@ -290,6 +290,7 @@ public class Testsuite_DesignationPage extends Base {
         }
     }
 
+    // Continue from here
     @Test(description = "Include Similar Designation Widget")
     public void Testsuite_TalentPulse_006_IncludeSimilarDesignationWidget(){
         try{

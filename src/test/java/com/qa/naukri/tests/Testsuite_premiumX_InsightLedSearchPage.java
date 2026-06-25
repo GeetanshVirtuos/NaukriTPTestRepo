@@ -13,6 +13,7 @@ import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import com.qa.naukri.xray.Xray;
 
 import java.util.Properties;
 
@@ -105,6 +106,7 @@ public class Testsuite_premiumX_InsightLedSearchPage extends Base {
         PlaywrightFactory.getBrowser().close();
     }
 
+    @Xray(test = "NIAITM-91389")
     @Test(description = "Insight Led Search Form Check")
     public void Testsuite_Premiumx_001InsightLedSearchFormCheck() {
         try{
@@ -129,6 +131,7 @@ public class Testsuite_premiumX_InsightLedSearchPage extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91390")
     @Test(description = "Verify Boolean AND operator functionality in Keywords field")
     public void Testsuite_Premiumx_002BooleanAndOperatorCheck() {
         try{
@@ -154,6 +157,7 @@ public class Testsuite_premiumX_InsightLedSearchPage extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91391")
     @Test(description = "Verify Recent Searches functionality with Search Profiles action")
     public void Testsuite_Premiumx_003RecentSearchesValidation() {
         try{

@@ -99,13 +99,13 @@ public class TalentViewPage {
                     + " and contains(text(),'₹')]";
     // Percentile mode min/max dropdown inputs and scoped option locators
     private final String ctcMinPercentileInput = "[data-testid='ctc-min-select']";
-    private final String ctcMaxPercentileInput = "[data-testid='experience-max-select']";
+    private final String ctcMaxPercentileInput = "[data-testid='ctc-max-select']";
     private final String ctcMinDropdownOption  =
             "//input[@data-testid='ctc-min-select']"
                     + "/following-sibling::div[contains(@class,'dropDownPrimaryContainer')]"
                     + "//li[normalize-space()='%s percentile']";
     private final String ctcMaxDropdownOption  =
-            "//input[@data-testid='experience-max-select']"
+            "//input[@data-testid='ctc-max-select']"
                     + "/following-sibling::div[contains(@class,'dropDownPrimaryContainer')]"
                     + "//li[normalize-space()='%s percentile']";
     private final String ctcFilterClearAllBtn  = "//button[@datatestid='ctc-filter-clear']";
