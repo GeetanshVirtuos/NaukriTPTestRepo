@@ -7,6 +7,7 @@ import com.qa.naukri.pages.*;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import com.qa.naukri.xray.Xray;
 import org.testng.Assert;
 
 import java.util.Properties;
@@ -125,6 +126,7 @@ public class Testsuite_OverviewPageFilters extends Base {
         PlaywrightFactory.getBrowser().close();
     }
 
+    @Xray(test = "NIAITM-91878")
     @Test(description = "Experience Filter Histogram test : click on histogram and verify the experience filter is applied correctly")
     public void Testsuite_OverviewPageFilters_001_ExperienceFilterHistogramViewTest() {
         try {
@@ -175,6 +177,7 @@ public class Testsuite_OverviewPageFilters extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91879")
     @Test(description = "CTC Absolute Filter Histogram: apply each bucket, hover all Trends dots, verify Current CTC is within bucket range")
     public void Testsuite_OverviewPageFilters_002_CTCAbsoluteFilterHistogramTrendsTest() {
         try {
@@ -234,6 +237,7 @@ public class Testsuite_OverviewPageFilters extends Base {
         }
     }
 
+    @Xray(test = "NIAITM-91880")
     @Test(description = "CTC Percentile Filter: read boundaries, click each segment, verify Current CTC in Trends is within percentile range")
     public void Testsuite_OverviewPageFilters_003_CTCPercentileFilterHistogramTrendsTest() {
         try {
@@ -297,6 +301,7 @@ public class Testsuite_OverviewPageFilters extends Base {
     }
 }
 
+    @Xray(test = "NIAITM-91881")
     @Test(description = "CTC Percentile Dropdown Range: select min/max from dropdowns, verify Current CTC in Trends is within range")
     public void Testsuite_OverviewPageFilters_004_CTCPercentileDropdownRangeTrendsTest() {
         try {
