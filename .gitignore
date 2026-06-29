@@ -9,3 +9,5 @@ tmp_pw/
 settings.*
 *.png
 .settings/
+.vscode/
+rough/
