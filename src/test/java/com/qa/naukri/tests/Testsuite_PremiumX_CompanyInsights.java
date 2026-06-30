@@ -42,8 +42,8 @@ public class Testsuite_PremiumX_CompanyInsights extends Base {
 
             // Auth
             if(!fastLogin){
-                String username = prop.getProperty("talentPulseUsername");
-                String password = prop.getProperty("talentPulsePassword");
+                String username = prop.getProperty("premiumXUsername");
+                String password = prop.getProperty("premiumXPassword");
                 login.login(RloginWeb, username, password);
             }
             else{   

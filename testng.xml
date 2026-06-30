@@ -1,12 +1,12 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="ParallelTestSuites" verbose="1" parallel="tests" thread-count="6">
+<suite name="ParallelTestSuites" verbose="1" parallel="tests" thread-count="10">
 
     <!-- Register your execution listener -->
     <listeners>
         <listener class-name="com.qa.naukri.listeners.ExtentReportListeners"/>
     </listeners>
 
-
+        <!-- Talent Pulse Testsuites -->
         <test name ="Talent Pulse Landing Page">
             <classes>
                 <class name="com.qa.naukri.tests.Testsuite_TalentPulseLanding">
@@ -120,6 +120,540 @@
                         <include name="TC_Testsuite_TalentPulse_019VerifyMedianTenureCard"/>
                         <include name="TC_Testsuite_TalentPulse_020VerifyMedianCTCCard"/>
                         <include name="TC_Testsuite_TalentPulse_021VerifyFemalePercentageCard"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+
+        <!-- PremiumX Testsuites -->
+        <test name ="Testsuite_Premiumx_001InsightLedSearchFormCheck">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_premiumX_InsightLedSearchPage">
+                    <methods>
+                        <include name="Testsuite_Premiumx_001InsightLedSearchFormCheck"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_002BooleanAndOperatorCheck">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_premiumX_InsightLedSearchPage">
+                    <methods>
+                        <include name="Testsuite_Premiumx_002BooleanAndOperatorCheck"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_003RecentSearchesValidation">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_premiumX_InsightLedSearchPage">
+                    <methods>
+                        <include name="Testsuite_Premiumx_003RecentSearchesValidation"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+
+        <test name ="Testsuite_Premiumx_OvFilter_001_LocationFilter_Reflects_In_LocationWidget">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewPageFilters">
+                    <methods>
+                        <include name="Testsuite_Premiumx_OvFilter_001_LocationFilter_Reflects_In_LocationWidget"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_OvFilter_002_AllFilters_SequentialApplyAndReset">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewPageFilters">
+                    <methods>
+                        <include name="Testsuite_Premiumx_OvFilter_002_AllFilters_SequentialApplyAndReset"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+
+        <test name ="Testsuite_Premiumx_Dept_001_Table_FirstRow_Page1_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_DepartmentInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Dept_001_Table_FirstRow_Page1_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Dept_002_Table_LastRow_Page1_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_DepartmentInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Dept_002_Table_LastRow_Page1_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Dept_003_Table_LastPage_FirstRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_DepartmentInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Dept_003_Table_LastPage_FirstRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Dept_004_Table_LastPage_LastRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_DepartmentInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Dept_004_Table_LastPage_LastRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+
+        <test name ="Testsuite_Premiumx_Loc_001_Table_FirstRow_Page1_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_LocationInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Loc_001_Table_FirstRow_Page1_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Loc_002_Table_LastRow_Page1_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_LocationInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Loc_002_Table_LastRow_Page1_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Loc_003_Table_LastPage_FirstRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_LocationInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Loc_003_Table_LastPage_FirstRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Loc_004_Table_LastPage_LastRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_LocationInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Loc_004_Table_LastPage_LastRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+
+        <test name ="Testsuite_Premiumx_Comp_001_Table_FirstRow_Page1_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_CompanyInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Comp_001_Table_FirstRow_Page1_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Comp_002_Table_LastRow_Page1_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_CompanyInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Comp_002_Table_LastRow_Page1_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Comp_003_Table_LastPage_FirstRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_CompanyInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Comp_003_Table_LastPage_FirstRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Comp_004_Table_LastPage_LastRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_CompanyInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Comp_004_Table_LastPage_LastRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+
+        <test name ="Testsuite_Premiumx_Cour_001_Table_FirstRow_Page1_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_CourseInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Cour_001_Table_FirstRow_Page1_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Cour_002_Table_LastRow_Page1_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_CourseInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Cour_002_Table_LastRow_Page1_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Cour_003_Table_LastPage_FirstRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_CourseInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Cour_003_Table_LastPage_FirstRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Cour_004_Table_LastPage_LastRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_CourseInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Cour_004_Table_LastPage_LastRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+
+        <test name ="Testsuite_Premiumx_DI_001_TopDesignations_CandidatesAxis_BarToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_DesignationInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_DI_001_TopDesignations_CandidatesAxis_BarToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_DI_002_TopDesignations_SalaryAxis_BarToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_DesignationInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_DI_002_TopDesignations_SalaryAxis_BarToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_DI_003_Table_FirstRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_DesignationInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_DI_003_Table_FirstRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_DI_004_Table_LastRow_Page1_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_DesignationInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_DI_004_Table_LastRow_Page1_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_DI_005_Table_LastPage_FirstRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_DesignationInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_DI_005_Table_LastPage_FirstRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_DI_006_Table_LastPage_LastRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_DesignationInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_DI_006_Table_LastPage_LastRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+
+        <test name ="Testsuite_Premiumx_Ind_001_Table_FirstRow_Page1_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_IndustryInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Ind_001_Table_FirstRow_Page1_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Ind_002_Table_LastRow_Page1_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_IndustryInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Ind_002_Table_LastRow_Page1_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Ind_003_Table_LastPage_FirstRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_IndustryInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Ind_003_Table_LastPage_FirstRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Ind_004_Table_LastPage_LastRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_IndustryInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Ind_004_Table_LastPage_LastRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+
+        <test name ="Testsuite_Premiumx_Inst_001_Table_FirstRow_Page1_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_InstituteInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Inst_001_Table_FirstRow_Page1_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Inst_002_Table_LastRow_Page1_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_InstituteInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Inst_002_Table_LastRow_Page1_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Inst_003_Table_LastPage_FirstRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_InstituteInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Inst_003_Table_LastPage_FirstRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Inst_004_Table_LastPage_LastRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_InstituteInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Inst_004_Table_LastPage_LastRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+
+        <test name ="Testsuite_Premiumx_001_LocationDistribution_Bengaluru">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_001_LocationDistribution_Bengaluru"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_002_CompanyDistribution_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_002_CompanyDistribution_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_003_IndustryDistribution_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_003_IndustryDistribution_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_004_NoticePeriod_FirstOption_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_004_NoticePeriod_FirstOption_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_005_NoticePeriod_LastOption_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_005_NoticePeriod_LastOption_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_006_SalaryDistribution_FirstExpectedCtcDot_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_006_SalaryDistribution_FirstExpectedCtcDot_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_007_TalentMatrix_FirstCell_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_007_TalentMatrix_FirstCell_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_008_TalentMatrix_LastCell_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_008_TalentMatrix_LastCell_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_009_Designation_FirstRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_009_Designation_FirstRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_010_Designation_LastRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_010_Designation_LastRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_011_Department_FirstRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_011_Department_FirstRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_012_Department_LastRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_012_Department_LastRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_013_Institute_FirstBox_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_013_Institute_FirstBox_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_014_Course_FirstRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_014_Course_FirstRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_015_Course_LastRow_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_OverviewToResdex">
+                    <methods>
+                        <include name="Testsuite_Premiumx_015_Course_LastRow_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+
+        <test name ="Testsuite_Premiumx_Sal_001_SalaryCurve_DotTooltip_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_SalaryInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Sal_001_SalaryCurve_DotTooltip_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Sal_002_Trends_MedianCTC_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_SalaryInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Sal_002_Trends_MedianCTC_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Sal_003_Trends_Distribution_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_SalaryInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Sal_003_Trends_Distribution_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Sal_004_TalentMatrix_AddCompany_FirstCell_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_SalaryInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Sal_004_TalentMatrix_AddCompany_FirstCell_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Sal_005_TalentMatrix_AddCompany_LastCell_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_SalaryInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Sal_005_TalentMatrix_AddCompany_LastCell_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Sal_006_TalentMatrix_AddIndustry_FirstCell_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_SalaryInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Sal_006_TalentMatrix_AddIndustry_FirstCell_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Sal_007_TalentMatrix_AddDepartment_FirstCell_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_SalaryInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Sal_007_TalentMatrix_AddDepartment_FirstCell_ToResdex"/>
+                    </methods>
+                </class>
+            </classes>
+        </test>
+        <test name ="Testsuite_Premiumx_Sal_008_TalentMatrix_AddDesignation_FirstCell_ToResdex">
+            <classes>
+                <class name="com.qa.naukri.tests.Testsuite_PremiumX_SalaryInsights">
+                    <methods>
+                        <include name="Testsuite_Premiumx_Sal_008_TalentMatrix_AddDesignation_FirstCell_ToResdex"/>
                     </methods>
                 </class>
             </classes>
