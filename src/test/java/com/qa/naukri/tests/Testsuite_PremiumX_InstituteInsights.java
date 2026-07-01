@@ -4,12 +4,16 @@ import com.microsoft.playwright.Page;
 import com.qa.naukri.base.Base;
 import com.qa.naukri.factory.PlaywrightFactory;
 import com.qa.naukri.pages.*;
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import com.qa.naukri.xray.Xray;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Properties;
+import java.util.Set;
 
 import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
 
@@ -214,6 +218,49 @@ public class Testsuite_PremiumX_InstituteInsights extends Base {
             assertCountsWithinTolerance(expected, resdexPage.getResdexCount(),
                     "Institute table last row (last page) — " + title + " (" + pct + "% of " + total + ")");
             System.out.println("Testsuite_Premiumx_Inst_004_Table_LastPage_LastRow_ToResdex passed\nExpected: " + expected + "\nResdex: " + resdexPage.getResdexCount());
+        } catch (Exception e) {
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
+    @Test(description = "Institute AI-relevance sort: premium institutes appear before non-premium (pages 1 & 2)")
+    public void Testsuite_Premiumx_Inst_005_AIRelevance_PremiumInstitutesSortedFirst() {
+        try {
+            reachInstituteInsightsTab();
+
+            institutePage.selectSortByAIRelevance();   // Step 1: sort by AI relevance
+            institutePage.selectPageSize50();           // Step 2: show 50 per page
+            
+            System.out.println("240: ");
+            
+            // Step 3: collect all institute names from page 1
+            List<String> uiInstitutes = new ArrayList<>(institutePage.readAllInstituteNamesOnCurrentPage());
+
+            // Steps 4 & 5: navigate to page 2 and append names
+            institutePage.clickPaginationPage2();
+            uiInstitutes.addAll(institutePage.readAllInstituteNamesOnCurrentPage());
+
+            System.out.println("Testsuite_Premiumx_Inst_005 — total institutes read: " + uiInstitutes.size());
+
+            // Step 6: verify ordering — premium institutes must all come before non-premium ones
+            Set<String> premiumSet = institutePage.getPremiumInstitutesSet();
+            boolean seenNonPremium = false;
+            List<String> violations = new ArrayList<>();
+            for (String name : uiInstitutes) {
+                boolean isPremium = premiumSet.contains(name);
+                if (!isPremium) {
+                    seenNonPremium = true;
+                } else if (seenNonPremium) {
+                    // A premium institute appeared after a non-premium one — ordering is broken
+                    violations.add(name);
+                }
+            }
+
+            Assert.assertTrue(violations.isEmpty(),
+                    "Premium institutes found after non-premium ones (ordering violated): " + violations);
+            System.out.println("Testsuite_Premiumx_Inst_005 passed | "
+                    + uiInstitutes.size() + " institutes checked, 0 ordering violations.");
         } catch (Exception e) {
             System.out.println("Test Failed with exception: " + e);
             throw e;
