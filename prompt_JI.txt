@@ -1,0 +1,8 @@
+# We have a new Product: Job Insights. All it's HTML pages are in the folder JobInsightsPagesHTML. Your task is to write corresponding POM testcases for Job Insights. The flow is:
+    i) user writes a query in the Search form and hits enter (say NodeJS Java)
+    ii) user gets a report of the Jobs availabe in the market for those keywords
+# Take inspiration from the existing testcases for PremiumX and Talent Pulse. The general behavor of Job Insights is similar to talent Pulse/PremiumX, it's just that it is for Jobs while Talent Pulse is for Talent finding in the market (PremiumX is for finding Premium Talent i.e with high CTC expectation). So look at their testcases for understanding. 
+# Write good cases, ignore/skip naive cases like asserting that title says "Job Insights" or some simple things like that, no, think like an SDET, write cases that are not just cheap UI matching that would change on a whim but deep things that test functionality. Write cases that would later be run as regression and would detect if there is any break in intent and functionality of the app when new features are introduced later.
+# PremiumX does a lot of click and redirect to Resdex, that is specific to PremiumX, no such redirection is available in Talent Pulse or Job Insights. 
+# Write the testcases keeping the current structure of the repo in mind
+# Do this in branch : jobinsights
