@@ -231,9 +231,7 @@ public class Testsuite_PremiumX_InstituteInsights extends Base {
 
             institutePage.selectSortByAIRelevance();   // Step 1: sort by AI relevance
             institutePage.selectPageSize50();           // Step 2: show 50 per page
-            
-            System.out.println("240: ");
-            
+       
             // Step 3: collect all institute names from page 1
             List<String> uiInstitutes = new ArrayList<>(institutePage.readAllInstituteNamesOnCurrentPage());
 

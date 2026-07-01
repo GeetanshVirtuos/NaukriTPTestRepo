@@ -4,12 +4,19 @@ import com.microsoft.playwright.Page;
 import com.qa.naukri.base.Base;
 import com.qa.naukri.factory.PlaywrightFactory;
 import com.qa.naukri.pages.*;
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import com.qa.naukri.xray.Xray;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Properties;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import static com.qa.naukri.pages.LoginPage.LoginFlow.RloginWeb;
 
@@ -214,6 +221,66 @@ public class Testsuite_PremiumX_CompanyInsights extends Base {
             assertCountsWithinTolerance(expected, resdexPage.getResdexCount(),
                     "Company table last row (last page) — " + title + " (" + pct + "% of " + total + ")");
             System.out.println("Testsuite_Premiumx_Comp_004_Table_LastPage_LastRow_ToResdex passed\nExpected: " + expected + "\nResdex: " + resdexPage.getResdexCount());
+        } catch (Exception e) {
+            System.out.println("Test Failed with exception: " + e);
+            throw e;
+        }
+    }
+
+    @Test(description = "Company AI-relevance sort should match Median-CTC descending order (top 30)")
+    public void Testsuite_Premiumx_Comp_005_AIRelevance_SortedByMedianCTC() {
+        try {
+            reachCompanyInsightsTab();
+
+            // Steps 2-3: Sort by Candidates, show 40 per page
+            companyPage.selectSortByCandidates();
+            companyPage.selectPageSize40();
+
+            // Step 4: Capture first 30 rows with Median CTC while sorted by Candidates
+            List<PremiumXCompanyInsightsPage.CompanyRow> candidatesSortedRows =
+                    companyPage.readTopNCompanyRows(30);
+            System.out.println("Captured " + candidatesSortedRows.size() + " rows sorted by Candidates: " + candidatesSortedRows);
+
+            // Step 5: Derive expected order — sort captured rows by Median CTC descending
+            List<PremiumXCompanyInsightsPage.CompanyRow> expectedOrder = candidatesSortedRows.stream()
+                    .sorted(Comparator.comparingDouble(
+                            (PremiumXCompanyInsightsPage.CompanyRow r) -> r.medianCtcLakhs).reversed())
+                    .collect(Collectors.toList());
+
+            // Step 6: Switch to AI-relevance sort
+            companyPage.selectSortByAIRelevance();
+
+            // Step 7: Read first 30 rows from AI-relevance UI
+            List<PremiumXCompanyInsightsPage.CompanyRow> uiRows =
+                    companyPage.readTopNCompanyRows(30);
+            System.out.println("AI-relevance rows: " + uiRows);
+
+            // Assertion A: Same set of 30 companies present in both views
+            Set<String> expectedNames = expectedOrder.stream()
+                    .map(r -> r.name).collect(Collectors.toCollection(HashSet::new));
+            Set<String> uiNames = uiRows.stream()
+                    .map(r -> r.name).collect(Collectors.toCollection(HashSet::new));
+            Assert.assertEquals(uiNames, expectedNames,
+                    "AI-relevance view contains different companies than Candidates-sorted view");
+
+            // Assertion B: UI is in non-increasing Median-CTC order
+            // Companies with equal CTC may appear in any relative order among themselves.
+            List<String> violations = new ArrayList<>();
+            for (int i = 0; i < uiRows.size() - 1; i++) {
+                PremiumXCompanyInsightsPage.CompanyRow a = uiRows.get(i);
+                PremiumXCompanyInsightsPage.CompanyRow b = uiRows.get(i + 1);
+                if (a.medianCtcLakhs < b.medianCtcLakhs) {
+                    violations.add(String.format(
+                            "[%d] %s (\u20b9%.1fL) < [%d] %s (\u20b9%.1fL)",
+                            i, a.name, a.medianCtcLakhs,
+                            i + 1, b.name, b.medianCtcLakhs));
+                }
+            }
+            Assert.assertTrue(violations.isEmpty(),
+                    "Median-CTC order violated in AI-relevance view:\n" + String.join("\n", violations));
+
+            System.out.println("Testsuite_Premiumx_Comp_005 passed | "
+                    + uiRows.size() + " companies verified in non-increasing CTC order.");
         } catch (Exception e) {
             System.out.println("Test Failed with exception: " + e);
             throw e;
