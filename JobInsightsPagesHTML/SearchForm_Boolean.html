@@ -1,0 +1,412 @@
+<div class="min-h-[560px] w-[748px] px-8 pb-6 border border-solid border-neutral-200 rounded-3xl bg-white">
+    <div class="sliding-tab">
+        <div
+            class="relative w-[calc(100%+64px)] pt-5 pl-8 pb-3 border-b border-solid border-neutral-200 flex gap-6 -ml-8 mb-6">
+            <div class="z-1"><button type="button" data-testid="tab-0"
+                    class="transition-[color] duration-200 ease-linear z-1 text-text-m text-neutral-600 font-bold flex items-center">Talent
+                    insights</button>
+                <div class="hidden di-tooltip !absolute !w-[196px]">
+                    <p class="text-text-m font-medium text-white"></p>
+                </div>
+            </div>
+            <div class="z-1"><button type="button" data-testid="tab-1"
+                    class="transition-[color] duration-200 ease-linear z-1 text-text-m text-neutral-600 font-bold flex items-center !text-blue-500">Job
+                    insights<span data-testid="badge"
+                        class="text-text-xs py-0.75 px-1 h-4 inline-flex text-white rounded-sm font-semibold bg-[#d4000b] leading-[10px] ml-1">New</span></button>
+                <div class="hidden di-tooltip !absolute !w-[196px]">
+                    <p class="text-text-m font-medium text-white"></p>
+                </div>
+            </div>
+            <div class="absolute transition duration-200 ease-linear bg-blue-500 h-1 rounded-t-[5px] -bottom-0.25"
+                style="transform: translateX(125px); width: 115px;"></div>
+        </div>
+        <div style="display: none;">
+            <div>
+                <p class="text-display-m text-neutral-900 font-bold mb-7">Get talent insights</p>
+                <div>
+                    <div class="sliding-tab">
+                        <div class="relative w-fit p-1 rounded-[10px] border border-solid border-neutral-300 flex mb-6">
+                            <div class="z-1"><button type="button" data-testid="keyword-search-form"
+                                    class="transition-[color] duration-200 ease-linear z-1 px-3 py-[6px] w-[154px] text-text-m text-neutral-400 font-bold rounded-lg !text-blue-500">Search
+                                    form</button>
+                                <div class="hidden di-tooltip !absolute !w-[196px]">
+                                    <p class="text-text-m font-medium text-white"></p>
+                                </div>
+                            </div>
+                            <div class="z-1"><button type="button" data-testid="nlp-search-form"
+                                    class="transition-[color] duration-200 ease-linear z-1 px-3 py-[6px] w-[154px] text-text-m text-neutral-400 font-bold rounded-lg">
+                                    <div class="flex items-center justify-center"><img width="16" height="16"
+                                            class="text-blue-500"
+                                            src="//static.naukimg.com/s/5/154/i/AI-stars.67cf5cda.svg"
+                                            alt="check-circle"><span
+                                            class="bg-ai-text text-transparent bg-clip-text inline-block ml-1">AI
+                                            assist</span></div>
+                                </button>
+                                <div class="hidden di-tooltip !absolute !w-[196px]">
+                                    <p class="text-text-m font-medium text-white"></p>
+                                </div>
+                            </div>
+                            <div class="absolute transition duration-200 ease-linear px-3 py-[6px] text-text-m text-neutral-400 font-bold rounded-lg bg-gradient-blue-050"
+                                style="transform: translateX(0px); width: 154px; height: 32px;"></div>
+                        </div>
+                        <div style="display: block;">
+                            <div class="keywords-wrapper-outer landingview-keywords-wrapper">
+                                <div class="keywords-wrapper">
+                                    <div class="keywords-wrapper-inner pb-6" tabindex="-1"
+                                        data-testid="landing-search-keywords-inner">
+                                        <div class="row-1">
+                                            <div class="skills-title-text">Keywords </div>
+                                            <div class="toggle-switch-wrap"><button
+                                                    class="relative inline-flex h-4 w-8 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none bg-neutral-300"
+                                                    aria-pressed="false" type="button" data-testid="toggle-button">
+                                                    <div
+                                                        class="inline-block h-3 w-3 transform rounded-full bg-white transition-transform duration-200 ease-in-out shadow-md translate-x-0.5">
+                                                    </div>
+                                                </button><span class="toggle-switch-label cursor-pointer"
+                                                    data-testid="skills-boolean-toggle">Boolean off</span>
+                                                <div class="tooltip-wrapper ml-2.5 inline-block !ml-0.5">
+                                                    <div class="tooltip-wrapper relative" title=""
+                                                        data-testid="tooltip-boolean-tooltip"><span
+                                                            class="trigger cursor-pointer">
+                                                            <div class="trigger-icon-boolean-tooltip"><i
+                                                                    class="naukri-icon text-[#b0b9c7]">info_outline</i>
+                                                            </div>
+                                                        </span>
+                                                        <div
+                                                            class="absolute z-20 bg-neutral-800 text-white text-text-m font-medium hidden px-3 py-2 rounded-lg shadow-unknownSkillsTooltip before:content-[''] before:absolute before:w-4 before:h-4 before:bg-neutral-800 before:rotate-45 before:rounded-[3px] pointer-events-none left-full ml-3 -top-4 before:left-[-6px] before:top-4 w-[260px] landing-view-boolean--custom-tooltip opacity-100">
+                                                            <div
+                                                                class="bg-neutral-800 rounded-lg px-0.5 text-text-m text-white font-medium w-[240px]">
+                                                                <p class="my-2">Boolean logic helps you narrow down your
+                                                                    search.</p>
+                                                                <p class="mb-2">To narrow your search:</p>
+                                                                <ul
+                                                                    class="pl-5 [&amp;&gt;li]:list-disc [&amp;&gt;li:not(:last-child)]:mb-1">
+                                                                    <li>Use <strong>AND</strong> to include multiple
+                                                                        skills. E.g. Java <strong>AND</strong> Python
+                                                                    </li>
+                                                                    <li>Use <strong>OR</strong> to include alternative
+                                                                        skills. E.g. Java <strong>OR</strong> Python
+                                                                    </li>
+                                                                    <li>Use <strong>NOT</strong> to exclude certain
+                                                                        skills. E.g. Java <strong>NOT</strong> Python
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row-2  pb-1">
+                                            <div class="keyword-tag-suggestor-wrapper isLandingView">
+                                                <div>
+                                                    <div class="suggestor-wrapper  " id="keywordDD"
+                                                        style="position: relative;">
+                                                        <div id="announce" class="visually-hidden"
+                                                            aria-live="assertive"></div>
+                                                        <div
+                                                            style="position: relative; overflow: hidden; height: auto; min-height: 0px; max-height: 500px;">
+                                                            <div
+                                                                style="position: relative; overflow: auto scroll; margin-right: -15px; margin-bottom: 0px; min-height: 15px; max-height: 500px;">
+                                                                <div class="suggestor-box flex-row flex-wrap bottom ">
+                                                                    <input class="suggestor-input " role="combobox"
+                                                                        aria-controls="suggestor-listbox"
+                                                                        aria-expanded="false" aria-owns="mr1xb7ls4jv07"
+                                                                        type="text"
+                                                                        placeholder="Add your target skills or roles here"
+                                                                        tabindex="0" autocomplete="off"
+                                                                        id="keyword-input"
+                                                                        data-testid="keyword-suggestor-input" value="">
+                                                                </div>
+                                                            </div>
+                                                            <div class="track-horizontal"
+                                                                style="display: none; visibility: hidden;">
+                                                                <div class="track-horizontal"
+                                                                    style="display: none; width: 0px;"></div>
+                                                            </div>
+                                                            <div class="verticalTrack"
+                                                                style="position: absolute; width: 6px; right: 2px; bottom: 2px; top: 2px; border-radius: 6px; background-color: var(--gray-100); visibility: hidden;">
+                                                                <div class="verticalThumb"
+                                                                    style="position: relative; display: block; width: 100%; background-color: var(--gray-300); border-radius: 6px; height: 0px;">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div><img
+                                                        src="//static.naukimg.com/s/5/154/i/tab-or-enter.651c6343.svg"
+                                                        alt="" class="fixed h-5 hidden" aria-hidden="true"
+                                                        style="left: 8px; top: 6px;">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row-3 py-0.25 items-center"><label
+                                                class="flex items-start checkbox-wrap cursor-pointer"
+                                                data-testid="landing-view-skills-all-skills-mandatory-checkbox-label"><input
+                                                    type="checkbox" name="landing-view-skills-all-skills-mandatory"
+                                                    class="sr-only checkbox-input" tabindex="0"><span
+                                                    class="rounded inline-flex relative h-4 w-4 min-w-4 border-2 border-solid border-neutral-400"
+                                                    data-value="false"></span><span
+                                                    class="text-text-s font-semibold text-neutral-600 ml-1.5">Make all
+                                                    keywords mandatory</span></label></div>
+                                    </div>
+                                    <div class="pb-6 designation-input-wrapper">
+                                        <div class="text-text-m font-semibold text-neutral-600 pb-1 flex items-center">
+                                            Designation</div>
+                                        <div class="suggestor-wrapper  " style="position: relative;">
+                                            <div id="announce" class="visually-hidden" aria-live="assertive"></div>
+                                            <div
+                                                style="position: relative; overflow: hidden; height: auto; min-height: 0px; max-height: unset;">
+                                                <div
+                                                    style="position: relative; overflow: auto scroll; margin-right: -15px; margin-bottom: 0px; min-height: 15px;">
+                                                    <div class="suggestor-box flex-row flex-wrap bottom "><input
+                                                            class="suggestor-input 0" role="combobox"
+                                                            aria-controls="suggestor-listbox" aria-expanded="false"
+                                                            aria-owns="mr1xb7m1k8at6" type="text"
+                                                            placeholder="Add designation(s)" tabindex="0"
+                                                            data-testid="designation-input" value=""></div>
+                                                </div>
+                                                <div class="track-horizontal"
+                                                    style="display: none; visibility: hidden;">
+                                                    <div class="track-horizontal" style="display: none; width: 0px;">
+                                                    </div>
+                                                </div>
+                                                <div class="verticalTrack"
+                                                    style="position: absolute; width: 6px; right: 2px; bottom: 2px; top: 2px; border-radius: 6px; background-color: var(--gray-100); visibility: hidden;">
+                                                    <div class="verticalThumb"
+                                                        style="position: relative; display: block; width: 100%; background-color: var(--gray-300); border-radius: 6px; height: 0px;">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex justify-between items-center mt-1 py-0.25">
+                                            <div class="flex items-center gap-3.5">
+                                                <div id="include-similar-designations" class="flex items-center"><label
+                                                        class="flex items-start checkbox-wrap cursor-pointer"
+                                                        data-testid="landing-view-include-similar-designations-checkbox-label"><input
+                                                            type="checkbox"
+                                                            name="landing-view-include-similar-designations"
+                                                            class="sr-only checkbox-input" tabindex="0"><span
+                                                            class="rounded inline-flex relative h-4 w-4 min-w-4 border-2 border-solid border-neutral-400"
+                                                            data-value="false"></span><span
+                                                            class="text-text-s font-semibold text-neutral-600 ml-1.5">Include
+                                                            similar designations</span></label>
+                                                    <div class="tooltip-wrapper ml-2.5 inline-block !ml-0.5">
+                                                        <div class="tooltip-wrapper relative" title=""
+                                                            data-testid="tooltip-similar-designations-tooltip"><span
+                                                                class="trigger cursor-pointer">
+                                                                <div class="trigger-icon-boolean-tooltip"><i
+                                                                        class="naukri-icon text-[#b0b9c7]">info_outline</i>
+                                                                </div>
+                                                            </span>
+                                                            <div
+                                                                class="absolute z-20 bg-neutral-800 text-white text-text-m font-medium hidden px-3 py-2 rounded-lg shadow-unknownSkillsTooltip before:content-[''] before:absolute before:w-4 before:h-4 before:bg-neutral-800 before:rotate-45 before:rounded-[3px] pointer-events-none left-full ml-3 -top-4 before:left-[-6px] before:top-4 w-[260px] sd-custom-tooltip">
+                                                                <div
+                                                                    class="infotip-content text-text-m text-white font-medium ">
+                                                                    Based on your input, similar designations will be
+                                                                    added to your search</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="experience-select-container mt-6 mb-7">
+                                        <p class="text-text-m text-neutral-600 font-semibold mb-1">Work experience</p>
+                                        <div class="flex gap-3 items-center">
+                                            <div class="nauk-select dropdownMainContainer" style="width: 180px;"><input
+                                                    type="text" name="min-exp" id="min-exp" spellcheck="false"
+                                                    autocomplete="off" title="" placeholder="Min. experience"
+                                                    class="ddInput" data-testid="experience-min-select" value=""><span
+                                                    class="dropArrowDD"></span>
+                                                <div class="dropDownPrimaryContainer">
+                                                    <div class="dropdownContainer " style="width: auto;">
+                                                        <div class="dropdownPrimary"
+                                                            style="min-width: 180px; width: auto; height: auto;"></div>
+                                                    </div>
+                                                </div>
+                                            </div><span class="text-neutral-600 font-semibold text-text-m">to</span>
+                                            <div class="nauk-select dropdownMainContainer" style="width: 180px;"><input
+                                                    type="text" name="max-exp" id="max-exp" spellcheck="false"
+                                                    autocomplete="off" title="" placeholder="Max. experience"
+                                                    class="ddInput" data-testid="experience-max-select" value=""><span
+                                                    class="dropArrowDD"></span>
+                                                <div class="dropDownPrimaryContainer">
+                                                    <div class="dropdownContainer " style="width: auto;">
+                                                        <div class="dropdownPrimary"
+                                                            style="min-width: 180px; width: auto; height: auto;"></div>
+                                                    </div>
+                                                </div>
+                                            </div><span class="text-neutral-600 font-semibold text-text-m">Years</span>
+                                        </div>
+                                    </div>
+                                    <div class="location-select-container flex flex-col">
+                                        <div class="multi-sel-panel landingview-location-wrapper showSelectedTags">
+                                            <h2 class="flex items-center">Candidate location </h2>
+                                            <div
+                                                class="tags-input-cntr flex flex-wrap border border-neutral-300 rounded-xl px-2.75 py-1.75 focus-within:border-blue-500 min-h-11 gap-2">
+                                                <input
+                                                    class="ms-input !border-none !m-0 !w-1 flex-grow text-text-m placeholder:text-neutral-400 focus:placeholder:opacity-0 !p-0 cursor-text text-neutral-900 font-medium"
+                                                    tabindex="0" placeholder="Add location(s)"
+                                                    data-testid="landing-view-skills-location-input"></div>
+                                        </div>
+                                    </div><button
+                                        class="keyskills-modify-button submit-button !mb-6 naukri-btn-primary naukri-btn-regular"
+                                        type="button" data-testid="keyword-suggestor-submit-button"
+                                        data-item-id="keyword-suggestor-submit-button">Generate report</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="display: block;">
+            <div data-testid="job-insights-landing-tab">
+                <p class="text-display-m text-neutral-900 font-bold mb-7">Get job trends</p>
+                <div class="keywords-wrapper-outer landingview-keywords-wrapper" data-testid="ji-landing-form">
+                    <div class="keywords-wrapper">
+                        <div class="keywords-wrapper-inner pb-6" tabindex="-1" data-testid="ji-landing-keywords-inner">
+                            <div class="row-1">
+                                <div class="skills-title-text">Keywords </div>
+                                <div class="toggle-switch-wrap"><button
+                                        class="relative inline-flex h-4 w-8 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none bg-blue-500"
+                                        aria-pressed="true" type="button" data-testid="toggle-button">
+                                        <div
+                                            class="inline-block h-3 w-3 transform rounded-full bg-white transition-transform duration-200 ease-in-out shadow-md translate-x-[calc(100%+4px)]">
+                                        </div>
+                                    </button><span class="toggle-switch-label cursor-pointer"
+                                        data-testid="skills-boolean-toggle">Boolean on</span>
+                                    <div class="tooltip-wrapper ml-2.5 inline-block !ml-0.5">
+                                        <div class="tooltip-wrapper relative" title=""
+                                            data-testid="tooltip-boolean-tooltip"><span class="trigger cursor-pointer">
+                                                <div class="trigger-icon-boolean-tooltip"><i
+                                                        class="naukri-icon text-[#b0b9c7]">info_outline</i></div>
+                                            </span>
+                                            <div
+                                                class="absolute z-20 bg-neutral-800 text-white text-text-m font-medium hidden px-3 py-2 rounded-lg shadow-unknownSkillsTooltip before:content-[''] before:absolute before:w-4 before:h-4 before:bg-neutral-800 before:rotate-45 before:rounded-[3px] pointer-events-none left-full ml-3 -top-4 before:left-[-6px] before:top-4 w-[260px] landing-view-boolean--custom-tooltip opacity-100">
+                                                <div
+                                                    class="bg-neutral-800 rounded-lg px-0.5 text-text-m text-white font-medium w-[240px]">
+                                                    <p class="my-2">Boolean logic helps you narrow down your search.</p>
+                                                    <p class="mb-2">To narrow your search:</p>
+                                                    <ul
+                                                        class="pl-5 [&amp;&gt;li]:list-disc [&amp;&gt;li:not(:last-child)]:mb-1">
+                                                        <li>Use <strong>AND</strong> to include multiple skills. E.g.
+                                                            Java <strong>AND</strong> Python</li>
+                                                        <li>Use <strong>OR</strong> to include alternative skills. E.g.
+                                                            Java <strong>OR</strong> Python</li>
+                                                        <li>Use <strong>NOT</strong> to exclude certain skills. E.g.
+                                                            Java <strong>NOT</strong> Python</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row-2  pb-1">
+                                <div class="keyword-tag-suggestor-wrapper isBooleanQuery isLandingView">
+                                    <div>
+                                        <div class="p-1 absolute w-full z-10 pointer-events-none">
+                                            <div class="bg-neutral-100 rounded-lg px-2 py-1 flex items-center"><span
+                                                    class="text-text-xs font-medium text-neutral-600 mr-3">Boolean
+                                                    operator</span><span data-testid="operator-AND"
+                                                    class="min-w-[42px] inline-block bg-white rounded-md text-text-s font-semibold text-center text-neutral-400 mr-2">AND</span><span
+                                                    data-testid="operator-OR"
+                                                    class="min-w-[42px] inline-block bg-white rounded-md text-text-s font-semibold text-center text-neutral-400 mr-2">OR</span><span
+                                                    data-testid="operator-NOT"
+                                                    class="min-w-[42px] inline-block bg-white rounded-md text-text-s font-semibold text-center text-neutral-400 mr-2">NOT</span><span
+                                                    data-testid="operator-START_P"
+                                                    class="min-w-[42px] inline-block bg-white rounded-md text-text-s font-semibold text-center text-neutral-400 mr-2">(</span><span
+                                                    data-testid="operator-END_P"
+                                                    class="min-w-[42px] inline-block bg-white rounded-md text-text-s font-semibold text-center text-neutral-400 mr-2">)</span>
+                                            </div>
+                                        </div>
+                                        <div class="suggestor-wrapper  " id="keywordDD" style="position: relative;">
+                                            <div id="announce" class="visually-hidden" aria-live="assertive"></div>
+                                            <div
+                                                style="position: relative; overflow: hidden; height: auto; min-height: 0px; max-height: 500px;">
+                                                <div
+                                                    style="position: relative; overflow: auto scroll; margin-right: -15px; margin-bottom: 0px; min-height: 15px; max-height: 500px;">
+                                                    <div class="suggestor-box flex-row flex-wrap bottom "><input
+                                                            class="suggestor-input " role="combobox"
+                                                            aria-controls="suggestor-listbox" aria-expanded="false"
+                                                            aria-owns="mr1xb9agimezb" type="text"
+                                                            placeholder="Add logical boolean combination of skill and roles"
+                                                            tabindex="0" autocomplete="off" id="keyword-input"
+                                                            data-testid="ji-landing-keyword-suggestor-input" value="">
+                                                    </div>
+                                                </div>
+                                                <div class="track-horizontal"
+                                                    style="display: none; visibility: hidden;">
+                                                    <div class="track-horizontal" style="display: none; width: 0px;">
+                                                    </div>
+                                                </div>
+                                                <div class="verticalTrack"
+                                                    style="position: absolute; width: 6px; right: 2px; bottom: 2px; top: 2px; border-radius: 6px; background-color: var(--gray-100); visibility: hidden;">
+                                                    <div class="verticalThumb"
+                                                        style="position: relative; display: block; width: 100%; background-color: var(--gray-300); border-radius: 6px; height: 0px;">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div><img src="//static.naukimg.com/s/5/154/i/tab-or-enter.651c6343.svg" alt=""
+                                            class="fixed h-5 hidden" aria-hidden="true"
+                                            style="left: 52.6px; top: 300.4px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row-3 py-0.25 items-center"><label
+                                    class="flex items-start checkbox-wrap cursor-not-allowed"
+                                    data-testid="landing-view-skills-all-skills-mandatory-checkbox-label"><input
+                                        type="checkbox" name="landing-view-skills-all-skills-mandatory"
+                                        class="sr-only checkbox-input" tabindex="-1" disabled=""><span
+                                        class="rounded inline-flex relative h-4 w-4 min-w-4 border-2 border-solid border-neutral-300 bg-neutral-100"
+                                        data-value="false"></span><span
+                                        class="text-text-s font-semibold text-neutral-600 ml-1.5">Make all keywords
+                                        mandatory</span></label></div>
+                        </div>
+                        <div class="experience-select-container mt-6 mb-7">
+                            <p class="text-text-m text-neutral-600 font-semibold mb-1">Work experience</p>
+                            <div class="flex gap-3 items-center">
+                                <div class="nauk-select dropdownMainContainer" style="width: 180px;"><input type="text"
+                                        name="min-exp" id="min-exp" spellcheck="false" autocomplete="off" title=""
+                                        placeholder="Min. experience" class="ddInput"
+                                        data-testid="experience-min-select" value=""><span class="dropArrowDD"></span>
+                                    <div class="dropDownPrimaryContainer">
+                                        <div class="dropdownContainer " style="width: auto;">
+                                            <div class="dropdownPrimary"
+                                                style="min-width: 180px; width: auto; height: auto;"></div>
+                                        </div>
+                                    </div>
+                                </div><span class="text-neutral-600 font-semibold text-text-m">to</span>
+                                <div class="nauk-select dropdownMainContainer" style="width: 180px;"><input type="text"
+                                        name="max-exp" id="max-exp" spellcheck="false" autocomplete="off" title=""
+                                        placeholder="Max. experience" class="ddInput"
+                                        data-testid="experience-max-select" value=""><span class="dropArrowDD"></span>
+                                    <div class="dropDownPrimaryContainer">
+                                        <div class="dropdownContainer " style="width: auto;">
+                                            <div class="dropdownPrimary"
+                                                style="min-width: 180px; width: auto; height: auto;"></div>
+                                        </div>
+                                    </div>
+                                </div><span class="text-neutral-600 font-semibold text-text-m">Years</span>
+                            </div>
+                        </div>
+                        <div class="location-select-container flex flex-col">
+                            <div class="multi-sel-panel landingview-location-wrapper showSelectedTags">
+                                <h2 class="flex items-center">Job location </h2>
+                                <div
+                                    class="tags-input-cntr flex flex-wrap border border-neutral-300 rounded-xl px-2.75 py-1.75 focus-within:border-blue-500 min-h-11 gap-2">
+                                    <input
+                                        class="ms-input !border-none !m-0 !w-1 flex-grow text-text-m placeholder:text-neutral-400 focus:placeholder:opacity-0 !p-0 cursor-text text-neutral-900 font-medium"
+                                        tabindex="0" placeholder="Add location(s)"
+                                        data-testid="ji-landing-location-input"></div>
+                            </div>
+                        </div><button class="submit-button !mb-6 naukri-btn-primary naukri-btn-regular" type="button"
+                            data-testid="ji-landing-continue-button"
+                            data-item-id="ji-keyword-suggestor-submit-button">Generate report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

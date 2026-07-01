@@ -1,0 +1,961 @@
+<div class="cont-wrap">
+    <div class="side-bar flex-shrink-0 mr-0.5 jobInsights w-[var(--ji-left-panel-width)] pl-6" id="sideBar">
+        <div class="custom-dropdown-conatiner relative">
+            <div class="switch-view relative border border-neutral-300 rounded-xl bg-white mt-5 cursor-pointer p-2">
+                <div>
+                    <div class="flex items-center h-6">
+                        <div class="w-6 p-0.5 mr-1"><img
+                                src="//static.naukimg.com/s/5/154/i/green-fill-check.364c85c8.svg" alt="tick" width="20"
+                                height="20"></div><span class="text-text-l text-neutral-900 font-bold">Job
+                            insights</span>
+                    </div>
+                    <div class="text-text-s text-blue-500 font-bold pl-7.5">Switch view</div>
+                    <div class="absolute right-2 top-4"><img width="16" height="26"
+                            src="//static.naukimg.com/s/5/154/i/switch-arrow.f75e7a33.svg" alt="switch"></div>
+                </div>
+            </div>
+        </div>
+        <ul class="side-menu-list flex flex-col items-center z-0 w-full sticky top-0 pt-5 pb-[38px] gap-3">
+            <li class="w-full -mt-3 -z-1 absolute ease-in-out duration-500 transition-transform" tabindex="-1"
+                style="transform: translateY(156px);">
+                <div class="w-full mt-3 h-10 selected-route bg-blue-025 rounded-xl"></div>
+            </li>
+            <li class="w-full"><a
+                    class="side-bar-click-option-0 option-route w-full flex items-center p-2 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 hover:bg-blue-005"
+                    href="/pulse/job-insights?searchId=176434&amp;searchSessionId=6cc1f15d-d6b9-41b9-9e5d-4f9d4aabda8d"
+                    data-discover="true">
+                    <div class="w-6 h-6 p-0.5"><img width="20" height="20"
+                            src="//static.naukimg.com/s/5/154/i/allReports.72e256a0.svg" alt="tick"></div><span
+                        class="text-text-m text-neutral-500 font-medium inline-block align-middle pl-1 transition-colors duration-500 ease-in-out">Overview</span>
+                </a></li>
+            <li class="w-full"><a
+                    class="side-bar-click-option-1 option-route w-full flex items-center p-2 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 hover:bg-blue-005"
+                    href="/pulse/job-insights/location?searchId=176434&amp;searchSessionId=6cc1f15d-d6b9-41b9-9e5d-4f9d4aabda8d"
+                    data-discover="true">
+                    <div class="w-6 h-6 p-0.5"><img width="20" height="20"
+                            src="//static.naukimg.com/s/5/154/i/location.f017eb7f.svg" alt="tick"></div><span
+                        class="text-text-m text-neutral-500 font-medium inline-block align-middle pl-1 transition-colors duration-500 ease-in-out">Location</span>
+                </a></li>
+            <li class="w-full"><a
+                    class="side-bar-click-option-2 option-route w-full flex items-center p-2 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 hover:bg-blue-005"
+                    href="/pulse/job-insights/functionalArea?searchId=176434&amp;searchSessionId=6cc1f15d-d6b9-41b9-9e5d-4f9d4aabda8d"
+                    data-discover="true">
+                    <div class="w-6 h-6 p-0.5"><img width="20" height="20"
+                            src="//static.naukimg.com/s/5/154/i/department.cdb8080c.svg" alt="tick"></div><span
+                        class="text-text-m text-neutral-500 font-medium inline-block align-middle pl-1 transition-colors duration-500 ease-in-out">Department</span>
+                </a></li>
+            <li class="w-full"><a
+                    class="side-bar-click-option-3 option-route w-full flex items-center p-2 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                    href="/pulse/job-insights/industry?searchId=176434&amp;searchSessionId=6cc1f15d-d6b9-41b9-9e5d-4f9d4aabda8d"
+                    data-discover="true">
+                    <div class="w-6 h-6 p-0.5"><img width="20" height="20"
+                            src="//static.naukimg.com/s/5/154/i/industryActive.f715e713.svg" alt="tick"></div><span
+                        class="text-text-m inline-block align-middle pl-1 transition-colors duration-500 ease-in-out text-blue-500 font-bold">Industry</span>
+                </a></li>
+            <li class="w-full"><a
+                    class="side-bar-click-option-4 option-route w-full flex items-center p-2 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 hover:bg-blue-005"
+                    href="/pulse/job-insights/role?searchId=176434&amp;searchSessionId=6cc1f15d-d6b9-41b9-9e5d-4f9d4aabda8d"
+                    data-discover="true">
+                    <div class="w-6 h-6 p-0.5"><img width="20" height="20"
+                            src="//static.naukimg.com/s/5/154/i/designation.ca195b1f.svg" alt="tick"></div><span
+                        class="text-text-m text-neutral-500 font-medium inline-block align-middle pl-1 transition-colors duration-500 ease-in-out">Role</span>
+                </a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <div class="container">
+            <div class="page mb-20 max-w-[calc(100vw-var(--ji-left-panel-width)-15px)] mt-5">
+                <div class="filters relative px-5 py-3 pb-9 mb-7.5" data-testid="ji-filters-panel">
+                    <div class="flex items-center justify-between relative">
+                        <div class="keyskills-panel-inactive">
+                            <div class="flex items-center pr-5 relative">
+                                <div class="group">
+                                    <div class="skills-selected-text cursor-default text-text-m text-neutral-900 font-medium"
+                                        data-testid="ji-selected-skills-text" id="ji-searched-query-text">Javascript
+                                    </div>
+                                </div><a class="filter-button flex items-center gap-0.5"
+                                    data-testid="ji-filters-modify-link" href="/pulse?tab=jobInsights"
+                                    data-discover="true"><img
+                                        src="//static.naukimg.com/s/5/154/i/PencilLine.5fdc9065.svg" alt="" width="16"
+                                        height="16">Modify</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2" data-testid="ji-download-report-actions">
+                            <div class="relative">
+                                <div class="drop-down !w-fit" data-testid="dropdown_ji-posted-in-dropdown"
+                                    role="combobox" aria-expanded="false" aria-haspopup="listbox">
+                                    <div class="selected w-full h-[35px] flex items-center py-0 px-2.5 border border-solid border-[#dfe6ed] rounded-sm z-[101] cursor-pointer !py-1.25 !px-3 !border-neutral-300 !rounded-lg text-text-s font-medium text-neutral-500 !h-fit"
+                                        tabindex="0" role="button" aria-label="Select option"
+                                        data-testid="dropdown-selected-ji-posted-in-dropdown"><span
+                                            class="date mr-1">Last 365 days</span><svg width="12" height="12"
+                                            viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                            class="mb-0.25 rotate-180 transition-transform duration-300 ease-linear">
+                                            <path d="M16.25 12.5L10 6.25L3.75 12.5" stroke="#616A8B" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"></path>
+                                        </svg></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center mt-3 mb-1.5"><i class="naukri-icon ico-filt">filter_alt</i>
+                        <div data-testid="ji-filter-badge-location">
+                            <div class="filter-badge-wrapper" id="jiLocationFilter">
+                                <div class="filter-badge-style"><span class="name">Location</span><i
+                                        class="naukri-icon ico-arrow">keyboard_arrow_down</i></div>
+                            </div>
+                        </div>
+                        <div data-testid="ji-filter-badge-industry">
+                            <div class="filter-badge-wrapper" id="jiIndustryFilter">
+                                <div class="filter-badge-style"><span class="name">Industry</span><i
+                                        class="naukri-icon ico-arrow">keyboard_arrow_down</i></div>
+                            </div>
+                        </div>
+                        <div data-testid="ji-filter-badge-experience">
+                            <div class="filter-badge-wrapper" id="jiExperienceFilter">
+                                <div class="filter-badge-style"><span class="name">Experience</span><i
+                                        class="naukri-icon ico-arrow">keyboard_arrow_down</i></div>
+                            </div>
+                        </div>
+                        <div data-testid="ji-filter-badge-company-type">
+                            <div class="filter-badge-wrapper" id="jiCompanyTypeFilter">
+                                <div class="filter-badge-style"><span class="name">Company Type</span><i
+                                        class="naukri-icon ico-arrow">keyboard_arrow_down</i></div>
+                            </div>
+                        </div>
+                        <div data-testid="ji-filter-badge-functional-area">
+                            <div class="filter-badge-wrapper" id="jiFareaFilter">
+                                <div class="filter-badge-style"><span class="name">Department</span><i
+                                        class="naukri-icon ico-arrow">keyboard_arrow_down</i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="filters-flag-container absolute bottom-0 left-0 right-0 bg-neutral-100 px-5 py-1.5 rounded-b-xl flex items-center gap-4"
+                        data-testid="ji-filters-flag-include-consultant-jobs">
+                        <div
+                            class="text-text-s font-medium text-neutral-900 flex items-center gap-1 [&amp;&gt;div]:text-text-m [&amp;&gt;div]:-mt-0.5">
+                            Include consultant jobs<span data-testid="ji-include-consultant-jobs-toggle"><button
+                                    class="relative inline-flex items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none bg-blue-500 h-3.5 w-6.5 ji-consultant-jobs-toggle"
+                                    aria-pressed="true" type="button" data-testid="toggle-button">
+                                    <div
+                                        class="inline-block transform rounded-full bg-white transition-transform duration-200 ease-in-out shadow-md translate-x-[calc(100%+4px)] h-2.5 w-2.5">
+                                    </div>
+                                </button></span>
+                            <div class="tooltip-wrapper ml-2.5 inline-block ">
+                                <div class="tooltip-wrapper relative" title=""><span class="trigger cursor-pointer">
+                                        <div class="trigger-icon-boolean-tooltip"><i
+                                                class="naukri-icon text-[#b0b9c7]">info_outline</i></div>
+                                    </span>
+                                    <div
+                                        class="absolute z-20 bg-neutral-800 text-white text-text-m font-medium hidden px-3 py-2 rounded-lg shadow-unknownSkillsTooltip before:content-[''] before:absolute before:w-4 before:h-4 before:bg-neutral-800 before:rotate-45 before:rounded-[3px] pointer-events-none left-full ml-3 -top-4 before:left-[-6px] before:top-4 w-[260px] mt-2">
+                                        <div class="infotip-content text-text-m text-white font-medium ">To be provided
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div
+                        class="flex py-3.5 px-5 border border-solid border-neutral-200 rounded-2xl shadow-metricTile gap-5 bg-[linear-gradient(93.14deg,#FFFFFF_42.23%,#F3FFF4_142.2%)] w-[41%]">
+                        <div class="flex flex-col gap-0.5 w-1/2">
+                            <p class="text-text-m font-semibold text-neutral-500 flex items-center gap-1"><img
+                                    src="//static.naukimg.com/s/5/154/i/candidates.42198384.svg" alt=""
+                                    class="w-4 h-4">Total jobs</p>
+                            <p class="text-display-s font-bold text-[#191818] flex gap-1 items-center">2,20,204
+                            <p class="font-semibold flex items-center min-w-max text-red-500 text-text-s"><img
+                                    src="//static.naukimg.com/s/5/154/i/caret-down-red.b85358da.svg" alt=""
+                                    class="w-4 h-4">4%</p>
+                            </p>
+                        </div>
+                        <hr class="border-none w-px h-11 bg-neutral-300 rounded my-auto">
+                        <div class="flex flex-col gap-0.5 w-1/2">
+                            <p class="text-text-m font-semibold text-neutral-500 flex items-center gap-1"><img
+                                    src="//static.naukimg.com/s/5/154/i/rupee-circled.39f6280a.svg" alt=""
+                                    class="w-4 h-4">Median salary</p>
+                            <p class="text-display-s font-bold text-[#191818] flex gap-1 items-center">₹9.3L
+                            <p class="font-semibold flex items-center min-w-max text-red-500 text-text-s"><img
+                                    src="//static.naukimg.com/s/5/154/i/caret-down-red.b85358da.svg" alt=""
+                                    class="w-4 h-4">2%</p>
+                            </p>
+                        </div>
+                    </div>
+                    <div
+                        class="flex py-3.5 px-5 border border-solid border-neutral-200 rounded-2xl shadow-metricTile flex-col gap-0.5 bg-[linear-gradient(93.59deg,#FFFFFF_24.94%,#FFFAF4_127.89%)] w-[28%]">
+                        <p class="text-text-m font-semibold text-neutral-500 flex items-center gap-1"><img
+                                src="//static.naukimg.com/s/5/154/i/chart-line-up.c756f6ba.svg" alt=""
+                                class="w-4 h-4">Most jobs</p>
+                        <p class="text-display-s font-bold text-[#191818] flex gap-1 items-center">
+                        <div class="tooltip-wrapper relative min-w-0 max-w-[calc(100%-60px)]" title=""><span
+                                class="truncate block">IT Services &amp; Consulting</span>
+                            <div
+                                class="absolute z-20 bg-neutral-800 text-white text-text-m font-medium hidden px-3 py-2 rounded-lg shadow-unknownSkillsTooltip before:content-[''] before:absolute before:w-4 before:h-4 before:bg-neutral-800 before:rotate-45 before:rounded-[3px] pointer-events-none top-full mt-3 left-1/2 -translate-x-1/2 before:top-[-6px] before:left-1/2 before:-translate-x-1/2 w-fit whitespace-nowrap">
+                                IT Services &amp; Consulting</div>
+                        </div><span class="text-text-s font-medium text-neutral-500">(79%)</span></p>
+                    </div>
+                    <div
+                        class="flex py-3.5 px-5 border border-solid border-neutral-200 rounded-2xl shadow-metricTile flex-col gap-0.5 bg-[linear-gradient(93.33deg,#FFFFFF_24.83%,#F8F5FF_129.05%)] w-[28%]">
+                        <p class="text-text-m font-semibold text-neutral-500 flex items-center gap-1"><img
+                                src="//static.naukimg.com/s/5/154/i/rupee-files.b7eaaeb7.svg" alt=""
+                                class="w-4 h-4">Highest offered CTC</p>
+                        <p class="text-display-s font-bold text-[#191818] flex gap-1 items-center">
+                        <div class="tooltip-wrapper relative min-w-0 max-w-[calc(100%-60px)]" title=""><span
+                                class="truncate block">Printing &amp; Publishing</span>
+                            <div
+                                class="absolute z-20 bg-neutral-800 text-white text-text-m font-medium hidden px-3 py-2 rounded-lg shadow-unknownSkillsTooltip before:content-[''] before:absolute before:w-4 before:h-4 before:bg-neutral-800 before:rotate-45 before:rounded-[3px] pointer-events-none top-full mt-3 left-1/2 -translate-x-1/2 before:top-[-6px] before:left-1/2 before:-translate-x-1/2 w-fit whitespace-nowrap">
+                                Printing &amp; Publishing</div>
+                        </div><span class="text-text-s font-medium text-neutral-500">(₹97.5L)</span></p>
+                    </div>
+                </div>
+                <div class="my-5" data-testid="insight-bar-graph-widget">
+                    <div class="bg-white border border-solid border-neutral-200 rounded-3xl p-5 rounded-lg20 h-[337px]">
+                        <span class="text-neutral-900 font-bold absolute text-text-xl my-1.5">Top industries</span>
+                        <div class="sliding-tab">
+                            <div
+                                class="relative w-fit p-1 rounded-[10px] border border-solid border-neutral-300 flex mb-6 ml-auto">
+                                <div class="z-1"><button type="button" data-testid="insight-bar-graph-tab-ji-jobs"
+                                        class="transition-[color] duration-200 ease-linear z-1 px-3 py-[6px] w-fit text-text-m text-neutral-400 font-bold rounded-lg !text-blue-500">Jobs</button>
+                                    <div class="hidden di-tooltip !absolute !w-[196px]">
+                                        <p class="text-text-m font-medium text-white">Not enough data available to
+                                            display the graph</p>
+                                    </div>
+                                </div>
+                                <div class="z-1"><button type="button" data-testid="insight-bar-graph-tab-ji-salary"
+                                        class="transition-[color] duration-200 ease-linear z-1 px-3 py-[6px] w-fit text-text-m text-neutral-400 font-bold rounded-lg">Salary</button>
+                                    <div class="hidden di-tooltip !absolute !w-[196px]">
+                                        <p class="text-text-m font-medium text-white">Not enough data available to
+                                            display the graph</p>
+                                    </div>
+                                </div>
+                                <div class="absolute transition duration-200 ease-linear px-3 py-[6px] text-text-m text-neutral-400 font-bold rounded-lg bg-gradient-blue-025"
+                                    style="transform: translateX(0px); width: 56px; height: 32px;"></div>
+                            </div>
+                            <div class="duration-500 opacity-100">
+                                <div class="insight-bar-chart insight-recharts-wrapper">
+                                    <div class="recharts-responsive-container [&amp;_.recharts-surface]:overflow-visible"
+                                        width="875.609375" height="213"
+                                        style="width: 99%; height: 213px; min-width: 500px;">
+                                        <div class="recharts-wrapper" role="region"
+                                            style="position: relative; cursor: default; width: 876px; height: 213px;">
+                                            <svg class="recharts-surface" width="876" height="213"
+                                                viewBox="0 0 876 213">
+                                                <title></title>
+                                                <desc></desc>
+                                                <defs>
+                                                    <clipPath id="recharts40-clip">
+                                                        <rect x="70" y="10" height="173" width="816"></rect>
+                                                    </clipPath>
+                                                </defs>
+                                                <g class="recharts-cartesian-grid">
+                                                    <g class="recharts-cartesian-grid-horizontal">
+                                                        <line stroke-dasharray="3 5" stroke="#CED2E4" fill="none" x="70"
+                                                            y="10" width="816" height="173" offset="[object Object]"
+                                                            x1="70" y1="183" x2="886" y2="183"></line>
+                                                        <line stroke-dasharray="3 5" stroke="#CED2E4" fill="none" x="70"
+                                                            y="10" width="816" height="173" offset="[object Object]"
+                                                            x1="70" y1="148.4" x2="886" y2="148.4"></line>
+                                                        <line stroke-dasharray="3 5" stroke="#CED2E4" fill="none" x="70"
+                                                            y="10" width="816" height="173" offset="[object Object]"
+                                                            x1="70" y1="113.8" x2="886" y2="113.8"></line>
+                                                        <line stroke-dasharray="3 5" stroke="#CED2E4" fill="none" x="70"
+                                                            y="10" width="816" height="173" offset="[object Object]"
+                                                            x1="70" y1="79.2" x2="886" y2="79.2"></line>
+                                                        <line stroke-dasharray="3 5" stroke="#CED2E4" fill="none" x="70"
+                                                            y="10" width="816" height="173" offset="[object Object]"
+                                                            x1="70" y1="44.599999999999994" x2="886"
+                                                            y2="44.599999999999994"></line>
+                                                        <line stroke-dasharray="3 5" stroke="#CED2E4" fill="none" x="70"
+                                                            y="10" width="816" height="173" offset="[object Object]"
+                                                            x1="70" y1="10" x2="886" y2="10"></line>
+                                                    </g>
+                                                </g>
+                                                <g class="recharts-layer recharts-cartesian-axis recharts-xAxis xAxis">
+                                                    <g class="recharts-cartesian-axis-ticks">
+                                                        <g class="recharts-layer recharts-cartesian-axis-tick">
+                                                            <line stroke="#666" orientation="bottom" width="816"
+                                                                height="30" x="70" y="183"
+                                                                class="recharts-cartesian-axis-tick-line" fill="none"
+                                                                x1="146.9375" y1="183" x2="146.9375" y2="183"></line>
+                                                            <foreignObject x="108.375" y="193" width="77.125"
+                                                                height="36">
+                                                                <div
+                                                                    style="font-size: 12px; font-weight: 600; text-align: center; word-break: break-word; color: rgb(48, 54, 79);">
+                                                                    IT Services...</div>
+                                                            </foreignObject>
+                                                        </g>
+                                                        <g class="recharts-layer recharts-cartesian-axis-tick">
+                                                            <line stroke="#666" orientation="bottom" width="816"
+                                                                height="30" x="70" y="183"
+                                                                class="recharts-cartesian-axis-tick-line" fill="none"
+                                                                x1="240.8125" y1="183" x2="240.8125" y2="183"></line>
+                                                            <foreignObject x="202.25" y="193" width="77.125"
+                                                                height="36">
+                                                                <div
+                                                                    style="font-size: 12px; font-weight: 600; text-align: center; word-break: break-word; color: rgb(48, 54, 79);">
+                                                                    Software Product</div>
+                                                            </foreignObject>
+                                                        </g>
+                                                        <g class="recharts-layer recharts-cartesian-axis-tick">
+                                                            <line stroke="#666" orientation="bottom" width="816"
+                                                                height="30" x="70" y="183"
+                                                                class="recharts-cartesian-axis-tick-line" fill="none"
+                                                                x1="334.6875" y1="183" x2="334.6875" y2="183"></line>
+                                                            <foreignObject x="296.125" y="193" width="77.125"
+                                                                height="36">
+                                                                <div
+                                                                    style="font-size: 12px; font-weight: 600; text-align: center; word-break: break-word; color: rgb(48, 54, 79);">
+                                                                    Recruitment /...</div>
+                                                            </foreignObject>
+                                                        </g>
+                                                        <g class="recharts-layer recharts-cartesian-axis-tick">
+                                                            <line stroke="#666" orientation="bottom" width="816"
+                                                                height="30" x="70" y="183"
+                                                                class="recharts-cartesian-axis-tick-line" fill="none"
+                                                                x1="428.5625" y1="183" x2="428.5625" y2="183"></line>
+                                                            <foreignObject x="400.6365203857422" y="193"
+                                                                width="55.851959228515625" height="36">
+                                                                <div
+                                                                    style="font-size: 12px; font-weight: 600; text-align: center; word-break: break-word; color: rgb(48, 54, 79);">
+                                                                    Banking</div>
+                                                            </foreignObject>
+                                                        </g>
+                                                        <g class="recharts-layer recharts-cartesian-axis-tick">
+                                                            <line stroke="#666" orientation="bottom" width="816"
+                                                                height="30" x="70" y="183"
+                                                                class="recharts-cartesian-axis-tick-line" fill="none"
+                                                                x1="522.4375" y1="183" x2="522.4375" y2="183"></line>
+                                                            <foreignObject x="487.96253204345703" y="193"
+                                                                width="68.94993591308594" height="36">
+                                                                <div
+                                                                    style="font-size: 12px; font-weight: 600; text-align: center; word-break: break-word; color: rgb(48, 54, 79);">
+                                                                    BPM / BPO</div>
+                                                            </foreignObject>
+                                                        </g>
+                                                        <g class="recharts-layer recharts-cartesian-axis-tick">
+                                                            <line stroke="#666" orientation="bottom" width="816"
+                                                                height="30" x="70" y="183"
+                                                                class="recharts-cartesian-axis-tick-line" fill="none"
+                                                                x1="616.3125" y1="183" x2="616.3125" y2="183"></line>
+                                                            <foreignObject x="578.1625595092773" y="193"
+                                                                width="76.29988098144531" height="36">
+                                                                <div
+                                                                    style="font-size: 12px; font-weight: 600; text-align: center; word-break: break-word; color: rgb(48, 54, 79);">
+                                                                    Printing &amp;...</div>
+                                                            </foreignObject>
+                                                        </g>
+                                                        <g class="recharts-layer recharts-cartesian-axis-tick">
+                                                            <line stroke="#666" orientation="bottom" width="816"
+                                                                height="30" x="70" y="183"
+                                                                class="recharts-cartesian-axis-tick-line" fill="none"
+                                                                x1="710.1875" y1="183" x2="710.1875" y2="183"></line>
+                                                            <foreignObject x="671.625" y="193" width="77.125"
+                                                                height="36">
+                                                                <div
+                                                                    style="font-size: 12px; font-weight: 600; text-align: center; word-break: break-word; color: rgb(48, 54, 79);">
+                                                                    Analytics /...</div>
+                                                            </foreignObject>
+                                                        </g>
+                                                        <g class="recharts-layer recharts-cartesian-axis-tick">
+                                                            <line stroke="#666" orientation="bottom" width="816"
+                                                                height="30" x="70" y="183"
+                                                                class="recharts-cartesian-axis-tick-line" fill="none"
+                                                                x1="804.0625" y1="183" x2="804.0625" y2="183"></line>
+                                                            <foreignObject x="765.5" y="193" width="77.125" height="36">
+                                                                <div
+                                                                    style="font-size: 12px; font-weight: 600; text-align: center; word-break: break-word; color: rgb(48, 54, 79);">
+                                                                    Accounting /...</div>
+                                                            </foreignObject>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                                <g class="recharts-layer recharts-cartesian-axis recharts-yAxis yAxis">
+                                                    <g class="recharts-cartesian-axis-ticks">
+                                                        <g class="recharts-layer recharts-cartesian-axis-tick">
+                                                            <line stroke="#666" orientation="left" width="60"
+                                                                height="173" x="10" y="10"
+                                                                class="recharts-cartesian-axis-tick-line" fill="none"
+                                                                x1="70" y1="183" x2="70" y2="183"></line><text x="44"
+                                                                y="186" fill="#30364F" font-size="12" font-weight="600"
+                                                                class="recharts-text" text-anchor="middle">
+                                                                <tspan x="44" dy="0em">0</tspan>
+                                                            </text>
+                                                        </g>
+                                                        <g class="recharts-layer recharts-cartesian-axis-tick">
+                                                            <line stroke="#666" orientation="left" width="60"
+                                                                height="173" x="10" y="10"
+                                                                class="recharts-cartesian-axis-tick-line" fill="none"
+                                                                x1="70" y1="148.4" x2="70" y2="148.4"></line><text
+                                                                x="44" y="151.4" fill="#30364F" font-size="12"
+                                                                font-weight="600" class="recharts-text"
+                                                                text-anchor="middle">
+                                                                <tspan x="44" dy="0em">40.0K</tspan>
+                                                            </text>
+                                                        </g>
+                                                        <g class="recharts-layer recharts-cartesian-axis-tick">
+                                                            <line stroke="#666" orientation="left" width="60"
+                                                                height="173" x="10" y="10"
+                                                                class="recharts-cartesian-axis-tick-line" fill="none"
+                                                                x1="70" y1="113.8" x2="70" y2="113.8"></line><text
+                                                                x="44" y="116.8" fill="#30364F" font-size="12"
+                                                                font-weight="600" class="recharts-text"
+                                                                text-anchor="middle">
+                                                                <tspan x="44" dy="0em">80.0K</tspan>
+                                                            </text>
+                                                        </g>
+                                                        <g class="recharts-layer recharts-cartesian-axis-tick">
+                                                            <line stroke="#666" orientation="left" width="60"
+                                                                height="173" x="10" y="10"
+                                                                class="recharts-cartesian-axis-tick-line" fill="none"
+                                                                x1="70" y1="79.2" x2="70" y2="79.2"></line><text x="44"
+                                                                y="82.2" fill="#30364F" font-size="12" font-weight="600"
+                                                                class="recharts-text" text-anchor="middle">
+                                                                <tspan x="44" dy="0em">120.0K</tspan>
+                                                            </text>
+                                                        </g>
+                                                        <g class="recharts-layer recharts-cartesian-axis-tick">
+                                                            <line stroke="#666" orientation="left" width="60"
+                                                                height="173" x="10" y="10"
+                                                                class="recharts-cartesian-axis-tick-line" fill="none"
+                                                                x1="70" y1="44.599999999999994" x2="70"
+                                                                y2="44.599999999999994"></line><text x="44"
+                                                                y="47.599999999999994" fill="#30364F" font-size="12"
+                                                                font-weight="600" class="recharts-text"
+                                                                text-anchor="middle">
+                                                                <tspan x="44" dy="0em">160.0K</tspan>
+                                                            </text>
+                                                        </g>
+                                                        <g class="recharts-layer recharts-cartesian-axis-tick">
+                                                            <line stroke="#666" orientation="left" width="60"
+                                                                height="173" x="10" y="10"
+                                                                class="recharts-cartesian-axis-tick-line" fill="none"
+                                                                x1="70" y1="10" x2="70" y2="10"></line><text x="44"
+                                                                y="13" fill="#30364F" font-size="12" font-weight="600"
+                                                                class="recharts-text" text-anchor="middle">
+                                                                <tspan x="44" dy="0em">200.0K</tspan>
+                                                            </text>
+                                                        </g>
+                                                    </g><text x="10" y="96.5" font-size="12" fill="#616A8B"
+                                                        font-weight="600" transform="rotate(-90, 10, 96.5)"
+                                                        class="recharts-text" text-anchor="middle">
+                                                        <tspan x="10" dy="0em">Jobs</tspan>
+                                                    </text>
+                                                </g>
+                                                <g class="recharts-layer recharts-bar">
+                                                    <g class="recharts-layer recharts-bar-rectangles">
+                                                        <g class="recharts-layer">
+                                                            <g class="recharts-layer recharts-bar-rectangle" role="img">
+                                                                <path fill="#2354DD" radius="8,8,0,0" width="40"
+                                                                    height="151.161345" id="109" x="126"
+                                                                    y="31.83865499999999" class="recharts-rectangle" d="M126,39.83865499999999A 8,8,0,0,1,134,31.83865499999999L 158,31.83865499999999A 8,8,0,0,1,
+        166,39.83865499999999L 166,183L 126,183Z"></path>
+                                                            </g>
+                                                            <g class="recharts-layer recharts-bar-rectangle" role="img">
+                                                                <path fill="#2354DD" radius="8,8,0,0" width="40"
+                                                                    height="6.633684999999986" id="110" x="219.875"
+                                                                    y="176.36631500000001" class="recharts-rectangle" d="M219.875,179.6831575A 3.316842499999993,3.316842499999993,0,0,1,223.1918425,176.36631500000001L 256.5581575,176.36631500000001A 3.316842499999993,3.316842499999993,0,0,1,
+        259.875,179.6831575L 259.875,183L 219.875,183Z"></path>
+                                                            </g>
+                                                            <g class="recharts-layer recharts-bar-rectangle" role="img">
+                                                                <path fill="#2354DD" radius="8,8,0,0" width="40"
+                                                                    height="6.394945000000007" id="127" x="313.75"
+                                                                    y="176.605055" class="recharts-rectangle" d="M313.75,179.8025275A 3.1974725000000035,3.1974725000000035,0,0,1,316.9474725,176.605055L 350.5525275,176.605055A 3.1974725000000035,3.1974725000000035,0,0,1,
+        353.75,179.8025275L 353.75,183L 313.75,183Z"></path>
+                                                            </g>
+                                                            <g class="recharts-layer recharts-bar-rectangle" role="img">
+                                                                <path fill="#2354DD" radius="8,8,0,0" width="40"
+                                                                    height="4.203900000000004" id="112" x="407.625"
+                                                                    y="178.7961" class="recharts-rectangle" d="M407.625,180.89805A 2.101950000000002,2.101950000000002,0,0,1,409.72695,178.7961L 445.52305,178.7961A 2.101950000000002,2.101950000000002,0,0,1,
+        447.625,180.89805L 447.625,183L 407.625,183Z"></path>
+                                                            </g>
+                                                            <g class="recharts-layer recharts-bar-rectangle" role="img">
+                                                                <path fill="#2354DD" radius="8,8,0,0" width="40"
+                                                                    height="3.7108499999999935" id="102" x="501.5"
+                                                                    y="179.28915" class="recharts-rectangle" d="M501.5,181.144575A 1.8554249999999968,1.8554249999999968,0,0,1,503.35542499999997,179.28915L 539.644575,179.28915A 1.8554249999999968,1.8554249999999968,0,0,1,
+        541.5,181.144575L 541.5,183L 501.5,183Z"></path>
+                                                            </g>
+                                                            <g class="recharts-layer recharts-bar-rectangle" role="img">
+                                                                <path fill="#2354DD" radius="8,8,0,0" width="40"
+                                                                    height="1.851965000000007" id="177" x="595.375"
+                                                                    y="181.148035" class="recharts-rectangle" d="M595.375,182.0740175A 0.9259825000000035,0.9259825000000035,0,0,1,596.3009825,181.148035L 634.4490175,181.148035A 0.9259825000000035,0.9259825000000035,0,0,1,
+        635.375,182.0740175L 635.375,183L 595.375,183Z"></path>
+                                                            </g>
+                                                            <g class="recharts-layer recharts-bar-rectangle" role="img">
+                                                                <path fill="#2354DD" radius="8,8,0,0" width="40"
+                                                                    height="1.0475150000000042" id="101" x="689.25"
+                                                                    y="181.952485" class="recharts-rectangle" d="M689.25,182.4762425A 0.5237575000000021,0.5237575000000021,0,0,1,689.7737575,181.952485L 728.7262425,181.952485A 0.5237575000000021,0.5237575000000021,0,0,1,
+        729.25,182.4762425L 729.25,183L 689.25,183Z"></path>
+                                                            </g>
+                                                            <g class="recharts-layer recharts-bar-rectangle" role="img">
+                                                                <path fill="#2354DD" radius="8,8,0,0" width="40"
+                                                                    height="1.0388650000000155" id="119" x="783.125"
+                                                                    y="181.96113499999998" class="recharts-rectangle" d="M783.125,182.4805675A 0.5194325000000077,0.5194325000000077,0,0,1,783.6444325,181.96113499999998L 822.6055675,181.96113499999998A 0.5194325000000077,0.5194325000000077,0,0,1,
+        823.125,182.4805675L 823.125,183L 783.125,183Z"></path>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                    <g class="recharts-layer"></g>
+                                                    <g class="recharts-layer recharts-label-list">
+                                                        <foreignObject x="120" y="13.838654999999996" width="52"
+                                                            height="20" style="overflow: visible;">
+                                                            <div class="flex justify-center">
+                                                                <p
+                                                                    class="font-semibold flex items-center min-w-max text-red-500 rounded-md pr-1 bg-red-050 text-text-xs">
+                                                                    <img src="//static.naukimg.com/s/5/154/i/caret-down-red.b85358da.svg"
+                                                                        alt="" class="w-3 h-3">4%</p>
+                                                            </div>
+                                                        </foreignObject>
+                                                        <foreignObject x="213.875" y="158.36631500000001" width="52"
+                                                            height="20" style="overflow: visible;">
+                                                            <div class="flex justify-center">
+                                                                <p
+                                                                    class="font-semibold flex items-center min-w-max text-green-500 rounded-md pr-1 bg-green-050 text-text-xs">
+                                                                    <img src="//static.naukimg.com/s/5/154/i/caret-up-green.fa0d97b5.svg"
+                                                                        alt="" class="w-3 h-3">12%</p>
+                                                            </div>
+                                                        </foreignObject>
+                                                        <foreignObject x="307.75" y="158.605055" width="52" height="20"
+                                                            style="overflow: visible;">
+                                                            <div class="flex justify-center">
+                                                                <p
+                                                                    class="font-semibold flex items-center min-w-max text-red-500 rounded-md pr-1 bg-red-050 text-text-xs">
+                                                                    <img src="//static.naukimg.com/s/5/154/i/caret-down-red.b85358da.svg"
+                                                                        alt="" class="w-3 h-3">14%</p>
+                                                            </div>
+                                                        </foreignObject>
+                                                        <foreignObject x="401.625" y="160.7961" width="52" height="20"
+                                                            style="overflow: visible;">
+                                                            <div class="flex justify-center">
+                                                                <p
+                                                                    class="font-semibold flex items-center min-w-max text-green-500 rounded-md pr-1 bg-green-050 text-text-xs">
+                                                                    <img src="//static.naukimg.com/s/5/154/i/caret-up-green.fa0d97b5.svg"
+                                                                        alt="" class="w-3 h-3">295%</p>
+                                                            </div>
+                                                        </foreignObject>
+                                                        <foreignObject x="495.5" y="161.28915" width="52" height="20"
+                                                            style="overflow: visible;">
+                                                            <div class="flex justify-center">
+                                                                <p
+                                                                    class="font-semibold flex items-center min-w-max text-red-500 rounded-md pr-1 bg-red-050 text-text-xs">
+                                                                    <img src="//static.naukimg.com/s/5/154/i/caret-down-red.b85358da.svg"
+                                                                        alt="" class="w-3 h-3">61%</p>
+                                                            </div>
+                                                        </foreignObject>
+                                                        <foreignObject x="589.375" y="163.148035" width="52" height="20"
+                                                            style="overflow: visible;">
+                                                            <div class="flex justify-center">
+                                                                <p
+                                                                    class="font-semibold flex items-center min-w-max text-green-500 rounded-md pr-1 bg-green-050 text-text-xs">
+                                                                    <img src="//static.naukimg.com/s/5/154/i/caret-up-green.fa0d97b5.svg"
+                                                                        alt="" class="w-3 h-3">230%</p>
+                                                            </div>
+                                                        </foreignObject>
+                                                        <foreignObject x="683.25" y="163.952485" width="52" height="20"
+                                                            style="overflow: visible;">
+                                                            <div class="flex justify-center">
+                                                                <p
+                                                                    class="font-semibold flex items-center min-w-max text-red-500 rounded-md pr-1 bg-red-050 text-text-xs">
+                                                                    <img src="//static.naukimg.com/s/5/154/i/caret-down-red.b85358da.svg"
+                                                                        alt="" class="w-3 h-3">35%</p>
+                                                            </div>
+                                                        </foreignObject>
+                                                        <foreignObject x="777.125" y="163.96113499999998" width="52"
+                                                            height="20" style="overflow: visible;">
+                                                            <div class="flex justify-center">
+                                                                <p
+                                                                    class="font-semibold flex items-center min-w-max text-green-500 rounded-md pr-1 bg-green-050 text-text-xs">
+                                                                    <img src="//static.naukimg.com/s/5/154/i/caret-up-green.fa0d97b5.svg"
+                                                                        alt="" class="w-3 h-3">80%</p>
+                                                            </div>
+                                                        </foreignObject>
+                                                    </g>
+                                                </g>
+                                            </svg>
+                                            <div tabindex="-1" role="dialog"
+                                                class="recharts-tooltip-wrapper recharts-tooltip-wrapper-right recharts-tooltip-wrapper-bottom"
+                                                style="pointer-events: none; visibility: hidden; position: absolute; top: 0px; left: 0px; transform: translate(70px, 10px);">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div data-testid="ji-detailed-distribution" class="border border-neutral-200 rounded-3xl bg-white">
+                    <div class="flex justify-between items-center mx-5 my-4">
+                        <h2 class="text-text-xl font-bold text-neutral-900">Industry Distribution</h2>
+                        <div class="flex gap-2">
+                            <div class="view-all-search">
+                                <div class="input-wrapper"><input placeholder="Search  "
+                                        class="h-11 w-[320px] border border-solid border-neutral-300 rounded-xl bg-white p-2.75 placeholder:text-neutral-400 text-text-m font-normal focus:border-blue-500 text-neutral-900 transition-all duration-300 ease-in-out pl-9"
+                                        data-test-id="search-input-field" value=""><img
+                                        src="//static.naukimg.com/s/5/154/i/cross.c71618c5.svg" alt="clear" height="20"
+                                        width="20"
+                                        class="cursor-pointer absolute right-2.5 top-1/2 -translate-y-1/2 transition-opacity duration-300 ease-in-out opacity-0 pointer-events-none"><img
+                                        class="absolute left-2.75 top-3.25 h-5 w-5 pointer-events-none scale-100 transition-transform duration-300 ease-in-out"
+                                        src="//static.naukimg.com/s/5/154/i/magnifying-glass.a8d261e8.svg" alt="search"
+                                        height="20" width="20"></div>
+                            </div>
+                            <div class="flex items-center gap-2 relative">
+                                <div><button type="button"
+                                        class="inline-flex border border-solid border-neutral-300 rounded-xl bg-white p-2.75 text-text-m font-medium text-neutral-500 w-[72px] justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                                        id="menu-button" aria-expanded="false" aria-haspopup="listbox"
+                                        data-testid="pagination-menu-dropdown-button">10<img
+                                            src="//static.naukimg.com/s/5/154/i/caret-down.c38ce28c.svg" alt=""
+                                            class="w-5 h-5 transition-transform duration-300 ease-linear rotate-0"
+                                            aria-hidden="true"></button>
+                                    <div class="absolute z-10 right-0 top-[calc(100%+8px)] min-w-[72px] max-h-0 transition-[max-height] duration-300 ease-linear overflow-hidden"
+                                        role="listbox" aria-label="Page size options">
+                                        <ul
+                                            class="flex flex-col py-1.5 border border-solid border-neutral-200 rounded-xl bg-white shadow-smallDropdown">
+                                            <li role="option" aria-selected="true" tabindex="-1"
+                                                class="py-1.25 my-0.25 px-2.75 text-text-m font-medium text-neutral-900 hover:bg-blue-025 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 rounded bg-blue-025">
+                                                10</li>
+                                            <li role="option" aria-selected="false" tabindex="-1"
+                                                class="py-1.25 my-0.25 px-2.75 text-text-m font-medium text-neutral-900 hover:bg-blue-025 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 rounded">
+                                                20</li>
+                                            <li role="option" aria-selected="false" tabindex="-1"
+                                                class="py-1.25 my-0.25 px-2.75 text-text-m font-medium text-neutral-900 hover:bg-blue-025 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 rounded">
+                                                40</li>
+                                            <li role="option" aria-selected="false" tabindex="-1"
+                                                class="py-1.25 my-0.25 px-2.75 text-text-m font-medium text-neutral-900 hover:bg-blue-025 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 rounded">
+                                                50</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr>
+                                    <th
+                                        class="text-left p-4 text-text-m font-semibold text-neutral-500 bg-neutral-050 border border-solid border-neutral-200 border-l-0 min-w-56">
+                                        Industry</th>
+                                    <th
+                                        class="text-left p-4 text-text-m font-semibold text-neutral-500 bg-neutral-050 border border-solid border-neutral-200">
+                                        No. of Jobs</th>
+                                    <th
+                                        class="text-left p-4 text-text-m font-semibold text-neutral-500 bg-neutral-050 border border-solid border-neutral-200">
+                                        Companies hiring</th>
+                                    <th
+                                        class="text-left p-4 text-text-m font-semibold text-neutral-500 bg-neutral-050 border border-solid border-neutral-200">
+                                        Median CTC offered</th>
+                                    <th
+                                        class="text-left p-4 text-text-m font-semibold text-neutral-500 bg-neutral-050 border border-solid border-neutral-200">
+                                        Top 10% CTC</th>
+                                    <th
+                                        class="text-left p-4 text-text-m font-semibold text-neutral-500 bg-neutral-050 border border-solid border-neutral-200 border-t border-b">
+                                        Median exp. required</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-neutral-200 hover:bg-neutral-050">
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200 overflow-hidden text-ellipsis whitespace-nowrap"
+                                        title="IT Services &amp; Consulting">IT Services &amp; Consulting</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">1,74,753
+                                        <p class="font-semibold flex items-center min-w-max text-red-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-down-red.b85358da.svg" alt=""
+                                                class="w-4 h-4">4%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        7,128</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">₹9L
+                                        <p class="flex items-center text-neutral-400 font-semibold text-text-s"><span
+                                                class="w-4 h-4 inline-flex items-center justify-center"><span
+                                                    class="w-2 h-0.5 inline-block rounded-sm bg-neutral-400"></span></span>0%
+                                        </p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        ₹18.9L</td>
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium">6.5 years</td>
+                                </tr>
+                                <tr class="border-b border-neutral-200 hover:bg-neutral-050">
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200 overflow-hidden text-ellipsis whitespace-nowrap"
+                                        title="Software Product">Software Product</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">7,669
+                                        <p class="font-semibold flex items-center min-w-max text-green-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-up-green.fa0d97b5.svg" alt=""
+                                                class="w-4 h-4">12%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        1,612</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">₹14L
+                                        <p class="font-semibold flex items-center min-w-max text-red-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-down-red.b85358da.svg" alt=""
+                                                class="w-4 h-4">5%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        ₹28.5L</td>
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium">5.5 years</td>
+                                </tr>
+                                <tr class="border-b border-neutral-200 hover:bg-neutral-050">
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200 overflow-hidden text-ellipsis whitespace-nowrap"
+                                        title="Recruitment / Staffing">Recruitment / Staffing</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">7,393
+                                        <p class="font-semibold flex items-center min-w-max text-red-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-down-red.b85358da.svg" alt=""
+                                                class="w-4 h-4">14%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        379</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">₹7.6L
+                                        <p class="font-semibold flex items-center min-w-max text-green-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-up-green.fa0d97b5.svg" alt=""
+                                                class="w-4 h-4">9%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        ₹14.1L</td>
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium">7.0 years</td>
+                                </tr>
+                                <tr class="border-b border-neutral-200 hover:bg-neutral-050">
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200 overflow-hidden text-ellipsis whitespace-nowrap"
+                                        title="Banking">Banking</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">4,860
+                                        <p class="font-semibold flex items-center min-w-max text-green-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-up-green.fa0d97b5.svg" alt=""
+                                                class="w-4 h-4">295%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        160</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">₹12.5L
+                                        <p class="font-semibold flex items-center min-w-max text-green-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-up-green.fa0d97b5.svg" alt=""
+                                                class="w-4 h-4">9%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        ₹27.5L</td>
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium">7.5 years</td>
+                                </tr>
+                                <tr class="border-b border-neutral-200 hover:bg-neutral-050">
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200 overflow-hidden text-ellipsis whitespace-nowrap"
+                                        title="BPM / BPO">BPM / BPO</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">4,290
+                                        <p class="font-semibold flex items-center min-w-max text-red-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-down-red.b85358da.svg" alt=""
+                                                class="w-4 h-4">61%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        238</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">₹12.6L
+                                        <p class="font-semibold flex items-center min-w-max text-red-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-down-red.b85358da.svg" alt=""
+                                                class="w-4 h-4">44%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        ₹22.5L</td>
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium">4.0 years</td>
+                                </tr>
+                                <tr class="border-b border-neutral-200 hover:bg-neutral-050">
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200 overflow-hidden text-ellipsis whitespace-nowrap"
+                                        title="Printing &amp; Publishing">Printing &amp; Publishing</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">2,141
+                                        <p class="font-semibold flex items-center min-w-max text-green-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-up-green.fa0d97b5.svg" alt=""
+                                                class="w-4 h-4">230%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        51</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">₹97.5L
+                                        <p class="flex items-center text-neutral-400 font-semibold text-text-s"><span
+                                                class="w-4 h-4 inline-flex items-center justify-center"><span
+                                                    class="w-2 h-0.5 inline-block rounded-sm bg-neutral-400"></span></span>0%
+                                        </p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        ₹97.5L</td>
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium">30.0 years</td>
+                                </tr>
+                                <tr class="border-b border-neutral-200 hover:bg-neutral-050">
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200 overflow-hidden text-ellipsis whitespace-nowrap"
+                                        title="Analytics / KPO / Research">Analytics / KPO / Research</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">1,211
+                                        <p class="font-semibold flex items-center min-w-max text-red-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-down-red.b85358da.svg" alt=""
+                                                class="w-4 h-4">35%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        163</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">₹10.8L
+                                        <p class="font-semibold flex items-center min-w-max text-green-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-up-green.fa0d97b5.svg" alt=""
+                                                class="w-4 h-4">96%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        ₹22.5L</td>
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium">6.5 years</td>
+                                </tr>
+                                <tr class="border-b border-neutral-200 hover:bg-neutral-050">
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200 overflow-hidden text-ellipsis whitespace-nowrap"
+                                        title="Accounting / Auditing">Accounting / Auditing</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">1,201
+                                        <p class="font-semibold flex items-center min-w-max text-green-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-up-green.fa0d97b5.svg" alt=""
+                                                class="w-4 h-4">80%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        78</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">₹6.6L
+                                        <p class="font-semibold flex items-center min-w-max text-red-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-down-red.b85358da.svg" alt=""
+                                                class="w-4 h-4">40%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        ₹10L</td>
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium">2.5 years</td>
+                                </tr>
+                                <tr class="border-b border-neutral-200 hover:bg-neutral-050">
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200 overflow-hidden text-ellipsis whitespace-nowrap"
+                                        title="Education / Training">Education / Training</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">1,069
+                                        <p class="font-semibold flex items-center min-w-max text-red-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-down-red.b85358da.svg" alt=""
+                                                class="w-4 h-4">2%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        337</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">₹7L
+                                        <p class="font-semibold flex items-center min-w-max text-green-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-up-green.fa0d97b5.svg" alt=""
+                                                class="w-4 h-4">8%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        ₹15L</td>
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium">3.5 years</td>
+                                </tr>
+                                <tr class="border-b border-neutral-200 hover:bg-neutral-050">
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200 overflow-hidden text-ellipsis whitespace-nowrap"
+                                        title="Pharmaceutical &amp; Life Sciences">Pharmaceutical &amp; Life Sciences
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">982
+                                        <p class="font-semibold flex items-center min-w-max text-green-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-up-green.fa0d97b5.svg" alt=""
+                                                class="w-4 h-4">42%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        95</td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        <p class="flex items-center gap-1">₹7L
+                                        <p class="font-semibold flex items-center min-w-max text-red-500 text-text-s">
+                                            <img src="//static.naukimg.com/s/5/154/i/caret-down-red.b85358da.svg" alt=""
+                                                class="w-4 h-4">48%</p>
+                                        </p>
+                                    </td>
+                                    <td
+                                        class="p-4 text-text-m text-neutral-900 font-medium border-r border-solid border-neutral-200">
+                                        ₹17L</td>
+                                    <td class="p-4 text-text-m text-neutral-900 font-medium">7.0 years</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div data-testid="pagination"
+                        class="flex items-center justify-between border-neutral-200 border-0 h-[64px] px-5">
+                        <div data-testid="pagination-text" class="text-text-m font-semibold text-neutral-500">Showing
+                            1-10 from 88</div>
+                        <div class="flex items-center gap-2"><button
+                                class="rounded-xl pointer-events-none border border-neutral-200 p-1 rounded-lg10 font-semibold w-8 h-8 items-center justify-center text-neutral-500 hover:bg-blue-005 hidden"
+                                disabled="" data-testid="pagination-left"><img
+                                    src="//static.naukimg.com/s/5/154/i/pagination-caret.fd78217f.svg"
+                                    alt="&lt;"></button><button
+                                class="rounded-xl border-neutral-200 p-1 rounded-lg10 font-semibold w-8 h-8 flex items-center justify-center bg-blue-050 text-blue-500 border-0 hover:bg-blue-050"
+                                data-testid="pagination-1">1</button><button
+                                class="rounded-xl border border-neutral-200 p-1 rounded-lg10 font-semibold w-8 h-8 flex items-center justify-center text-neutral-500 hover:bg-blue-005"
+                                data-testid="pagination-2">2</button><button
+                                class="rounded-xl border border-neutral-200 p-1 rounded-lg10 font-semibold w-8 h-8 flex items-center justify-center text-neutral-500 hover:bg-blue-005"
+                                data-testid="pagination-3">3</button><button
+                                class="rounded-xl border border-neutral-200 p-1 rounded-lg10 font-semibold w-8 h-8 flex items-center justify-center text-neutral-500 hover:bg-blue-005"
+                                data-testid="pagination-4">4</button><button
+                                class="rounded-xl border border-neutral-200 p-1 rounded-lg10 font-semibold w-8 h-8 flex items-center justify-center text-neutral-500 hover:bg-blue-005"
+                                data-testid="pagination-5">5</button><button
+                                class="rounded-xl border border-neutral-200 p-1 rounded-lg10 font-semibold w-8 h-8 flex items-center justify-center text-neutral-500 hover:bg-blue-005 pointer-events-none">...</button><button
+                                class="rounded-xl border border-neutral-200 p-1 rounded-lg10 font-semibold w-8 h-8 flex items-center justify-center text-neutral-500 hover:bg-blue-005"
+                                data-testid="pagination-9">9</button><button
+                                class="rounded-xl border border-neutral-200 p-1 rounded-lg10 font-semibold w-8 h-8 flex items-center justify-center text-neutral-500 hover:bg-blue-005 rotate-180"
+                                data-testid="pagination-right"><img
+                                    src="//static.naukimg.com/s/5/154/i/pagination-caret.fd78217f.svg"
+                                    alt="&gt;"></button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
